@@ -1,6 +1,3 @@
-lead: articles/model-found-flaw-dates.md
-lead until: 2026-11-28
-deck: When the flaw in Anthropic's post was fixed, numbered, shipped and announced, beside Anthropic's 45-day policy.
 
 # Lighthouse
 
