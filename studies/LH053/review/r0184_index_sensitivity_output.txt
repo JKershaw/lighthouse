@@ -1,0 +1,7 @@
+raw fetches in each version's own window: 2.4.1 398 (2 days), 2.4.0 1000 (4 days); 398/1000 = 0.398
+ratio as recorded: 6.0942; I(2.4.0) = 0.2733
+V(2.4.1) at which ratio = 2: 130.6, i.e. 267 fetches not driven by `latest` would bring it to the band
+  subtract  118.8 (2.4.1 on 17 Nov (deprecated, never latest that day), scaled to the ~20 h of 16 Nov after 04:03): ratio 4.28
+  subtract  143.0 (2.4.1 on 17 Nov, whole day): ratio 3.90
+  subtract  236.0 (2.10.82 on 16 Nov, its first day, never latest (sibling release)): ratio 2.48
+  subtract  273.8 (StepSecurity's 155 in 2.4.1's first 28 minutes (publication burst) plus 17 Nov scaled): ratio 1.90
