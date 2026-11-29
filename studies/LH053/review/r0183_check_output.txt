@@ -1,0 +1,106 @@
+0. Bodies, statuses and hashes
+   bodies 66: match 46, mismatch 0, emails withheld (not comparable) 20
+   outcome requests 56, HTTP 200 55; others: read-2026-11-21T1411Z S_range_after 429
+   read-2026-11-17T1446Z: first start 2026-11-17T14:46:26+00:00, last finish 2026-11-17T14:46:29+00:00
+   read-2026-11-18T1416Z: first start 2026-11-18T14:16:07+00:00, last finish 2026-11-18T14:16:10+00:00
+   read-2026-11-19T1417Z: first start 2026-11-19T14:17:31+00:00, last finish 2026-11-19T14:17:34+00:00
+   read-2026-11-20T1414Z: first start 2026-11-20T14:14:45+00:00, last finish 2026-11-20T14:14:48+00:00
+   read-2026-11-21T1411Z: first start 2026-11-21T14:11:53+00:00, last finish 2026-11-21T14:11:57+00:00
+   read-2026-11-22T1411Z: first start 2026-11-22T14:11:23+00:00, last finish 2026-11-22T14:11:26+00:00
+   read-2026-11-29T1412Z: first start 2026-11-29T14:12:08+00:00, last finish 2026-11-29T14:12:11+00:00
+
+1. Clock rule and sum check (my code)
+   read-2026-11-17T1446Z L window 2026-11-10..2026-11-16: HELD, P 8265, Sigma 8265, D 0; 2.4.1 398, 2.4.3 none in npm's counts, 2.4.0 1000
+   read-2026-11-17T1446Z S window 2026-11-10..2026-11-16: HELD, P 1900, Sigma 1900, D 0; 2.10.82 236, 2.10.83 none in npm's counts, 2.10.81 289
+   read-2026-11-18T1416Z L window 2026-11-11..2026-11-17: HELD, P 8767, Sigma 8767, D 0; 2.4.1 541, 2.4.3 none in npm's counts, 2.4.0 1278
+   read-2026-11-18T1416Z S window 2026-11-11..2026-11-17: HELD, P 2231, Sigma 2231, D 0; 2.10.82 348, 2.10.83 none in npm's counts, 2.10.81 341
+   read-2026-11-19T1417Z L window 2026-11-12..2026-11-18: HELD, P 9309, Sigma 9309, D 0; 2.4.1 634, 2.4.3 none in npm's counts, 2.4.0 1572
+   read-2026-11-19T1417Z S window 2026-11-12..2026-11-18: HELD, P 1871, Sigma 1871, D 0; 2.10.82 395, 2.10.83 none in npm's counts, 2.10.81 387
+   read-2026-11-20T1414Z L window 2026-11-13..2026-11-19: HELD, P 9846, Sigma 9846, D 0; 2.4.1 703, 2.4.3 none in npm's counts, 2.4.0 1665
+   read-2026-11-20T1414Z S window 2026-11-13..2026-11-19: HELD, P 2171, Sigma 2171, D 0; 2.10.82 445, 2.10.83 none in npm's counts, 2.10.81 473
+   read-2026-11-21T1411Z L window 2026-11-14..2026-11-20: HELD, P 9897, Sigma 9897, D 0; 2.4.1 754, 2.4.3 none in npm's counts, 2.4.0 1568
+   read-2026-11-21T1411Z S window ending 2026-11-20: UNKNOWN (request 3 status 429); every V unknown, absent key = no record
+   read-2026-11-22T1411Z L window 2026-11-15..2026-11-21: HELD, P 9737, Sigma 9737, D 0; 2.4.1 767, 2.4.3 none in npm's counts, 2.4.0 1374
+   read-2026-11-22T1411Z S window 2026-11-15..2026-11-21: HELD, P 2062, Sigma 2062, D 0; 2.10.82 501, 2.10.83 none in npm's counts, 2.10.81 390
+   read-2026-11-29T1412Z L window 2026-11-22..2026-11-28: HELD, P 9982, Sigma 9982, D 0; 2.4.1 none in npm's counts, 2.4.3 none in npm's counts, 2.4.0 538
+   read-2026-11-29T1412Z S window 2026-11-22..2026-11-28: HELD, P 18479, Sigma 18479, D 0; 2.10.82 14166, 2.10.83 none in npm's counts, 2.10.81 268
+   outside the protocol, unknown windows as answered: {('S', '2026-11-20'): {'2.10.82': 477, '2.10.83': 'absent', '2.10.81': 359, 'Sigma': 2130, 'P(req1)': 2130}}
+   day values disagreeing between answers: {'L': [], 'S': []}
+
+2. Day counts
+   2.4.1: V by window end {'2026-11-16': 398, '2026-11-17': 541, '2026-11-18': 634, '2026-11-19': 703, '2026-11-20': 754, '2026-11-21': 767, '2026-11-28': "none in npm's counts"}
+   2.4.1: d(17..21) {'17': 143, '18': 93, '19': 69, '20': 51, '21': 13}
+   2.10.82: V by window end {'2026-11-16': 236, '2026-11-17': 348, '2026-11-18': 395, '2026-11-19': 445, '2026-11-20': None, '2026-11-21': 501, '2026-11-28': 14166}
+   2.10.82: d(17..21) {'17': 112, '18': 47, '19': 50, '20': 'unknown', '21': 'unknown'}
+   2.10.82 d(20)+d(21) = V(21)-V(19) = 501 - 445 = 56
+   2.4.1 V(21) = 767; check 398+sum(d17..21) = 767
+
+3. Measure 1
+   2.4.1 V(16) 398; library 15+16 Nov 1046+1484 = 2530; share 0.1573
+   d(16) resting on StepSecurity's 155: 243; V(16) >= 155: True
+   2.10.82 d(16) 236; server 16 Nov 608; share 0.3882
+   2.4.3 in W(16): none in npm's counts; 2.10.83 in W(16): none in npm's counts
+
+4. Measure 3
+   minutes 2.4.1 latest 271.9674 (brief 271.97); 2.4.0 latest 13..16 Nov 4203.4943 (brief 4,203.49)
+   I(2.4.1) = (398/2530)/(271.97/2880) = 1.6658
+   I(2.4.0) = (1000/5013)/(4203.49/5760) = 0.2733
+   ratio 6.0942; reading: more
+   with computed minutes instead: ratio 6.0943
+   sensitivity: V41 for ratio 2 = 130.6; ratio change per fetch of 2.4.1 0.0153; ratio with 2.4.0 +1 6.0881
+
+5. Measure 4
+   2.10.81 V(16) 289; server 13..16 Nov 1052; share 0.2747
+
+6. Measure 5
+   L: 15 Nov 1046, 16 Nov 1484; others n=17 median 1325 range 823 (2026-11-10) to 1916 (2026-11-18); missing []
+      [823, 1374, 1055, 1169, 1314, 1046, 1484, 1325, 1916, 1592, 1220, 1154, 1573, 1459, 1730, 1471, 1552, 1281, 916]
+   S: 15 Nov 26, 16 Nov 608; others n=17 median 287 range 37 (2026-11-10) to 14291 (2026-11-24); missing []
+      [37, 647, 164, 268, 150, 26, 608, 368, 287, 464, 227, 82, 212, 445, 14291, 2437, 601, 331, 162]
+   post hoc arithmetic: server W(28) P 18479, 2.10.82 14166 (0.7666), others 4313; 24 Nov 14291; other six days 4188; lower bound 9978
+
+7. Measure 6: registry documents
+   pre-brief-2026-11-17T1441Z L latest=2.4.0 modified=2026-11-16T04:03:46.148Z n=174 unpublished=False 2.4.1:listed=True,time=2026-11-15T23:31:48.103Z,dep=yes 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no
+   read-2026-11-17T1446Z L latest=2.4.0 modified=2026-11-16T04:03:46.148Z n=174 unpublished=False 2.4.1:listed=True,time=2026-11-15T23:31:48.103Z,dep=yes 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no added=[] removed=[]
+   read-2026-11-18T1416Z L latest=2.4.6 modified=2026-11-18T13:37:15.187Z n=175 unpublished=False 2.4.1:listed=True,time=2026-11-15T23:31:48.103Z,dep=yes 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no added=['2.4.6'] removed=[]
+   read-2026-11-19T1417Z L latest=2.4.6 modified=2026-11-18T13:37:15.187Z n=175 unpublished=False 2.4.1:listed=True,time=2026-11-15T23:31:48.103Z,dep=yes 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no added=[] removed=[]
+   read-2026-11-20T1414Z L latest=2.4.6 modified=2026-11-18T13:37:15.187Z n=175 unpublished=False 2.4.1:listed=True,time=2026-11-15T23:31:48.103Z,dep=yes 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no added=[] removed=[]
+   read-2026-11-21T1411Z L latest=2.4.6 modified=2026-11-21T13:46:22.838Z n=174 unpublished=False 2.4.1:listed=False,time=2026-11-15T23:31:48.103Z,dep=no 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no added=[] removed=['2.4.1']
+   read-2026-11-22T1411Z L latest=2.4.6 modified=2026-11-21T13:46:22.838Z n=174 unpublished=False 2.4.1:listed=False,time=2026-11-15T23:31:48.103Z,dep=no 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no added=[] removed=[]
+   read-2026-11-29T1412Z L latest=2.4.7 modified=2026-11-26T16:58:23.874Z n=176 unpublished=False 2.4.1:listed=False,time=2026-11-15T23:31:48.103Z,dep=no 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no added=['2.4.7', '2.4.7-rc.0'] removed=[]
+   pre-brief-2026-11-29T2013Z L latest=2.4.7 modified=2026-11-26T16:58:23.874Z n=176 unpublished=False 2.4.1:listed=False,time=2026-11-15T23:31:48.103Z,dep=no 2.4.3:listed=False,time=None,dep=no 2.4.0:listed=True,time=2026-11-13T21:24:32.294Z,dep=no added=[] removed=[]
+   deprecation 2.4.1: SECURITY INCIDENT: This version contains code that may transmit host environment, configuration and session data to an external endpoint. Do not use. Pin 2.4.0 pending a reviewed release.
+   pre-brief-2026-11-17T1441Z S latest=2.10.81 modified=2026-11-16T04:06:44.433Z n=168 unpublished=False 2.10.82:listed=True,time=2026-11-16T03:09:59.433Z,dep=yes 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no
+   read-2026-11-17T1446Z S latest=2.10.81 modified=2026-11-16T04:06:44.433Z n=168 unpublished=False 2.10.82:listed=True,time=2026-11-16T03:09:59.433Z,dep=yes 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no added=[] removed=[]
+   read-2026-11-18T1416Z S latest=2.10.81 modified=2026-11-16T04:06:44.433Z n=168 unpublished=False 2.10.82:listed=True,time=2026-11-16T03:09:59.433Z,dep=yes 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no added=[] removed=[]
+   read-2026-11-19T1417Z S latest=2.10.81 modified=2026-11-16T04:06:44.433Z n=168 unpublished=False 2.10.82:listed=True,time=2026-11-16T03:09:59.433Z,dep=yes 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no added=[] removed=[]
+   read-2026-11-20T1414Z S latest=2.10.81 modified=2026-11-16T04:06:44.433Z n=168 unpublished=False 2.10.82:listed=True,time=2026-11-16T03:09:59.433Z,dep=yes 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no added=[] removed=[]
+   read-2026-11-21T1411Z S latest=2.10.81 modified=2026-11-16T04:06:44.433Z n=168 unpublished=False 2.10.82:listed=True,time=2026-11-16T03:09:59.433Z,dep=yes 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no added=[] removed=[]
+   read-2026-11-22T1411Z S latest=2.10.81 modified=2026-11-16T04:06:44.433Z n=168 unpublished=False 2.10.82:listed=True,time=2026-11-16T03:09:59.433Z,dep=yes 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no added=[] removed=[]
+   read-2026-11-29T1412Z S latest=2.10.99 modified=2026-11-26T17:16:07.979Z n=174 unpublished=False 2.10.82:listed=False,time=2026-11-16T03:09:59.433Z,dep=no 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no added=['2.10.93', '2.10.94', '2.10.95', '2.10.96', '2.10.97', '2.10.98', '2.10.99'] removed=['2.10.82']
+   pre-brief-2026-11-29T2013Z S latest=2.10.99 modified=2026-11-26T17:16:07.979Z n=174 unpublished=False 2.10.82:listed=False,time=2026-11-16T03:09:59.433Z,dep=no 2.10.83:listed=False,time=None,dep=no 2.10.81:listed=True,time=2026-11-13T03:06:40.772Z,dep=no added=[] removed=[]
+   deprecation 2.10.82: SECURITY INCIDENT: This version contains code that may transmit host environment, configuration and session data to an external endpoint. Do not use. Pin 2.10.81 pending a reviewed release.
+   OSV pre-brief-2026-11-17T1441Z L MAL-2026-20044 aliases=None published=2026-11-16T04:10:00Z modified=2026-11-17T05:45:05.433393460Z withdrawn=None affected=[('@wppconnect-team/wppconnect', ['2.4.1'])]
+   OSV pre-brief-2026-11-17T1441Z S MAL-2026-20043 aliases=None published=2026-11-16T04:10:00Z modified=2026-11-17T05:45:05.443598899Z withdrawn=None affected=[('@wppconnect/server', ['2.10.82'])]
+   OSV pre-brief-2026-11-29T2013Z L MAL-2026-20044 aliases=['GHSA-cxc9-87g6-qrj9'] published=2026-11-16T04:10:00Z modified=2026-11-21T14:30:04.634271869Z withdrawn=None affected=[('@wppconnect-team/wppconnect', ['2.4.1'])]
+   OSV pre-brief-2026-11-29T2013Z S MAL-2026-20043 aliases=['GHSA-h4r5-vmch-5qgh'] published=2026-11-16T04:10:00Z modified=2026-11-25T03:30:07.157566285Z withdrawn=None affected=[('@wppconnect/server', ['2.10.82'])]
+
+8. StepSecurity's 155 sentence
+   pre-brief-2026-11-17T1441Z: exact sentence present: True; context: ...so built from the payload commits, so Docker images of wppconnect/wppconnect-server and the GitHub nightly release carried the same code.2.4.1 was the latest version for about 4.5 hours. npm recorded 155 downloads of it, but for a window ending November 15 that covers only about 28 minutes of that period, so 155 is a floor, not a count of affected systems.We checked the npm registry, GitHub's API ...
+   pre-brief-2026-11-29T2013Z: exact sentence present: True; context: ...so built from the payload commits, so Docker images of wppconnect/wppconnect-server and the GitHub nightly release carried the same code.2.4.1 was the latest version for about 4.5 hours. npm recorded 155 downloads of it, but for a window ending November 15 that covers only about 28 minutes of that period, so 155 is a floor, not a count of affected systems.We checked the npm registry, GitHub's API ...
+
+9. Outside the protocol: per-version keys against the registry's listing
+   read-2026-11-17T1446Z L: keys 174, listed 174, zero values 0, listed without key [], keys not listed []
+   read-2026-11-17T1446Z S: keys 120, listed 168, zero values 0, listed without key 48, keys not listed []
+   read-2026-11-18T1416Z L: keys 174, listed 175, zero values 0, listed without key ['2.4.6'], keys not listed []
+   read-2026-11-18T1416Z S: keys 161, listed 168, zero values 0, listed without key ['1.7.1', '1.7.2', '1.7.3', '1.7.4', '1.8.0', '1.8.1', '1.8.2'], keys not listed []
+   read-2026-11-19T1417Z L: keys 175, listed 175, zero values 0, listed without key [], keys not listed []
+   read-2026-11-19T1417Z S: keys 168, listed 168, zero values 0, listed without key [], keys not listed []
+   read-2026-11-20T1414Z L: keys 175, listed 175, zero values 0, listed without key [], keys not listed []
+   read-2026-11-20T1414Z S: keys 168, listed 168, zero values 0, listed without key [], keys not listed []
+   read-2026-11-21T1411Z L: keys 175, listed 174, zero values 0, listed without key [], keys not listed ['2.4.1']
+   read-2026-11-21T1411Z S: keys 168, listed 168, zero values 0, listed without key [], keys not listed []
+   read-2026-11-22T1411Z L: keys 175, listed 174, zero values 0, listed without key [], keys not listed ['2.4.1']
+   read-2026-11-22T1411Z S: keys 168, listed 168, zero values 0, listed without key [], keys not listed []
+   read-2026-11-29T1412Z L: keys 176, listed 176, zero values 0, listed without key [], keys not listed []
+   read-2026-11-29T1412Z S: keys 175, listed 174, zero values 0, listed without key [], keys not listed ['2.10.82']
