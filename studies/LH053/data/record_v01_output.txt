@@ -1,0 +1,160 @@
+LH053 tabulation (brief protocol 0.1; tabulator 29 November 2026 (record version 0.1)); 7 outcome reads, 2 event-record reads
+
+Body hashes (SHA-256 of stored bytes against the read log; bodies with emails withheld differ by design)
+  66 bodies checked: 46 match, 0 mismatch, 20 not comparable (emails withheld), 0 with no file
+  of the matches, 42 are outcome-read bodies (including the 429 answer of 21 Nov) and 4 event-record bodies
+    read-2026-11-17T1446Z L_packument: emails withheld (571): not comparable by design
+    read-2026-11-17T1446Z S_packument: emails withheld (507): not comparable by design
+    read-2026-11-18T1416Z L_packument: emails withheld (574): not comparable by design
+    read-2026-11-18T1416Z S_packument: emails withheld (507): not comparable by design
+    read-2026-11-19T1417Z L_packument: emails withheld (574): not comparable by design
+    read-2026-11-19T1417Z S_packument: emails withheld (507): not comparable by design
+    read-2026-11-20T1414Z L_packument: emails withheld (574): not comparable by design
+    read-2026-11-20T1414Z S_packument: emails withheld (507): not comparable by design
+    read-2026-11-21T1411Z L_packument: emails withheld (571): not comparable by design
+    read-2026-11-21T1411Z S_packument: emails withheld (507): not comparable by design
+    read-2026-11-22T1411Z L_packument: emails withheld (571): not comparable by design
+    read-2026-11-22T1411Z S_packument: emails withheld (507): not comparable by design
+    read-2026-11-29T1412Z L_packument: emails withheld (579): not comparable by design
+    read-2026-11-29T1412Z S_packument: emails withheld (530): not comparable by design
+    pre-brief-2026-11-17T1441Z L_packument: emails withheld (571): not comparable by design
+    pre-brief-2026-11-17T1441Z S_packument: emails withheld (507): not comparable by design
+    pre-brief-2026-11-29T2013Z L_packument: emails withheld (579): not comparable by design
+    pre-brief-2026-11-29T2013Z S_packument: emails withheld (530): not comparable by design
+    pre-brief-2026-11-29T2013Z L_osv: emails withheld (1): not comparable by design
+    pre-brief-2026-11-29T2013Z S_osv: emails withheld (1): not comparable by design
+
+Clock rule and sum check, per read and package (P = range request 1 days summed; S = per-version sum; D = S - P)
+  2026-11-17T1446Z L stated 2026-11-10..2026-11-16 P 8265 S 8265  HELD W(2026-11-16), balanced (D = +0)
+      V: 2.4.1 398, 2.4.3 none in npm's counts, 2.4.0 1000
+  2026-11-17T1446Z S stated 2026-11-10..2026-11-16 P 1900 S 1900  HELD W(2026-11-16), balanced (D = +0)
+      V: 2.10.82 236, 2.10.83 none in npm's counts, 2.10.81 289
+  2026-11-18T1416Z L stated 2026-11-11..2026-11-17 P 8767 S 8767  HELD W(2026-11-17), balanced (D = +0)
+      V: 2.4.1 541, 2.4.3 none in npm's counts, 2.4.0 1278
+  2026-11-18T1416Z S stated 2026-11-11..2026-11-17 P 2231 S 2231  HELD W(2026-11-17), balanced (D = +0)
+      V: 2.10.82 348, 2.10.83 none in npm's counts, 2.10.81 341
+  2026-11-19T1417Z L stated 2026-11-12..2026-11-18 P 9309 S 9309  HELD W(2026-11-18), balanced (D = +0)
+      V: 2.4.1 634, 2.4.3 none in npm's counts, 2.4.0 1572
+  2026-11-19T1417Z S stated 2026-11-12..2026-11-18 P 1871 S 1871  HELD W(2026-11-18), balanced (D = +0)
+      V: 2.10.82 395, 2.10.83 none in npm's counts, 2.10.81 387
+  2026-11-20T1414Z L stated 2026-11-13..2026-11-19 P 9846 S 9846  HELD W(2026-11-19), balanced (D = +0)
+      V: 2.4.1 703, 2.4.3 none in npm's counts, 2.4.0 1665
+  2026-11-20T1414Z S stated 2026-11-13..2026-11-19 P 2171 S 2171  HELD W(2026-11-19), balanced (D = +0)
+      V: 2.10.82 445, 2.10.83 none in npm's counts, 2.10.81 473
+  2026-11-21T1411Z L stated 2026-11-14..2026-11-20 P 9897 S 9897  HELD W(2026-11-20), balanced (D = +0)
+      V: 2.4.1 754, 2.4.3 none in npm's counts, 2.4.0 1568
+  2026-11-21T1411Z S stated 2026-11-14..2026-11-20 P 2130 S 2130  UNKNOWN: range request 3 answered 429
+      V: 2.10.82 unknown, 2.10.83 unknown, 2.10.81 unknown
+      outside the protocol, as answered: 2.10.82 477, 2.10.83 absent, 2.10.81 359; S - P(request 1) as answered +0
+  2026-11-22T1411Z L stated 2026-11-15..2026-11-21 P 9737 S 9737  HELD W(2026-11-21), balanced (D = +0)
+      V: 2.4.1 767, 2.4.3 none in npm's counts, 2.4.0 1374
+  2026-11-22T1411Z S stated 2026-11-15..2026-11-21 P 2062 S 2062  HELD W(2026-11-21), balanced (D = +0)
+      V: 2.10.82 501, 2.10.83 none in npm's counts, 2.10.81 390
+  2026-11-29T1412Z L stated 2026-11-22..2026-11-28 P 9982 S 9982  HELD W(2026-11-28), balanced (D = +0)
+      V: 2.4.1 none in npm's counts, 2.4.3 none in npm's counts, 2.4.0 538
+  2026-11-29T1412Z S stated 2026-11-22..2026-11-28 P 18479 S 18479  HELD W(2026-11-28), balanced (D = +0)
+      V: 2.10.82 14166, 2.10.83 none in npm's counts, 2.10.81 268
+
+Day counts (derived)
+  2.4.1: V(16) = 398; d(17..21) = 17=143, 18=93, 19=69, 20=51, 21=13; V(21) = 767; V(28) = none in npm's counts
+  2.10.82: V(16) = 236; d(17..21) = 17=112, 18=47, 19=50, 20=unknown, 21=unknown; V(21) = 501; V(28) = 14166
+      sums still formed: d(20..21) = 56
+
+Measure 1: release days
+  2.4.1: V(16) = d(15) + d(16) = 398; library fetches 15 and 16 Nov = 2530; share 0.1573
+  StepSecurity's 155 (theirs, E1: window ending 15 Nov); d(16) resting on it = 243; V(16) >= 155: True
+  2.10.82: d(16) = 236; server fetches 16 Nov = 608; share 0.3882
+  2.4.3 in W(16): none in npm's counts; 2.10.83 in W(16): none in npm's counts
+
+Measure 2: after deprecation
+  2.4.1: d(17..21) 17=143, 18=93, 19=69, 20=51, 21=13; V(28) = d(22..28) = none in npm's counts; days 17..21 above zero: 17, 18, 19, 20, 21; V(28) above zero: False
+  2.10.82: d(17..21) 17=112, 18=47, 19=50, 20=unknown, 21=unknown; V(28) = d(22..28) = 14166; days 17..21 above zero: 17, 18, 19; V(28) above zero: True
+      sums still formed: d(20..21) = 56
+  2.4.3 by window end: 11-16 none in npm's counts, 11-17 none in npm's counts, 11-18 none in npm's counts, 11-19 none in npm's counts, 11-20 none in npm's counts, 11-21 none in npm's counts, 11-28 none in npm's counts
+  2.10.83 by window end: 11-16 none in npm's counts, 11-17 none in npm's counts, 11-18 none in npm's counts, 11-19 none in npm's counts, 11-20 unknown, 11-21 none in npm's counts, 11-28 none in npm's counts
+
+Measure 3: time as latest (library; a description, not a test)
+  minutes 2.4.1 latest: computed 271.9674, brief 271.97; minutes 2.4.0 latest 13..16 Nov: computed 4203.4943, brief 4203.49
+  share 2.4.1 = 398 / 2530 = 0.1573; minutes share 0.094434; I(2.4.1) = 1.6658
+  share 2.4.0 = 1000 / 5013 = 0.1995; minutes share 0.729773; I(2.4.0) = 0.2733
+  ratio I(2.4.1) / I(2.4.0) = 6.0942; pre-set reading: more (ratio above 2, whole interval)
+  check of the brief's 4th inconclusive condition: one fetch of 2.4.1 moves the ratio by 0.0153; the ratio would be 2 at V(16) of 2.4.1 = 130.6 (others unchanged); one more fetch of 2.4.0 moves it by 0.0061
+
+Measure 4: server beside 2.10.81 (numbers only)
+  2.10.82 d(16) = 236, share of 16 Nov server fetches (608) = 0.3882
+  2.10.81 V(16) = 289 (13..16 Nov), share of 13..16 Nov server fetches (1052) = 0.2747
+
+Measure 5: package daily totals 10..28 Nov (no excess attributed to any version)
+  L (@wppconnect-team/wppconnect): 15 Nov 1046, 16 Nov 1484; other days held n=17, median 1325, range 823 (11-10) to 1916 (11-18); missing days: none
+      daily: 11-10=823, 11-11=1374, 11-12=1055, 11-13=1169, 11-14=1314, 11-15=1046, 11-16=1484, 11-17=1325, 11-18=1916, 11-19=1592, 11-20=1220, 11-21=1154, 11-22=1573, 11-23=1459, 11-24=1730, 11-25=1471, 11-26=1552, 11-27=1281, 11-28=916
+      disagreements between answers holding a day: none
+  S (@wppconnect/server): 15 Nov 26, 16 Nov 608; other days held n=17, median 287, range 37 (11-10) to 14291 (11-24); missing days: none
+      daily: 11-10=37, 11-11=647, 11-12=164, 11-13=268, 11-14=150, 11-15=26, 11-16=608, 11-17=368, 11-18=287, 11-19=464, 11-20=227, 11-21=82, 11-22=212, 11-23=445, 11-24=14291, 11-25=2437, 11-26=601, 11-27=331, 11-28=162
+      disagreements between answers holding a day: none
+
+Measure 6: registry state (first and last rows are the event-record reads of 17 and 29 November)
+  @wppconnect-team/wppconnect
+    event records pre-brief-2026-11-17T1441Z latest=2.4.0 modified=2026-11-16T04:03:46.148Z unpublished=False n_listed=174 added=None removed=None
+        2.4.1 listed=True time=2026-11-15T23:31:48.103Z deprecated=SECURITY INCIDENT: This version contains...; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+    2026-11-17T1446Z latest=2.4.0 modified=2026-11-16T04:03:46.148Z unpublished=False n_listed=174 added=[] removed=[]
+        2.4.1 listed=True time=2026-11-15T23:31:48.103Z deprecated=SECURITY INCIDENT: This version contains...; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+    2026-11-18T1416Z latest=2.4.6 modified=2026-11-18T13:37:15.187Z unpublished=False n_listed=175 added=['2.4.6'] removed=[]
+        2.4.1 listed=True time=2026-11-15T23:31:48.103Z deprecated=SECURITY INCIDENT: This version contains...; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+    2026-11-19T1417Z latest=2.4.6 modified=2026-11-18T13:37:15.187Z unpublished=False n_listed=175 added=[] removed=[]
+        2.4.1 listed=True time=2026-11-15T23:31:48.103Z deprecated=SECURITY INCIDENT: This version contains...; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+    2026-11-20T1414Z latest=2.4.6 modified=2026-11-18T13:37:15.187Z unpublished=False n_listed=175 added=[] removed=[]
+        2.4.1 listed=True time=2026-11-15T23:31:48.103Z deprecated=SECURITY INCIDENT: This version contains...; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+    2026-11-21T1411Z latest=2.4.6 modified=2026-11-21T13:46:22.838Z unpublished=False n_listed=174 added=[] removed=['2.4.1']
+        2.4.1 listed=False time=2026-11-15T23:31:48.103Z deprecated=None; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+    2026-11-22T1411Z latest=2.4.6 modified=2026-11-21T13:46:22.838Z unpublished=False n_listed=174 added=[] removed=[]
+        2.4.1 listed=False time=2026-11-15T23:31:48.103Z deprecated=None; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+    2026-11-29T1412Z latest=2.4.7 modified=2026-11-26T16:58:23.874Z unpublished=False n_listed=176 added=['2.4.7', '2.4.7-rc.0'] removed=[]
+        2.4.1 listed=False time=2026-11-15T23:31:48.103Z deprecated=None; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+    event records pre-brief-2026-11-29T2013Z latest=2.4.7 modified=2026-11-26T16:58:23.874Z unpublished=False n_listed=176 added=[] removed=[]
+        2.4.1 listed=False time=2026-11-15T23:31:48.103Z deprecated=None; 2.4.3 listed=False time=None deprecated=None; 2.4.0 listed=True time=2026-11-13T21:24:32.294Z deprecated=None
+  @wppconnect/server
+    event records pre-brief-2026-11-17T1441Z latest=2.10.81 modified=2026-11-16T04:06:44.433Z unpublished=False n_listed=168 added=None removed=None
+        2.10.82 listed=True time=2026-11-16T03:09:59.433Z deprecated=SECURITY INCIDENT: This version contains...; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+    2026-11-17T1446Z latest=2.10.81 modified=2026-11-16T04:06:44.433Z unpublished=False n_listed=168 added=[] removed=[]
+        2.10.82 listed=True time=2026-11-16T03:09:59.433Z deprecated=SECURITY INCIDENT: This version contains...; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+    2026-11-18T1416Z latest=2.10.81 modified=2026-11-16T04:06:44.433Z unpublished=False n_listed=168 added=[] removed=[]
+        2.10.82 listed=True time=2026-11-16T03:09:59.433Z deprecated=SECURITY INCIDENT: This version contains...; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+    2026-11-19T1417Z latest=2.10.81 modified=2026-11-16T04:06:44.433Z unpublished=False n_listed=168 added=[] removed=[]
+        2.10.82 listed=True time=2026-11-16T03:09:59.433Z deprecated=SECURITY INCIDENT: This version contains...; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+    2026-11-20T1414Z latest=2.10.81 modified=2026-11-16T04:06:44.433Z unpublished=False n_listed=168 added=[] removed=[]
+        2.10.82 listed=True time=2026-11-16T03:09:59.433Z deprecated=SECURITY INCIDENT: This version contains...; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+    2026-11-21T1411Z latest=2.10.81 modified=2026-11-16T04:06:44.433Z unpublished=False n_listed=168 added=[] removed=[]
+        2.10.82 listed=True time=2026-11-16T03:09:59.433Z deprecated=SECURITY INCIDENT: This version contains...; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+    2026-11-22T1411Z latest=2.10.81 modified=2026-11-16T04:06:44.433Z unpublished=False n_listed=168 added=[] removed=[]
+        2.10.82 listed=True time=2026-11-16T03:09:59.433Z deprecated=SECURITY INCIDENT: This version contains...; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+    2026-11-29T1412Z latest=2.10.99 modified=2026-11-26T17:16:07.979Z unpublished=False n_listed=174 added=['2.10.93', '2.10.94', '2.10.95', '2.10.96', '2.10.97', '2.10.98', '2.10.99'] removed=['2.10.82']
+        2.10.82 listed=False time=2026-11-16T03:09:59.433Z deprecated=None; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+    event records pre-brief-2026-11-29T2013Z latest=2.10.99 modified=2026-11-26T17:16:07.979Z unpublished=False n_listed=174 added=[] removed=[]
+        2.10.82 listed=False time=2026-11-16T03:09:59.433Z deprecated=None; 2.10.83 listed=False time=None deprecated=None; 2.10.81 listed=True time=2026-11-13T03:06:40.772Z deprecated=None
+  deprecation message on 2.4.1: "SECURITY INCIDENT: This version contains code that may transmit host environment, configuration and session data to an external endpoint. Do not use. Pin 2.4.0 pending a reviewed release."
+  deprecation message on 2.10.82: "SECURITY INCIDENT: This version contains code that may transmit host environment, configuration and session data to an external endpoint. Do not use. Pin 2.10.81 pending a reviewed release."
+  OSV
+    pre-brief-2026-11-17T1441Z L MAL-2026-20044 aliases=None published=2026-11-16T04:10:00Z modified=2026-11-17T05:45:05.433393460Z withdrawn=None affected=[('@wppconnect-team/wppconnect', ['2.4.1'])]
+    pre-brief-2026-11-17T1441Z S MAL-2026-20043 aliases=None published=2026-11-16T04:10:00Z modified=2026-11-17T05:45:05.443598899Z withdrawn=None affected=[('@wppconnect/server', ['2.10.82'])]
+    pre-brief-2026-11-29T2013Z L MAL-2026-20044 aliases=['GHSA-cxc9-87g6-qrj9'] published=2026-11-16T04:10:00Z modified=2026-11-21T14:30:04.634271869Z withdrawn=None affected=[('@wppconnect-team/wppconnect', ['2.4.1'])]
+    pre-brief-2026-11-29T2013Z S MAL-2026-20043 aliases=['GHSA-h4r5-vmch-5qgh'] published=2026-11-16T04:10:00Z modified=2026-11-25T03:30:07.157566285Z withdrawn=None affected=[('@wppconnect/server', ['2.10.82'])]
+
+Outside the protocol (observation; no measure uses these)
+  2026-11-17T1446Z L per-version keys 174, registry lists 174, zero values 0, smallest value 1; listed without a key []; keys not listed []
+  2026-11-17T1446Z S per-version keys 120, registry lists 168, zero values 0, smallest value 1; listed without a key 48 versions; keys not listed []
+  2026-11-18T1416Z L per-version keys 174, registry lists 175, zero values 0, smallest value 1; listed without a key ['2.4.6']; keys not listed []
+  2026-11-18T1416Z S per-version keys 161, registry lists 168, zero values 0, smallest value 1; listed without a key ['1.7.1', '1.7.2', '1.7.3', '1.7.4', '1.8.0', '1.8.1', '1.8.2']; keys not listed []
+  2026-11-19T1417Z L per-version keys 175, registry lists 175, zero values 0, smallest value 2; listed without a key []; keys not listed []
+  2026-11-19T1417Z S per-version keys 168, registry lists 168, zero values 0, smallest value 1; listed without a key []; keys not listed []
+  2026-11-20T1414Z L per-version keys 175, registry lists 175, zero values 0, smallest value 2; listed without a key []; keys not listed []
+  2026-11-20T1414Z S per-version keys 168, registry lists 168, zero values 0, smallest value 1; listed without a key []; keys not listed []
+  2026-11-21T1411Z L per-version keys 175, registry lists 174, zero values 0, smallest value 2; listed without a key []; keys not listed ['2.4.1']
+  2026-11-21T1411Z S per-version keys 168, registry lists 168, zero values 0, smallest value 1; listed without a key []; keys not listed []
+  2026-11-22T1411Z L per-version keys 175, registry lists 174, zero values 0, smallest value 3; listed without a key []; keys not listed ['2.4.1']
+  2026-11-22T1411Z S per-version keys 168, registry lists 168, zero values 0, smallest value 1; listed without a key []; keys not listed []
+  2026-11-29T1412Z L per-version keys 176, registry lists 176, zero values 0, smallest value 4; listed without a key []; keys not listed []
+  2026-11-29T1412Z S per-version keys 175, registry lists 174, zero values 0, smallest value 9; listed without a key []; keys not listed ['2.10.82']
+
+Post hoc arithmetic (one reading, made after the counts were seen; no measure uses it)
+  server window 22..28 Nov: P 18479; 2.10.82 14166 (0.7666 of P); all other versions 4313; package 24 Nov 14291; package on the other six days 4188
+  bound on 2.10.82 fetches on 24 Nov, if the per-version table covers the same fetches as the daily totals: 9978 to 14166 (lower = V(28) minus the package total on the other six days)
