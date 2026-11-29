@@ -47,9 +47,9 @@ The block shows no finding. Whether the editor may change it without review is
 the gate's decision on proposals.md P-0018.
 -->
 title: This week
-week: 2026-11-22 to 2026-11-28
-updated: 2026-11-28
-today: 2026-11-28 | GreyNoise's public tracker of attacks on October's PHP flaws still lists no success it calls confirmed on its decoy servers after 20 November, though attempts kept rising. Our reading, unreviewed.
+week: 2026-11-23 to 2026-11-29
+updated: 2026-11-29
+today: 2026-11-29 | Our weekly check of shared web services found none newly closed to automated readers, and Wikimedia's statistics service, rate limited last week, answered again. GreyNoise's PHP attack tracker still lists no confirmed success after 20 November. Unreviewed.
 items:
 - 2026-11-28 | lighthouse | front | Who decides when a robot may use force? For the three cases we chose, none of the public sources we could read in November says how that works in practice, and the two cases that might have shown it couldn't be read. [Our piece](articles/armed-robots-who-decides.md)
 - 2026-11-28 | lighthouse | Our revised essay argues that a robot can harm people because it stays under control, so the question to ask is who answers for what it's allowed to do. [The essay](essays/when-the-machine-works-as-intended.md)
@@ -73,5 +73,4 @@ items:
 - 2026-11-23 | lighthouse | Thirty days after October's emergency PHP fix, Censys counted 75% to 92% of each fixed branch's services patched, nearly all within two weeks. [Our reviewed record](studies/LH033/LH033.md)
 - 2026-11-23 | reported | The fix for PHP's newer session flaw is now listed: [the CVE record](https://www.cve.org/CVERecord?id=CVE-2026-115560), Debian, Red Hat and SUSE put it at PHP's 19 November releases, while Ubuntu lists no fix yet, CERT-EU still tells readers to switch the feature off and Cloudflare still says a fix is coming. [Our last scheduled read](studies/LH030/checkpoints/2026-11-23.md), unreviewed.
 - 2026-11-23 | lighthouse | We audited our own requests again, for 16 to 22 November: of 1,649 we logged, 2 broke a robots.txt rule under our own name and 53 broke some rule, mostly by coming sooner than a site's requested delay or going back to a page that had shown a wall. That's far fewer than 8 November's 97 robots.txt breaches, mostly because one collector isn't in this week; it isn't a trend. [Our reviewed record](studies/LH047/LH047.md)
-- 2026-11-22 | reported | Microsoft's report on its Microsoft 365 outage of 12 and 13 November, dated 20 November and read from [a consultancy's copy](https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf), blames a Windows defect, maintenance and a surge of traffic, and says "This change was not caused by AI tooling". That's narrower than the status post's "not related to cyber or AI / agents", so [our comparison](notes/microsoft-outage-report/comparison.md) calls the exclusion qualified: neither confirmed nor contradicted. More on [the investigation's page](investigations/ai-cost-and-spread.md).
-- 2026-11-22 | lighthouse | How fast did websites take WordPress's fix of 28 October? A survey of sites shows the newest branch's share on the fix climbing to 38% by day 24, but by our reading it visits each site about once a month, so it can't tell us how fast sites moved; downloads by developers and build tools switched within days on that branch. [Our reviewed record](studies/LH039/LH039.md)
+
