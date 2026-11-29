@@ -1,0 +1,100 @@
+{
+ "label": "2026-11-29T1414Z",
+ "classifier": "0.4",
+ "requests": 271,
+ "bytes_retained": 2599581,
+ "by_stratum": {
+  "named": {
+   "robots_disallowed": 29,
+   "unread_proxy": 2,
+   "open": 49,
+   "challenge": 2,
+   "refused": 2,
+   "wall_at_robots": 7,
+   "robots_unreachable": 3,
+   "open_unconfirmed": 1,
+   "redirect_other": 3,
+   "gone": 2,
+   "unreachable": 1
+  },
+  "drawn": {
+   "robots_unreachable": 17,
+   "gone": 4,
+   "wall_at_robots": 3,
+   "robots_disallowed": 15,
+   "redirect_other": 5,
+   "open": 15,
+   "open_unconfirmed": 1
+  }
+ },
+ "robots_parsed_html": [
+  "O13"
+ ],
+ "robots_rules": "amendment 5 (scripts/robots_rules.py)",
+ "provider": "anthropic",
+ "max_requests_to_one_host": 4,
+ "routes": {
+  "egress-proxy": 205,
+  "direct": 4,
+  "direct-http": 62
+ },
+ "by_stratum_route": {
+  "named|egress-proxy": {
+   "robots_disallowed": 27,
+   "unread_proxy": 2,
+   "open": 47,
+   "challenge": 2,
+   "refused": 2,
+   "wall_at_robots": 7,
+   "robots_unreachable": 3,
+   "open_unconfirmed": 1,
+   "redirect_other": 3,
+   "gone": 2,
+   "unreachable": 1
+  },
+  "named|direct": {
+   "robots_disallowed": 2,
+   "open": 1
+  },
+  "named|direct-http": {
+   "open": 1
+  },
+  "drawn|direct-http": {
+   "robots_unreachable": 8,
+   "wall_at_robots": 1,
+   "redirect_other": 4,
+   "robots_disallowed": 10,
+   "gone": 2,
+   "open": 10
+  },
+  "drawn|egress-proxy": {
+   "gone": 2,
+   "robots_disallowed": 5,
+   "open": 5,
+   "redirect_other": 1,
+   "robots_unreachable": 9,
+   "wall_at_robots": 2,
+   "open_unconfirmed": 1
+  }
+ },
+ "egress_ip_echoed": {
+  "egress-proxy": [
+   "160.79.106.132",
+   "160.79.106.143",
+   "160.79.106.17",
+   "160.79.106.224",
+   "160.79.106.249"
+  ],
+  "direct-http": [
+   "35.184.25.35"
+  ]
+ },
+ "echoed_blocks_16": {
+  "egress-proxy": [
+   "160.79.0.0/16"
+  ],
+  "direct-http": [
+   "35.184.0.0/16"
+  ]
+ }
+}
