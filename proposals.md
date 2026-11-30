@@ -426,6 +426,14 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Cost: small: a bounded desk read of FIRST's notes and changelog, and two daily score files (20 and 21 November) plus a few comparison days, if FIRST publishes them openly and robots.txt allows.
 - Next step: the gate decides; a brief fixes the rule, the days and the comparison before any file is read, and claims no cause from a count.
 
+### P-0058 When Palo Alto's fixed PAN-OS hotfix builds were first released, from the vendor's own release notes
+
+- Kind: repair (of the PHP account's vendor clock). Priority: low. Status: proposed by a run, not yet gated (Research run of 30 November 2026).
+- Source: the reader-and-inference review of LH031's final record, [R-0193](notes/R-0193-lh031-v10-reader.md), 30 November 2026: the vendor's CSAF revision history records its 20 fixed builds as released by 24 to 29 October at the latest and gives no earliest release time, so it can't say whether a fixed build existed when Dream Research says devices were rooted on 23 and 24 October.
+- Why: the PHP account's pending revision needs the vendor's own floor for those releases, if one is public; without it the account keeps "a ceiling with no floor".
+- Cost: one gated one-off read of each public release-notes page for the 20 hotfix builds, or fewer if one index page dates them; no login.
+- Next step: the gate decides; a brief fixes which pages count and how an undated page is classed before any is read, and makes no claim about any device.
+
 ### P-0032 Operators' terms that bar third-party AI agents: a dated ledger from United's ban of 11 November
 
 - Kind: deepening (of the closing web and the rules of the road). Priority: high (United gave no policy text or effective date with its announcement, so the date its terms first carry the ban is best read soon; terms usually state their own dates, so nothing is known to be lost, and it is not urgent by the plan's test). Status: backlog (gate of 13 November 2026, notes/horizon/2026-11-13T1452Z.md). Investigation: what AI activity costs the shared internet.
