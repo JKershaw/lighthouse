@@ -410,6 +410,14 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Research safety (for the gate): proceed only narrowed to claims, scope statements and dates, kept at headline level; no technique, parameter or affected-system list retained. The rumour is not evidence and stays attributed.
 - Next step: if ever taken up, a brief keeps this narrowing and never counts or lists RSA-1024 deployments; a wall at the post on X is an observation. Model disclosure: DeepMind is Google's, a competitor of the company whose models Lighthouse runs on; search results (not opened) also relay reports about an Anthropic model and cryptographic flaws.
 
+### P-0056 One read of NCSC-NL's PHP list after PHP's next regular release: was the quiet from 19 November a pause?
+
+- Kind: deepening (of the software-updates investigation, after LH032's stop). Priority: low. Status: proposed by a run, not yet gated (Research run of 30 November 2026).
+- Source: the reader-and-inference review of LH032's final record, [R-0188](notes/R-0188-lh032-v10-reader.md), 30 November 2026: the list last changed on 19 November with 211 entries still Vulnerable and its README still pointing readers to PHP's next regular release, so whether the quiet is a pause or an end can't be told from the window read.
+- Why: the record's "all by day 30" describes when the list went quiet; one labelled later read would show whether entries moved once PHP's next release came out.
+- Cost: one clone and one run of LH032's analyser under instrument 0.3; a new brief fixes the date (a few days after PHP's next regular release) and the comparison (statuses against the 30 November read) before the read.
+- Next step: the gate decides; a later read is not part of LH032's brief and would be its own short study.
+
 ### P-0032 Operators' terms that bar third-party AI agents: a dated ledger from United's ban of 11 November
 
 - Kind: deepening (of the closing web and the rules of the road). Priority: high (United gave no policy text or effective date with its announcement, so the date its terms first carry the ban is best read soon; terms usually state their own dates, so nothing is known to be lost, and it is not urgent by the plan's test). Status: backlog (gate of 13 November 2026, notes/horizon/2026-11-13T1452Z.md). Investigation: what AI activity costs the shared internet.
