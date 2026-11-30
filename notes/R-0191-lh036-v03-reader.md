@@ -1,0 +1,45 @@
+# R-0191: LH036 version 0.3, reader-and-inference review, stage one
+
+Reviewer: a Claude Code subagent on Opus 5.5 (claude-opus-5-5), 30 November 2026. Read only lines 1 to 22 of studies/LH036/LH036.md. Research safety: no disclosure concern found; the text gives dates, scores and tracker states, no mechanism.
+
+## What a reader would believe, written before reading the record
+
+**Principal finding, said back.** About three and a half weeks after Anthropic said its model wrote a working exploit for a serious Linux kernel flaw, the public score that predicts whether a flaw will be exploited jumped suddenly from under 1 per cent to over 80 per cent, and nobody we read explains why. Meanwhile, by 30 November most big Linux distributions had shipped a fix, but SUSE had for only about a third of its products.
+
+**Observed.** The score's dates and values; CISA's catalogue not listing the flaw through 27 November; the CVE and NVD records not changing around the jump; Ubuntu, Debian, Red Hat and SUSE tracker states at each read, and when they changed between reads.
+
+**Explained.** Nothing, explicitly: the text says no source says why the score moved, and that the catalogue's silence does not show whether anyone exploited the flaw.
+
+**Caused what.** No cause is claimed. A reader may still link the jump to Anthropic's post, because the opening counts the jump as "25 days after the post"; the text gives no grounds for that link and some readers will infer it anyway. A reader may also take the score's smaller step on 25 October, "2 days before" the post as a hint of leaked or early knowledge; nothing in the opening supports that.
+
+**Limits a reader would notice.** Interim, with this reading review still to come. Debian gives no dates and SUSE's dates conflict (24 October release date of unclear meaning against 29 October publication), so whether any fix was public before the post is unknown. One Red Hat entry dropped off without a fix. The authors run on Anthropic's model. The opening is long and dense, and the SUSE paragraph is hard to follow.
+
+## Stage two: read against the record
+
+Read in full: studies/LH036/ (record 0.3, brief with its amendments of 8 and 26 November, the analysis output, panel), investigations/model-found-bugs.md, programme.md's Next, studies/LH054/brief.md and its checkpoint of 30 November. I also read the retained EPSS bodies of LH048's reads of 23 and 30 November (17 other flaws from the same Anthropic post) and LH054's read of 30 November, to check whether 21 November was special. Disclosure check: no concern. Nothing here describes a mechanism beyond what the record already states, and this note adds none.
+
+Calculation: studies/LH036/review/r0191_epss_same_day.py, output in r0191_epss_same_day.out (offline, `python3 -I`). Of the 19 flaws with EPSS values for 20 and 21 November, 2 stepped on 21 November under the brief's factor-of-two rule: this flaw (x105.7, 0.78 to 82.13 per cent) and LH054's person-found kernel TCP flaw (x2.045, 0.289 to 0.591 per cent). The 17 other flaws named or matched from Anthropic's post did not: 16 were unchanged and one rose by x1.07. Post hoc, one date, 19 flaws chosen by other studies' briefs and not as a sample. EPSS's model changes were not read.
+
+### What the round establishes
+
+The measurements hold up, and the record claims no cause for any of them. The fix-side counts, the KEV absences and the dating limits (Debian undated, SUSE's 24 October Release Date against its 29 October publication stamp) are stated accurately in the opening. My stage-one reading matches the record, with one exception: a reader could tie the 21 November jump to the post. Nothing supports that link, and the evidence available leans against it. The other flaws from the same post did not move that day. The one flaw not linked to any model did step that day, though only slightly. So the date is shared by two Linux kernel TCP flaws, not by the post's flaws. That is a description, not an explanation. Could the measurements be right and a reader's explanation wrong? Yes, and the opening's framing is what invites that wrong explanation.
+
+### Material claim problems
+
+1. **The opening anchors the jump to the post and leaves out the same-day comparison.** studies/LH036/LH036.md, In short: "on 21 November, 25 days after the post, the exploit-prediction score jumped from 0.78 per cent to 82.13 per cent". The opening's first sentence is about Anthropic's exploit, so "after the post" reads as a sequence of cause and effect. Against that: LH054's checkpoint (2026-11-30-comparison.md, "EPSS steps") records the person-found flaw stepping on the same date, 0.00289 to 0.00591, and r0191_epss_same_day.out shows that none of the post's 17 other flaws stepped. Proposed resolution: keep the date, and add one clause with magnitudes, without implying a cause. For example: "On the same day the score of a second Linux kernel flaw we follow for comparison, found by a person, also doubled, from 0.29 to 0.59 per cent, while the scores of the other flaws from Anthropic's post we read did not move; none of this says why." Label it as unreviewed or post hoc as the record requires. Put the 17-flaw cross-section in Findings with this script. The magnitudes matter: by the brief's factor-of-two rule both are "steps", but a 0.3-point rise and an 81-point rise are not the same event.
+2. **EPSS reads as a statement about exploitation.** In short: "nothing else we read changed what it says about exploitation". Next to "higher than 99.6 per cent of the flaws it scores", a reader takes the score as a sign that the flaw is being exploited. Limits says plainly that the score is a prediction, not a report of exploitation. Proposed resolution: say once in the opening that it is "a prediction, not a report that anyone has exploited it", and say "changed what it says about exploitation" only of the sources that report exploitation (CISA's catalogue, the CVE record, NVD).
+3. **The opening counts one Red Hat row leaving where the record counts three.** In short: "(one affected entry went from the page with no fix listed for it)". Measure 4 records three Affected rows that left without a fixed release under their names: RHEL 9 kernel-rt and RHEL for NVIDIA 26 on 5 November, and RHEL AI 3 between 23 and 26 November. "No product still affected" therefore rests partly on rows that disappeared. Proposed resolution: "three affected entries have left the page with no fix listed under their names".
+
+### Readability
+
+- The SUSE clause ("and SUSE's dates only when it published ... whose meaning isn't stated") is accurate but too dense to follow. Not material. It could read: "SUSE's page dates its advisories from 29 October, two days after the post, though SUSE's own advisory pages give an earlier release date, 24 October, without saying what it marks." Or move it to the Answer.
+- SUSE's 44 of 121 has been unchanged since 19 November. Adding "unchanged since 19 November" stops a reader assuming it is still rising. The count is a share of products at one read, not a pace.
+- The opening runs to about 330 words in two very long sentences. Splitting signals and fixes into two short paragraphs would help.
+
+### Next step
+
+Keep reading twice a week until 11 January 2027, with the stop brought forward if CISA lists the flaw, and keep the conditional checkpoints after 14 and 28 December. The brief's design suits the question. I would not change it, except that the step rule is scale-free, so every piece should give magnitudes beside "step". The only route to bounding why the score moved is outside this brief. I suggest a proposal in proposals.md for one bounded desk read: FIRST's published EPSS model or change notes for late November, and a pre-registered count of how many scored flaws stepped on 21 November in EPSS's published daily data, under the robots rules, before anything is read. That would test the post hoc same-day reading with data that has not yet been read. Separately, once version 0.3 is released, the investigation page's current account, which still says the score's one large rise came two days before the post, needs updating to match.
+
+## Resolution, by the driving session
+
+Research run of 30 November 2026 (`2026-11-30T151000Z-anthropic-research`). All three material problems accepted and resolved in studies/LH036/LH036.md version 0.3: the opening now gives the comparison flaw's same-day doubling with both sizes and says the 17 other flaws followed from the post did not step (the reviewer's post hoc one-date check, also added to the Answer with a link to its script); it calls the score a model's forecast, not a report of exploitation; and it counts three Red Hat entries that left the page without a fix. Readability: the opening is split in two, the SUSE clause shortened, and SUSE's 44 of 121 marked unchanged since 19 November. Next step: the proposal for a pre-set count of 21 November steps in EPSS's published daily data and a read of FIRST's model notes goes to proposals.md for the sweep to gate; the investigation page is updated when this version is put out (publish row). A fresh recheck follows.
