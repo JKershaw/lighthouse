@@ -1,0 +1,136 @@
+vendor reads: 9
+baseline advisory sha 2d20062f9820c725330066f8508608394272579731d48aed5c3fe1e0865e3694
+baseline unit42 sha 55eafe4e12572e2c9429f4f5f79add0ebf8ca83bd69a154bd8472a076b6eca0d
+2026-11-02T1527Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-10-31T03:51:53.385Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": False
+   csaf fixed ids 20 range PANW-PAN-OS-930 PANW-PAN-OS-949 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   first u42 text same as 30 Oct baseline text: True
+   revisions:
+      1 2026-10-21T09:00:00.000Z Initial Publication
+      2 2026-10-21T12:18:00.000Z Updated the status of GlobalProtect App and Prisma Access Agent as not impacted. Also updated the Frequently A
+      3 2026-10-21T14:07:00.000Z Updated the status of Cortex XSIAM and Prisma Cloud as not impacted
+      4 2026-10-21T16:33:00.000Z Threat ID released and details updated
+      5 2026-10-22T17:25:00.000Z Updated the status of Cortex XDR Broker VM, Cortex XCORE (SaaS), Strata Cloud Manager, WildFire Appliance WF-5
+      6 2026-10-22T20:45:00.000Z Added estimated availability dates (ETAs) for hotfix releases across supported PAN-OS versions.
+      7 2026-10-23T10:10:00.000Z Updated the status of Prisma SD-WAN ION, Prisma SD-WAN  Controller, Prisma SD-WAN On-Prem Controller, Next Gen
+      8 2026-10-23T17:01:00.000Z  Added updated threat signature and content version release details
+      9 2026-10-24T22:25:00.000Z Updated the Frequently Asked question (FAQ) section. Also, removed the ETA for 10.2.18-h13, 11.1.16-h4 and 11.
+      10 2026-10-25T22:45:00.000Z Removed the ETAs for 11.1.4-h38, 11.1.6-h40, 11.1.10-h36 and 11.1.13-h16 as these versions are released
+      11 2026-10-26T17:10:00.000Z Removed the ETAs for 10.2.13-h27 and 10.2.16-h12 as these versions are released. Also updated the Frequently A
+      12 2026-10-26T21:03:00.000Z Removed the ETAs for 12.1.7-h11 and 12.2.4-h1 as these versions are released.
+      13 2026-10-27T09:40:00.000Z Severity Updated to Critical and Urgency updated as Highest
+      14 2026-10-27T22:15:00.000Z Removed ETAs for 11.2.7-h23, 11.2.13-h4 and 11.2.16-h1 as these versions are released
+      15 2026-10-28T22:20:00.000Z Removed ETAs for 10.2.7-h39, 10.2.10-h42, 11.2.4-h23, 12.1.4-h13 and 12.1.10-h3 as these versions are released
+      16 2026-10-29T16:54:00.000Z Removed ETAs for 11.1.7-h12 as the version is released. Also updated the Frequently Asked question (FAQ) secti
+   initial_release_date 2026-10-21T16:00:00.000Z (rev 1 stamped 2026-10-21T09:00:00.000Z)
+2026-11-05T1414Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-11-03T20:15:10.977Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": False
+   csaf fixed ids 20 range PANW-PAN-OS-930 PANW-PAN-OS-949 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   adv bytes same as prev: True | csaf bytes same: False | csaf normalised same: True | initial release same: True | u42 bytes same: False | u42 text same: False
+   fixed id sets same as prev: True | id sample ['PANW-PAN-OS-930', 'PANW-PAN-OS-931']
+     u42 insert '' -> ' English English Japanese'
+     u42 insert '' -> 'JAPAN (日本語) '
+2026-11-09T1425Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-11-03T20:13:55.166Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": False
+   csaf fixed ids 20 range PANW-PAN-OS-926 PANW-PAN-OS-945 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   adv bytes same as prev: True | csaf bytes same: False | csaf normalised same: True | initial release same: True | u42 bytes same: False | u42 text same: True
+   fixed id sets same as prev: False | id sample ['PANW-PAN-OS-926', 'PANW-PAN-OS-927']
+2026-11-12T1417Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-11-11T17:04:21.845Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": False
+   csaf fixed ids 20 range PANW-PAN-OS-926 PANW-PAN-OS-945 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   adv bytes same as prev: True | csaf bytes same: False | csaf normalised same: True | initial release same: True | u42 bytes same: False | u42 text same: True
+   fixed id sets same as prev: True | id sample ['PANW-PAN-OS-926', 'PANW-PAN-OS-927']
+2026-11-16T1419Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-11-11T17:01:00.157Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": False
+   csaf fixed ids 20 range PANW-PAN-OS-926 PANW-PAN-OS-945 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   adv bytes same as prev: True | csaf bytes same: False | csaf normalised same: True | initial release same: True | u42 bytes same: False | u42 text same: True
+   fixed id sets same as prev: True | id sample ['PANW-PAN-OS-926', 'PANW-PAN-OS-927']
+2026-11-19T1417Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-11-17T03:06:43.668Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": False
+   csaf fixed ids 20 range PANW-PAN-OS-926 PANW-PAN-OS-945 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   adv bytes same as prev: True | csaf bytes same: False | csaf normalised same: True | initial release same: True | u42 bytes same: False | u42 text same: True
+   fixed id sets same as prev: True | id sample ['PANW-PAN-OS-926', 'PANW-PAN-OS-927']
+2026-11-23T1422Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-11-21T00:17:38.487Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": True
+   csaf fixed ids 20 range PANW-PAN-OS-930 PANW-PAN-OS-949 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   adv bytes same as prev: True | csaf bytes same: False | csaf normalised same: True | initial release same: True | u42 bytes same: False | u42 text same: False
+   fixed id sets same as prev: False | id sample ['PANW-PAN-OS-930', 'PANW-PAN-OS-931']
+     u42 replace 'Oct' -> 'N'
+     u42 insert '' -> 'vem'
+     u42 replace '2' -> '1'
+     u42 replace 'Oct' -> 'N'
+     u42 insert '' -> 'vem'
+     u42 replace '2' -> '1'
+     u42 insert '' -> 'Nov. 19, 2026 On November 19, PHP released patches for 18 security vulnerabilities across all supported versions, including seven rated Critical severity. The flaws span: Severe memory corruption errors HTTP request smuggling Cryptographic signature bypasses, and input handling bugs inside core components: Session management Execution engine Process managers The PHP maintainers noted that the critical attack paths generally require non-default configurations or uncommon setups. Update '
+     u42 replace 'ober' -> '.'
+     u42 replace 'ober' -> '.'
+     u42 replace 'ober' -> '.'
+     u42 replace 'ober' -> '.'
+     u42 replace 'ober' -> '.'
+     u42 replace 'ober' -> '.'
+     u42 replace 'ober' -> '.'
+     u42 insert '' -> '. Updated Nov. 19, 2026 at 2:02 p.m. PT to add information in the Executive Summary about the 18 new PHP vulnerabilities discovered'
+     u42 replace '2' -> '1'
+     u42 replace 'Oct' -> 'N'
+     u42 insert '' -> 'vem'
+     u42 replace '1' -> '2'
+     u42 replace '13' -> '02'
+     u42 replace 'D' -> 'S'
+2026-11-26T1414Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-11-25T01:41:19.802Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": True
+   csaf fixed ids 20 range PANW-PAN-OS-926 PANW-PAN-OS-945 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   adv bytes same as prev: True | csaf bytes same: False | csaf normalised same: True | initial release same: True | u42 bytes same: False | u42 text same: False
+   fixed id sets same as prev: False | id sample ['PANW-PAN-OS-926', 'PANW-PAN-OS-927']
+     u42 insert '' -> 'Threat Research November 24, 2026 NGINX HTTP/2 Use-After-Free: CVE-2026-123633 CVE-2026-123633 MemN0ps NGINX Read now '
+     u42 delete ' Read now High Profile Threats February 19, 2026 VShell and SparkRAT Observed in Exploitation of BeyondTrust Critical Vulnerability (CVE-2026-1731) Bash CVE-2026-1731 PowerShell' -> ''
+2026-11-30T1418Z | advisory 200 hashok | csaf 200 hashok | unit42 200 hashok | adv==base | adv sentences 1111 | fixed 20 | csaf cur 2026-11-25T01:41:59.917Z revs 16 last 2026-10-29T16:54:00.000Z | u42 sentences 1111 | u42 has "Update Nov. 19": True
+   csaf fixed ids 20 range PANW-PAN-OS-926 PANW-PAN-OS-945 both fixed&known 5 ['vers:generic/PAN-OS>=12.2.4-h1', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=10.2.7-h39']
+   remediations []
+   fixed names ['vers:generic/PAN-OS>=10.2.10-h42', 'vers:generic/PAN-OS>=10.2.13-h27', 'vers:generic/PAN-OS>=10.2.16-h12', 'vers:generic/PAN-OS>=10.2.18-h13', 'vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.10-h36', 'vers:generic/PAN-OS>=11.1.13-h16', 'vers:generic/PAN-OS>=11.1.16-h4', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.1.6-h40', 'vers:generic/PAN-OS>=11.1.7-h12', 'vers:generic/PAN-OS>=11.2.10-h16', 'vers:generic/PAN-OS>=11.2.13-h4', 'vers:generic/PAN-OS>=11.2.16-h1', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=11.2.7-h23', 'vers:generic/PAN-OS>=12.1.10-h3', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.1.7-h11', 'vers:generic/PAN-OS>=12.2.4-h1']
+   fixed AND known_affected ['vers:generic/PAN-OS>=10.2.7-h39', 'vers:generic/PAN-OS>=11.1.4-h38', 'vers:generic/PAN-OS>=11.2.4-h23', 'vers:generic/PAN-OS>=12.1.4-h13', 'vers:generic/PAN-OS>=12.2.4-h1']
+   adv bytes same as prev: True | csaf bytes same: False | csaf normalised same: True | initial release same: True | u42 bytes same: False | u42 text same: True
+   fixed id sets same as prev: True | id sample ['PANW-PAN-OS-926', 'PANW-PAN-OS-927']
+
+advisory timeline dates (newest first): ['2026-10-29', '2026-10-29', '2026-10-28', '2026-10-27', '2026-10-27', '2026-10-27', '2026-10-26', '2026-10-25', '2026-10-24', '2026-10-23', '2026-10-23', '2026-10-23', '2026-10-21', '2026-10-21', '2026-10-21', '2026-10-21']
+rev | CSAF stamp | date if stamp is UTC | date if stamp is PDT (UTC-7) -> UTC | advisory timeline date
+16 2026-10-29T16:54:00.000Z 2026-10-29 2026-10-29T23:54:00 2026-10-29
+15 2026-10-28T22:20:00.000Z 2026-10-28 2026-10-29T05:20:00 2026-10-29
+14 2026-10-27T22:15:00.000Z 2026-10-27 2026-10-28T05:15:00 2026-10-28
+13 2026-10-27T09:40:00.000Z 2026-10-27 2026-10-27T16:40:00 2026-10-27
+12 2026-10-26T21:03:00.000Z 2026-10-26 2026-10-27T04:03:00 2026-10-27
+11 2026-10-26T17:10:00.000Z 2026-10-26 2026-10-27T00:10:00 2026-10-27
+10 2026-10-25T22:45:00.000Z 2026-10-25 2026-10-26T05:45:00 2026-10-26
+9 2026-10-24T22:25:00.000Z 2026-10-24 2026-10-25T05:25:00 2026-10-25
+8 2026-10-23T17:01:00.000Z 2026-10-23 2026-10-24T00:01:00 2026-10-24
+7 2026-10-23T10:10:00.000Z 2026-10-23 2026-10-23T17:10:00 2026-10-23
+6 2026-10-22T20:45:00.000Z 2026-10-22 2026-10-23T03:45:00 2026-10-23
+5 2026-10-22T17:25:00.000Z 2026-10-22 2026-10-23T00:25:00 2026-10-23
+4 2026-10-21T16:33:00.000Z 2026-10-21 2026-10-21T23:33:00 2026-10-21
+3 2026-10-21T14:07:00.000Z 2026-10-21 2026-10-21T21:07:00 2026-10-21
+2 2026-10-21T12:18:00.000Z 2026-10-21 2026-10-21T19:18:00 2026-10-21
+1 2026-10-21T09:00:00.000Z 2026-10-21 2026-10-21T16:00:00 2026-10-21
+2:02 p.m. PT on 19 Nov 2026 -> UTC 2026-11-19T22:02:00
+vendor-2026-11-19T1417Z unit42 start 2026-11-19T14:19:30.048974+00:00 finish 2026-11-19T14:19:30.641184+00:00
+vendor-2026-11-23T1422Z unit42 start 2026-11-23T14:22:14.255208+00:00 finish 2026-11-23T14:22:16.503439+00:00
+   ctx:  million exposed instances potentially vulnerable to CVE-2026-109618 and CVE-2026-109619 based on our telemetry. Update Nov. 19, 2026 On November 19, PHP released patches for 18 security vulnerabilities across all supported versions, including seven rated Critical severity. The flaws span: Severe memory corruption errors HTTP request smuggling Cryptographic signature bypasses, and input handling bugs inside core components: Session management Execution engine Process managers The PHP maintainers noted that the critical attack paths generally require non-default configurations 
+   ctx: lation vulnerability to gain root access against PAN-OS management interfaces that are exposed to the internet. Updated Nov. 19, 2026 at 2:02 p.m. PT to add information in the Executive Summary about the 18 new PHP vulnerabilities discovered. October 25 Update Unit 42 reported earlier that we had observed post-compromise activity that we initially thought was related to the PHP2Shell vulnerabilities. What researchers saw was an attack against a European government agency executed in the context of a vulnerable PHP application. This led us to believe that it was exploitation of
+quote present at last read: On November 19, PHP released patches for 18 security vulnera True
+quote present at last read: The PHP maintainers noted that the critical attack paths gen True
+quote present at last read: Updated Nov. 19, 2026 at 2:02 p.m. PT to add information in  True
+CVE named inside 19 Nov update paragraph? False
