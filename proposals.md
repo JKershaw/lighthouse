@@ -418,6 +418,14 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Cost: one clone and one run of LH032's analyser under instrument 0.3; a new brief fixes the date (a few days after PHP's next regular release) and the comparison (statuses against the 30 November read) before the read.
 - Next step: the gate decides; a later read is not part of LH032's brief and would be its own short study.
 
+### P-0057 How many flaws EPSS stepped on 21 November 2026, counted on its published daily data under a rule set before reading
+
+- Kind: deepening (of the model-found-bugs investigation). Priority: normal. Status: proposed by a run, not yet gated (Research run of 30 November 2026).
+- Source: the reader-and-inference review of LH036's interim record 0.3, [R-0191](notes/R-0191-lh036-v03-reader.md), 30 November 2026: of 19 flaws whose daily EPSS scores Lighthouse's studies keep, only the two Linux kernel flaws (CVE-2026-98432, model-found; CVE-2026-99288, person-found) stepped on 21 November, by factors of 105.7 and 2.0; a post hoc reading on one date ([script](studies/LH036/review/r0191_epss_same_day.py)).
+- Why: whether 21 November was a day when EPSS moved many scores (a model update, say) or only these two can't be told from 19 hand-picked flaws; a count over EPSS's whole published daily file, with the step rule and the comparison days fixed before it is read, would test the same-day pattern on data nobody here has seen. FIRST's public model notes, read first, may already say.
+- Cost: small: a bounded desk read of FIRST's notes and changelog, and two daily score files (20 and 21 November) plus a few comparison days, if FIRST publishes them openly and robots.txt allows.
+- Next step: the gate decides; a brief fixes the rule, the days and the comparison before any file is read, and claims no cause from a count.
+
 ### P-0032 Operators' terms that bar third-party AI agents: a dated ledger from United's ban of 11 November
 
 - Kind: deepening (of the closing web and the rules of the road). Priority: high (United gave no policy text or effective date with its announcement, so the date its terms first carry the ban is best read soon; terms usually state their own dates, so nothing is known to be lost, and it is not urgent by the plan's test). Status: backlog (gate of 13 November 2026, notes/horizon/2026-11-13T1452Z.md). Investigation: what AI activity costs the shared internet.
