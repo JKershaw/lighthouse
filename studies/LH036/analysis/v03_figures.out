@@ -1,0 +1,169 @@
+# EPSS
+first date 2026-10-16 last date 2026-11-29 dates 45
+change 2026-10-25: 0.00165 -> 0.00388 factor 2.3515 pct 0.05368 -> 0.32583 (first read 2026-11-01T0830Z)
+change 2026-10-30: 0.00388 -> 0.00445 factor 1.1469 pct 0.32813 -> 0.38738 (first read 2026-11-01T0830Z)
+change 2026-10-31: 0.00445 -> 0.00457 factor 1.0270 pct 0.38738 -> 0.39673 (first read 2026-11-01T0830Z)
+change 2026-11-03: 0.00457 -> 0.0076 factor 1.6630 pct 0.39649 -> 0.55326 (first read 2026-11-05T1414Z)
+change 2026-11-13: 0.0076 -> 0.00777 factor 1.0224 pct 0.55771 -> 0.56375 (first read 2026-11-16T1419Z)
+change 2026-11-21: 0.00777 -> 0.8213 factor 105.7014 pct 0.56731 -> 0.99664 (first read 2026-11-23T1427Z)
+change 2026-11-25: 0.8213 -> 0.8484 factor 1.0330 pct 0.99661 -> 0.99803 (first read 2026-11-26T1414Z)
+step 2026-10-25 0.00165 -> 0.00388 factor 2.35 {'E0': 10, 'E1': 1, 'E2': -2, 'E3': -4}
+step 2026-11-21 0.00777 -> 0.8213 factor 105.70 {'E0': 37, 'E1': 28, 'E2': 25, 'E3': 23}
+whole series factor 514.2
+21 Nov step in percentage points 81.35
+percentile range 21 to 29 Nov 0.99661 0.99803
+percentile range 13 to 20 Nov 0.56375 0.56731
+
+# read 2026-11-01T0830Z
+KEV not listed 2026.10.30 2026-10-30T17:02:45.3665Z
+CVE dateUpdated 2026-10-31T21:04:43.990Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 11
+NVD Received 2026-10-31T21:16:53.683 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-01T02:30:20.756107269Z refs 13 related 8
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.190-1'), ('linux', 'trixie', 'vulnerable', '6.12.107-1'), ('linux', 'trixie (security)', 'fixed', '6.12.113-1'), ('linux', 'forky', 'fixed', '7.2.12-1'), ('linux', 'sid', 'fixed', '7.2.14-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.113-1~deb12u1')]
+Ubuntu priority high {'stonking': 'pending', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'bionic': 'needed', 'focal': 'needed', 'trusty': 'not-affected', 'upstream': 'released', 'xenial': 'needed'} notices 0
+RedHat products 0 advisories 0 rows 0 distinct rows 0 affected rows 9 [['Red Hat Enterprise Linux 10', 'kernel', 'Affected'], ['Red Hat Enterprise Linux 8', 'kernel', 'Affected'], ['Red Hat Enterprise Linux 8', 'kernel-rt', 'Affected'], ['Red Hat Enterprise Linux 9', 'kernel', 'Affected'], ['Red Hat Enterprise Linux 9', 'kernel-rt', 'Affected'], ['Red Hat Enterprise Linux for NVIDIA 26', 'kernel', 'Affected'], ['Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8', 'Affected'], ['Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9', 'Affected'], ['Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9', 'Affected']] states ['Affected', 'Not affected']
+SUSE overall Pending products named 124 counted 112 {'released': 19, 'only_affected': 81, 'only_inprogress': 6, 'not_affected': 4, 'other': 2} released-with-other 1 rows 475 {'Affected': 104, 'In progress': 242, 'Not affected': 5, 'Released': 124}
+pages {'anthropic': (200, 'e18f2a98', 'af1a8e17', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, '13479d36', '33e4b40a', None), 'kernel_announcement': ('unavailable (challenge or short body)', '0cac1853', '', None)}
+
+# read 2026-11-02T1526Z
+KEV not listed 2026.10.30 2026-10-30T17:02:45.3665Z
+CVE dateUpdated 2026-10-31T21:04:43.990Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 11
+NVD Received 2026-10-31T21:16:53.683 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-02T12:26:58.806033199Z refs 14 related 20
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.190-1'), ('linux', 'trixie', 'vulnerable', '6.12.107-1'), ('linux', 'trixie (security)', 'fixed', '6.12.113-1'), ('linux', 'forky', 'fixed', '7.2.12-1'), ('linux', 'sid', 'fixed', '7.2.15-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.113-1~deb12u1')]
+Ubuntu priority high {'stonking': 'pending', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'bionic': 'needed', 'focal': 'needed', 'trusty': 'not-affected', 'upstream': 'released', 'xenial': 'needed'} notices 0
+RedHat products 4 advisories 4 rows 6 distinct rows 5 affected rows 5 [['Red Hat Enterprise Linux 9', 'kernel-rt', 'Affected'], ['Red Hat Enterprise Linux for NVIDIA 26', 'kernel', 'Affected'], ['Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8', 'Affected'], ['Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9', 'Affected'], ['Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9', 'Affected']] states ['Affected', 'Not affected']
+SUSE overall Pending products named 124 counted 112 {'released': 19, 'only_affected': 81, 'only_inprogress': 6, 'not_affected': 4, 'other': 2} released-with-other 1 rows 424 {'Affected': 104, 'In progress': 136, 'Not affected': 5, 'Released': 179}
+pages {'anthropic': (200, 'e18f2a98', 'af1a8e17', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, '462a7b0a', '9cf106a5', None), 'kernel_announcement': ('unavailable (challenge or short body)', '73d45191', '', None)}
+
+# read 2026-11-05T1414Z
+KEV not listed 2026.11.04 2026-11-04T20:00:05.774Z
+CVE dateUpdated 2026-11-03T06:08:32.425Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 12
+NVD Received 2026-11-03T07:20:59.297 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-04T17:27:21.973156910Z refs 15 related 70
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.190-1'), ('linux', 'trixie', 'vulnerable', '6.12.107-1'), ('linux', 'trixie (security)', 'fixed', '6.12.115-2'), ('linux', 'forky', 'fixed', '7.2.12-1'), ('linux', 'sid', 'fixed', '7.2.15-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.113-1~deb12u1')]
+Ubuntu priority critical {'stonking': 'pending', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'bionic': 'needed', 'focal': 'needed', 'trusty': 'not-affected', 'upstream': 'released', 'xenial': 'needed'} notices 0
+RedHat products 15 advisories 13 rows 18 distinct rows 17 affected rows 4 [['Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel', 'Affected'], ['Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8', 'Affected'], ['Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9', 'Affected'], ['Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9', 'Affected']] states ['Affected', 'Not affected']
+SUSE overall Pending products named 127 counted 115 {'released': 36, 'only_affected': 73, 'only_inprogress': 2, 'not_affected': 4, 'other': 0} released-with-other 1 rows 560 {'Affected': 87, 'In progress': 63, 'Not affected': 5, 'Released': 405}
+pages {'anthropic': (200, '86493759', '59150e48', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, 'e46e24b7', '6b1ffeab', None), 'kernel_announcement': ('unavailable (challenge or short body)', '92c8808b', '', None)}
+
+# read 2026-11-09T1430Z
+KEV not listed 2026.11.06 2026-11-06T19:44:45.1797Z
+CVE dateUpdated 2026-11-03T06:08:32.425Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 12
+NVD Awaiting Analysis 2026-11-06T19:28:12.867 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-08T02:31:09.960954360Z refs 15 related 126
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.190-1'), ('linux', 'trixie', 'vulnerable', '6.12.107-1'), ('linux', 'trixie (security)', 'fixed', '6.12.116-1'), ('linux', 'forky', 'fixed', '7.2.15-1'), ('linux', 'sid', 'fixed', '7.3.3-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.115-2~deb12u1')]
+Ubuntu priority critical {'stonking': 'released', 'jammy': 'pending', 'noble': 'pending', 'focal': 'pending', 'xenial': 'pending', 'resolute': 'pending', 'trusty': 'not-affected', 'upstream': 'released', 'bionic': 'pending'} notices 0
+RedHat products 19 advisories 17 rows 22 distinct rows 21 affected rows 3 [['Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel', 'Affected'], ['Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8', 'Affected'], ['Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9', 'Affected']] states ['Affected', 'Not affected']
+SUSE overall Pending products named 127 counted 115 {'released': 38, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} released-with-other 1 rows 566 {'Affected': 87, 'In progress': 61, 'Not affected': 5, 'Released': 413}
+pages {'anthropic': (200, '0b598185', '10367ea8', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, 'e870fbe7', '70887c5f', None), 'kernel_announcement': (None, '', '', None)}
+
+# read 2026-11-12T1417Z
+KEV not listed 2026.11.10 2026-11-10T19:03:29.8375Z
+CVE dateUpdated 2026-11-03T06:08:32.425Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 12
+NVD Undergoing Analysis 2026-11-06T19:28:12.867 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-11T17:27:07.008360706Z refs 15 related 131
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.190-1'), ('linux', 'trixie', 'vulnerable', '6.12.107-1'), ('linux', 'trixie (security)', 'fixed', '6.12.116-1'), ('linux', 'forky', 'fixed', '7.2.15-1'), ('linux', 'sid', 'fixed', '7.3.4-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.115-2~deb12u1')]
+Ubuntu priority critical {'stonking': 'released', 'focal': 'pending', 'xenial': 'pending', 'trusty': 'not-affected', 'upstream': 'released', 'bionic': 'pending', 'jammy': 'released', 'noble': 'released', 'resolute': 'released'} notices 15
+RedHat products 27 advisories 27 rows 55 distinct rows 42 affected rows 1 [['Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel', 'Affected']] states ['Affected', 'Not affected']
+SUSE overall Pending products named 131 counted 119 {'released': 38, 'only_affected': 77, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} released-with-other 1 rows 576 {'Affected': 95, 'In progress': 4, 'Not affected': 5, 'Released': 472}
+pages {'anthropic': (200, 'aa31b276', '10367ea8', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, 'c6f9acba', '1acc122c', None), 'kernel_announcement': (None, '', '', None)}
+
+# read 2026-11-16T1419Z
+KEV not listed 2026.11.13 2026-11-13T20:24:18.3008Z
+CVE dateUpdated 2026-11-03T06:08:32.425Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 12
+NVD Analyzed 2026-11-12T18:23:34.890 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-15T17:28:06.465326618Z refs 15 related 173
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.192-2'), ('linux', 'trixie', 'vulnerable', '6.12.107-1'), ('linux', 'trixie (security)', 'fixed', '6.12.117-1'), ('linux', 'forky', 'fixed', '7.2.15-1'), ('linux', 'sid', 'fixed', '7.3.4-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.117-1~deb12u1')]
+Ubuntu priority critical {'stonking': 'released', 'focal': 'pending', 'xenial': 'pending', 'trusty': 'not-affected', 'upstream': 'released', 'bionic': 'pending', 'jammy': 'released', 'noble': 'released', 'resolute': 'released'} notices 20
+RedHat products 27 advisories 27 rows 55 distinct rows 42 affected rows 1 [['Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel', 'Affected']] states ['Affected', 'Not affected']
+SUSE overall Pending products named 131 counted 121 {'released': 42, 'only_affected': 73, 'only_inprogress': 2, 'not_affected': 4, 'other': 0} released-with-other 3 rows 602 {'Affected': 87, 'In progress': 10, 'Not affected': 5, 'Released': 500}
+pages {'anthropic': (200, '87c62814', '10367ea8', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, 'f7401141', 'eea13cd1', None), 'kernel_announcement': (None, '', '', None)}
+
+# read 2026-11-19T1420Z
+KEV not listed 2026.11.18 2026-11-18T19:17:41.0354Z
+CVE dateUpdated 2026-11-03T06:08:32.425Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 12
+NVD Analyzed 2026-11-12T18:23:34.890 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-18T19:57:34.842774522Z refs 15 related 175
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.192-2'), ('linux', 'trixie', 'vulnerable', '6.12.107-1'), ('linux', 'trixie (security)', 'fixed', '6.12.117-1'), ('linux', 'forky', 'fixed', '7.3.4-1'), ('linux', 'sid', 'fixed', '7.3.5-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.117-1~deb12u1')]
+Ubuntu priority critical {'stonking': 'released', 'focal': 'pending', 'xenial': 'pending', 'trusty': 'not-affected', 'upstream': 'released', 'bionic': 'pending', 'jammy': 'released', 'noble': 'released', 'resolute': 'released'} notices 23
+RedHat products 28 advisories 32 rows 61 distinct rows 48 affected rows 1 [['Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel', 'Affected']] states ['Affected', 'Not affected']
+SUSE overall Pending products named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} released-with-other 3 rows 603 {'Affected': 86, 'In progress': 2, 'Not affected': 5, 'Released': 510}
+pages {'anthropic': (200, 'a386b856', '10367ea8', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, '9eaab05e', '33e3d6f3', None), 'kernel_announcement': (None, '', '', None)}
+
+# read 2026-11-23T1427Z
+KEV not listed 2026.11.23 2026-11-23T12:54:37.9646Z
+CVE dateUpdated 2026-11-03T06:08:32.425Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 12
+NVD Analyzed 2026-11-12T18:23:34.890 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-20T17:27:33.784814511Z refs 15 related 177
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.192-2'), ('linux', 'trixie', 'fixed', '6.12.117-1'), ('linux', 'trixie (security)', 'fixed', '6.12.118-1'), ('linux', 'forky, sid', 'fixed', '7.3.5-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.117-1~deb12u1')]
+Ubuntu priority critical {'stonking': 'released', 'trusty': 'not-affected', 'upstream': 'released', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 29
+RedHat products 29 advisories 34 rows 63 distinct rows 50 affected rows 1 [['Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel', 'Affected']] states ['Affected', 'Not affected']
+SUSE overall Pending products named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} released-with-other 3 rows 604 {'Affected': 86, 'In progress': 2, 'Not affected': 5, 'Released': 511}
+pages {'anthropic': (200, '469395c7', '10367ea8', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, '0c4ccafc', 'a4de55f6', None), 'kernel_announcement': (None, '', '', None)}
+
+# read 2026-11-26T1414Z
+KEV not listed 2026.11.25 2026-11-25T19:48:12.4344Z
+CVE dateUpdated 2026-11-03T06:08:32.425Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 12
+NVD Analyzed 2026-11-12T18:23:34.890 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-20T17:27:33.784814511Z refs 15 related 177
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.192-2'), ('linux', 'trixie', 'fixed', '6.12.117-1'), ('linux', 'trixie (security)', 'fixed', '6.12.118-1'), ('linux', 'forky', 'fixed', '7.3.5-1'), ('linux', 'sid', 'fixed', '7.3.6-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.117-1~deb12u1')]
+Ubuntu priority critical {'stonking': 'released', 'trusty': 'not-affected', 'upstream': 'released', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 31
+RedHat products 29 advisories 34 rows 63 distinct rows 50 affected rows 0 [] states ['Not affected']
+SUSE overall Pending products named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} released-with-other 3 rows 604 {'Affected': 86, 'In progress': 2, 'Not affected': 5, 'Released': 511}
+pages {'anthropic': (200, 'e9656647', '10367ea8', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, 'bf588113', 'a4de55f6', None), 'kernel_announcement': (None, '', '', None)}
+
+# read 2026-11-30T1416Z
+KEV not listed 2026.11.27 2026-11-27T18:03:12.5733Z
+CVE dateUpdated 2026-11-03T06:08:32.425Z ADP ['CVE'] CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] refs 12
+NVD Analyzed 2026-11-12T18:23:34.890 metrics [['cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H']]
+OSV modified 2026-11-20T17:27:33.784814511Z refs 15 related 177
+Debian [('linux', 'bookworm', 'vulnerable', '6.1.176-1'), ('linux', 'bookworm (security)', 'fixed', '6.1.192-3'), ('linux', 'trixie', 'fixed', '6.12.117-1'), ('linux', 'trixie (security)', 'fixed', '6.12.118-1'), ('linux', 'forky, sid', 'fixed', '7.3.6-1'), ('linux-6.12', 'bookworm (security)', 'fixed', '6.12.118-1~deb12u1')]
+Ubuntu priority critical {'stonking': 'released', 'trusty': 'not-affected', 'upstream': 'released', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 31
+RedHat products 29 advisories 34 rows 70 distinct rows 50 affected rows 0 [] states ['Not affected']
+SUSE overall Pending products named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} released-with-other 3 rows 604 {'Affected': 86, 'In progress': 2, 'Not affected': 5, 'Released': 511}
+pages {'anthropic': (200, 'b112be4b', '10367ea8', '2026-10-30T15:24:16.000Z'), 'almalinux': (200, 'bf588113', 'a4de55f6', None), 'kernel_announcement': (None, '', '', None)}
+
+# changes between reads from 16 November
+2026-11-16T1419Z -> 2026-11-19T1420Z SUSE main-package class changes: {'SUSE Real Time Module 15 SP7': ('In progress', 'Released'), 'SUSE Linux Enterprise Real Time 15 SP7': ('In progress', 'Released')}
+  RedHat new distinct rows: [('Red Hat Enterprise Linux 8', 'kpatch-patch', 'RHSA-2026:100525', '2026-11-19T00:00:00Z'), ('Red Hat Enterprise Linux 8.8 Update Services for SAP Solutions', 'kpatch-patch', 'RHSA-2026:100524', '2026-11-19T00:00:00Z'), ('Red Hat Enterprise Linux 9.2 Update Services for SAP Solutions', 'kpatch-patch', 'RHSA-2026:100521', '2026-11-19T00:00:00Z'), ('Red Hat Enterprise Linux 9.4 Update Services for SAP Solutions', 'kpatch-patch', 'RHSA-2026:100523', '2026-11-19T00:00:00Z'), ('Red Hat Enterprise Linux 9.8 Extended Update Support', 'kpatch-patch', 'RHSA-2026:100522', '2026-11-19T00:00:00Z'), ('Red Hat OpenShift Container Platform 5.0', 'openshift/ose-rhel-coreos-10:5.0.10.2.202611022203-0', 'RHSA-2026:94537', '2026-11-09T00:00:00Z')] removed: []
+  RedHat package_state removed: [] added: []
+  Ubuntu new notices: ['USN-9160-1', 'USN-9170-1', 'USN-9171-1']
+  OSV related added: ['ALSA-2026:97873', 'SUSE-SU-2026:5352-1'] refs added: [] CVE refs added: []
+2026-11-19T1420Z -> 2026-11-23T1427Z SUSE main-package class changes: {}
+  RedHat new distinct rows: [('Red Hat Enterprise Linux 10.2 Extended Update Support', 'kpatch-patch', 'RHSA-2026:100694', '2026-11-20T00:00:00Z'), ('Red Hat Enterprise Linux 9.6 Extended Update Support', 'kpatch-patch', 'RHSA-2026:100693', '2026-11-20T00:00:00Z')] removed: []
+  RedHat package_state removed: [] added: []
+  Ubuntu new notices: ['USN-9170-2', 'USN-9170-3', 'USN-9171-2', 'USN-9172-1', 'USN-9183-1', 'USN-9184-1']
+  OSV related added: ['SUSE-SU-2026:24781-1', 'SUSE-SU-2026:24791-1'] refs added: [] CVE refs added: []
+2026-11-23T1427Z -> 2026-11-26T1414Z SUSE main-package class changes: {}
+  RedHat new distinct rows: [] removed: []
+  RedHat package_state removed: [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel', 'Affected')] added: []
+  Ubuntu new notices: ['USN-9170-4', 'USN-9192-1']
+  OSV related added: [] refs added: [] CVE refs added: []
+2026-11-26T1414Z -> 2026-11-30T1416Z SUSE main-package class changes: {}
+  RedHat new distinct rows: [] removed: []
+  RedHat package_state removed: [] added: []
+  Ubuntu new notices: []
+  OSV related added: [] refs added: [] CVE refs added: []
+
+# Ubuntu notices naming the linux source package, read 2026-11-30T1416Z (published as Ubuntu gives it, no zone)
+page updated_at 2026-11-25T22:10:55.698602+00:00
+USN-9018-1 2026-11-10T08:42:59.690866 resolute 7.0.0-43.43
+USN-9027-1 2026-11-10T08:45:39.949765 jammy 5.15.0-203.213
+USN-9022-1 2026-11-10T09:09:50.911830 noble 6.8.0-149.149
+USN-9170-1 2026-11-19T13:42:53.392683 focal 5.4.0-247.267
+USN-9171-1 2026-11-19T13:43:00.377662 bionic 4.15.0-263.275
+USN-9172-1 2026-11-19T13:43:11.401816 xenial 4.4.0-293.327
+updated_at by read:
+  2026-11-01T0830Z 2026-10-30T19:44:25.602643+00:00
+  2026-11-02T1526Z 2026-10-30T19:44:25.602643+00:00
+  2026-11-05T1414Z 2026-11-05T10:05:34.317035+00:00
+  2026-11-09T1430Z 2026-11-09T12:47:56.277634+00:00
+  2026-11-12T1417Z 2026-11-11T17:20:34.216593+00:00
+  2026-11-16T1419Z 2026-11-14T06:07:20.245669+00:00
+  2026-11-19T1420Z 2026-11-19T12:10:26.082399+00:00
+  2026-11-23T1427Z 2026-11-20T16:56:52.849970+00:00
+  2026-11-26T1414Z 2026-11-25T22:10:55.698602+00:00
+  2026-11-30T1416Z 2026-11-25T22:10:55.698602+00:00
+
+# EPSS dates held 45 later-read disagreements 0
