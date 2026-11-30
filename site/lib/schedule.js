@@ -247,6 +247,26 @@ export function proposalsNow(root) {
   return { started: section("Started without review"), agreed: section("Agreed by the keeper"), waiting, url: pageUrl(PROPOSALS) };
 }
 
+// What is being looked into: every study with unfinished work in the
+// schedule (open, running, blocked or waiting on the keeper), named by its
+// short label. Read from the queue, not from proposals.md, so a study drops
+// off when its last row is done or cancelled (the keeper, 30 November 2026,
+// after readers found finished studies listed six times).
+const UNFINISHED = new Set(["open", "running", "blocked", "keeper"]);
+export function lookedInto(rows, root, names = plainNames(root)) {
+  const ids = [...new Set(rows.filter((r) => UNFINISHED.has(r.status) && /^LH\d+$/.test(r.study)).map((r) => r.study))]
+    .sort((a, b) => Number(b.slice(2)) - Number(a.slice(2)));
+  return ids.map((id) => {
+    let title = names.get(id) || "";
+    if (!title) {
+      const dir = path.join(root, "studies", id);
+      const lead = [`${id}.md`, "brief.md"].find((f) => fs.existsSync(path.join(dir, f)));
+      title = lead ? withoutCode(titleOf(root, `studies/${id}/${lead}`)) : id;
+    }
+    return { id, title, href: hrefFor(id) };
+  });
+}
+
 export function buildSchedule(root, now = new Date()) {
   const file = path.join(root, SCHEDULE_TABLE);
   if (!fs.existsSync(file)) return null;
@@ -312,6 +332,7 @@ export function buildSchedule(root, now = new Date()) {
     lastRun: runs[0] || null,
     latestRun: latestRun(runs[0], rows, root),
     proposals: proposalsNow(root),
+    lookedInto: lookedInto(rows, root),
     runs: runs.slice(0, 8).map((r) => ({ ...r, commitUrl: /^[0-9a-f]{7,40}$/.test(r.commit || "") ? `${REPO_URL}/commit/${r.commit}` : "" })),
   };
 }

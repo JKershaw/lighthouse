@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { buildSchedule, refParts, dayOf, latestRun, proposalsNow, plainTask, withoutCode } from "../lib/schedule.js";
+import { buildSchedule, refParts, dayOf, latestRun, proposalsNow, lookedInto, plainTask, withoutCode } from "../lib/schedule.js";
 
 const HEAD = "id,study,task,earliest,latest,status,updated,by,ref,note,kind,depends_on,run_id";
 
@@ -145,6 +145,23 @@ test("being looked into: the proposals under the started and agreed headings, li
     assert.deepEqual(p.started, [{ id: "P-0015", title: "How far the poisoned release travelled", href: "/proposals/#p-0015-how-far-the-poisoned-release-travelled" }]);
     assert.deepEqual(p.agreed.map((x) => x.id), ["P-0014"]);
     assert.deepEqual(p.waiting, [{ id: "P-0002", title: "An account to name", href: "/proposals/#p-0002-an-account-to-name" }]);
+  });
+});
+
+test("being looked into: studies with unfinished rows in the schedule, by label, newest first; finished ones drop off", () => {
+  withRepo({
+    "site/sections.md": "title: S\nsummaries:\n- studies/LH040 | The poisoned LiteLLM release\n- studies/LH057 | GreyNoise's count\n\n# Notes\n",
+    "studies/LH059/brief.md": "# LH059: What supports Amazon's report?\n",
+  }, (root) => {
+    const rows = [
+      { study: "LH040", status: "done" }, { study: "LH040", status: "cancelled" },
+      { study: "LH057", status: "open" }, { study: "LH057", status: "running" },
+      { study: "LH059", status: "blocked" }, { study: "site", status: "open" }, { study: "LH061", status: "missed" },
+    ];
+    assert.deepEqual(lookedInto(rows, root), [
+      { id: "LH059", title: "What supports Amazon's report?", href: "/studies/LH059/" },
+      { id: "LH057", title: "GreyNoise's count", href: "/studies/LH057/" },
+    ]);
   });
 });
 
