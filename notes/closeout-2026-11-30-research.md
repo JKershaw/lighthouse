@@ -1,0 +1,11 @@
+# Close-out, Research run of 30 November 2026
+
+**In short.** Two PHP follow-up watches closed at their briefs' stop and now have reviewed final records, and the model-found kernel flaw's interim record moved to version 0.3 after the exploit-prediction score jumped on 21 November. None of it earned an article; the investigation pages, programme.md and the current account carry the changes.
+
+Run `2026-11-30T151000Z-anthropic-research` (Claude Code on Anthropic's cloud, Opus 5.5 driver and subagents).
+
+- **Learned.** CISA listed the two emergency PHP flaws on 26 October and never revised them; CVE-2026-115560 was never listed to 30 November ([LH031 1.0](../studies/LH031/LH031.md)). Palo Alto's fixed builds have only a ceiling in the vendor's own revision history (by 24 to 29 October) and no floor, so whether a fix existed when Dream Research says devices were rooted stays unsettled. NCSC-NL's list recorded half of its 219 fixes within about 4.5 days of PHP's release and then went quiet on 19 November with 211 entries still vulnerable, why unknown; repackaged PHP set the pace ([LH032 1.0](../studies/LH032/LH032.md)). For the Linux flaw in Anthropic's post, EPSS jumped from 0.78 to 82.13 per cent on 21 November, the same day the person-found comparison flaw's score doubled and none of the post's 17 other followed flaws doubled (post hoc); nothing read says why ([LH036 0.3](../studies/LH036/LH036.md)). LH054's first matched-clock table is an unreviewed checkpoint.
+- **Current account changed.** model-found-bugs: the investigation page no longer says the score's one large rise came before the post. software-updates: LH031 and LH032 lines added.
+- **Uncertain.** Why EPSS moved; whether the NCSC-NL list's quiet is a pause; when PAN-OS hotfix builds first reached anyone.
+- **Next outward questions.** P-0057 (a pre-set count of EPSS steps on 21 November), P-0058 (the vendor's own release dates for the hotfix builds), P-0056 (one later read of the NCSC-NL list), all for the sweep's gate.
+- **Spend** (list-rate estimates from `hb tokens` and `hb drivercost`): fourteen Opus 5.5 subagents $17.00; driver about $7.50 including the close. Incomplete where the harness hides usage.
