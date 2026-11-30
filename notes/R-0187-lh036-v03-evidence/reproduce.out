@@ -1,0 +1,215 @@
+Reads: ['2026-11-01T0830Z', '2026-11-02T1526Z', '2026-11-05T1414Z', '2026-11-09T1430Z', '2026-11-12T1417Z', '2026-11-16T1419Z', '2026-11-19T1420Z', '2026-11-23T1427Z', '2026-11-26T1414Z', '2026-11-30T1416Z']
+
+== EPSS
+2026-11-01T0830Z latest date 2026-10-31 n points 16
+2026-11-02T1526Z latest date 2026-11-02 n points 18
+2026-11-05T1414Z latest date 2026-11-04 n points 20
+2026-11-09T1430Z latest date 2026-11-08 n points 24
+2026-11-12T1417Z latest date 2026-11-10 n points 26
+2026-11-16T1419Z latest date 2026-11-15 n points 31
+2026-11-19T1420Z latest date 2026-11-18 n points 31
+2026-11-23T1427Z latest date 2026-11-22 n points 31
+2026-11-26T1414Z latest date 2026-11-25 n points 31
+2026-11-30T1416Z latest date 2026-11-29 n points 31
+dates 2026-10-16 to 2026-11-29 count 45
+contiguous: True
+disagreements across reads (score or percentile): 0
+runs (start, end, score, pct min, pct max, first read holding start):
+  2026-10-16..2026-10-24 0.00165 0.05301-0.05378 2026-11-01T0830Z
+  2026-10-25..2026-10-29 0.00388 0.32583-0.32813 2026-11-01T0830Z factor 2.3515
+  2026-10-30..2026-10-30 0.00445 0.38738-0.38738 2026-11-01T0830Z factor 1.1469
+  2026-10-31..2026-11-02 0.00457 0.39649-0.39673 2026-11-01T0830Z factor 1.0270
+  2026-11-03..2026-11-12 0.00760 0.55326-0.55771 2026-11-05T1414Z factor 1.6630
+  2026-11-13..2026-11-20 0.00777 0.56375-0.56731 2026-11-16T1419Z factor 1.0224
+  2026-11-21..2026-11-24 0.82130 0.99661-0.99664 2026-11-23T1427Z factor 105.7014
+  2026-11-25..2026-11-29 0.84840 0.99802-0.99803 2026-11-26T1414Z factor 1.0330
+steps (factor >= 2 up or down):
+  2026-10-25 0.00165 -> 0.00388 factor 2.3515 pct 0.05368 -> 0.32583 first held by 2026-11-01T0830Z; offsets {'E0': 10, 'E1': 1, 'E2': -2, 'E3': -4}
+  2026-11-21 0.00777 -> 0.82130 factor 105.7014 pct 0.56731 -> 0.99664 first held by 2026-11-23T1427Z; offsets {'E0': 37, 'E1': 28, 'E2': 25, 'E3': 23}
+whole series factor 514.18 (0.00165 -> 0.84840)
+21 Nov in points: 0.00777->0.8213 = 81.35 percentage points
+2026-11-19T1420Z latest 2026-11-18 19 Nov None 20 Nov None 21 Nov None
+  keys in data[0]: ['cve', 'date', 'epss', 'percentile', 'time-series'] top keys: ['access', 'data', 'limit', 'offset', 'status', 'status-code', 'total', 'version']
+2026-11-23T1427Z latest 2026-11-22 19 Nov 0.00777000 20 Nov 0.00777000 21 Nov 0.821300000
+  keys in data[0]: ['cve', 'date', 'epss', 'percentile', 'time-series'] top keys: ['access', 'data', 'limit', 'offset', 'status', 'status-code', 'total', 'version']
+
+== KEV
+2026-11-01T0830Z 2026.10.30 2026-10-30T17:02:45.3665Z count 1766 listed False
+2026-11-02T1526Z 2026.10.30 2026-10-30T17:02:45.3665Z count 1766 listed False
+2026-11-05T1414Z 2026.11.04 2026-11-04T20:00:05.774Z count 1768 listed False
+2026-11-09T1430Z 2026.11.06 2026-11-06T19:44:45.1797Z count 1769 listed False
+2026-11-12T1417Z 2026.11.10 2026-11-10T19:03:29.8375Z count 1779 listed False
+2026-11-16T1419Z 2026.11.13 2026-11-13T20:24:18.3008Z count 1781 listed False
+2026-11-19T1420Z 2026.11.18 2026-11-18T19:17:41.0354Z count 1786 listed False
+2026-11-23T1427Z 2026.11.23 2026-11-23T12:54:37.9646Z count 1790 listed False
+2026-11-26T1414Z 2026.11.25 2026-11-25T19:48:12.4344Z count 1805 listed False
+2026-11-30T1416Z 2026.11.27 2026-11-27T18:03:12.5733Z count 1808 listed False
+
+== CVE record
+2026-11-01T0830Z 2026-10-31T21:04:43.990Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-10-31T21:04:43.990Z')] refs 11
+2026-11-02T1526Z 2026-10-31T21:04:43.990Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-10-31T21:04:43.990Z')] refs 11
+2026-11-05T1414Z 2026-11-03T06:08:32.425Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-11-03T06:08:32.425Z')] refs 12
+   + ['http://www.openwall.com/lists/oss-security/2026/11/03/1'] - []
+2026-11-09T1430Z 2026-11-03T06:08:32.425Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-11-03T06:08:32.425Z')] refs 12
+2026-11-12T1417Z 2026-11-03T06:08:32.425Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-11-03T06:08:32.425Z')] refs 12
+2026-11-16T1419Z 2026-11-03T06:08:32.425Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-11-03T06:08:32.425Z')] refs 12
+2026-11-19T1420Z 2026-11-03T06:08:32.425Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-11-03T06:08:32.425Z')] refs 12
+2026-11-23T1427Z 2026-11-03T06:08:32.425Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-11-03T06:08:32.425Z')] refs 12
+2026-11-26T1414Z 2026-11-03T06:08:32.425Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-11-03T06:08:32.425Z')] refs 12
+2026-11-30T1416Z 2026-11-03T06:08:32.425Z cna 2026-10-24T14:08:46.326Z ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] adp [('CVE', '2026-11-03T06:08:32.425Z')] refs 12
+
+== NVD
+2026-11-01T0830Z Received 2026-10-31T21:16:53.683 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [] config entries 0
+2026-11-02T1526Z Received 2026-10-31T21:16:53.683 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [] config entries 0
+2026-11-05T1414Z Received 2026-11-03T07:20:59.297 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [] config entries 0
+2026-11-09T1430Z Awaiting Analysis 2026-11-06T19:28:12.867 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [] config entries 0
+2026-11-12T1417Z Undergoing Analysis 2026-11-06T19:28:12.867 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [] config entries 0
+2026-11-16T1419Z Analyzed 2026-11-12T18:23:34.890 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [('Primary', ['CWE-416'])] config entries 13
+2026-11-19T1420Z Analyzed 2026-11-12T18:23:34.890 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [('Primary', ['CWE-416'])] config entries 13
+2026-11-23T1427Z Analyzed 2026-11-12T18:23:34.890 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [('Primary', ['CWE-416'])] config entries 13
+2026-11-26T1414Z Analyzed 2026-11-12T18:23:34.890 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [('Primary', ['CWE-416'])] config entries 13
+2026-11-30T1416Z Analyzed 2026-11-12T18:23:34.890 [('cvssMetricV31', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 'Secondary', 9.8)] [('Primary', ['CWE-416'])] config entries 13
+    ('cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*', '4.4', '5.10.272')
+    ('cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*', '5.11', '5.15.223')
+    ('cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*', '5.16', '6.1.190')
+    ('cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*', '6.2', '6.6.159')
+    ('cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*', '6.7', '6.12.113')
+    ('cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*', '6.13', '6.18.56')
+    ('cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*', '6.19', '7.2.10')
+    ('cpe:2.3:o:linux:linux_kernel:7.3:rc1:*:*:*:*:*:*', None, None)
+    ('cpe:2.3:o:linux:linux_kernel:7.3:rc2:*:*:*:*:*:*', None, None)
+    ('cpe:2.3:o:linux:linux_kernel:7.3:rc3:*:*:*:*:*:*', None, None)
+    ('cpe:2.3:o:linux:linux_kernel:7.3:rc4:*:*:*:*:*:*', None, None)
+    ('cpe:2.3:o:linux:linux_kernel:7.3:rc5:*:*:*:*:*:*', None, None)
+    ('cpe:2.3:o:linux:linux_kernel:7.3:rc6:*:*:*:*:*:*', None, None)
+
+== OSV
+2026-11-01T0830Z modified 2026-11-01T02:30:20.756107269Z refs 13 related 8 ALSA []
+2026-11-02T1526Z modified 2026-11-02T12:26:58.806033199Z refs 14 related 20 ALSA ['ALSA-2026:93414', 'ALSA-2026:93415']
+   + related ['ALSA-2026:93414', 'ALSA-2026:93415', 'SUSE-SU-2026:24437-1', 'SUSE-SU-2026:24446-1', 'SUSE-SU-2026:4960-1', 'SUSE-SU-2026:4969-1', 'SUSE-SU-2026:4972-1', 'SUSE-SU-2026:4977-1', 'SUSE-SU-2026:4978-1', 'SUSE-SU-2026:4979-1', 'SUSE-SU-2026:4983-1', 'SUSE-SU-2026:4984-1']  - related []
+2026-11-05T1414Z modified 2026-11-04T17:27:21.973156910Z refs 15 related 70 ALSA ['ALSA-2026:93414', 'ALSA-2026:93415']
+   + related ['SUSE-SU-2026:24479-1', 'SUSE-SU-2026:24480-1', 'SUSE-SU-2026:24481-1', 'SUSE-SU-2026:24482-1', 'SUSE-SU-2026:24483-1', 'SUSE-SU-2026:24484-1', 'SUSE-SU-2026:24485-1', 'SUSE-SU-2026:24486-1', 'SUSE-SU-2026:24487-1', 'SUSE-SU-2026:24488-1', 'SUSE-SU-2026:24489-1', 'SUSE-SU-2026:24490-1'] ...50 - related []
+2026-11-09T1430Z modified 2026-11-08T02:31:09.960954360Z refs 15 related 126 ALSA ['ALSA-2026:93414', 'ALSA-2026:93415']
+   + related ['SUSE-SU-2026:24520-1', 'SUSE-SU-2026:24521-1', 'SUSE-SU-2026:24522-1', 'SUSE-SU-2026:24523-1', 'SUSE-SU-2026:24524-1', 'SUSE-SU-2026:24525-1', 'SUSE-SU-2026:24526-1', 'SUSE-SU-2026:24527-1', 'SUSE-SU-2026:24528-1', 'SUSE-SU-2026:24529-1', 'SUSE-SU-2026:24530-1', 'SUSE-SU-2026:24531-1'] ...56 - related []
+2026-11-12T1417Z modified 2026-11-11T17:27:07.008360706Z refs 15 related 131 ALSA ['ALSA-2026:93412', 'ALSA-2026:93413', 'ALSA-2026:93414', 'ALSA-2026:93415']
+   + related ['ALSA-2026:93412', 'ALSA-2026:93413', 'openSUSE-SU-2026:12505-1', 'openSUSE-SU-2026:22235-1', 'openSUSE-SU-2026:22243-1']  - related []
+2026-11-16T1419Z modified 2026-11-15T17:28:06.465326618Z refs 15 related 173 ALSA ['ALSA-2026:93412', 'ALSA-2026:93413', 'ALSA-2026:93414', 'ALSA-2026:93415']
+   + related ['SUSE-SU-2026:24619-1', 'SUSE-SU-2026:24620-1', 'SUSE-SU-2026:24621-1', 'SUSE-SU-2026:24622-1', 'SUSE-SU-2026:24623-1', 'SUSE-SU-2026:24624-1', 'SUSE-SU-2026:24626-1', 'SUSE-SU-2026:24627-1', 'SUSE-SU-2026:24628-1', 'SUSE-SU-2026:24629-1', 'SUSE-SU-2026:24630-1', 'SUSE-SU-2026:24631-1'] ...42 - related []
+2026-11-19T1420Z modified 2026-11-18T19:57:34.842774522Z refs 15 related 175 ALSA ['ALSA-2026:93412', 'ALSA-2026:93413', 'ALSA-2026:93414', 'ALSA-2026:93415', 'ALSA-2026:97873']
+   + related ['ALSA-2026:97873', 'SUSE-SU-2026:5352-1']  - related []
+2026-11-23T1427Z modified 2026-11-20T17:27:33.784814511Z refs 15 related 177 ALSA ['ALSA-2026:93412', 'ALSA-2026:93413', 'ALSA-2026:93414', 'ALSA-2026:93415', 'ALSA-2026:97873']
+   + related ['SUSE-SU-2026:24781-1', 'SUSE-SU-2026:24791-1']  - related []
+2026-11-26T1414Z modified 2026-11-20T17:27:33.784814511Z refs 15 related 177 ALSA ['ALSA-2026:93412', 'ALSA-2026:93413', 'ALSA-2026:93414', 'ALSA-2026:93415', 'ALSA-2026:97873']
+2026-11-30T1416Z modified 2026-11-20T17:27:33.784814511Z refs 15 related 177 ALSA ['ALSA-2026:93412', 'ALSA-2026:93413', 'ALSA-2026:93414', 'ALSA-2026:93415', 'ALSA-2026:97873']
+
+== Debian
+2026-11-01T0830Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.190-1|fixed; linux|trixie|6.12.107-1|vulnerable; linux|trixie (security)|6.12.113-1|fixed; linux|forky|7.2.12-1|fixed; linux|sid|7.2.14-1|fixed; linux-6.12|bookworm (security)|6.12.113-1~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-02T1526Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.190-1|fixed; linux|trixie|6.12.107-1|vulnerable; linux|trixie (security)|6.12.113-1|fixed; linux|forky|7.2.12-1|fixed; linux|sid|7.2.15-1|fixed; linux-6.12|bookworm (security)|6.12.113-1~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-05T1414Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.190-1|fixed; linux|trixie|6.12.107-1|vulnerable; linux|trixie (security)|6.12.115-2|fixed; linux|forky|7.2.12-1|fixed; linux|sid|7.2.15-1|fixed; linux-6.12|bookworm (security)|6.12.113-1~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-09T1430Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.190-1|fixed; linux|trixie|6.12.107-1|vulnerable; linux|trixie (security)|6.12.116-1|fixed; linux|forky|7.2.15-1|fixed; linux|sid|7.3.3-1|fixed; linux-6.12|bookworm (security)|6.12.115-2~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-12T1417Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.190-1|fixed; linux|trixie|6.12.107-1|vulnerable; linux|trixie (security)|6.12.116-1|fixed; linux|forky|7.2.15-1|fixed; linux|sid|7.3.4-1|fixed; linux-6.12|bookworm (security)|6.12.115-2~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-16T1419Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.192-2|fixed; linux|trixie|6.12.107-1|vulnerable; linux|trixie (security)|6.12.117-1|fixed; linux|forky|7.2.15-1|fixed; linux|sid|7.3.4-1|fixed; linux-6.12|bookworm (security)|6.12.117-1~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-19T1420Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.192-2|fixed; linux|trixie|6.12.107-1|vulnerable; linux|trixie (security)|6.12.117-1|fixed; linux|forky|7.3.4-1|fixed; linux|sid|7.3.5-1|fixed; linux-6.12|bookworm (security)|6.12.117-1~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-23T1427Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.192-2|fixed; linux|trixie|6.12.117-1|fixed; linux|trixie (security)|6.12.118-1|fixed; linux|forky, sid|7.3.5-1|fixed; linux-6.12|bookworm (security)|6.12.117-1~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-26T1414Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.192-2|fixed; linux|trixie|6.12.117-1|fixed; linux|trixie (security)|6.12.118-1|fixed; linux|forky|7.3.5-1|fixed; linux|sid|7.3.6-1|fixed; linux-6.12|bookworm (security)|6.12.117-1~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+2026-11-30T1416Z linux|bookworm|6.1.176-1|vulnerable; linux|bookworm (security)|6.1.192-3|fixed; linux|trixie|6.12.117-1|fixed; linux|trixie (security)|6.12.118-1|fixed; linux|forky, sid|7.3.6-1|fixed; linux-6.12|bookworm (security)|6.12.118-1~deb12u1|fixed advs ['DLA-4841-1', 'DLA-4850-1', 'DSA-6568-1']
+
+== Ubuntu
+2026-11-01T0830Z priority high updated_at 2026-10-30T19:44:25.602643+00:00 notices 0 notice_ids 0
+     {'stonking': ('pending', '7.3.0-10.10'), 'jammy': ('pending', '5.15.0-203.213'), 'noble': ('pending', '6.8.0-149.149'), 'resolute': ('pending', '7.0.0-43.43'), 'bionic': ('needed', ''), 'focal': ('needed', ''), 'trusty': ('not-affected', '3.11.0-12.19'), 'xenial': ('needed', '')}
+2026-11-02T1526Z priority high updated_at 2026-10-30T19:44:25.602643+00:00 notices 0 notice_ids 0
+     {'stonking': ('pending', '7.3.0-10.10'), 'jammy': ('pending', '5.15.0-203.213'), 'noble': ('pending', '6.8.0-149.149'), 'resolute': ('pending', '7.0.0-43.43'), 'bionic': ('needed', ''), 'focal': ('needed', ''), 'trusty': ('not-affected', '3.11.0-12.19'), 'xenial': ('needed', '')}
+2026-11-05T1414Z priority critical updated_at 2026-11-05T10:05:34.317035+00:00 notices 0 notice_ids 0
+     {'stonking': ('pending', '7.3.0-10.10'), 'jammy': ('pending', '5.15.0-203.213'), 'noble': ('pending', '6.8.0-149.149'), 'resolute': ('pending', '7.0.0-43.43'), 'bionic': ('needed', ''), 'focal': ('needed', ''), 'trusty': ('not-affected', '3.11.0-12.19'), 'xenial': ('needed', '')}
+2026-11-09T1430Z priority critical updated_at 2026-11-09T12:47:56.277634+00:00 notices 0 notice_ids 0
+     {'stonking': ('released', '7.3.0-10.10'), 'jammy': ('pending', '5.15.0-203.213'), 'noble': ('pending', '6.8.0-149.149'), 'focal': ('pending', '5.4.0-247.267'), 'xenial': ('pending', '4.4.0-293.327'), 'resolute': ('pending', '7.0.0-43.43'), 'trusty': ('not-affected', '3.11.0-12.19'), 'bionic': ('pending', '4.15.0-263.275')}
+2026-11-12T1417Z priority critical updated_at 2026-11-11T17:20:34.216593+00:00 notices 15 notice_ids 15
+     {'stonking': ('released', '7.3.0-10.10'), 'focal': ('pending', '5.4.0-247.267'), 'xenial': ('pending', '4.4.0-293.327'), 'trusty': ('not-affected', '3.11.0-12.19'), 'bionic': ('pending', '4.15.0-263.275'), 'jammy': ('released', '5.15.0-203.213'), 'noble': ('released', '6.8.0-149.149'), 'resolute': ('released', '7.0.0-43.43')}
+2026-11-16T1419Z priority critical updated_at 2026-11-14T06:07:20.245669+00:00 notices 20 notice_ids 20
+     {'stonking': ('released', '7.3.0-10.10'), 'focal': ('pending', '5.4.0-247.267'), 'xenial': ('pending', '4.4.0-293.327'), 'trusty': ('not-affected', '3.11.0-12.19'), 'bionic': ('pending', '4.15.0-263.275'), 'jammy': ('released', '5.15.0-203.213'), 'noble': ('released', '6.8.0-149.149'), 'resolute': ('released', '7.0.0-43.43')}
+2026-11-19T1420Z priority critical updated_at 2026-11-19T12:10:26.082399+00:00 notices 23 notice_ids 23
+     {'stonking': ('released', '7.3.0-10.10'), 'focal': ('pending', '5.4.0-247.267'), 'xenial': ('pending', '4.4.0-293.327'), 'trusty': ('not-affected', '3.11.0-12.19'), 'bionic': ('pending', '4.15.0-263.275'), 'jammy': ('released', '5.15.0-203.213'), 'noble': ('released', '6.8.0-149.149'), 'resolute': ('released', '7.0.0-43.43')}
+       USN-9018-1 2026-11-10T08:42:59.690866 [('resolute', '7.0.0-43.43')]
+       USN-9027-1 2026-11-10T08:45:39.949765 [('jammy', '5.15.0-203.213')]
+       USN-9022-1 2026-11-10T09:09:50.911830 [('noble', '6.8.0-149.149')]
+       USN-9170-1 2026-11-19T13:42:53.392683 [('focal', '5.4.0-247.267')]
+       USN-9171-1 2026-11-19T13:43:00.377662 [('bionic', '4.15.0-263.275')]
+2026-11-23T1427Z priority critical updated_at 2026-11-20T16:56:52.849970+00:00 notices 29 notice_ids 29
+     {'stonking': ('released', '7.3.0-10.10'), 'trusty': ('not-affected', '3.11.0-12.19'), 'jammy': ('released', '5.15.0-203.213'), 'noble': ('released', '6.8.0-149.149'), 'resolute': ('released', '7.0.0-43.43'), 'bionic': ('released', '4.15.0-263.275'), 'focal': ('released', '5.4.0-247.267'), 'xenial': ('released', '4.4.0-293.327')}
+2026-11-26T1414Z priority critical updated_at 2026-11-25T22:10:55.698602+00:00 notices 31 notice_ids 31
+     {'stonking': ('released', '7.3.0-10.10'), 'trusty': ('not-affected', '3.11.0-12.19'), 'jammy': ('released', '5.15.0-203.213'), 'noble': ('released', '6.8.0-149.149'), 'resolute': ('released', '7.0.0-43.43'), 'bionic': ('released', '4.15.0-263.275'), 'focal': ('released', '5.4.0-247.267'), 'xenial': ('released', '4.4.0-293.327')}
+2026-11-30T1416Z priority critical updated_at 2026-11-25T22:10:55.698602+00:00 notices 31 notice_ids 31
+     {'stonking': ('released', '7.3.0-10.10'), 'trusty': ('not-affected', '3.11.0-12.19'), 'jammy': ('released', '5.15.0-203.213'), 'noble': ('released', '6.8.0-149.149'), 'resolute': ('released', '7.0.0-43.43'), 'bionic': ('released', '4.15.0-263.275'), 'focal': ('released', '5.4.0-247.267'), 'xenial': ('released', '4.4.0-293.327')}
+       USN-9018-1 2026-11-10T08:42:59.690866 [('resolute', '7.0.0-43.43')]
+       USN-9027-1 2026-11-10T08:45:39.949765 [('jammy', '5.15.0-203.213')]
+       USN-9022-1 2026-11-10T09:09:50.911830 [('noble', '6.8.0-149.149')]
+       USN-9170-1 2026-11-19T13:42:53.392683 [('focal', '5.4.0-247.267')]
+       USN-9171-1 2026-11-19T13:43:00.377662 [('bionic', '4.15.0-263.275')]
+       USN-9172-1 2026-11-19T13:43:11.401816 [('xenial', '4.4.0-293.327')]
+    headline_cvss None
+
+== Red Hat
+2026-11-01T0830Z products 0 advisories 0 rows 0 distinct 0 affected 9 [('Red Hat Enterprise Linux 10', 'kernel'), ('Red Hat Enterprise Linux 8', 'kernel'), ('Red Hat Enterprise Linux 8', 'kernel-rt'), ('Red Hat Enterprise Linux 9', 'kernel'), ('Red Hat Enterprise Linux 9', 'kernel-rt'), ('Red Hat Enterprise Linux for NVIDIA 26', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')] dates [] [] RHEL AI in body False
+2026-11-02T1526Z products 4 advisories 4 rows 6 distinct 5 affected 5 [('Red Hat Enterprise Linux 9', 'kernel-rt'), ('Red Hat Enterprise Linux for NVIDIA 26', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')] dates ['2026-11-01'] ['2026-11-01'] RHEL AI in body False
+2026-11-05T1414Z products 15 advisories 13 rows 18 distinct 17 affected 4 [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')] dates ['2026-11-01'] ['2026-11-04'] RHEL AI in body True
+2026-11-09T1430Z products 19 advisories 17 rows 22 distinct 21 affected 3 [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')] dates ['2026-11-01'] ['2026-11-09'] RHEL AI in body True
+2026-11-12T1417Z products 27 advisories 27 rows 55 distinct 42 affected 1 [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')] dates ['2026-11-01'] ['2026-11-11'] RHEL AI in body True
+2026-11-16T1419Z products 27 advisories 27 rows 55 distinct 42 affected 1 [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')] dates ['2026-11-01'] ['2026-11-11'] RHEL AI in body True
+2026-11-19T1420Z products 28 advisories 32 rows 61 distinct 48 affected 1 [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')] dates ['2026-11-01'] ['2026-11-19'] RHEL AI in body True
+2026-11-23T1427Z products 29 advisories 34 rows 63 distinct 50 affected 1 [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')] dates ['2026-11-01'] ['2026-11-20'] RHEL AI in body True
+2026-11-26T1414Z products 29 advisories 34 rows 63 distinct 50 affected 0 [] dates ['2026-11-01'] ['2026-11-20'] RHEL AI in body False
+2026-11-30T1416Z products 29 advisories 34 rows 70 distinct 50 affected 0 [] dates ['2026-11-01'] ['2026-11-20'] RHEL AI in body False
+26->30 added rows: [('RHSA-2026:93412', 2), ('RHSA-2026:93415', 1), ('RHSA-2026:94109', 1), ('RHSA-2026:94438', 2), ('RHSA-2026:94558', 1)] new keys []
+16->19 new distinct: [('Red Hat Enterprise Linux 8', 'kpatch-patch', 'RHSA-2026:100525', '2026-11-19T00:00:00Z'), ('Red Hat Enterprise Linux 8.8 Update Services for SAP Solutions', 'kpatch-patch', 'RHSA-2026:100524', '2026-11-19T00:00:00Z'), ('Red Hat Enterprise Linux 9.2 Update Services for SAP Solutions', 'kpatch-patch', 'RHSA-2026:100521', '2026-11-19T00:00:00Z'), ('Red Hat Enterprise Linux 9.4 Update Services for SAP Solutions', 'kpatch-patch', 'RHSA-2026:100523', '2026-11-19T00:00:00Z'), ('Red Hat Enterprise Linux 9.8 Extended Update Support', 'kpatch-patch', 'RHSA-2026:100522', '2026-11-19T00:00:00Z'), ('Red Hat OpenShift Container Platform 5.0', 'openshift/ose-rhel-coreos-10:5.0.10.2.202611022203-0', 'RHSA-2026:94537', '2026-11-09T00:00:00Z')]
+19->23 new distinct: [('Red Hat Enterprise Linux 10.2 Extended Update Support', 'kpatch-patch', 'RHSA-2026:100694', '2026-11-20T00:00:00Z'), ('Red Hat Enterprise Linux 9.6 Extended Update Support', 'kpatch-patch', 'RHSA-2026:100693', '2026-11-20T00:00:00Z')]
+
+== SUSE
+2026-11-01T0830Z overall Pending products named 124 with main 112 {'OnlyInProgress': 6, 'Mixed': 2, 'Released': 19, 'OnlyAffected': 81, 'NotAffected': 4} released-but-also-other 1 rows 475 {'In progress': 242, 'Affected': 104, 'Released': 124, 'Not affected': 5}
+2026-11-02T1526Z overall Pending products named 124 with main 112 {'OnlyInProgress': 6, 'Mixed': 2, 'Released': 19, 'OnlyAffected': 81, 'NotAffected': 4} released-but-also-other 1 rows 424 {'In progress': 136, 'Affected': 104, 'Released': 179, 'Not affected': 5}
+2026-11-05T1414Z overall Pending products named 127 with main 115 {'Released': 36, 'OnlyAffected': 73, 'NotAffected': 4, 'OnlyInProgress': 2} released-but-also-other 1 rows 560 {'Released': 405, 'Affected': 87, 'In progress': 63, 'Not affected': 5}
+    class changes: {'SUSE Linux Enterprise Desktop 15 SP7': ('OnlyInProgress', 'Released'), 'SUSE Linux Enterprise High Availability Extension 15 SP7': ('Mixed:Affected+In progress', 'Released'), 'SUSE Linux Enterprise Micro for Rancher 5.3': (None, 'Released'), 'SUSE Linux Enterprise Micro for Rancher 5.4': (None, 'Released'), 'SUSE Linux Enterprise Module for Basesystem 15 SP7': ('OnlyInProgress', 'Released'), 'SUSE Linux Enterprise Module for Development Tools 15 SP7': ('Mixed:Affected+In progress', 'Released'), 'SUSE Linux Enterprise Module for Legacy 15 SP7': ('OnlyInProgress', 'Released'), 'SUSE Linux Enterprise Server 15 SP7': ('OnlyInProgress', 'Released'), 'SUSE Linux Enterprise Server for SAP Applications 15 SP7': ('OnlyInProgress', 'Released'), 'SUSE Linux Enterprise Workstation Extension 15 SP7': ('OnlyInProgress', 'Released'), 'SUSE Linux Micro 6.0': ('OnlyAffected', 'Released'), 'SUSE Linux Micro 6.1': ('OnlyAffected', 'Released'), 'SUSE Linux Micro Extras 6.0': ('OnlyAffected', 'Released'), 'SUSE Linux Micro Extras 6.1': ('OnlyAffected', 'Released'), 'openSUSE Leap 16.1': (None, 'OnlyAffected'), 'SUSE Linux Enterprise Server 12 SP5-LTSS': ('OnlyAffected', 'OnlyInProgress'), 'SUSE Linux Enterprise Server LTSS Extended Security 12 SP5': ('OnlyAffected', 'OnlyInProgress'), 'openSUSE Leap 15.4': ('OnlyAffected', 'Released'), 'openSUSE Leap 15.5': ('OnlyAffected', 'Released'), 'openSUSE Leap 15.6': ('OnlyAffected', 'Released')}
+2026-11-09T1430Z overall Pending products named 127 with main 115 {'Released': 38, 'OnlyAffected': 73, 'NotAffected': 4} released-but-also-other 1 rows 566 {'Released': 413, 'Affected': 87, 'In progress': 61, 'Not affected': 5}
+    class changes: {'SUSE Linux Enterprise Server 12 SP5-LTSS': ('OnlyInProgress', 'Released'), 'SUSE Linux Enterprise Server LTSS Extended Security 12 SP5': ('OnlyInProgress', 'Released')}
+2026-11-12T1417Z overall Pending products named 131 with main 119 {'Released': 38, 'OnlyAffected': 77, 'NotAffected': 4} released-but-also-other 1 rows 576 {'Released': 472, 'Affected': 95, 'In progress': 4, 'Not affected': 5}
+    class changes: {'SUSE Linux Enterprise High Availability Extension 16.1': (None, 'OnlyAffected'), 'SUSE Linux Enterprise Server 16.1': (None, 'OnlyAffected'), 'SUSE Linux Enterprise Server for NVIDIA 16.1': (None, 'OnlyAffected'), 'SUSE Linux Enterprise Server for SAP applications 16.1': (None, 'OnlyAffected')}
+2026-11-16T1419Z overall Pending products named 131 with main 121 {'Released': 42, 'OnlyInProgress': 2, 'OnlyAffected': 73, 'NotAffected': 4} released-but-also-other 3 rows 602 {'Released': 500, 'Affected': 87, 'In progress': 10, 'Not affected': 5}
+    class changes: {'SUSE Linux Enterprise High Availability Extension 16.1': ('OnlyAffected', 'Released'), 'SUSE Linux Enterprise Real Time 15 SP7': (None, 'OnlyInProgress'), 'SUSE Linux Enterprise Server 16.1': ('OnlyAffected', 'Released'), 'SUSE Linux Enterprise Server for NVIDIA 16.1': ('OnlyAffected', 'Released'), 'SUSE Linux Enterprise Server for SAP applications 16.1': ('OnlyAffected', 'Released'), 'SUSE Real Time Module 15 SP7': (None, 'OnlyInProgress')}
+2026-11-19T1420Z overall Pending products named 131 with main 121 {'Released': 44, 'OnlyAffected': 73, 'NotAffected': 4} released-but-also-other 3 rows 603 {'Released': 510, 'Affected': 86, 'In progress': 2, 'Not affected': 5}
+    class changes: {'SUSE Linux Enterprise Real Time 15 SP7': ('OnlyInProgress', 'Released'), 'SUSE Real Time Module 15 SP7': ('OnlyInProgress', 'Released')}
+2026-11-23T1427Z overall Pending products named 131 with main 121 {'Released': 44, 'OnlyAffected': 73, 'NotAffected': 4} released-but-also-other 3 rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5}
+2026-11-26T1414Z overall Pending products named 131 with main 121 {'Released': 44, 'OnlyAffected': 73, 'NotAffected': 4} released-but-also-other 3 rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5}
+2026-11-30T1416Z overall Pending products named 131 with main 121 {'Released': 44, 'OnlyAffected': 73, 'NotAffected': 4} released-but-also-other 3 rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5}
+30 Nov products without main packages: ['SUSE Linux Enterprise Live Patching 12 SP5', 'SUSE Linux Enterprise Live Patching 15 SP4', 'SUSE Linux Enterprise Live Patching 15 SP5', 'SUSE Linux Enterprise Live Patching 15 SP6', 'SUSE Linux Enterprise Live Patching 15 SP7', 'SUSE Linux Enterprise Module for Public Cloud 15 SP7', 'SUSE Linux Enterprise Real Time 15 SP5', 'SUSE Linux Micro Extras 6.2', 'SUSE Real Time Module 15 SP4', 'SUSE Real Time Module 15 SP5']
+30 Nov released-but-also-other: [('SUSE Linux Enterprise High Availability Extension 15 SP7', ['Released', 'Affected']), ('SUSE Linux Enterprise High Availability Extension 16.1', ['Released', 'Released', 'Released', 'Affected']), ('SUSE Linux Enterprise Server for NVIDIA 16.1', ['Affected', 'Released'])]
+2026-11-01T0830Z advisory items 10 SUSE-SU 9 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-02T1526Z advisory items 25 SUSE-SU 24 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-05T1414Z advisory items 109 SUSE-SU 106 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-09T1430Z advisory items 149 SUSE-SU 145 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-12T1417Z advisory items 189 SUSE-SU 185 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-16T1419Z advisory items 190 SUSE-SU 186 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-19T1420Z advisory items 193 SUSE-SU 189 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-23T1427Z advisory items 194 SUSE-SU 190 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-26T1414Z advisory items 198 SUSE-SU 190 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+2026-11-30T1416Z advisory items 198 SUSE-SU 190 earliest (UTC) 2026-10-29T12:04:53 SUSE-SU-2026:24386-1 any before 2026-10-28T00:00Z: False
+
+== SUSE row changes
+2026-11-19T1420Z added [('SUSE Linux Enterprise Real Time 15 SP7', 'kernel-rt', 'Released'), ('SUSE Linux Enterprise Real Time 15 SP7', 'kernel-source-rt', 'Released'), ('SUSE Linux Enterprise Real Time 15 SP7', 'kernel-syms-rt', 'Released'), ('SUSE Linux Micro 6.0', 'kernel-rt', 'Released'), ('SUSE Linux Micro 6.0', 'kernel-source-rt', 'Released'), ('SUSE Linux Micro 6.1', 'kernel-source-rt', 'Released'), ('SUSE Linux Micro Extras 6.0', 'kernel-source-rt', 'Released'), ('SUSE Real Time Module 15 SP7', 'kernel-rt', 'Released'), ('SUSE Real Time Module 15 SP7', 'kernel-source-rt', 'Released'), ('SUSE Real Time Module 15 SP7', 'kernel-syms-rt', 'Released')] removed [('SUSE Linux Enterprise Real Time 15 SP7', 'kernel-rt', 'In progress'), ('SUSE Linux Enterprise Real Time 15 SP7', 'kernel-source-rt', 'In progress'), ('SUSE Linux Enterprise Real Time 15 SP7', 'kernel-syms-rt', 'In progress'), ('SUSE Linux Micro 6.0', 'kernel-source-rt', 'In progress'), ('SUSE Linux Micro 6.1', 'kernel-source-rt', 'In progress'), ('SUSE Linux Micro Extras 6.0', 'kernel-source-rt', 'Affected'), ('SUSE Real Time Module 15 SP7', 'kernel-rt', 'In progress'), ('SUSE Real Time Module 15 SP7', 'kernel-source-rt', 'In progress'), ('SUSE Real Time Module 15 SP7', 'kernel-syms-rt', 'In progress')]
+2026-11-23T1427Z added [('SUSE Linux Micro 6.1', 'kernel-rt', 'Released')] removed []
+2026-11-26T1414Z added [] removed []
+2026-11-30T1416Z added [] removed []
+
+== pages
+2026-11-01T0830Z anthropic e18f2a98f6 dateModified ['2026-10-30T15:24:16.000Z'] alma 13479d3696 alma title released False
+2026-11-02T1526Z anthropic e18f2a98f6 dateModified ['2026-10-30T15:24:16.000Z'] alma 462a7b0a41 alma title released True
+2026-11-05T1414Z anthropic 864937599e dateModified ['2026-10-30T15:24:16.000Z'] alma e46e24b78d alma title released True
+2026-11-09T1430Z anthropic 62897be1e9 dateModified ['2026-10-30T15:24:16.000Z'] alma bd814636f8 alma title released True
+2026-11-12T1417Z anthropic 814cda0377 dateModified ['2026-10-30T15:24:16.000Z'] alma 6734945a86 alma title released True
+2026-11-16T1419Z anthropic 93198a30f9 dateModified ['2026-10-30T15:24:16.000Z'] alma 590aa15613 alma title released True
+2026-11-19T1420Z anthropic 0cc6f5fed1 dateModified ['2026-10-30T15:24:16.000Z'] alma 7938081f96 alma title released True
+2026-11-23T1427Z anthropic b0e79e8f3a dateModified ['2026-10-30T15:24:16.000Z'] alma cb46159ae2 alma title released True
+2026-11-26T1414Z anthropic cf8ef9bda8 dateModified ['2026-10-30T15:24:16.000Z'] alma 8da7726bf2 alma title released True
+2026-11-30T1416Z anthropic 972598e69e dateModified ['2026-10-30T15:24:16.000Z'] alma 8da7726bf2 alma title released True
+
+== tables.json comparison (EPSS steps)
+[{'date': '2026-10-25', 'from': 0.00165, 'to': 0.00388, 'days_after_event': {'E0': 10, 'E1': 1, 'E2': -2, 'E3': -4}}, {'date': '2026-11-21', 'from': 0.00777, 'to': 0.8213, 'days_after_event': {'E0': 37, 'E1': 28, 'E2': 25, 'E3': 23}}]
+events {'E0': '2026-10-15', 'E1': '2026-10-24', 'E2': '2026-10-27', 'E3': '2026-10-29'}

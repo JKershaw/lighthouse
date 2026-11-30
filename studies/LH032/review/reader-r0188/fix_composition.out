@@ -1,0 +1,50 @@
+entries ever Fix: 219
+distinct suppliers among ever-Fix: 127
+top suppliers: [('AlmaLinux', 11), ('Red Hat', 10), ('Canonical / Ubuntu package maintainers', 9), ('QNAP', 7), ('Rocky Linux', 7), ('Synology', 7), ('Cisco', 5), ('The PHP Group', 5), ('TuxCare / CloudLinux', 5), ('Docker Official Images / docker-library PHP maintainers', 4), ('N-able', 4), ('Plesk', 4), ('Trend Micro', 4), ('Xerox', 4), ('Bref project', 3)]
+ever-Fix entries whose product name starts with PHP or names a PHP package/runtime: 59
+    AlmaLinux | AlmaLinux 10 PHP 8.3 packages
+    AlmaLinux | AlmaLinux 10 PHP 8.4 packages (php8.4)
+    AlmaLinux | AlmaLinux 9 PHP 8.0 packages
+    Alpine Linux package maintainers | Alpine Linux v3.22 php84 package family
+    Arch Linux package maintainers | Arch Linux Extra PHP package
+    Canonical / Ubuntu package maintainers | Ubuntu Bionic php7.2-fpm binary package
+    Canonical / Ubuntu package maintainers | Ubuntu Focal php7.4-fpm binary package
+    Canonical / Ubuntu package maintainers | Ubuntu Jammy php8.1-fpm binary package
+    Canonical / Ubuntu package maintainers | Ubuntu Noble php8.3-fpm binary package
+    Canonical / Ubuntu package maintainers | Ubuntu Resolute php8.5-fpm binary package
+    Canonical / Ubuntu package maintainers | Ubuntu Stonking php8.5-fpm binary package
+    Canonical / Ubuntu package maintainers | Ubuntu Xenial php7.0-fpm binary package
+    Canonical / Ubuntu package maintainers | Ubuntu optional PHP package and SAPI family
+    CloudLinux / TuxCare | CloudLinux Alt-PHP 7.4 fixed package set
+    CloudLinux / TuxCare | CloudLinux Alt-PHP 8.0 package for Alpine Linux 3.23
+    Debian PHP Maintainers | Debian trixie PHP 8.4 FPM package
+    Docker Official Images / docker-library PHP maintainers | Docker Official PHP FPM image variant
+    Gentoo PHP maintainers | Gentoo dev-lang/php runtime package family
+    GetPageSpeed | GetPageSpeed PHP 7.2-8.4 packages for Ubuntu 18.04/20.04 and Debian 10
+    Google Cloud | Google App Engine Standard PHP runtime
+    Hestia Control Panel project | HestiaCP hosted-site PHP-FPM / MultiPHP option
+    Laravel | Laravel Cloud PHP runtime option
+    Nextcloud Snap maintainers | Nextcloud Snap bundled PHP runtime
+    NixOS / Nixpkgs maintainers | Nixpkgs PHP runtime environments
+    OpenBSD ports maintainers / PHP documentation team | OpenBSD optional PHP package and ports family
+    OpenWrt packages feed maintainers | OpenWrt selectable PHP8 package family
+    Plesk | Plesk for Linux hosted PHP 7.4 and 8.0-8.5 fixed packages
+    Plesk | Plesk for Windows hosted PHP 8.2-8.5 fixed packages
+    QNAP | QNAP QTS built-in PHP runtime
+    QNAP | QNAP QuTS hero built-in PHP runtime
+    Red Hat | Red Hat Enterprise Linux 9 PHP 8.0 packages
+    Red Hat | Red Hat Enterprise Linux 9.2 Update Services for SAP Solutions PHP 8.0 packages
+    Red Hat | Red Hat Enterprise Linux 9.4 Update Services for SAP Solutions PHP 8.0 packages
+    Red Hat | Red Hat Enterprise Linux 9.6 Extended Update Support PHP 8.0 packages
+    Rocky Linux | Rocky Linux 10 PHP 8.3 packages
+    Rocky Linux | Rocky Linux 10 PHP 8.4 packages (php8.4)
+    Rocky Linux | Rocky Linux 9 PHP 8.0 packages
+    SUSE | SUSE Linux Enterprise PHP8 package families
+    Server Side Up | Server Side Up PHP Docker images, v5.0.2 for PHP 8.2-8.5
+    Spryker Systems GmbH | Spryker spryker-php runtime images
+ever-Fix entries whose notes mention runtime/bundled PHP: 76
+example Fix record field: {'commit': '44c955361e022e47f84b9cb06eb721cfefc361a7', 'time': '2026-10-29T14:02:06+01:00'}
+PHP-runtime-like by name: n=59 median=44.1h q1=4.3 q3=142.7 by d7=45 d14=52 max=703.8h
+all other ever-Fix: n=160 median=140.6h q1=44.1 q3=331.0 by d7=91 d14=134 max=703.8h
+all entries runtime-like by name: 185 Counter({'Runtime-dependent': 104, 'Fix': 58, 'Vulnerable': 11, 'Investigation': 9, 'Not vuln': 2, '': 1})
+other entries: 791 Counter({'Not vuln': 212, 'Vulnerable': 200, 'Fix': 160, 'Runtime-dependent': 136, 'Investigation': 83})
