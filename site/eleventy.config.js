@@ -31,6 +31,12 @@ const getRepo = () => {
   if (!repo) {
     repo = scanRepo(root);
     if (loadLineage(root)) for (const route of ["map/knowledge-lineage", "map/knowledge-lineage/trails", "map/knowledge-lineage/evidence"]) repo.siteDirs.add(route);
+    // Frozen, so Eleventy's data cascade shares it with every page instead of
+    // deep-copying its plain objects into each one: byPath alone held about
+    // 38,000 entries, copied into all 1,612 pages, and the build outgrew a
+    // 4 GB heap on 30 November 2026. The freeze is shallow; nothing assigns
+    // to repo after scanRepo returns.
+    Object.freeze(repo);
   }
   return repo;
 };

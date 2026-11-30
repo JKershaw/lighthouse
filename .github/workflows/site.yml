@@ -55,11 +55,6 @@ jobs:
         env:
           # "/" with a custom domain; "/<repository>/" on a github.io address.
           PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
-          # The build outgrew Node's default 4 GB heap on 30 November 2026
-          # (out of memory from 37cd84d; it needs between 4 and 5 GB). The
-          # runner has 16 GB. A stopgap: why memory grows with each read is
-          # proposals.md L-0229.
-          NODE_OPTIONS: --max-old-space-size=8192
         run: npm run build
       # Word and link budgets for the built front page. Reported, not
       # blocking: a page a few words over should not hold back a correction.
