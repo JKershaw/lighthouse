@@ -6,6 +6,17 @@ date: 2026-10-23
 
 A few plain lines on each read day (daily to 30 October 2026, Mondays and Thursdays since) on what the fixed PHP panels saw, newest first, each linking the day's checkpoints. These are working records: what a source said and when Lighthouse read it, not reviewed findings. Anything that would change [the public account](../articles/php-emergency-first-reading.md) is flagged here and goes through review before it reaches that page. How the watch runs is in [the continuation plan](php-watch-continuation-2026-10-23.md).
 
+## 30 November 2026
+
+The Monday read (Watch run, 14:14 to 14:18 UTC).
+
+- **CISA's catalogue:** version 2026.11.27 lists the two PHP flaws as before; CVE-2026-115560 and CVE-2026-126714 are not listed, and none of the three entries added since 26 November names PHP. Palo Alto Networks' advisory is byte for byte unchanged, its machine-readable file lists the same 20 fixed builds, and Unit 42's brief has no change in its text ([LH031](../studies/LH031/checkpoints/2026-11-30.md)).
+- **Products embedding PHP:** no new commit to the Dutch NCSC's list since 19 November: 976 entries, 218 recording a fix for each original flaw; it still does not track CVE-2026-115560 separately ([LH032](../studies/LH032/checkpoints/2026-11-30.md)).
+- **Vendors that ship PHP:** no class changed for the October flaws (7 of 20 with a statement) and no vendor says its products were exploited. Fortinet's FG-IR-26-186 page dropped FortiSOAR on-premise 7.2 and 7.0 from its affected versions with no timeline entry, while its unchanged machine-readable file still lists them ([LH037](../studies/LH037/checkpoints/2026-11-30T1418Z.md)).
+- **GreyNoise's tracker, 14:14 UTC:** by GreyNoise's own counts on its sensors, success rows unchanged at 1,305 since 21 November; sessions 295,663 and 810 addresses as of 30 November ([LH057 read](../studies/LH057/data/read-2026-11-30T1414Z/derived.json.gz)).
+- **Media sweep, 14:14 UTC:** 102 distinct URLs, 1 new (a secondary blog post of 23 October); no report of exploitation of CVE-2026-115560 ([sweep](php-media-sweep/2026-11-30T1414Z.md)).
+- **Flagged for review:** nothing new. The 26 November flag (Google and Splunk tie CVE-2026-115560 to PHP's 19 November releases) still waits on Research.
+
 ## 26 November 2026
 
 The Thursday read (Watch run, 14:14 to 14:20 UTC). LH030 did not read: its last scheduled read was 23 November, and its closure waits on Research.
