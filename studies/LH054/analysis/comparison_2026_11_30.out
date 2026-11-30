@@ -1,0 +1,107 @@
+====================================================================================================
+LH054 (CVE-2026-99288, person-found) | event D 2026-11-15 | reads: 2026-11-19T1420Z (day 4), 2026-11-23T1429Z (day 8), 2026-11-26T1414Z (day 11), 2026-11-30T1416Z (day 15)
+
+-- first read on or after day 7 after D: 2026-11-23T1429Z, day 8
+Debian: 6 of 7 suite rows fixed by this read; not fixed: ['linux:bookworm (vulnerable)']
+  fixed already at the first read (2026-11-19T1420Z, left-censored, no date on the page): ['linux:bookworm (security)', 'linux:trixie (security)', 'linux:forky', 'linux:sid']
+Ubuntu: 0 of 7 affected codenames released []; states {'bionic': 'pending', 'focal': 'pending', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'stonking': 'pending', 'xenial': 'pending'}; notices listed: 0
+Red Hat: 3 products with a fixed release; 5 package_state rows Affected [('Red Hat Enterprise Linux 9', 'kernel-rt'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-10'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')]
+  earliest Red Hat fix date 2026-11-23 = day 8 after D
+  Red Hat Enterprise Linux 8: fixed, RHSA-2026:102218, dated 2026-11-23 (day 8)
+  Red Hat Enterprise Linux 9: fixed, RHSA-2026:102167, dated 2026-11-23 (day 8)
+  Red Hat Enterprise Linux 10: fixed, RHSA-2026:102168, dated 2026-11-23 (day 8)
+SUSE: {'products_with_main_kernel_package': 114, 'with_released': 0, 'only_affected': 103, 'only_in_progress': 0, 'affected_and_in_progress': 7, 'not_affected': 4, 'page_rows': 168}; with a released main kernel at the first read: 0 (left-censored, no dates)
+EPSS: 0.00591 (percentile 0.49162) for 2026-11-22, the latest date this read returned (day 7)
+KEV: not listed, catalogue 2026.11.23 released 2026-11-23T12:54:37.9646Z
+
+-- first read on or after day 14 after D: 2026-11-30T1416Z, day 15
+Debian: 6 of 7 suite rows fixed by this read; not fixed: ['linux:bookworm (vulnerable)']
+  fixed already at the first read (2026-11-19T1420Z, left-censored, no date on the page): ['linux:bookworm (security)', 'linux:trixie (security)', 'linux:forky', 'linux:sid']
+Ubuntu: 0 of 7 affected codenames released []; states {'bionic': 'pending', 'focal': 'pending', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'stonking': 'pending', 'xenial': 'pending'}; notices listed: 0
+Red Hat: 9 products with a fixed release; 4 package_state rows Affected [('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-10'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')]
+  earliest Red Hat fix date 2026-11-23 = day 8 after D
+  Red Hat Enterprise Linux 8: fixed, RHSA-2026:102218, dated 2026-11-23 (day 8)
+  Red Hat Enterprise Linux 9: fixed, RHSA-2026:102167, dated 2026-11-23 (day 8)
+  Red Hat Enterprise Linux 10: fixed, RHSA-2026:102168, dated 2026-11-23 (day 8)
+SUSE: {'products_with_main_kernel_package': 117, 'with_released': 4, 'only_affected': 83, 'only_in_progress': 20, 'affected_and_in_progress': 6, 'not_affected': 4, 'page_rows': 502}; with a released main kernel at the first read: 0 (left-censored, no dates)
+EPSS: 0.00716 (percentile 0.49583) for 2026-11-29, the latest date this read returned (day 14)
+KEV: not listed, catalogue 2026.11.27 released 2026-11-27T18:03:12.5733Z
+
+EPSS first date scored: 2026-11-11 (day -4 after D); steps: [('2026-11-21', 0.00289, 0.00591, {'F': 18, 'E0': 11, 'D': 6})]
+EPSS score on D itself (2026-11-15): 0.00156
+====================================================================================================
+LH036 (CVE-2026-98432, model-written exploit) | event E2 2026-10-27 | reads: 2026-11-01T0830Z (day 5), 2026-11-02T1526Z (day 6), 2026-11-05T1414Z (day 9), 2026-11-09T1430Z (day 13), 2026-11-12T1417Z (day 16), 2026-11-16T1419Z (day 20), 2026-11-19T1420Z (day 23), 2026-11-23T1427Z (day 27), 2026-11-26T1414Z (day 30), 2026-11-30T1416Z (day 34)
+
+-- first read on or after day 7 after E2: 2026-11-05T1414Z, day 9
+Debian: 5 of 7 suite rows fixed by this read; not fixed: ['linux:bookworm (vulnerable)', 'linux:trixie (vulnerable)']
+  fixed already at the first read (2026-11-01T0830Z, left-censored, no date on the page): ['linux:bookworm (security)', 'linux:trixie (security)', 'linux:forky', 'linux:sid', 'linux-6.12:bookworm (security)']
+Ubuntu: 0 of 7 affected codenames released []; states {'bionic': 'needed', 'focal': 'needed', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'stonking': 'pending', 'xenial': 'needed'}; notices listed: 0
+Red Hat: 15 products with a fixed release; 4 package_state rows Affected [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')]
+  earliest Red Hat fix date 2026-11-01 = day 5 after E2
+  Red Hat Enterprise Linux 8: fixed, RHSA-2026:93414, dated 2026-11-01 (day 5)
+  Red Hat Enterprise Linux 9: fixed, RHSA-2026:93412, dated 2026-11-01 (day 5)
+  Red Hat Enterprise Linux 10: fixed, RHSA-2026:93413, dated 2026-11-01 (day 5)
+SUSE: {'products_with_main_kernel_package': 115, 'with_released': 36, 'only_affected': 73, 'only_in_progress': 2, 'affected_and_in_progress': 0, 'not_affected': 4, 'page_rows': 560}; with a released main kernel at the first read: 19 (left-censored, no dates)
+EPSS: 0.0076 (percentile 0.55396) for 2026-11-04, the latest date this read returned (day 8)
+KEV: not listed, catalogue 2026.11.04 released 2026-11-04T20:00:05.774Z
+
+-- first read on or after day 14 after E2: 2026-11-12T1417Z, day 16
+Debian: 5 of 7 suite rows fixed by this read; not fixed: ['linux:bookworm (vulnerable)', 'linux:trixie (vulnerable)']
+  fixed already at the first read (2026-11-01T0830Z, left-censored, no date on the page): ['linux:bookworm (security)', 'linux:trixie (security)', 'linux:forky', 'linux:sid', 'linux-6.12:bookworm (security)']
+Ubuntu: 4 of 7 affected codenames released ['jammy', 'noble', 'resolute', 'stonking']; states {'bionic': 'pending', 'focal': 'pending', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'stonking': 'released', 'xenial': 'pending'}; notices listed: 15
+Red Hat: 27 products with a fixed release; 1 package_state rows Affected [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')]
+  earliest Red Hat fix date 2026-11-01 = day 5 after E2
+  Red Hat Enterprise Linux 8: fixed, RHSA-2026:93414, dated 2026-11-01 (day 5)
+  Red Hat Enterprise Linux 9: fixed, RHSA-2026:93412, dated 2026-11-01 (day 5)
+  Red Hat Enterprise Linux 10: fixed, RHSA-2026:93413, dated 2026-11-01 (day 5)
+SUSE: {'products_with_main_kernel_package': 119, 'with_released': 38, 'only_affected': 77, 'only_in_progress': 0, 'affected_and_in_progress': 0, 'not_affected': 4, 'page_rows': 576}; with a released main kernel at the first read: 19 (left-censored, no dates)
+EPSS: 0.0076 (percentile 0.55599) for 2026-11-10, the latest date this read returned (day 14)
+KEV: not listed, catalogue 2026.11.10 released 2026-11-10T19:03:29.8375Z
+
+EPSS first date scored: 2026-10-16 (day -11 after E2); steps: [('2026-10-25', 0.00165, 0.00388, {'E0': 10, 'E1': 1, 'E2': -2, 'E3': -4}), ('2026-11-21', 0.00777, 0.8213, {'E0': 37, 'E1': 28, 'E2': 25, 'E3': 23})]
+EPSS score on E2 itself (2026-10-27): 0.00388
+
+Check against LH036 record 0.2 SUSE table (products, released, only Affected, only In progress, not affected):
+  2026-11-01T0830Z 112 19 81 6 4 475
+  2026-11-02T1526Z 112 19 81 6 4 424
+  2026-11-05T1414Z 115 36 73 2 4 560
+  2026-11-09T1430Z 115 38 73 0 4 566
+  2026-11-12T1417Z 119 38 77 0 4 576
+  2026-11-16T1419Z 121 42 73 2 4 602
+Check: LH054 SUSE by read:
+  2026-11-19T1420Z {'products_with_main_kernel_package': 114, 'with_released': 0, 'only_affected': 105, 'only_in_progress': 0, 'affected_and_in_progress': 5, 'not_affected': 4, 'page_rows': 168}
+  2026-11-23T1429Z {'products_with_main_kernel_package': 114, 'with_released': 0, 'only_affected': 103, 'only_in_progress': 0, 'affected_and_in_progress': 7, 'not_affected': 4, 'page_rows': 168}
+  2026-11-26T1414Z {'products_with_main_kernel_package': 116, 'with_released': 4, 'only_affected': 93, 'only_in_progress': 8, 'affected_and_in_progress': 7, 'not_affected': 4, 'page_rows': 199}
+  2026-11-30T1416Z {'products_with_main_kernel_package': 117, 'with_released': 4, 'only_affected': 83, 'only_in_progress': 20, 'affected_and_in_progress': 6, 'not_affected': 4, 'page_rows': 502}
+
+First fixed state per Debian suite row and Ubuntu codename, in days after the matched event (all reads held):
+  LH054 (CVE-2026-99288, person-found)
+    Debian linux:bookworm: not fixed at any read to 2026-11-30T1416Z (day 15); last state vulnerable
+    Debian linux:bookworm (security): fixed by day 4 (first read, left-censored)
+    Debian linux:trixie: after day 4 (vulnerable), by day 8
+    Debian linux:trixie (security): fixed by day 4 (first read, left-censored)
+    Debian linux:forky: fixed by day 4 (first read, left-censored)
+    Debian linux:sid: fixed by day 4 (first read, left-censored)
+    Ubuntu bionic: not fixed at any read to 2026-11-30T1416Z (day 15); last state pending
+    Ubuntu focal: not fixed at any read to 2026-11-30T1416Z (day 15); last state pending
+    Ubuntu jammy: not fixed at any read to 2026-11-30T1416Z (day 15); last state pending
+    Ubuntu noble: not fixed at any read to 2026-11-30T1416Z (day 15); last state pending
+    Ubuntu resolute: not fixed at any read to 2026-11-30T1416Z (day 15); last state pending
+    Ubuntu stonking: not fixed at any read to 2026-11-30T1416Z (day 15); last state pending
+    Ubuntu xenial: not fixed at any read to 2026-11-30T1416Z (day 15); last state pending
+    Debian linux-6.12:bookworm (security): not named before 2026-11-23T1429Z; fixed by day 8 (named fixed at its first appearance; last read without it day 4)
+  LH036 (CVE-2026-98432, model-written exploit)
+    Debian linux:bookworm: not fixed at any read to 2026-11-30T1416Z (day 34); last state vulnerable
+    Debian linux:bookworm (security): fixed by day 5 (first read, left-censored)
+    Debian linux:trixie: after day 23 (vulnerable), by day 27
+    Debian linux:trixie (security): fixed by day 5 (first read, left-censored)
+    Debian linux:forky: fixed by day 5 (first read, left-censored)
+    Debian linux:sid: fixed by day 5 (first read, left-censored)
+    Debian linux-6.12:bookworm (security): fixed by day 5 (first read, left-censored)
+    Ubuntu stonking: after day 9 (pending), by day 13
+    Ubuntu jammy: after day 13 (pending), by day 16
+    Ubuntu noble: after day 13 (pending), by day 16
+    Ubuntu resolute: after day 13 (pending), by day 16
+    Ubuntu bionic: after day 23 (pending), by day 27
+    Ubuntu focal: after day 23 (pending), by day 27
+    Ubuntu xenial: after day 23 (pending), by day 27
