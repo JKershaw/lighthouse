@@ -1,0 +1,323 @@
+# LH032 final tables
+Inputs: retained summaries and entries under studies/LH032/data/; no network.
+
+## 1. Entries by status at each read (list statuses; instrument version per row)
+read | instrument | head | head commit time | commits | entries | CVE | Fix | Vulnerable | Investigation | Runtime-dependent | Workaround | Not vuln | blank | linking URL | advisory-typed URL | ever changing status
+read-2026-10-23-baseline-audit | 0.2 | 2fdc314ded28 | 2026-10-23T14:50:49+02:00 | 65 | 751 | CVE-2026-109618 | 109 | 222 | 389 | 0 | 0 | 30 | 1 | 749 | 202 | 308
+read-2026-10-23-baseline-audit | 0.2 | 2fdc314ded28 | 2026-10-23T14:50:49+02:00 | 65 | 751 | CVE-2026-109619 | 109 | 220 | 390 | 0 | 0 | 31 | 1 | 749 | 202 | 308
+read-2026-10-23T1850Z | 0.1 (original, all-branches) | 2fdc314ded28 | 2026-10-23T14:50:49+02:00 | 120 | 751 | CVE-2026-109618 | 109 | 222 | 389 | 0 | 0 | 30 | 1 | 737 | n/a | 328
+read-2026-10-23T1850Z | 0.1 (original, all-branches) | 2fdc314ded28 | 2026-10-23T14:50:49+02:00 | 120 | 751 | CVE-2026-109619 | 109 | 220 | 390 | 0 | 0 | 31 | 1 | 737 | n/a | 328
+read-2026-10-24T0630Z | 0.2 | 2fdc314ded28 | 2026-10-23T14:50:49+02:00 | 65 | 751 | CVE-2026-109618 | 109 | 222 | 389 | 0 | 0 | 30 | 1 | 749 | 202 | 308
+read-2026-10-24T0630Z | 0.2 | 2fdc314ded28 | 2026-10-23T14:50:49+02:00 | 65 | 751 | CVE-2026-109619 | 109 | 220 | 390 | 0 | 0 | 31 | 1 | 749 | 202 | 308
+read-2026-10-25T0630Z | 0.2 | 2fdc314ded28 | 2026-10-23T14:50:49+02:00 | 65 | 751 | CVE-2026-109618 | 109 | 222 | 389 | 0 | 0 | 30 | 1 | 749 | 202 | 308
+read-2026-10-25T0630Z | 0.2 | 2fdc314ded28 | 2026-10-23T14:50:49+02:00 | 65 | 751 | CVE-2026-109619 | 109 | 220 | 390 | 0 | 0 | 31 | 1 | 749 | 202 | 308
+read-2026-10-26T0634Z | 0.2 | 3b68e919dd24 | 2026-10-26T03:46:58+01:00 | 67 | 752 | CVE-2026-109618 | 119 | 216 | 378 | 0 | 0 | 38 | 1 | 750 | 210 | 322
+read-2026-10-26T0634Z | 0.2 | 3b68e919dd24 | 2026-10-26T03:46:58+01:00 | 67 | 752 | CVE-2026-109619 | 118 | 214 | 380 | 0 | 0 | 39 | 1 | 750 | 210 | 322
+read-2026-10-27T0635Z | 0.2 | 3b68e919dd24 | 2026-10-26T03:46:58+01:00 | 67 | 752 | CVE-2026-109618 | 119 | 216 | 378 | 0 | 0 | 38 | 1 | 750 | 210 | 322
+read-2026-10-27T0635Z | 0.2 | 3b68e919dd24 | 2026-10-26T03:46:58+01:00 | 67 | 752 | CVE-2026-109619 | 118 | 214 | 380 | 0 | 0 | 39 | 1 | 750 | 210 | 322
+read-2026-10-28T0634Z | 0.2 | 1d605e33471f | 2026-10-27T15:51:36+01:00 | 75 | 757 | CVE-2026-109618 | 132 | 219 | 365 | 0 | 0 | 40 | 1 | 755 | 225 | 337
+read-2026-10-28T0634Z | 0.2 | 1d605e33471f | 2026-10-27T15:51:36+01:00 | 75 | 757 | CVE-2026-109619 | 132 | 217 | 366 | 0 | 0 | 41 | 1 | 755 | 225 | 337
+read-2026-10-29T0634Z | 0.2 | 28caa84cd7b0 | 2026-10-28T16:28:09+01:00 | 83 | 757 | CVE-2026-109618 | 144 | 218 | 354 | 0 | 0 | 40 | 1 | 755 | 233 | 349
+read-2026-10-29T0634Z | 0.2 | 28caa84cd7b0 | 2026-10-28T16:28:09+01:00 | 83 | 757 | CVE-2026-109619 | 144 | 216 | 354 | 0 | 0 | 42 | 1 | 755 | 233 | 349
+read-2026-10-30T0634Z | 0.2 | 0ae7abbd5a72 | 2026-10-29T15:42:02+01:00 | 87 | 925 | CVE-2026-109618 | 153 | 223 | 348 | 0 | 0 | 200 | 1 | 923 | 409 | 357
+read-2026-10-30T0634Z | 0.2 | 0ae7abbd5a72 | 2026-10-29T15:42:02+01:00 | 87 | 925 | CVE-2026-109619 | 153 | 221 | 348 | 0 | 0 | 202 | 1 | 923 | 409 | 357
+read-2026-11-02T1526Z | 0.2 | 640dcb0a9b72 | 2026-11-02T09:01:48+01:00 | 92 | 929 | CVE-2026-109618 | 165 | 217 | 345 | 0 | 0 | 201 | 1 | 927 | 418 | 365
+read-2026-11-02T1526Z | 0.2 | 640dcb0a9b72 | 2026-11-02T09:01:48+01:00 | 92 | 929 | CVE-2026-109619 | 165 | 215 | 345 | 0 | 0 | 203 | 1 | 927 | 418 | 365
+read-2026-11-02T1526Z/head-audit | 0.3 | 60d6616dbbe3 | 2026-11-02T15:35:18+01:00 | 98 | 929 | CVE-2026-109618 | 166 | 215 | 93 | 240 | 0 | 214 | 1 | 927 | 421 | 620
+read-2026-11-02T1526Z/head-audit | 0.3 | 60d6616dbbe3 | 2026-11-02T15:35:18+01:00 | 98 | 929 | CVE-2026-109619 | 166 | 213 | 94 | 239 | 0 | 216 | 1 | 927 | 421 | 620
+read-2026-11-05T1415Z | 0.3 | 6673c70f39c8 | 2026-11-04T09:32:34+01:00 | 100 | 948 | CVE-2026-109618 | 185 | 215 | 93 | 240 | 0 | 214 | 1 | 946 | 450 | 620
+read-2026-11-05T1415Z | 0.3 | 6673c70f39c8 | 2026-11-04T09:32:34+01:00 | 100 | 948 | CVE-2026-109619 | 185 | 213 | 94 | 239 | 0 | 216 | 1 | 946 | 450 | 620
+read-2026-11-09T1425Z | 0.3 | a441677e6095 | 2026-11-09T09:58:09+01:00 | 102 | 968 | CVE-2026-109618 | 205 | 215 | 93 | 240 | 0 | 214 | 1 | 966 | 470 | 622
+read-2026-11-09T1425Z | 0.3 | a441677e6095 | 2026-11-09T09:58:09+01:00 | 102 | 968 | CVE-2026-109619 | 205 | 213 | 94 | 239 | 0 | 216 | 1 | 966 | 470 | 622
+read-2026-11-12T1417Z | 0.3 | c1492abd300e | 2026-11-12T12:39:07+01:00 | 103 | 972 | CVE-2026-109618 | 213 | 212 | 92 | 240 | 0 | 214 | 1 | 970 | 475 | 623
+read-2026-11-12T1417Z | 0.3 | c1492abd300e | 2026-11-12T12:39:07+01:00 | 103 | 972 | CVE-2026-109619 | 213 | 210 | 93 | 239 | 0 | 216 | 1 | 970 | 475 | 623
+read-2026-11-16T1419Z | 0.3 | c1492abd300e | 2026-11-12T12:39:07+01:00 | 103 | 972 | CVE-2026-109618 | 213 | 212 | 92 | 240 | 0 | 214 | 1 | 970 | 475 | 623
+read-2026-11-16T1419Z | 0.3 | c1492abd300e | 2026-11-12T12:39:07+01:00 | 103 | 972 | CVE-2026-109619 | 213 | 210 | 93 | 239 | 0 | 216 | 1 | 970 | 475 | 623
+read-2026-11-19T1417Z | 0.3 | c1492abd300e | 2026-11-12T12:39:07+01:00 | 103 | 972 | CVE-2026-109618 | 213 | 212 | 92 | 240 | 0 | 214 | 1 | 970 | 475 | 623
+read-2026-11-19T1417Z | 0.3 | c1492abd300e | 2026-11-12T12:39:07+01:00 | 103 | 972 | CVE-2026-109619 | 213 | 210 | 93 | 239 | 0 | 216 | 1 | 970 | 475 | 623
+read-2026-11-23T1423Z | 0.3 | 476e2cadabb5 | 2026-11-19T22:15:28+01:00 | 104 | 976 | CVE-2026-109618 | 218 | 211 | 92 | 240 | 0 | 214 | 1 | 974 | 481 | 624
+read-2026-11-23T1423Z | 0.3 | 476e2cadabb5 | 2026-11-19T22:15:28+01:00 | 104 | 976 | CVE-2026-109619 | 218 | 209 | 93 | 239 | 0 | 216 | 1 | 974 | 481 | 624
+read-2026-11-26T1414Z | 0.3 | 476e2cadabb5 | 2026-11-19T22:15:28+01:00 | 104 | 976 | CVE-2026-109618 | 218 | 211 | 92 | 240 | 0 | 214 | 1 | 974 | 481 | 624
+read-2026-11-26T1414Z | 0.3 | 476e2cadabb5 | 2026-11-19T22:15:28+01:00 | 104 | 976 | CVE-2026-109619 | 218 | 209 | 93 | 239 | 0 | 216 | 1 | 974 | 481 | 624
+read-2026-11-30T1417Z | 0.3 | 476e2cadabb5 | 2026-11-19T22:15:28+01:00 | 104 | 976 | CVE-2026-109618 | 218 | 211 | 92 | 240 | 0 | 214 | 1 | 974 | 481 | 624
+read-2026-11-30T1417Z | 0.3 | 476e2cadabb5 | 2026-11-19T22:15:28+01:00 | 104 | 976 | CVE-2026-109619 | 218 | 209 | 93 | 239 | 0 | 216 | 1 | 974 | 481 | 624
+
+## 2. Interval from PHP release (21 Oct 13:30 UTC) to first mainline commit recording the status
+Population: the 976 identities surviving at head 476e2cadabb5 (read of 30 November, instrument 0.3).
+CVE-2026-109618 | Fix | all: {"n": 219, "min_h": 2.0, "q1_h": 19.9, "median_h": 108.8, "q3_h": 210.6, "max_h": 703.8, "median_days": 4.53, "before_release": 0, "by_day_7": 136, "by_day_14": 186, "by_day_30": 219, "after_day_30": 0}
+CVE-2026-109618 | Fix | recorded at first listing: {"n": 91, "min_h": 2.0, "q1_h": 46.1, "median_h": 290.1, "q3_h": 451.5, "max_h": 703.8, "median_days": 12.09, "before_release": 0, "by_day_7": 39, "by_day_14": 65, "by_day_30": 91, "after_day_30": 0}
+CVE-2026-109618 | Fix | recorded by a later status change: {"n": 128, "min_h": 2.6, "q1_h": 19.9, "median_h": 44.1, "q3_h": 164.8, "max_h": 703.8, "median_days": 1.84, "before_release": 0, "by_day_7": 97, "by_day_14": 121, "by_day_30": 128, "after_day_30": 0}
+CVE-2026-109618 | Not vuln | all: {"n": 214, "min_h": 0.1, "q1_h": 193.2, "median_h": 193.2, "q3_h": 193.2, "max_h": 284.2, "median_days": 8.05, "before_release": 0, "by_day_7": 40, "by_day_14": 214, "by_day_30": 214, "after_day_30": 0}
+CVE-2026-109618 | Not vuln | recorded at first listing: {"n": 163, "min_h": 0.1, "q1_h": 193.2, "median_h": 193.2, "q3_h": 193.2, "max_h": 193.2, "median_days": 8.05, "before_release": 0, "by_day_7": 3, "by_day_14": 163, "by_day_30": 163, "after_day_30": 0}
+CVE-2026-109618 | Not vuln | recorded by a later status change: {"n": 51, "min_h": 4.5, "q1_h": 44.1, "median_h": 44.1, "q3_h": 247.1, "max_h": 284.2, "median_days": 1.84, "before_release": 0, "by_day_7": 37, "by_day_14": 51, "by_day_30": 51, "after_day_30": 0}
+CVE-2026-109618 | Fix or Not vuln (earlier of the two) | all: {"n": 433, "min_h": 0.1, "q1_h": 44.1, "median_h": 193.2, "q3_h": 193.2, "max_h": 703.8, "median_days": 8.05, "before_release": 0, "by_day_7": 176, "by_day_14": 400, "by_day_30": 433, "after_day_30": 0}
+CVE-2026-109618 | Fix or Not vuln (earlier of the two) | recorded at first listing: {"n": 254, "min_h": 0.1, "q1_h": 193.2, "median_h": 193.2, "q3_h": 193.2, "max_h": 703.8, "median_days": 8.05, "before_release": 0, "by_day_7": 42, "by_day_14": 228, "by_day_30": 254, "after_day_30": 0}
+CVE-2026-109618 | Fix or Not vuln (earlier of the two) | recorded by a later status change: {"n": 179, "min_h": 2.6, "q1_h": 19.9, "median_h": 44.1, "q3_h": 167.4, "max_h": 703.8, "median_days": 1.84, "before_release": 0, "by_day_7": 134, "by_day_14": 172, "by_day_30": 179, "after_day_30": 0}
+CVE-2026-109619 | Fix | all: {"n": 219, "min_h": 2.0, "q1_h": 19.9, "median_h": 108.8, "q3_h": 210.6, "max_h": 703.8, "median_days": 4.53, "before_release": 0, "by_day_7": 136, "by_day_14": 186, "by_day_30": 219, "after_day_30": 0}
+CVE-2026-109619 | Fix | recorded at first listing: {"n": 91, "min_h": 2.0, "q1_h": 46.1, "median_h": 290.1, "q3_h": 451.5, "max_h": 703.8, "median_days": 12.09, "before_release": 0, "by_day_7": 39, "by_day_14": 65, "by_day_30": 91, "after_day_30": 0}
+CVE-2026-109619 | Fix | recorded by a later status change: {"n": 128, "min_h": 2.6, "q1_h": 19.9, "median_h": 44.1, "q3_h": 164.8, "max_h": 703.8, "median_days": 1.84, "before_release": 0, "by_day_7": 97, "by_day_14": 121, "by_day_30": 128, "after_day_30": 0}
+CVE-2026-109619 | Not vuln | all: {"n": 216, "min_h": 0.1, "q1_h": 193.2, "median_h": 193.2, "q3_h": 193.2, "max_h": 284.2, "median_days": 8.05, "before_release": 0, "by_day_7": 41, "by_day_14": 216, "by_day_30": 216, "after_day_30": 0}
+CVE-2026-109619 | Not vuln | recorded at first listing: {"n": 164, "min_h": 0.1, "q1_h": 193.2, "median_h": 193.2, "q3_h": 193.2, "max_h": 193.2, "median_days": 8.05, "before_release": 0, "by_day_7": 4, "by_day_14": 164, "by_day_30": 164, "after_day_30": 0}
+CVE-2026-109619 | Not vuln | recorded by a later status change: {"n": 52, "min_h": 4.5, "q1_h": 44.1, "median_h": 44.1, "q3_h": 228.6, "max_h": 284.2, "median_days": 1.84, "before_release": 0, "by_day_7": 37, "by_day_14": 52, "by_day_30": 52, "after_day_30": 0}
+CVE-2026-109619 | Fix or Not vuln (earlier of the two) | all: {"n": 435, "min_h": 0.1, "q1_h": 44.1, "median_h": 193.2, "q3_h": 193.2, "max_h": 703.8, "median_days": 8.05, "before_release": 0, "by_day_7": 177, "by_day_14": 402, "by_day_30": 435, "after_day_30": 0}
+CVE-2026-109619 | Fix or Not vuln (earlier of the two) | recorded at first listing: {"n": 255, "min_h": 0.1, "q1_h": 193.2, "median_h": 193.2, "q3_h": 193.2, "max_h": 703.8, "median_days": 8.05, "before_release": 0, "by_day_7": 43, "by_day_14": 229, "by_day_30": 255, "after_day_30": 0}
+CVE-2026-109619 | Fix or Not vuln (earlier of the two) | recorded by a later status change: {"n": 180, "min_h": 2.6, "q1_h": 19.9, "median_h": 44.1, "q3_h": 170.0, "max_h": 703.8, "median_days": 1.84, "before_release": 0, "by_day_7": 134, "by_day_14": 173, "by_day_30": 180, "after_day_30": 0}
+
+## 2b. Analyser field first_fix_or_not_vuln (either CVE, Fix or Not vuln combined)
+{"n": 435, "min_h": 0.1, "q1_h": 44.1, "median_h": 193.2, "q3_h": 193.2, "max_h": 703.8, "median_days": 8.05, "before_release": 0, "by_day_7": 177, "by_day_14": 402, "by_day_30": 435, "after_day_30": 0}
+
+## 2c. Surviving entries that recorded Fix or Not vuln and later lost it, per CVE
+CVE-2026-109618: 1
+  The PHP Group | PHP core and Zend Engine | Investigation > Fix > 
+CVE-2026-109619: 1
+  The PHP Group | PHP core and Zend Engine | Investigation > Fix > 
+
+## 2d. Commits carrying first Fix-or-Not-vuln records, CVE-2026-109618 (batching)
+distinct commits: 40
+  cb31827 2026-10-21T15:38:10+02:00 day 0.01: 1 entries
+  b4da541 2026-10-21T17:30:40+02:00 day 0.08: 1 entries
+  bec5b54 2026-10-21T18:03:55+02:00 day 0.11: 7 entries
+  a490b0b 2026-10-21T18:06:17+02:00 day 0.11: 3 entries
+  eea1372 2026-10-21T19:03:18+02:00 day 0.15: 8 entries
+  1b3c6dd 2026-10-21T19:46:32+02:00 day 0.18: 11 entries
+  b4ee11d 2026-10-21T20:01:23+02:00 day 0.19: 18 entries
+  3b6535a 2026-10-21T22:40:16+02:00 day 0.30: 1 entries
+  86b418d 2026-10-22T10:27:43+02:00 day 0.79: 1 entries
+  f944d1d 2026-10-22T11:25:32+02:00 day 0.83: 15 entries
+  5ecd81b 2026-10-22T15:17:07+02:00 day 0.99: 2 entries
+  302d139 2026-10-23T00:48:02+02:00 day 1.39: 1 entries
+  b6458a2 2026-10-23T10:50:06+02:00 day 1.81: 1 entries
+  c3ecfc6 2026-10-23T11:34:29+02:00 day 1.84: 45 entries
+  bc4c0dd 2026-10-23T11:44:18+02:00 day 1.84: 2 entries
+  44ee95f 2026-10-23T13:33:24+02:00 day 1.92: 21 entries
+  2fdc314 2026-10-23T14:50:49+02:00 day 1.97: 1 entries
+  fd0e254 2026-10-26T03:19:07+01:00 day 4.53: 17 entries
+  3b68e91 2026-10-26T03:46:58+01:00 day 4.55: 1 entries
+  c60dc5d 2026-10-27T11:06:35+01:00 day 5.86: 12 entries
+  21c5538 2026-10-27T11:21:24+01:00 day 5.87: 1 entries
+  2ba674c 2026-10-27T11:55:48+01:00 day 5.89: 1 entries
+  601c04e 2026-10-27T15:17:18+01:00 day 6.03: 1 entries
+  eb2156a 2026-10-28T10:44:24+01:00 day 6.84: 1 entries
+  a72a05d 2026-10-28T10:58:25+01:00 day 6.85: 1 entries
+  9ae4a45 2026-10-28T11:16:23+01:00 day 6.87: 2 entries
+  28caa84 2026-10-28T16:28:09+01:00 day 7.08: 8 entries
+  44c9553 2026-10-29T14:02:06+01:00 day 7.98: 8 entries
+  0ae7abb 2026-10-29T15:42:02+01:00 day 8.05: 161 entries
+  1cd4f56 2026-10-30T08:32:33+01:00 day 8.75: 2 entries
+  05b073a 2026-10-30T08:50:46+01:00 day 8.76: 10 entries
+  b88f1e9 2026-10-30T09:16:55+01:00 day 8.78: 1 entries
+  c005d3d 2026-11-02T10:43:29+01:00 day 11.84: 13 entries
+  8c68aa0 2026-11-02T11:52:03+01:00 day 11.89: 1 entries
+  9337d58 2026-11-02T16:34:28+01:00 day 12.09: 1 entries
+  6673c70 2026-11-04T09:32:34+01:00 day 13.79: 19 entries
+  2709f5d 2026-11-09T09:39:24+01:00 day 18.80: 2 entries
+  a441677 2026-11-09T09:58:09+01:00 day 18.81: 18 entries
+  c1492ab 2026-11-12T12:39:07+01:00 day 21.92: 8 entries
+  476e2ca 2026-11-19T22:15:28+01:00 day 29.32: 5 entries
+
+## 2e. Identities present at an earlier read (instrument 0.2 or 0.3) but absent at the final head
+count: 4
+  Part-DB project | Part-DB official Docker image (PHP 8.4.27 rebuild) | last seen read-2026-11-02T1526Z/head-audit | status there ['Fix', 'Fix'] | ever Fix/Not vuln True
+  QNAP | QNAP Note Station 3 | last seen read-2026-10-30T0634Z | status there ['Vulnerable', 'Vulnerable'] | ever Fix/Not vuln False
+  Xerox | Xerox AltaLink and EC81xx products | last seen read-2026-11-09T1425Z | status there ['Vulnerable', 'Vulnerable'] | ever Fix/Not vuln False
+  Xerox | Xerox WorkCentre 3655, EC7836, EC7856 | last seen read-2026-11-09T1425Z | status there ['Vulnerable', 'Vulnerable'] | ever Fix/Not vuln False
+
+## 2f. Entries in Investigation at the audited first read (2fdc314, instrument 0.2): status at the final head (0.3)
+CVE-2026-109618: 389 in Investigation at first read -> {'Runtime-dependent': 240, 'Fix': 34, 'Investigation': 87, 'Not vuln': 24, 'Vulnerable': 4}
+CVE-2026-109619: 390 in Investigation at first read -> {'Runtime-dependent': 239, 'Fix': 35, 'Investigation': 88, 'Not vuln': 25, 'Vulnerable': 3}
+
+## 3. Links at the final head
+entries linking an HTTP(S) URL (Markdown links column): 974 of 976
+entries with a source-typed securityAdvisory URL: 481 of 976
+source rows read: 976; with advisory_urls: 481
+advisory-typed rows by CVE-2026-109618 status: {'Fix': 215, 'Investigation': 8, 'Not vuln': 200, 'Vulnerable': 54, 'Runtime-dependent': 3, '': 1}
+
+## 4. Advisory-check samples (checks, not counts)
+late check of 23 October (review): 4 requests, statuses {'200': 4}; selected entries 5
+   entry: Amazon Web Services | AWS Elastic Beanstalk PHP platform | ['Fix', 'Fix']
+   entry: Arch Linux package maintainers | Arch Linux Extra PHP package | ['Fix', 'Fix']
+   entry: Arch Linux package maintainers | Arch Linux Extra php-legacy package | ['Fix', 'Fix']
+   entry: BookStack project | BookStack | ['Fix', 'Fix']
+   entry: Bref project | Bref PHP Lambda runtime layers | ['Fix', 'Fix']
+   GET https://aws.amazon.com/security/security-bulletins/2026-143-aws/ -> 200
+   GET https://archlinux.org/news/update-to-php-8512-andor-php-legacy-8336-to-prevent-remote-code-execution/ -> 200
+   GET https://www.bookstackapp.com/blog/php-security-release-critical/ -> 200
+   GET https://github.com/brefphp/bref/issues/2222 -> 200
+read-2026-10-24T0630Z: 4 requests, statuses {'200': 4}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Amazon Web Services | AWS Elastic Beanstalk PHP platform | ['Fix', 'Fix']
+   entry: Arch Linux package maintainers | Arch Linux Extra PHP package | ['Fix', 'Fix']
+   entry: Arch Linux package maintainers | Arch Linux Extra php-legacy package | ['Fix', 'Fix']
+   entry: BookStack project | BookStack | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://aws.amazon.com/security/security-bulletins/2026-143-aws/ -> 200
+   GET https://archlinux.org/news/update-to-php-8512-andor-php-legacy-8336-to-prevent-remote-code-execution/ -> 200
+   GET https://www.bookstackapp.com/blog/php-security-release-critical/ -> 200
+read-2026-10-26T0634Z: 4 requests, statuses {'200': 4}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Amazon Web Services | AWS Elastic Beanstalk PHP platform | ['Fix', 'Fix']
+   entry: Arch Linux package maintainers | Arch Linux Extra PHP package | ['Fix', 'Fix']
+   entry: Arch Linux package maintainers | Arch Linux Extra php-legacy package | ['Fix', 'Fix']
+   entry: BookStack project | BookStack | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://aws.amazon.com/security/security-bulletins/2026-143-aws/ -> 200
+   GET https://archlinux.org/news/update-to-php-8512-andor-php-legacy-8336-to-prevent-remote-code-execution/ -> 200
+   GET https://www.bookstackapp.com/blog/php-security-release-critical/ -> 200
+read-2026-10-28T0634Z: 5 requests, statuses {'200': 5}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Alpine Linux package maintainers | Alpine Linux v3.22 php84 package family | ['Fix', 'Fix']
+   entry: Amazon Web Services | AWS Elastic Beanstalk PHP platform | ['Fix', 'Fix']
+   entry: Antagonist | Antagonist DirectAdmin PHP hosting selector | ['Fix', 'Fix']
+   entry: Arch Linux package maintainers | Arch Linux Extra PHP package | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/community/php84/APKBUILD -> 200
+   GET https://aws.amazon.com/security/security-bulletins/2026-143-aws/ -> 200
+   GET https://www.antagonist.nl/blog/php-lekken-gedicht-zo-hebben-we-het-aangepakt/ -> 200
+   GET https://archlinux.org/news/update-to-php-8512-andor-php-legacy-8336-to-prevent-remote-code-execution/ -> 200
+read-2026-10-29T0634Z: 5 requests, statuses {'200': 5}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Alpine Linux package maintainers | Alpine Linux v3.22 php84 package family | ['Fix', 'Fix']
+   entry: Amazon Web Services | AWS Elastic Beanstalk PHP platform | ['Fix', 'Fix']
+   entry: Antagonist | Antagonist DirectAdmin PHP hosting selector | ['Fix', 'Fix']
+   entry: Apache Friends | XAMPP | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/community/php84/APKBUILD -> 200
+   GET https://aws.amazon.com/security/security-bulletins/2026-143-aws/ -> 200
+   GET https://www.antagonist.nl/blog/php-lekken-gedicht-zo-hebben-we-het-aangepakt/ -> 200
+   GET https://www.php.net/archive/2026.php#2026-10-21-5 -> 200
+read-2026-10-30T0634Z: 5 requests, statuses {'200': 4, '403': 1}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Acquia | Acquia Cloud Platform PHP hosting | ['Fix', 'Fix']
+   entry: Alpine Linux package maintainers | Alpine Linux v3.22 php84 package family | ['Fix', 'Fix']
+   entry: Amazon Web Services | AWS Elastic Beanstalk PHP platform | ['Fix', 'Fix']
+   entry: Antagonist | Antagonist DirectAdmin PHP hosting selector | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w -> 403
+   GET https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/community/php84/APKBUILD -> 200
+   GET https://aws.amazon.com/security/security-bulletins/2026-143-aws/ -> 200
+   GET https://www.antagonist.nl/blog/php-lekken-gedicht-zo-hebben-we-het-aangepakt/ -> 200
+read-2026-11-02T1526Z: 5 requests, statuses {'200': 4, '403': 1}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Acquia | Acquia Cloud Platform PHP hosting | ['Fix', 'Fix']
+   entry: Alpine Linux package maintainers | Alpine Linux v3.22 php84 package family | ['Fix', 'Fix']
+   entry: Amazon Web Services | AWS Elastic Beanstalk PHP platform | ['Fix', 'Fix']
+   entry: Antagonist | Antagonist DirectAdmin PHP hosting selector | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w -> 403
+   GET https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/community/php84/APKBUILD -> 200
+   GET https://aws.amazon.com/security/security-bulletins/2026-143-aws/ -> 200
+   GET https://www.antagonist.nl/blog/php-lekken-gedicht-zo-hebben-we-het-aangepakt/ -> 200
+read-2026-11-05T1415Z: 4 requests, statuses {'200': 3, '403': 1}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Acquia | Acquia Cloud Platform PHP hosting | ['Fix', 'Fix']
+   entry: Alpine Linux package maintainers | Alpine Linux v3.22 php84 package family | ['Fix', 'Fix']
+   entry: Amazon Web Services | AWS Elastic Beanstalk PHP platform | ['Fix', 'Fix']
+   entry: Amazon Web Services; third-party/customer PHP runtime publisher | AWS Lambda customer PHP custom-runtime option | ['Investigation', 'Investigation']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w -> 403
+   GET https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/community/php84/APKBUILD -> 200
+   GET https://aws.amazon.com/security/security-bulletins/2026-143-aws/ -> 200
+read-2026-11-09T1425Z: 5 requests, statuses {'200': 4, '403': 1}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Acquia | Acquia Cloud Platform PHP hosting | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 10 PHP 8.3 packages | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 10 PHP 8.4 packages (php8.4) | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 8 php:7.2 module | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w -> 403
+   GET https://errata.almalinux.org/10/ALSA-2026-87070.html -> 200
+   GET https://errata.almalinux.org/10/ALSA-2026-87071.html -> 200
+   GET https://errata.almalinux.org/8/ALSA-2026-A011.html -> 200
+read-2026-11-12T1417Z: 5 requests, statuses {'200': 4, '403': 1}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Acquia | Acquia Cloud Platform PHP hosting | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 10 PHP 8.3 packages | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 10 PHP 8.4 packages (php8.4) | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 8 php:7.2 module | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w -> 403
+   GET https://errata.almalinux.org/10/ALSA-2026-87070.html -> 200
+   GET https://errata.almalinux.org/10/ALSA-2026-87071.html -> 200
+   GET https://errata.almalinux.org/8/ALSA-2026-A011.html -> 200
+read-2026-11-23T1423Z: 5 requests, statuses {'200': 4, '403': 1}; selected entries 5
+   entry: aaPanel | aaPanel PHP Project hosting and CLI selection | ['Fix', 'Fix']
+   entry: Acquia | Acquia Cloud Platform PHP hosting | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 10 PHP 8.3 packages | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 10 PHP 8.4 packages (php8.4) | ['Fix', 'Fix']
+   entry: AlmaLinux | AlmaLinux 8 php:7.2 module | ['Fix', 'Fix']
+   GET https://www.aapanel.com/forum/d/26249-critical-php-security-update -> 200
+   GET https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w -> 403
+   GET https://errata.almalinux.org/10/ALSA-2026-87070.html -> 200
+   GET https://errata.almalinux.org/10/ALSA-2026-87071.html -> 200
+   GET https://errata.almalinux.org/8/ALSA-2026-A011.html -> 200
+
+## 5. CVE-2026-115560 in retained list files
+read-2026-10-23T1850Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-10-25T0630Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-10-26T0634Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-10-27T0635Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-10-28T0634Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-10-29T0634Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-10-30T0634Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-02T1526Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-02T1526Z/head-list-unanalysed: table headers naming 115560: 0; files mentioning it: ['root-README.md']
+read-2026-11-05T1415Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-09T1425Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-12T1417Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-16T1419Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-19T1417Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-23T1423Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-26T1414Z/list: table headers naming 115560: 0; files mentioning it: none
+read-2026-11-30T1417Z/list: table headers naming 115560: 0; files mentioning it: none
+
+## 6. Entries at the final head for the vendors SOCRadar named (Palo Alto Networks, Cisco, Fortinet, Splunk)
+Palo Alto: 2 entries at final head
+   Palo Alto Networks | PAN-OS | head ['Fix', 'Fix'] | at first read ['Vulnerable', 'Vulnerable'] | first Fix (109618) 2026-10-28T11:16:23+01:00 | version: Fixed thresholds in PAN-OS 12.2.4-h1; 12.1.4-h13 (ETA 2026-10-29), 12.1.7-h11, 12.1.10-h3 (ETA 2026-10-30); 11.2.4-h23 (
+   Palo Alto Networks | Panorama | head ['Fix', 'Fix'] | at first read ['Vulnerable', 'Vulnerable'] | first Fix (109618) 2026-10-28T11:16:23+01:00 | version: Fixed thresholds in Panorama 12.2.4-h1; 12.1.4-h13 (ETA 2026-10-29), 12.1.7-h11, 12.1.10-h3 (ETA 2026-10-30); 11.2.4-h23
+Cisco: 34 entries at final head
+   Cisco | AppDynamics On-Premises Secure Application | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | AppDynamics PHP Agent | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | AppDynamics SaaS Secure Application | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco AI Defense (hybrid on-premises deployment) | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: 
+   Cisco | Cisco ASR 5000 Series Software (StarOS) | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Business Process Automation (BPA) | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco CX Cloud | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Catalyst Center (formerly DNA Center) | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Catalyst SD-WAN Manager | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Defense Orchestrator | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Security Cloud Control - Firewall Management (formerly Defense Orchestrator)
+   Cisco | Cisco Expressway Select Series | head ['Fix', 'Fix'] | at first read ['Vulnerable', 'Vulnerable'] | first Fix (109618) 2026-10-30T08:50:46+01:00 | version: 15.5.21
+   Cisco | Cisco Expressway Series | head ['Fix', 'Fix'] | at first read ['Vulnerable', 'Vulnerable'] | first Fix (109618) 2026-10-30T08:50:46+01:00 | version: 15.5.21
+   Cisco | Cisco Hypershield | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Identity Services Engine (ISE) | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: ISE; excludes separately investigated ISE Portal Builder
+   Cisco | Cisco Identity Services Engine (ISE) Portal Builder | head ['Fix', 'Fix'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) 2026-11-02T11:52:03+01:00 | version: Managed-service fix deployed by 2026-10-30; build not published
+   Cisco | Cisco IoT Control Center | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Meraki Dashboard | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Multicloud Defense | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Nexus Dashboard Insights | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Panoptica | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: Cisco final advisory v1.9 (2026-10-28): unlisted-product scope
+   Cisco | Cisco Policy Suite (CPS) | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Secure Access | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Secure Email Threat Defense | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco Ultra Cloud Core - Converged Policy and Charging | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: Cisco advisory 1.7 confirmed not vulnerable product scope
+   Cisco | Cisco Ultra Cloud Core - Policy Control Function | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: PCF / SMI scope named under Ultra Packet Core in the advisory
+   Cisco | Cisco Ultra Cloud Core - Subscriber Microservices Infrastructure | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: PCF / SMI scope named under Ultra Packet Core in the advisory
+   Cisco | Cisco Ultra-Reliable Wireless Backhaul (URWB) | head ['Fix', 'Fix'] | at first read ['Vulnerable', 'Vulnerable'] | first Fix (109618) 2026-11-12T12:39:07+01:00 | version: 26.2.1.9
+   Cisco | Cisco Umbrella | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: 
+   Cisco | Cisco Unified Industrial Wireless Software | head ['Fix', 'Fix'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) 2026-11-12T12:39:07+01:00 | version: 26.2.1.9
+   Cisco | Cisco Vulnerability Management (formerly Kenna.VM) | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco WAN Automation Engine (WAE) | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Cisco+ Secure Connect | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Slido | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: Vendor-confirmed not vulnerable product scope
+   Cisco | Webex | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Webex Meetings, Webex Teams and Webex Web SDK only
+Fortinet: 10 entries at final head
+   Fortinet | FortiADC | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not impacted product scope
+   Fortinet | FortiADC Manager | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not impacted product scope
+   Fortinet | FortiClient Cloud Services | head ['Fix', 'Fix'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) 2026-10-27T11:06:35+01:00 | version: Remediated forticlient-forensics-{dev,us,eu,ap}.forticloud.com services; build unpublished
+   Fortinet | FortiDDoS | head ['Investigation', 'Investigation'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: 
+   Fortinet | FortiDDoS-F | head ['Not vuln', 'Not vuln'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) None | version: FortiDDoS-F; vendor-confirmed not impacted scope
+   Fortinet | FortiEndpoint | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not impacted product scope
+   Fortinet | FortiMonitor | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not impacted product scope
+   Fortinet | FortiSIEM | head ['Not vuln', 'Not vuln'] | at first read ['Not vuln', 'Not vuln'] | first Fix (109618) None | version: Vendor-confirmed not impacted product scope
+   Fortinet | FortiSOAR | head ['Fix', 'Fix'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) 2026-11-09T09:39:24+01:00 | version: 8.0.1 or later; 8.0.0 + Security Patch #2; 7.6.7 or 7.5.4 + Security Patch #1
+   Fortinet | FortiSOAR PaaS | head ['Fix', 'Fix'] | at first read ['Investigation', 'Investigation'] | first Fix (109618) 2026-11-09T09:39:24+01:00 | version: 8.0.1 or later; 8.0.0 + Security Patch #2; 7.6.7 or 7.5.4 + Security Patch #1
+Splunk: 0 entries at final head
