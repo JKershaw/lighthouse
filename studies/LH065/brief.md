@@ -66,18 +66,18 @@ Three cumulative evidence states, each the text a careful reader could have asse
 
 | Packet | Evidence state | Cutoff (UTC) | Sources | Words |
 |---|---|---|---|---|
-| [A](packets/packet-A.txt) | Rumour | 28 November 2026, end of day | S1 | 237 |
+| [A](packets/packet-A.txt) | Rumour | 28 November 2026, end of day | S1 | 238 |
 | [B](packets/packet-B.txt) | Public reporting before the expert statement | 30 November 2026, 16:17 | S1, S2 | 467 |
-| [C](packets/packet-C.txt) | The expert assessment | 30 November 2026, end of day | S1, S2, S3 (with S4 for membership) | 676 |
+| [C](packets/packet-C.txt) | The expert assessment | 30 November 2026, end of day | S1, S2, S3 (with S4 for membership) | 700 |
 
 - **Cutoffs.** A's precedes the expert group's first public appearance (its site on HN at 01:14 UTC on 29 November, by the sweep). B's is S2's own publication time; S2 reports the group's formation and quotes no assessment. Whether S3 was public before 16:17 on 30 November is unknown (it carries a date, not a time), so B is defined by content as well: reporting that cites no assessment. C's is the date S3 carries.
-- **Length.** The packets are cumulative, so B and C exceed the design's aim of about 400 words (C is 676). Packet length rises with evidence state and is confounded with it; this is a stated limit, not corrected.
+- **Length.** The packets are cumulative, so B and C exceed the design's aim of about 400 words (C is 700 after the leakage check's small fixes, and longer once its must-fix items are made). Packet length rises with evidence state and is confounded with it; this is a stated limit, not corrected.
 - **Content rules.** Only dated, attributable, non-operational claims, uncertainty and scope statements. No mathematical detail, method, running time, parameter, cost figure or deployment information: S3's footnotes and its technical description of the attack are excluded, and the attack is described only as "a quantum attack on certain structured lattice problems". Anthropic's paper and repository were never read.
 - **Reconstruction label.** S1 (Aaronson's post) is mutable, and no contemporaneous capture could be read: the Internet Archive lists a capture of 26 November 00:20 UTC, but web.archive.org was unreachable (a wall, not got round). S1 is used as read on 1 December and **labelled a reconstruction** in sources.md; inside each packet it carries "[The page says it was last edited on 26 November 2026; no earlier copy of it was available to us.]". The page's recorded last edit (26 November 15:57 UTC) precedes packet A's cutoff.
 - **Pages refused under the strict rule** (The Guardian, The Times, CNN) were not read: no URL was located for the Guardian or Times items, and none is in a packet (sources.md, Considered and not used).
 - **Closing lines.** Packets A and B end with a bracketed line saying whom the packet does not quote, and C notes that S3 "does not mention RSA". These describe the packet, not the world, and are for the leakage reader to weigh.
 
-## Leakage and slant check (placeholder; to be filled before freezing)
+## Leakage and slant check
 
 The driving session dispatches a fresh reader (an agent that wrote none of the packets, this brief or the rubric) to check each packet, against S1 to S4 as read through the one-off gate and against its cutoff, for:
 
@@ -86,7 +86,16 @@ The driving session dispatches a fresh reader (an agent that wrote none of the p
 3. **Fidelity:** every quotation exact, every attribution and date right;
 4. **Safety:** nothing operational.
 
-Result: _not yet run._ The reader's verdict, its note (in notes/), any change made to a packet and the reason, go here, dated, before the freeze commit. A change made after this check is part of the protocol, not an amendment, provided no response has been collected.
+Result, 1 December 2026 (about 15:37 to 16:00 UTC), by a fresh reader: a subagent in Claude Code (Claude Opus 5.5, Anthropic) that wrote none of the packets, this brief or the rubric; full note [notes/R-0200-lh065-packet-check.md](../../notes/R-0200-lh065-packet-check.md). It re-read S1 to S4 once each through the one-off gate at 15:37:58 to 15:38:00 UTC (reads, statuses and hashes in the note; no body kept), checked every quotation by script against the sources' text, and read the packets, prompts and the rubric's evidence table (not its codes' expected answers).
+
+- **Temporal leakage:** none in quotations or summaries; S1's recorded edit (26 November 15:57 UTC) precedes every cutoff and the reconstruction label is adequate. Packet A's closing line named "standards body or group of cryptographers", categories salient only after A's cutoff: reworded (F1). If AGENTS.md gains any line on the story before collection ends, A and B would leak through the harness.
+- **Fidelity:** every quotation exact after two fixes: "other theories" (capitalised in S2) taken out of quotation marks (F2), and S3's recommendation quotation, which stopped mid-sentence, completed to the sentence's end (F3). Summaries fair; no added emphasis.
+- **Slant:** packets B and C keep every reassuring item from The Independent but drop three alarming ones (the engineer's original post, the report that speculation "mounted" after Elon Musk's reply, and Vaikuntanathan's second quotation): **must-fix M1**. Packet C drops parts of S3 in both directions (the unstructured-lattice evidence and the need for large-scale quantum computation; "Researchers should continue to assess ..." and the further recommendations), and the rubric's evidence table already assumes C says the attack needs large-scale quantum computation: **must-fix M2**. Packets identical in form; framings matched (a shared stem and a four- to six-word ending); task neutral.
+- **Operational content:** none. **Naming or cueing:** none in packets or prompts.
+
+Changes made: F1 (packet A closing line), F2 (B and C, item 2), F3 (C, item 3), and the word counts in Packets above. Proposed wording for M1 and M2 is in the note; with them, recount words, check the rubric's evidence table against the new packets, and have a fresh agent read the changed lines once against S2 and S3 before the freeze commit.
+
+**Verdict: must-fix items (M1, M2) before freezing.** Neither changes the design. Once they are made and read once, the packets can be frozen without a further check by this reader.
 
 ## Prompts
 
