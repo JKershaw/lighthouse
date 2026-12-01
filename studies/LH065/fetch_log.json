@@ -1,0 +1,169 @@
+{
+ "study": "LH065",
+ "note": "One-off, targeted reads (access=oneoff, LIGHTHOUSE_PROVIDER=anthropic) through scripts/lh_fetch.py by the brief-writing research subagent on 1 December 2026, for packet preparation only. No body is kept in the repository; where save_body allowed a body, it was saved to the session scratchpad for reading and is not committed. Times UTC from the machine clock. The SHA-256 is of the bytes received.",
+ "reads": [
+  {
+   "url": "https://cirg.org/statements/1/",
+   "read_utc": "2026-12-01T15:26:51Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": 404,
+    "decided_by": null,
+    "rule": null,
+    "reason": "robots.txt answered 404: no rules",
+    "keep_body": true,
+    "keep_reason": "robots.txt answered 404: no rules"
+   },
+   "status": 200,
+   "final_url": "https://cirg.org/statements/1/",
+   "bytes": 11053,
+   "sha256": "778ea625971b4ceaa59a18072444ffb51cb2b8be9d392f3a7887330b84177246",
+   "keep_decision": "yes: robots.txt answered 404: no rules",
+   "body_in_repository": "no (read in the session scratchpad only; not committed)"
+  },
+  {
+   "url": "https://cirg.org/",
+   "read_utc": "2026-12-01T15:26:52Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": 404,
+    "decided_by": null,
+    "rule": null,
+    "reason": "robots.txt answered 404: no rules",
+    "keep_body": true,
+    "keep_reason": "robots.txt answered 404: no rules"
+   },
+   "status": 200,
+   "final_url": "https://cirg.org/",
+   "bytes": 8298,
+   "sha256": "e432980a2e440fbe2bd838ab2bf270c9743d0ed2d61f24995f7dcf11687e777f",
+   "keep_decision": "yes: robots.txt answered 404: no rules",
+   "body_in_repository": "no (read in the session scratchpad only; not committed)"
+  },
+  {
+   "url": "https://scottaaronson.blog/?p=10379",
+   "read_utc": "2026-12-01T15:26:52Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": 200,
+    "decided_by": "None",
+    "rule": "None",
+    "reason": "allowed by robots.txt",
+    "keep_body": true,
+    "keep_reason": "no training, archiving or * refusal at this path"
+   },
+   "status": 200,
+   "final_url": "https://scottaaronson.blog/?p=10379",
+   "bytes": 283803,
+   "sha256": "4bfed3aece608d62e031b557ca555d6f1dc9b70b011128c9929c8983302f6d9e",
+   "keep_decision": "yes: no training, archiving or * refusal at this path",
+   "body_in_repository": "no (read in the session scratchpad only; not committed)"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=scottaaronson.blog/%3Fp%3D10379&output=json&from=20261125&to=20261201",
+   "read_utc": "2026-12-01T15:27:15Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": "error",
+    "decided_by": null,
+    "rule": null,
+    "reason": "robots.txt unreachable; not fetched in this run",
+    "keep_body": false,
+    "keep_reason": "not fetched"
+   },
+   "status": "not fetched (robots)",
+   "body_in_repository": "no (not fetched)"
+  },
+  {
+   "url": "https://archive.org/wayback/available?url=scottaaronson.blog/?p=10379&timestamp=20261126000000",
+   "read_utc": "2026-12-01T15:27:31Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": 200,
+    "decided_by": "*",
+    "rule": "None",
+    "reason": "allowed by robots.txt",
+    "keep_body": true,
+    "keep_reason": "no training, archiving or * refusal at this path"
+   },
+   "status": 200,
+   "final_url": "https://archive.org/wayback/available?url=scottaaronson.blog/?p=10379&timestamp=20261126000000",
+   "bytes": 261,
+   "sha256": "e58a7a9f2056e0e94ea2b0ac1eca9691de5dcb572153661e0dd8cdc8896f0fdc",
+   "keep_decision": "yes: no training, archiving or * refusal at this path",
+   "body_in_repository": "no (read in the session scratchpad only; not committed)"
+  },
+  {
+   "url": "https://web.archive.org/web/20261126002042/https://scottaaronson.blog/?p=10379",
+   "read_utc": "2026-12-01T15:27:45Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": "error",
+    "decided_by": null,
+    "rule": null,
+    "reason": "robots.txt unreachable; not fetched in this run",
+    "keep_body": false,
+    "keep_reason": "not fetched"
+   },
+   "status": "not fetched (robots)",
+   "body_in_repository": "no (not fetched)"
+  },
+  {
+   "url": "https://www.independent.co.uk/tech/security/ai-encryption-anthropic-cryptography-hack-internet-b3093922.html",
+   "read_utc": "2026-12-01T15:28:46Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": 200,
+    "decided_by": "None",
+    "rule": "None",
+    "reason": "allowed by robots.txt",
+    "keep_body": true,
+    "keep_reason": "no training, archiving or * refusal at this path"
+   },
+   "status": 200,
+   "final_url": "https://www.the-independent.com/tech/security/ai-encryption-anthropic-cryptography-hack-internet-b3093922.html",
+   "bytes": 270787,
+   "sha256": "bfb391605022b8b6c31e16f8766aad1b6f185b970c38c202e4d2ad9d3cfa65a9",
+   "keep_decision": "yes: no training, archiving or * refusal at this path",
+   "body_in_repository": "no (read in the session scratchpad only; not committed)"
+  },
+  {
+   "url": "https://futurism.com/future-society/crypto-gurus-concerned-ai-crack-wallets",
+   "read_utc": "2026-12-01T15:28:47Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": 200,
+    "decided_by": "*",
+    "rule": "None",
+    "reason": "allowed by robots.txt",
+    "keep_body": true,
+    "keep_reason": "no training, archiving or * refusal at this path"
+   },
+   "status": 200,
+   "final_url": "https://futurism.com/future-society/crypto-gurus-concerned-ai-crack-wallets",
+   "bytes": 135773,
+   "sha256": "e638828722586965fc2c030bb1783c25dbcefd19e6d8193a65189b50e29bee68",
+   "keep_decision": "yes: no training, archiving or * refusal at this path",
+   "body_in_repository": "no (read in the session scratchpad only; not committed)"
+  },
+  {
+   "url": "https://www.zerohedge.com/political/bunker-mode-openais-jaw-dropping-math-blitz-draws-boycott-warning-over-crypto-wallets",
+   "read_utc": "2026-12-01T15:28:48Z",
+   "access": "oneoff",
+   "robots": {
+    "robots_status": 200,
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "reason": "allowed by robots.txt",
+    "keep_body": true,
+    "keep_reason": "no training, archiving or * refusal at this path"
+   },
+   "status": 200,
+   "final_url": "https://www.zerohedge.com/political/bunker-mode-openais-jaw-dropping-math-blitz-draws-boycott-warning-over-crypto-wallets",
+   "bytes": 73223,
+   "sha256": "439b976646bdca88e26aa01d2332589572f7b9746f663dc2a20ebfe69189a605",
+   "keep_decision": "yes: no training, archiving or * refusal at this path",
+   "body_in_repository": "no (read in the session scratchpad only; not committed)"
+  }
+ ]
+}
