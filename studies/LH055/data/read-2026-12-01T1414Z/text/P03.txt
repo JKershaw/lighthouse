@@ -1,0 +1,182 @@
+ARTEX abuse expands as cybercriminals target financial sector | Microsoft Security Blog Skip to content [1] Skip to content [2]
+Skip to main content [3] [image: Microsoft] [4] Security [5] Microsoft Defender [6] Microsoft Entra [7] Microsoft Intune [8] Microsoft Perception [9] Microsoft Purview [10] Microsoft Sentinel [11] View all products [12] Agentic security [13] Security for AI [14] Cloud security [15] Data security [16] Small and medium business [17] Integrated SecOps [18] Zero Trust [19] Identity & network access [20] Pricing [21] Services [22] Partners [23] Why Microsoft Security [24] Customer stories [25] Security 101 [26] Product trials [27] Frontier Accelerate for Security [28] How we protect Microsoft [29] Industry recognition [30] Microsoft Security Insider [31] Microsoft Digital Defense Report [32] Security Response Center [33] Microsoft Security Blog [34] Microsoft Security Events [35] Microsoft Tech Community [36] Documentation [37] Technical Content Library [38] Training & certifications [39] Compliance Program for Microsoft Cloud [40] Microsoft Trust Center [41] Security Engineering Portal [42] Service Trust Portal [43] Microsoft Secure Future Initiative [44] Business Solutions Hub [45] Contact Sales [46] Start free trial [47] Microsoft Security [48] Azure [49] Dynamics 365 [50] Microsoft 365 [51] Microsoft Teams [52] Windows 365 [53] Microsoft AI [54] Azure Space [55] Mixed reality [56] Microsoft HoloLens [57] Microsoft Viva [58] Quantum computing [59] Sustainability [60] Education [61] Automotive [62] Financial services [63] Government [64] Healthcare [65] Manufacturing [66] Retail [67] Find a partner [68] Become a partner [69] Partner Network [70] Microsoft Marketplace [71] Software companies [72] Blog [73] Microsoft Advertising [74] Developer Center [75] Documentation [76] Events [77] Licensing [78] Microsoft Learn [79] Microsoft Research [80] View Sitemap [81]
+- Blog home [82]
+- ARTEX abuse expands as cybercriminals target financial sector
+Search
+[image: Photo of trading team \analyzing computer data]
+Research [83] November 6 8 min read
+# ARTEX abuse expands as cybercriminals target financial sector
+By Microsoft Threat Intelligence, view all posts by this author [84]
+##
+/
+1x
+## Share
+- Link copied to clipboard! [85]
+- [86]
+- [87]
+- [88]
+## Tags
+- ARTEX [89]
+- Credential theft [90]
+- Storm [91]
+## Threats intelligence
+- AI threats [92]
+- Cyberattacker techniques, tools, and infrastructure [93]
+- Threat actors [94]
+## Content types
+- Research [95]
+## Products and services
+- Cloud Security [96]
+- Endpoint Security [97]
+- Microsoft Defender [98]
+- Microsoft Security Copilot [99]
+- Microsoft Sentinel [100]
+## Topics
+- Threat intelligence [101]
+In this article
+- Mitigation and protection guidance [102]
+- Microsoft Defender detections [103]
+- Hunting queries [104]
+- Indicators of compromise [105]
+In October 2026, the financially motivated threat actor Storm-3358 began targeting organizations in the financial sector using the agentic AI offensive framework ARTEX [106]. The threat actor that Microsoft Threat Intelligence tracks as Storm-3358 is a Cambodia-based intrusion cluster that primarily targets financial organizations in Southeast Asia, in addition to a smaller number of large financial organizations globally.
+## ARTEX
+What defenders need to know › [107]
+Microsoft has observed Storm-3358 use ARTEX in combination with conventional automated tools to scan systems connected to the public internet, exploit security flaws including anonymous file upload and server-side request forgery (SSRF), and install open-source remote access trojans (RATs). Storm-3358 has used the WISP, vshell, and AdaptixC2 RATs for persistence and lateral movement. Microsoft has observed ARTEX agents using utilities like netcat and curl to download these RATs to compromised systems, as shown in Figure 1.
+## THREAT ACTORS ABUSE ARTEX
+To search public repositories for exposed secrets › [108]
+Figure 1. Example commands that ARTEX agents used to download RATs to compromised systems.
+## Storm-0940 ARTEX-driven attacks
+Automated attacks, including supply chain compromise › [109]
+In recent ARTEX-related attacks, threat actors have used ARTEX agents to scan and exploit vulnerabilities in web applications, use web shells for persistence on compromised web servers, compromise credentials from public sources [110] and compromised systems, and use compromised cloud identities [111] for persistence and data exfiltration. ARTEX agents can also perform brute-force password attacks, password spraying, API enumeration and abuse, and database dumping. Agentic tools like ARTEX can leverage compromised credentials and systems at machine speed to move laterally, escalate privileges, and exfiltrate data.
+This activity illustrates an ongoing trend of threat actors accelerating all stages of the attack chain with agentic AI penetration testing frameworks, including ARTEX. As these capabilities evolve, defenders must similarly use AI to investigate and respond across large environments.
+While threat actors regularly use proxies and virtual private networks (VPNs) to change the source IP address of malicious traffic and bypass static detections, Microsoft is providing indicators of compromise (IOCs) to help defenders detect related activity.
+## Mitigation and protection guidance
+Microsoft’s research into threats involving agentic frameworks informs security detections and investigative context across its products. The capabilities available to customers depend on the source of the activity and the products and protections deployed in their environment.
+Several behavioral signals can help organizations determine that they are being targeted by threat actors using agentic AI. Agentic AI frameworks scanning a target send a wide variety of requests in a brief time and retry variations on the same technique or move on to next-stage actions at machine speed. Agentic AI frameworks use existing penetration testing tools. For example, ARTEX by default uses Nmap, curl, wget, Python HTTP clients, Norma SDK WebFetch, and headless Chromium through Playwright, among others. These tools may send network traffic with distinctive characteristics, such as default user agent strings. While blocking network traffic with these characteristics will not stop an attack by an AI agent, which will quickly change them, identifying them can alert defenders to the activity.
+Defensive honeypots [112], decoys, tarpits, and fake wins can pull autonomous AI attacks away from legitimate targets. Honeypots and decoy surfaces such as Microsoft Sentinel Deception [113] give the agent attractive but worthless targets to pursue. Tarpits consume the agent’s time and budget. Fake wins present convincing evidence that the agent’s objective is complete, which can cause it to stop on a false success. In Microsoft’s testing, these controls helped reduce the attack traffic reaching real assets and produced high-confidence, attribution-quality signal.
+For additional information on the evolution of threat actors’ use of ARTEX please see Microsoft’s recent blogs: AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise [114] and Threat actors use agentic AI tooling to find and abuse exposed secrets [115].
+Microsoft’s continuous research into threat actors leveraging agentic frameworks integrates directly into the following products:
+Identity and sign-in activity — Microsoft Entra ID Protection
+Microsoft analyzes sign-in activity and other signals to identify potential identity risk. Customers can investigate risk detections and risky sign-ins, and configure Conditional Access policies that use sign-in or user risk to require multifactor authentication or block access when specified conditions are met. Identity and sign-in activity from known threat actor infrastructure, including from agentic frameworks like ARTEX, generate Verified threat actor IP risk detections delivered at high risk. See:
+- Investigate risk with Microsoft Entra ID Protection [116]
+- Risk-based user sign-in protection in Microsoft Entra ID [117]
+- What are risk detections? – Microsoft Entra ID Protection [118]
+Endpoint activity — Microsoft Defender for Endpoint
+Endpoint alerts help security teams identify and investigate suspicious activity on devices. Indicators of compromise can support detection and, when configured, blocking. Customers can review related alerts in the Microsoft Defender portal. See:
+- Review alerts in Microsoft Defender for Endpoint [119]
+Activity across security domains — Microsoft Defender portal
+The portal brings together alerts and incidents from Microsoft security solutions and provides relevant threat intelligence to support investigation, threat hunting, and response. This helps customers assess suspicious activity in the context of their own environment. See:
+- Investigate alerts in Microsoft Defender XDR [120]
+Security Dashboard for AI
+Threat actor misuse of AI accelerates risk across enterprise environments by amplifying existing threats such as exploitation of vulnerabilities, phishing, malware threats, and insider activity. To help organizations stay ahead of AI-enabled threat activity, Microsoft has introduced the Security Dashboard for AI. The dashboard provides users with a unified view of AI security posture by aggregating security, identity, and data risk across Microsoft Defender [121], Microsoft Entra [122], and Microsoft Purview [123]. See:
+- Security Dashboard for AI [124]
+## Microsoft Defender detections
+Microsoft Defender [125] customers can refer to the list of applicable detections below. Microsoft Defender coordinates detection, prevention, investigation, and response across endpoints, identities, email, apps to provide integrated protection against attacks like the threat discussed in this blog. These alerts may trigger on unrelated activity. Customers should investigate to determine if the alert is related to the activity outlined in this blog.
+Tactic Microsoft Defender coverage
+ExecutionMicrosoft Defender for Endpoint
+– Process launched in the background
+– Suspicious file dropped and launched
+– Suspicious file or content ingress
+– Hidden file executed
+– Suspicious process executed by network service
+– Suspicious piped command launched
+– Suspicious process launched by service
+– Suspicious process launched from a world-writable directory
+– Suspicious script launched
+– Suspicious shell execution from PHP application
+– Suspicious shell command execution
+CollectionMicrosoft Defender for Endpoint
+– Enumeration of files with sensitive data
+– Suspicious file copy operations
+– Suspicious process collected data from local system
+Credential accessMicrosoft Defender for Endpoint
+– Suspicious access of sensitive files
+Defense evasionMicrosoft Defender for Endpoint
+– Executable permission added to file or directory
+– Obfuscation or deobfuscation activity
+– Possible time based evasion
+– Suspicious decoding of encoded content into script
+– Suspicious file and directory permission modification
+– Suspicious file or information obfuscation detected
+– Suspicious path deletion
+DiscoveryMicrosoft Defender for Endpoint
+– Suspicious port scan activity
+Command and control (C2)Microsoft Defender for Endpoint
+– Possible reverse shell
+– Suspicious connection to remote service
+– Suspicious curl behavior
+Microsoft Defender for Cloud
+– Publicly accessible storage containers have been exposed
+– Azure Resource Manager operation from suspicious IP address
+Lateral movementMicrosoft Defender for Endpoint
+– Remote Desktop session
+PersistenceMicrosoft Defender for Endpoint
+– Possible Web Server compromise activity
+– Suspicious cron job creation
+### Microsoft Security Copilot
+Microsoft Security Copilot [126] is embedded in Microsoft Defender [127] and provides security teams with AI-powered capabilities to summarize incidents, analyze files and scripts, summarize identities, use guided responses, and generate device summaries, hunting queries, and incident reports.
+Customers can also deploy AI agents [128], including the following Microsoft Security Copilot agents [129], to perform security tasks efficiently:
+- Threat Intelligence Briefing agent [130]
+- Phishing Triage agent [131]
+- Threat Hunting agent [132]
+- Dynamic Threat Detection agent [133]
+Security Copilot is also available as a standalone experience [134] where customers can perform specific security-related tasks, such as incident investigation, user analysis, and vulnerability impact assessment. In addition, Security Copilot offers developer scenarios [135] that allow customers to build, test, publish, and integrate AI agents and plugins to meet unique security needs.
+### Threat intelligence reports
+Microsoft Defender XDR customers can use the following threat analytics [136] reports in the Defender portal (requires license for at least one Defender XDR product) to get the most up-to-date information about the activity and techniques discussed in this blog. These reports provide intelligence, protection information, and recommended actions to prevent, mitigate, or respond to associated threats found in customer environments.
+- Activity profile: ARTEX abuse expands as cybercriminals target financial sector [137]
+Microsoft Security Copilot customers can also use the Microsoft Security Copilot integration [138] in Microsoft Defender Threat Intelligence, either in the Security Copilot standalone portal or in the embedded experience [139] in the Microsoft Defender portal to get more information about this threat.
+## Hunting queries
+### Microsoft Defender XDR
+Microsoft Defender XDR customers can run the following advanced hunting [140] query to find related activity in their networks:
+Download of new files using curl
+Threat actors might use tools such as curl to download additional files, communicate with C2 infrastructure, or exfiltrate data. This query looks for new files being downloaded using curl. curl also has legitimate uses, so files and hosts should be reviewed to identify potentially malicious activity.
+let known_files = DeviceNetworkEvents | where TimeGenerated between (ago(7d)..ago(1d)) | where InitiatingProcessFileName has "curl" | extend url = extract("http[s]?:\\/\\/(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+", 0,InitiatingProcessCommandLine) | extend ip = extract("(\\b25[0-5]|\\b2[0-4][0-9]|\\b[01]?[0-9][0-9]?)(\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}[^ ]*", 0, InitiatingProcessCommandLine) | extend remote_file = iif(isnotempty(url), url, ip) | union (SecurityEvent | where TimeGenerated between (ago(7d)..ago(1d)) | where EventID == 4688 | where CommandLine has "curl" | extend url = extract("http[s]?:\\/\\/(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+", 0,CommandLine) | extend ip = extract("(\\b25[0-5]|\\b2[0-4][0-9]|\\b[01]?[0-9][0-9]?)(\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}[^ ]*", 0, CommandLine) | extend remote_file = iif(isnotempty(url), url, ip)) | summarize by remote_file; DeviceNetworkEvents | where TimeGenerated > ago(1d) | where InitiatingProcessFileName has "curl" | extend url = extract("http[s]?:\\/\\/(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+", 0,InitiatingProcessCommandLine) | extend ip = extract("(\\b25[0-5]|\\b2[0-4][0-9]|\\b[01]?[0-9][0-9]?)(\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}[^ ]*", 0, InitiatingProcessCommandLine) | extend remote_file = iif(isnotempty(url), url, ip) | union (SecurityEvent | where EventID == 4688 | where CommandLine has "curl" | extend url = extract("http[s]?:\\/\\/(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+", 0,CommandLine) | extend ip = extract("(\\b25[0-5]|\\b2[0-4][0-9]|\\b[01]?[0-9][0-9]?)(\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}[^ ]*", 0, CommandLine) | extend remote_file = iif(isnotempty(url), url, ip)) | where remote_file !in (known_files)
+### Microsoft Sentinel
+Microsoft Sentinel customers can run the following advanced hunting [141] query to find related activity in their networks:
+Detect network IP indicators of compromise using ASIM
+The following query checks IP address across data sources in the past 30 days supported by ASIM network session parser.
+let lookback = 30d; let ioc_ip_addr = dynamic(["[ipv4 withheld]", "[ipv4 withheld]", "[ipv4 withheld]", "[ipv4 withheld]", "[ipv4 withheld]", "[ipv4 withheld]", "[ipv4 withheld]", "[ipv4 withheld]"]); _Im_NetworkSession(starttime=todatetime(ago(lookback)), endtime=now()) | where DstIpAddr in (ioc_ip_addr) | summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), EventCount=count() by SrcIpAddr, DstIpAddr, DstDomain, Dvc, EventProduct, EventVendor
+## Indicators of compromise
+Note: Threat actors regularly use proxies and virtual private networks (VPNs) to change the source IP address of malicious traffic and bypass static detections. Microsoft is providing the following sample indicators of compromise (IOCs) to help defenders detect related activity.
+IndicatorTypeDescriptionFirst seenLast seen
+[defanged indicator withheld] addressWISP C2 node2026-11-02Active as of 2026-11-06
+[defanged indicator withheld] addressWISP C2 node2026-11-02Active as of 2026-11-06
+[defanged indicator withheld] addressWISP C2 node2026-11-02Active as of 2026-11-06
+[defanged indicator withheld] addressARTEX server2026-11-04Active as of 2026-11-06
+[defanged indicator withheld] addressARTEX server2026-11-04Active as of 2026-11-06
+[defanged indicator withheld] addressC2 server2026-11-04Active as of 2026-11-06
+[defanged indicator withheld] addressARTEX server2026-10-19Active as of 2026-11-06
+[defanged indicator withheld] addressARTEX server2026-10-28Active as of 2026-11-06
+### Learn more
+For the latest security research from the Microsoft Threat Intelligence community, check out the Microsoft Threat Intelligence Blog [142].
+To get notified about new publications and to join discussions on social media, follow us on LinkedIn [143], X (formerly Twitter) [144], and Bluesky [145].
+To hear stories and insights from the Microsoft Threat Intelligence community about the ever-evolving threat landscape, listen to the Microsoft Threat Intelligence podcast [146].
+- X [147]
+- LinkedIn [148]
+## Microsoft Threat Intelligence
+See Microsoft Threat Intelligence posts [149]
+## Related posts
+[image: Perception threat insights article]
+November 29 6 min read
+### Defending against ARTEX with Microsoft Perception [150]
+ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, and prioritized fixes.
+[image: Photo of a developer looking at code, with the AI threats icon in overlay]
+November 25 30 min read
+### What defenders need to know about ARTEX, the agentic AI framework threat actors abuse [151]
+The AI-powered penetration testing framework ARTEX has been abused by threat actors like Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon to accelerate their existing workflows related to network reconnaissance, credential attacks, and web application exploitation.
+[image: A graphic showing a phishing hook representing social engineering and phishing]
+November 17 10 min read
+### The risks of device code authentication for AI coding agents [152]
+Lab research shows how device code phishing, a technique that applies to any device-flow client, can extend to AI coding agents, using GitHub Copilot CLI as an illustrative example.
+## Get started with Microsoft Security
+Protect your people, data, and infrastructure with AI-powered, end-to-end security from Microsoft.
+Learn how [153]
+Connect with us on social
+- X [154]
+- YouTube [155]
+- LinkedIn [156]
+Surface Laptop Ultra [157] Surface Pro [158] Surface Laptop [159] Surface RTX Spark Dev Box [160] Explore Copilot [161] Explore Microsoft products [162] Windows 11 apps [163] Account profile [164] Download Center [165] Microsoft Store support [166] Returns [167] Order tracking [168] Certified Refurbished [169] Why buy from Microsoft Store [170] Flexible Payments [171] Microsoft in education [172] Devices for education [173] Microsoft Teams for Education [174] Microsoft 365 Education [175] How to buy for your school [176] Educator training and development [177] Deals for students and parents [178] AI for education [179]
+Microsoft AI [180] Microsoft Security [181] Dynamics 365 [182] Microsoft 365 [183] Microsoft Power Platform [184] Microsoft Teams [185] Microsoft Copilot [186] Small Business [187] Azure [188] Microsoft Developer [189] Microsoft Learn [190] Support for AI marketplace apps [191] Microsoft Tech Community [192] Microsoft Marketplace [193] Software companies [194] Visual Studio [195] Careers [196] About Microsoft [197] Company news [198] Privacy at Microsoft [199] Investors [200] Diversity and inclusion [201] Accessibility [202] Sustainability [203]
+English (United States) [204]
+Your Privacy Choices [205] [206]
+Consumer Health Privacy [207] Sitemap [208] Contact Microsoft [209] Privacy [210] Manage cookies [211] Terms of use [212] Trademarks [213] Safety & eco [214] Recycling [215] About our ads [216]
