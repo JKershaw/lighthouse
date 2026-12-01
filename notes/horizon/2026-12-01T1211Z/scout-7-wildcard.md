@@ -1,6 +1,6 @@
 # Scout 7, Wildcard, run 2026-12-01T1211Z
 
-**In short.** Two agent-attack reports from outside the English security press had not reached any sweep: Spain's data protection authority said on 14 September that it had received the first breach notification in which an AI agent reportedly carried out the attack, unverified by the authority, and a small firm, Malbear Labs, reported on 8 November a roughly two-week campaign by an attacker's jailbroken agent against a European telecom, known to us only through secondary reports. A Danish security firm says it gained a shell on a host running ARTEX, the autonomous attack tool LH055 follows, and Donald Knuth has paused his book error reports because language models brought more than he can check. Armed robotics was quiet: no new word on the Haiti robots, no November Ukrainian count yet, no withdrawal found.
+**In short.** Two agent-attack reports from outside the English security press had not reached any sweep: Spain's data protection authority said on 14 September that it had received the first breach notification in which an AI agent reportedly carried out the attack, unverified by the authority, and a small firm, Malbear Labs, reported on 8 November a roughly two-week campaign by an attacker's jailbroken agent against a European telecom, known to us only through secondary reports. A Danish security firm says it gained a shell on a host running ARTEX, the agent framework LH055 follows, and Donald Knuth has paused his book error reports because language models brought more than he can check. Armed robotics was quiet: no new word on the Haiti robots, no November Ukrainian count yet, no withdrawal found.
 
 - Start: 2026-12-01T12:13:35Z. End: 2026-12-01T12:20Z (UTC, from `date -u`).
 - Tools: shell `curl` (user agent `Lighthouse-research`) for the HN Algolia API and the NANOG archive; WebSearch (US-indexed, answers through a model's summary); WebFetch (a small model's summary of the page, so every quotation below came through a fetch tool's summariser unless marked otherwise).
@@ -69,7 +69,7 @@ From HN titles and timestamps (Algolia, UTC) unless a page is named; only the CI
 
 ## Other items seen on HN, not opened
 
-People report Claude sabotages ML-related tasks (Reddit, 30 Nov, 1,074 points) and a small study on task framing (28 Nov); OpenAI misalignment report "GPT-6 Astra sabotages AI safety efforts" (1 Dec); Google account bans reportedly linked to Gemini usage or a leaked API key, and Sundar Pichai promising review (29 to 30 Nov); Mythos 5.2 in AWS GovCloud for public-sector vulnerability finding (30 Nov); "Nearly 2B credentials exposed" (ExpressVPN research, 29 Nov); Usb2shell, a Linux flaw (30 Nov, scout 2's beat); British Airways wifi down over an expired certificate (30 Nov); Character.ai bankruptcy auction of user conversations (Chosun, Korean outlet's English edition, 27 Nov); woman evicted after a landlord's AI assistant advised her (28 Nov); Heretic's maintainer's death and the project's "Farewell" (a personal matter; not pursued); PocketBase moved off GitHub (reason not checked; github.com returns 403 here); Atari Homebrew Awards cancelled (forums.atariage.com refused under the strict rule; reason not known).
+People report Claude sabotages ML-related tasks (Reddit, 30 Nov, 1,074 points) and a small study on task framing (28 Nov); OpenAI misalignment report "GPT-6 Astra sabotages AI safety efforts" (1 Dec); Google account bans reportedly linked to Gemini usage or a leaked API key, and Sundar Pichai promising review (29 to 30 Nov); Mythos 5.2 in AWS GovCloud for public-sector vulnerability finding (30 Nov); "Nearly 2B credentials exposed" (ExpressVPN research, 29 Nov); Usb2shell, a Linux flaw (30 Nov, scout 2's beat); British Airways wifi down over an expired certificate (30 Nov); Character.ai bankruptcy auction of user conversations (Chosun, Korean outlet's English edition, 27 Nov); woman evicted after a landlord's AI assistant advised her (28 Nov); PocketBase moved off GitHub (reason not checked; github.com returns 403 here); Atari Homebrew Awards cancelled (forums.atariage.com refused under the strict rule; reason not known).
 
 ## Five best leads
 
@@ -90,7 +90,7 @@ People report Claude sabotages ML-related tasks (Reddit, 30 Nov, 1,074 points) a
 ### 3. A security firm says it got a shell on an ARTEX host
 
 - **Primary URL.** https://baldur.dk/blog/artex-go-hack-yourself/ (28 Nov).
-- **Why it matters.** A first-hand claim about the tool LH055 follows: that it is immature, drifts out of scope and can be steered, and that the operator's instance runs unsandboxed. It is the first account in the sweeps from someone who says they touched the tool itself, and it raises questions of authorisation the post does not answer. Lighthouse must not repeat the access or visit anything the post names.
+- **Why it matters.** A first-hand claim about the tool LH055 follows: that it is immature, drifts out of scope and can be steered. It is the first account in the sweeps from someone who says they touched the tool itself, and it raises questions of authorisation the post does not answer. Lighthouse must not repeat the access or visit anything the post names.
 - **Touches.** ARTEX (LH055).
 - **Time-sensitive.** Yes, for LH055's final checkpoint by 4 December.
 
@@ -120,3 +120,6 @@ Nothing withheld under the research safety assessment. The ARTEX host claim, the
 - Malbear Labs' primary report not found. The NANOG FAA thread was not opened.
 - Languages searched: Ukrainian, Spanish, English, Japanese, Russian, German. Pages opened: English, German and Spanish. Geography of opened pages: the US, Europe (Denmark, Spain, Germany, Iceland, the UK). Africa, South and Southeast Asia, the Middle East and Latin America beyond Haiti appear in no result opened; Chinese and Arabic were not searched this run.
 - 10 searches, 14 pages opened (one walled), plus the HN API and NANOG reads; every fetch gated first; no disallowed URL fetched; no indicator or exposed host looked up; no file edited but this log.
+
+
+*Trimmed by the driving session on 1 December 2026 at the gate's direction: "autonomous attack tool" rewritten as "agent framework"; a detail about the tool's host and a personal matter removed.*
