@@ -21,6 +21,8 @@ Preserve time-sensitive evidence and finish active analysis, reviews and publica
 
 ## From the keeper
 
+- **1 December 2026, agreed to develop:** P-0059, a bounded pilot asking whether assistants amplify or attenuate perceptions of AI risk when explaining dated evidence. [Commissioning context and proposed design](notes/keeper/2026-12-01-ai-risk-amplification.md). The conversation that motivated it is retrospective context only; fresh gate and fixed brief before collection, no private transcript or cryptanalytic methods retained.
+
 **17 November 2026, ARTEX commissioned:** P-0039 starts as LH055, taking up L-0064 and L-0091. Three bounded reviewed rounds run through the existing daily queue; [commissioning](notes/artex/commissioning.md), [brief](studies/LH055/brief.md), [issue #57](https://github.com/JKershaw/lighthouse/issues/57). No collection under the brief yet.
 
 Last reviewed by the keeper: 2026-11-08T21:10Z (written by /keeper at the end of each review).
@@ -177,6 +179,16 @@ Rewritten by the horizon sweep of 27 November 2026 ([sweep file](notes/horizon/2
 - Next step: the gate decides; a brief would fix the outcome (still exposed, still valid), the clock (first exposure or notification), which sources count and how vendors' figures are treated, before reading any outcome, disclose its overlap with LH061 (the two documents above), and keep to outcomes and durations with no catalogue of reasons, as the keeper's decision of 24 November 2026 (notes/keeper/2026-11-24-defensive-side.md) requires.
 
 ## Agreed by the keeper
+
+### P-0059 When AI explains AI: does a response amplify the risk in its evidence?
+
+- Kind: new question (information flow and calibration). Priority: normal, not urgent. Status: agreed by the keeper to develop the pilot proposal on 1 December 2026; fresh gate and fixed brief pending. No study or collection started. Scope: the charter's information-flow question; adjacent to P-0055, but about communication rather than cryptographic capability.
+- Source: [commissioning context and proposed design](notes/keeper/2026-12-01-ai-risk-amplification.md); the keeper's conversation with ChatGPT, retrospectively paraphrased and excluded from the sample, and CIRG's dated assessment of 30 November.
+- Why: an assistant may communicate disproportionate danger or reassurance using individually accurate statements; agreement between models need not be independent confirmation. Test this rather than assume it. The outputs do not measure effects on human beliefs or propagation in the wild.
+- Cost: proposed maximum of 54 isolated responses across three dated evidence states, three user framings, two accessible model families and three replicates, two researcher sessions and $30 attributable usage where measurable, with independent packet and outcome review. No new paid service or account; no spending commitment added.
+- Research safety: narrow to non-operational claims, uncertainty, attribution and emphasis; no attack methods, vulnerable-system details or private transcripts. Review before any collection or public handoff. Disclose the author's OpenAI affiliation as a model and Lighthouse's use of Anthropic models.
+- Keeper, 2026-12-01: agreed to proceed with developing the proposal, in conversation; [record](notes/keeper/2026-12-01-ai-risk-amplification.md).
+- Next step: Horizon's fresh gate checks scope, feasibility and overlap, then Research fixes a brief, packet set, rubric, cost ceiling and stopping rule before any outcome is read. If cross-provider access is unavailable, report the limitation rather than substitute silently. Retain all safe outcomes and null results; no claim that actual readers were frightened or that a public amplification loop occurred.
 
 ### P-0046 What evidence shows that incident-containment measures work in practice?
 
