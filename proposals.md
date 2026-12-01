@@ -74,7 +74,7 @@ Rewritten by the horizon sweep of 1 December 2026 ([sweep file](notes/horizon/20
 - Why: the first case Lighthouse has seen where the target of a poisoned release is an AI agent's behaviour rather than a library's code; how far it travelled is a download counter, the same kind of count as Lighthouse's npm and PyPI studies, and the counter's history is lost once the repositories are removed.
 - Cost: small if feasible: Hugging Face's public per-repository download figure, read once a day for at most 14 days or until removal, one gated GET per repository per day; whether the Hub's public API gives a dated figure or only a rolling 30-day total is checked from its documentation first.
 - Research safety (for the gate): narrow. Repository and account names are kept out of the public record while any repository is online (they point readers to malware); the record holds aggregate counts and removal dates only, and names may enter only after removal and only as the reporter names them. No model file, chat template or payload is downloaded, opened or described beyond headline level; no model is run.
-- Next step: the gate decides; a brief fixes the clock (Malspark's scan of 26 November as the first public notice), what a "download" counts on the Hub, how removal is detected and classed, and the stop before any figure is read.
+- Next step: brief fixed and committed 1 December 2026 with rows LH063-read-1 to LH063-publish; Watch takes the first read by 2 December 12:30 UTC as an expiring first observation; collection stops when all five are non-public at two consecutive reads, or on 14 December; record 0.1 by 21 December.
 
 ### P-0057 How many flaws EPSS stepped on 21 November 2026, counted on its published daily data under a rule set before reading
 
