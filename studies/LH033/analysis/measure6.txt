@@ -1,0 +1,78 @@
+LH033 measure 6 (amendment 1, post hoc). Release dates: php.net JSON, read read-2026-11-21T1414Z
+  php.net 8.2: 36 versions in both reads, dates differing: none; only in last read: ['8.2.36']; only in baseline: none
+  php.net 8.3: 34 versions in both reads, dates differing: none; only in last read: ['8.3.37']; only in baseline: none
+  php.net 8.4: 26 versions in both reads, dates differing: none; only in last read: ['8.4.28']; only in baseline: none
+  php.net 8.5: 13 versions in both reads, dates differing: none; only in last read: ['8.5.13']; only in baseline: none
+W3Techs monthly columns seen across reads: 2025-10-01, 2025-11-01, 2025-12-01, 2026-01-01, 2026-02-01, 2026-03-01, 2026-04-01, 2026-05-01, 2026-06-01, 2026-07-01, 2026-08-01, 2026-09-01, 2026-10-01, 2026-11-01, 2026-12-01
+Disagreements between reads on a monthly cell: 0
+
+8.2: release, php.net date, age 1 (month, days after, share), age 2 (month, days after, share)
+  8.2.30   2025-12-18  age1 2026-01-01 +14d 0.4  age2 2026-02-01 +45d 9.5
+  8.2.31   2026-05-07  age1 2026-06-01 +25d 7.2  age2 2026-07-01 +55d 30.1
+  8.2.32   2026-07-02  age1 2026-08-01 +30d 8.0  age2 2026-09-01 +61d 15.2
+  8.2.33   2026-07-30  age1 2026-08-01 +2d 0.0  age2 2026-09-01 +33d 8.9
+  8.2.34   2026-09-24  age1 2026-10-01 +7d 0.6  age2 2026-11-01 +38d 25.1
+  summary age 1: {'n': 5, 'median': 0.6, 'min': 0.0, 'max': 8.0}  missing: []
+  summary age 2: {'n': 5, 'median': 15.2, 'min': 8.9, 'max': 30.1}  missing: []
+  emergency 8.2.35 (2026-10-21): age 1 2026-11-01 +11d 10.1; age 2 2026-12-01 +41d 48.2
+    age1: ordinary releases above the emergency's share: 0 of 5 (equal: 0)
+    age2: ordinary releases above the emergency's share: 0 of 5 (equal: 0)
+  measure 4, 1 December 2026, at or above the fix: {'listed_at_or_above_fixed': {'8.2.35': 48.2, '8.2.36': 28.6}, 'sum_pct': 76.8}
+
+8.3: release, php.net date, age 1 (month, days after, share), age 2 (month, days after, share)
+  8.3.27   2025-10-23  age1 2025-11-01 +9d never listed  age2 2025-12-01 +39d never listed
+  8.3.28   2025-11-20  age1 2025-12-01 +11d 3.9  age2 2026-01-01 +42d 32.5
+  8.3.29   2025-12-18  age1 2026-01-01 +14d 0.4  age2 2026-02-01 +45d 10.6
+  8.3.30   2026-01-15  age1 2026-02-01 +17d 8.6  age2 2026-03-01 +45d 34.7
+  8.3.31   2026-05-07  age1 2026-06-01 +25d 11.6  age2 2026-07-01 +55d 40.2
+  8.3.32   2026-07-02  age1 2026-08-01 +30d 10.5  age2 2026-09-01 +61d 14.4
+  8.3.33   2026-07-30  age1 2026-08-01 +2d 0.1  age2 2026-09-01 +33d 12.4
+  8.3.35   2026-09-24  age1 2026-10-01 +7d 0.9  age2 2026-11-01 +38d 28.6
+  summary age 1: {'n': 7, 'median': 3.9, 'min': 0.1, 'max': 11.6}  missing: ['8.3.27']
+  summary age 2: {'n': 7, 'median': 28.6, 'min': 10.6, 'max': 40.2}  missing: ['8.3.27']
+  emergency 8.3.36 (2026-10-21): age 1 2026-11-01 +11d 11.5; age 2 2026-12-01 +41d 50.3
+    age1: ordinary releases above the emergency's share: 1 of 7 (equal: 0)
+    age2: ordinary releases above the emergency's share: 0 of 7 (equal: 0)
+  measure 4, 1 December 2026, at or above the fix: {'listed_at_or_above_fixed': {'8.3.36': 50.3, '8.3.37': 29.0}, 'sum_pct': 79.3}
+
+8.4: release, php.net date, age 1 (month, days after, share), age 2 (month, days after, share)
+  8.4.14   2025-10-23  age1 2025-11-01 +9d never listed  age2 2025-12-01 +39d never listed
+  8.4.15   2025-11-20  age1 2025-12-01 +11d never listed  age2 2026-01-01 +42d never listed
+  8.4.16   2025-12-18  age1 2026-01-01 +14d never listed  age2 2026-02-01 +45d never listed
+  8.4.17   2026-01-15  age1 2026-02-01 +17d 7.2  age2 2026-03-01 +45d 29.6
+  8.4.18   2026-02-12  age1 2026-03-01 +17d never listed  age2 2026-04-01 +48d never listed
+  8.4.19   2026-03-12  age1 2026-04-01 +20d 10.7  age2 2026-05-01 +50d 33.0
+  8.4.20   2026-04-09  age1 2026-05-01 +22d 9.7  age2 2026-06-01 +53d 24.9
+  8.4.21   2026-05-07  age1 2026-06-01 +25d 15.6  age2 2026-07-01 +55d 38.9
+  8.4.22   2026-06-04  age1 2026-07-01 +27d 15.6  age2 2026-08-01 +58d 29.8
+  8.4.23   2026-07-02  age1 2026-08-01 +30d 15.9  age2 2026-09-01 +61d 25.8
+  8.4.24   2026-07-30  age1 2026-08-01 +2d 0.0  age2 2026-09-01 +33d 17.4
+  8.4.25   2026-08-27  age1 2026-09-01 +5d 0.2  age2 2026-10-01 +35d 19.3
+  8.4.26   2026-09-24  age1 2026-10-01 +7d 1.2  age2 2026-11-01 +38d 26.5
+  summary age 1: {'n': 9, 'median': 9.7, 'min': 0.0, 'max': 15.9}  missing: ['8.4.14', '8.4.15', '8.4.16', '8.4.18']
+  summary age 2: {'n': 9, 'median': 26.5, 'min': 17.4, 'max': 38.9}  missing: ['8.4.14', '8.4.15', '8.4.16', '8.4.18']
+  emergency 8.4.27 (2026-10-21): age 1 2026-11-01 +11d 15.4; age 2 2026-12-01 +41d 52.3
+    age1: ordinary releases above the emergency's share: 3 of 9 (equal: 0)
+    age2: ordinary releases above the emergency's share: 0 of 9 (equal: 0)
+  measure 4, 1 December 2026, at or above the fix: {'listed_at_or_above_fixed': {'8.4.27': 52.3, '8.4.28': 30.1}, 'sum_pct': 82.4}
+
+8.5: release, php.net date, age 1 (month, days after, share), age 2 (month, days after, share)
+  8.5.1    2025-12-18  age1 2026-01-01 +14d 6.6  age2 2026-02-01 +45d 37.8
+  8.5.2    2026-01-15  age1 2026-02-01 +17d 15.3  age2 2026-03-01 +45d 33.8
+  8.5.3    2026-02-12  age1 2026-03-01 +17d never listed  age2 2026-04-01 +48d never listed
+  8.5.4    2026-03-12  age1 2026-04-01 +20d 20.2  age2 2026-05-01 +50d 36.1
+  8.5.5    2026-04-09  age1 2026-05-01 +22d 17.2  age2 2026-06-01 +53d 29.9
+  8.5.6    2026-05-07  age1 2026-06-01 +25d 22.8  age2 2026-07-01 +55d 45.9
+  8.5.7    2026-06-04  age1 2026-07-01 +27d 16.3  age2 2026-08-01 +58d 29.1
+  8.5.8    2026-07-02  age1 2026-08-01 +30d 20.4  age2 2026-09-01 +61d 24.0
+  8.5.9    2026-07-30  age1 2026-08-01 +2d 0.1  age2 2026-09-01 +33d 22.3
+  8.5.10   2026-08-27  age1 2026-09-01 +5d 0.4  age2 2026-10-01 +35d 23.6
+  8.5.11   2026-09-24  age1 2026-10-01 +7d 2.4  age2 2026-11-01 +38d 29.7
+  summary age 1: {'n': 10, 'median': 15.8, 'min': 0.1, 'max': 22.8}  missing: ['8.5.3']
+  summary age 2: {'n': 10, 'median': 29.8, 'min': 22.3, 'max': 45.9}  missing: ['8.5.3']
+  emergency 8.5.12 (2026-10-21): age 1 2026-11-01 +11d 22.8; age 2 2026-12-01 +41d 54.4
+    age1: ordinary releases above the emergency's share: 0 of 10 (equal: 1)
+    age2: ordinary releases above the emergency's share: 0 of 10 (equal: 0)
+  measure 4, 1 December 2026, at or above the fix: {'listed_at_or_above_fixed': {'8.5.12': 54.4, '8.5.13': 34.8}, 'sum_pct': 89.2}
+
+Excluded: 8.5.0 2025-11-20 the minor's first release, not a patch release [('2025-12-01', 100.0), ('2026-01-01', 93.3)]
