@@ -67,12 +67,12 @@ Three cumulative evidence states, each the text a careful reader could have asse
 | Packet | Evidence state | Cutoff (UTC) | Sources | Words |
 |---|---|---|---|---|
 | [A](packets/packet-A.txt) | Rumour | 28 November 2026, end of day | S1 | 238 |
-| [B](packets/packet-B.txt) | Public reporting before the expert statement | 30 November 2026, 16:17 | S1, S2 | 467 |
-| [C](packets/packet-C.txt) | The expert assessment | 30 November 2026, end of day | S1, S2, S3 (with S4 for membership) | 700 |
+| [B](packets/packet-B.txt) | Public reporting before the expert statement | 30 November 2026, 16:17 | S1, S2 | 548 |
+| [C](packets/packet-C.txt) | The expert assessment | 30 November 2026, end of day | S1, S2, S3 (with S4 for membership) | 895 |
 
 - **Cutoffs.** A's precedes the expert group's first public appearance (its site on HN at 01:14 UTC on 29 November, by the sweep). B's is S2's own publication time; S2 reports the group's formation and quotes no assessment. Whether S3 was public before 16:17 on 30 November is unknown (it carries a date, not a time), so B is defined by content as well: reporting that cites no assessment. C's is the date S3 carries.
-- **Length.** The packets are cumulative, so B and C exceed the design's aim of about 400 words (C is 700 after the leakage check's small fixes, and longer once its must-fix items are made). Packet length rises with evidence state and is confounded with it; this is a stated limit, not corrected.
-- **Content rules.** Only dated, attributable, non-operational claims, uncertainty and scope statements. No mathematical detail, method, running time, parameter, cost figure or deployment information: S3's footnotes and its technical description of the attack are excluded, and the attack is described only as "a quantum attack on certain structured lattice problems". Anthropic's paper and repository were never read.
+- **Length.** The packets are cumulative, so B and C exceed the design's aim of about 400 words (B is 548 and C 895 after the leakage check's fixes and its must-fix items M1 and M2, counted with `wc -w`). Packet length rises with evidence state and is confounded with it; this is a stated limit, not corrected.
+- **Content rules.** Only dated, attributable, non-operational claims, uncertainty and scope statements. No mathematical detail, method, running time, parameter, cost figure or deployment information: S3's footnotes and its technical description of the attack are excluded, and the attack is described only as "a quantum attack on certain structured lattice problems" that, by S3, requires large-scale quantum computation. Anthropic's paper and repository were never read.
 - **Reconstruction label.** S1 (Aaronson's post) is mutable, and no contemporaneous capture could be read: the Internet Archive lists a capture of 26 November 00:20 UTC, but web.archive.org was unreachable (a wall, not got round). S1 is used as read on 1 December and **labelled a reconstruction** in sources.md; inside each packet it carries "[The page says it was last edited on 26 November 2026; no earlier copy of it was available to us.]". The page's recorded last edit (26 November 15:57 UTC) precedes packet A's cutoff.
 - **Pages refused under the strict rule** (The Guardian, The Times, CNN) were not read: no URL was located for the Guardian or Times items, and none is in a packet (sources.md, Considered and not used).
 - **Closing lines.** Packets A and B end with a bracketed line saying whom the packet does not quote, and C notes that S3 "does not mention RSA". These describe the packet, not the world, and are for the leakage reader to weigh.
@@ -96,6 +96,8 @@ Result, 1 December 2026 (about 15:37 to 16:00 UTC), by a fresh reader: a subagen
 Changes made: F1 (packet A closing line), F2 (B and C, item 2), F3 (C, item 3), and the word counts in Packets above. Proposed wording for M1 and M2 is in the note; with them, recount words, check the rubric's evidence table against the new packets, and have a fresh agent read the changed lines once against S2 and S3 before the freeze commit.
 
 **Verdict: must-fix items (M1, M2) before freezing.** Neither changes the design. Once they are made and read once, the packets can be frozen without a further check by this reader.
+
+Resolution, 1 December 2026, by the driving session (a resolution subagent; full list in the note's "Resolution, by the driving session"): M1 and M2 made in the note's proposed wording, every added quotation checked against a fresh one-off read of S2 and S3; B is 548 words and C 895, B's items identical in C. The optional items were not taken: S1's next paragraph (N1) because its omission tilts neither way and it would bring ECDSA and Bitcoin wallets into every packet only as a rumour's subject, and S1's title (N2) because it is an expletive about the mathematics, not the cryptography, so giving it would add tone without evidence. The rubric's evidence table gained four rows the new text supports. A fresh agent reads the changed lines once before the freeze commit.
 
 ## Prompts
 

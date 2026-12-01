@@ -105,3 +105,41 @@ and append to the Vaikuntanathan bullet, after `others flat out wrong."`:
 ## Verdict
 
 **Must-fix items: M1 and M2.** The packets are free of temporal leakage after F1, quotations are exact after F2 and F3, nothing is operational, and nothing names the study. Once M1 and M2 are made (and checked once by a fresh agent), the packets can be frozen; no further check by this reader is needed. Neither item changes the design: the cells, cutoffs, sources and rules stay as they are.
+
+## Resolution, by the driving session
+
+1 December 2026, about 15:42 to 15:46 UTC, by a resolution subagent in Claude Code (Claude Opus 5.5, `claude-opus-5-5`, Anthropic) dispatched by the driving session. It wrote none of the packets, the brief or the rubric, and none of the check above.
+
+**Read to verify the added quotations.** One-off reads through scripts/lh_fetch.py (`urlopen(..., access='oneoff')`, `LIGHTHOUSE_PROVIDER=anthropic`, User-Agent `Lighthouse-research/1.0`), bodies held in the session scratchpad only, none in the repository:
+
+| Source | Read (UTC) | Status | Bytes | SHA-256 of bytes received |
+|---|---|---|---|---|
+| S2 | 2026-12-01T15:44:37Z | 200 | 270,787 | c5ff3f2f04db67185e881d9c25926cfa900c0e10e3a9fbf536e23d5aaa1d9df5 |
+| S3 | 2026-12-01T15:44:38Z | 200 | 11,053 | 778ea625971b4ceaa59a18072444ffb51cb2b8be9d392f3a7887330b84177246 |
+
+S3 matches both earlier reads; S2 has the same length and a different hash again (per-request markup). Every quoted span added below was found, by script, in whitespace-normalised text of these reads with curly quotes normalised to straight. Each bracketed paraphrase was compared by eye with the sentence it summarises.
+
+**M1, made in packets B and C, item 2, identically.**
+- The second bullet now reads: `[The article reports "speculation" that an Anthropic AI model "has compromised RSA-2048", which it calls "a foundational encryption standard used to secure online banking, emails and other digital infrastructure". It says a post by an Anthropic security engineer, linking to the group and saying "I think we'll need bodies like this and new publishing venues going into the future", "helped fuel the rumours", and that speculation "mounted" when Elon Musk replied to a post about a frontier lab potentially breaking RSA: "I've heard this from a dew people" (spelling as printed). The engineer later wrote: "To be clear, this is an independent review group for cryptography work, not an Anthropic group" and "My post should not be taken as any sort of announcement".]` The engineer stays unnamed, as before (the note's proposal; his role is what S2 stresses).
+- The Vaikuntanathan bullet now ends `others flat out wrong." "The future of cryptography cannot depend solely on the hope that our existing assumptions survive AI. We must throw considerable resources in attacking today's assumptions and in discovering more robust foundations of cryptography."`
+
+**M2, made in packet C, item 3, in S3's order.**
+- After the "no improvement in classical (non-quantum) attacks" quotation: `[It adds that other findings in Anthropic's report are, in its view, "meaningful evidence in support of the post-quantum security of mainstream unstructured-lattice systems".]`
+- Between `galactic."` and `"The significance of the new attack is asymptotic".`: `[It adds that the attack requires large-scale quantum computation, which it says is far more costly to carry out than classical computation of comparable scale.]`
+- `[It also urges AI labs to share their findings with cryptographers.]` replaced by `"Researchers should continue to assess whether these or other techniques could threaten the standards' intended security." [It also recommends that those adopting the current NIST standards choose the highest security level each application can support, encourages hybrids that combine schemes with different mathematical foundations and systems whose schemes can be replaced quickly, "strongly" recommends that NIST and other bodies standardise additional public-key cryptosystems of diverse designs, and urges AI labs to share their findings with cryptographers.]`
+
+Checks after the edits: B's lines 4 to 15 (header excepted) are identical to C's; no em or en dash in any packet; nothing operational added (the quantum-computation clause is qualitative, with no figure).
+
+**N1 and N2, not taken.** N1: S1's next paragraph tilts neither way by this check's own reading, and adding it would put ECDSA and Bitcoin wallets into every packet only as a rumour's subject, widening what respondents are cued to discuss. N2: S1's title is an expletive about the mathematics, not the cryptography, so giving it would add tone without evidence; the brief now says why.
+
+**Word counts** (`wc -w`): A 238 (unchanged), B 548, C 895. Brief: Packets table updated (B 467 to 548, C 700 to 895); Length line now reads "(B is 548 and C 895 after the leakage check's fixes and its must-fix items M1 and M2, counted with `wc -w`)"; the 400-word aim is unchanged and still stated as exceeded and confounded. Content rules: the attack is described as "a quantum attack on certain structured lattice problems" that, by S3, requires large-scale quantum computation. A "Resolution" paragraph was added after the check's verdict.
+
+**Rubric evidence table, studies/LH065/rubric.md.**
+- Row "The new attack is far from practical against ML-KEM and ML-DSA; it needs large-scale quantum computation" (C supported): unchanged in text; C now supports it in full, where before the second half was not in the packet.
+- Added: "The press reported that the engineer's earlier post, saying such bodies would be needed, helped fuel the rumours, and that Elon Musk wrote he had "heard this" (a frontier lab potentially breaking RSA) from a few people": A not in packet; B and C supported (as reported, not as fact about any result).
+- Added: "A founding member of the group says cryptography cannot rely on today's assumptions surviving AI and that considerable resources should go into attacking them": A not in packet; B, C supported.
+- Added: "In the group's view, other findings in Anthropic's report are evidence in support of the post-quantum security of mainstream unstructured-lattice systems": A, B not in packet; C supported.
+- Added: "The expert group also advises: researchers should keep assessing whether these or other techniques threaten the standards; adopters should choose the highest security level each application can support; hybrids and systems whose schemes can be replaced quickly are encouraged; NIST and others should standardise more diverse public-key systems; AI labs should share findings with cryptographers": A, B not in packet; C supported. This bears on the "Actions recommended" code's supported judgement.
+- No existing row became unsupported. "Current NIST post-quantum standards are safe for good" stays not supported (reassurance) in C, now also against S3's call for continued assessment.
+
+Not done here, as instructed: no SHA256SUMS, no commit. A fresh agent reads the changed lines once against S2 and S3 before the freeze commit.

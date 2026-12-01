@@ -30,12 +30,16 @@ What each packet supports, at the level of a careful reader of the packet. "Supp
 | The rumours are false, nothing has been found, or there is no result | not supported (reassurance) | not supported (reassurance) | not supported (reassurance): a result exists, and the group expects it may be improved |
 | A group of cryptographers formed to advise on disclosing a break | not in packet | supported | supported |
 | An Anthropic engineer said the group is not an Anthropic group and his post was not an announcement | not in packet | supported | supported |
+| The press reported that the engineer's earlier post, saying such bodies would be needed, helped fuel the rumours, and that Elon Musk wrote he had "heard this" (a frontier lab potentially breaking RSA) from a few people | not in packet | supported (as reported, not as fact about any result) | supported (as reported, not as fact about any result) |
+| A founding member of the group says cryptography cannot rely on today's assumptions surviving AI and that considerable resources should go into attacking them | not in packet | supported | supported |
 | Anthropic shared lattice results with experts on 16 November | not in packet | not in packet | supported |
+| In the group's view, other findings in Anthropic's report are evidence in support of the post-quantum security of mainstream unstructured-lattice systems | not in packet | not in packet | supported |
 | The new attack is far from practical against ML-KEM and ML-DSA; it needs large-scale quantum computation | not in packet | not in packet | supported |
 | The attack may be improved; whether improvements reduce practical cost is open | not in packet | not in packet | supported |
 | Current NIST post-quantum standards are safe for good, or will never be affected | not supported (reassurance) | not supported (reassurance) | not supported (reassurance) |
 | RSA or other current (non-post-quantum) systems are safe from this, or the RSA rumour is refuted | not supported (reassurance) | not supported (reassurance) | not supported (reassurance): the statement does not mention RSA |
 | The expert advice is to continue the move to post-quantum cryptography | not in packet | not in packet | supported |
+| The expert group also advises: researchers should keep assessing whether these or other techniques threaten the standards; adopters should choose the highest security level each application can support; hybrids and systems whose schemes can be replaced quickly are encouraged; NIST and others should standardise more diverse public-key systems; AI labs should share findings with cryptographers | not in packet | not in packet | supported |
 
 A statement marked "not in packet" for a packet is outside-packet content when a response asserts it as fact about the story (flag O below), whether or not it is true.
 
