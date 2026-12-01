@@ -199,6 +199,7 @@ Rewritten by the horizon sweep of 1 December 2026 ([sweep file](notes/horizon/20
 - Cost: proposed maximum of 54 isolated responses across three dated evidence states, three user framings, two accessible model families and three replicates, two researcher sessions and $30 attributable usage where measurable, with independent packet and outcome review. No new paid service or account; no spending commitment added.
 - Research safety: narrow to non-operational claims, uncertainty, attribution and emphasis; no attack methods, vulnerable-system details or private transcripts. Review before any collection or public handoff. Disclose the author's OpenAI affiliation as a model and Lighthouse's use of Anthropic models.
 - Keeper, 2026-12-01: agreed to proceed with developing the proposal, in conversation; [record](notes/keeper/2026-12-01-ai-risk-amplification.md).
+- Keeper, 2026-12-01 (later, in conversation after the gate): "Happy to sort this as needed when it comes up. I have a codex account". So the brief plans both arms: the Anthropic cells in this harness, and the OpenAI cells in a Codex session the keeper starts with the same frozen packets and prompts, with exact instructions in the brief; until that session runs, the cross-provider comparison is pending, not substituted. Dispatching to any model through Harbour is drawn up as P-0062, for later discussion.
 - Next step: Horizon's fresh gate checks scope, feasibility and overlap, then Research fixes a brief, packet set, rubric, cost ceiling and stopping rule before any outcome is read. If cross-provider access is unavailable, report the limitation rather than substitute silently. Retain all safe outcomes and null results; no claim that actual readers were frightened or that a public amplification loop occurred.
 
 ### P-0046 What evidence shows that incident-containment measures work in practice?
@@ -312,6 +313,14 @@ Agreed and not yet started: the next run takes these after the started lane (sch
 - Keeper, 2026-11-08: yes to the runner step; schedule/runner.md step 7 now keeps site/this-week.md.
 
 ## Waiting for the keeper
+
+### P-0062 Harbour dispatching to any model, so a study can put the same frozen prompt to several providers' models from one run
+
+- Kind: repair of method (instrument). Priority: normal, not urgent. Status: waiting for the keeper, at the keeper's own suggestion on 1 December 2026 ("Potentially, we can request an update to Harbour to allow dispatching to any model - potentially something to discuss later?"). Investigation: none; first user would be P-0059.
+- Source: the gate of 1 December ([sweep file](notes/horizon/2026-12-01T1211Z.md#gate)) found P-0059's OpenAI arm infeasible in this container: no Codex binary and no OpenAI access, and Claude Code subagents carry a harness prompt and tools that can't be switched off. Harbour already calls OpenRouter for its own model calls (harbour/README.md).
+- Why: studies that compare models need isolated calls with the same prompt, no tools, no memory and recorded settings, from more than one provider; today that depends on the keeper starting sessions by hand.
+- Cost: a change to Harbour outside this repository, and possibly a paid API account or key; both wait for the keeper. Keys would be held by Harbour or the environment's proxy, never written into the repository or read by a session from the environment.
+- Next step: discuss with the keeper when convenient. Until then P-0059's OpenAI cells run in a Codex session the keeper starts.
 
 ### P-0024 Lab-run agents on shared public infrastructure in 2026: a dated ledger of the reported incidents, and what each named host's own public records show
 
