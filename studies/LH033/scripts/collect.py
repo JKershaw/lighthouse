@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One LH033 read: Censys's PHP2Shell JSON, and, when asked, W3Techs's PHP 8 pages, Packagist's PHP statistics and php.net's release dates.
 
-Usage: collect.py --read 2026-10-25T0900Z [--parts censys,w3techs,packagist,phpnet]
+Usage: collect.py --read 2026-10-25T0900Z [--parts censys,w3techs,w3history,packagist,phpnet]
 Raw bodies are kept gzipped (Packagist's as its two extracted series only) with UTC times, status and SHA-256 of the uncompressed body; a read is never overwritten.
 """
 from datetime import datetime, timezone
@@ -27,13 +27,15 @@ SOURCES = {
     'censys': [('censys', 'https://php2shell.censys.com/api/data')],
     'w3techs': [(f'w3techs-{kind}-{minor}', f'{W3}{kind}/pl-php/{minor}')
                 for kind in ('details', 'history_details') for minor in ('8.2', '8.3', '8.4', '8.5')],
+    'w3history': [(f'w3techs-history_details-{minor}', f'{W3}history_details/pl-php/{minor}')
+                  for minor in ('8.2', '8.3', '8.4', '8.5')],  # the 1 December read: history pages only (amendment 1)
     'packagist': [('packagist', 'https://packagist.org/php-statistics')],
     'phpnet': [(f'phpnet-releases-{minor}', f'https://www.php.net/releases/index.php?json&version={minor}&max=40')
                for minor in ('8.2', '8.3', '8.4', '8.5')],
 }
 parser = argparse.ArgumentParser()
 parser.add_argument('--read', required=True, help='UTC label, e.g. 2026-10-25T0900Z')
-parser.add_argument('--parts', default='censys', help='comma-separated: censys, w3techs, packagist, phpnet')
+parser.add_argument('--parts', default='censys', help='comma-separated: censys, w3techs, w3history, packagist, phpnet')
 args = parser.parse_args()
 datetime.strptime(args.read, '%Y-%m-%dT%H%MZ')
 parts = args.parts.split(',')
