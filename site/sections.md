@@ -82,6 +82,10 @@ summaries:
 - studies/LH059 | Amazon's report of AI agents finding a flaw
 - studies/LH060 | What research measures about fixes by operator size
 - studies/LH061 | What evidence measures about containment and recovery
+- studies/LH062 | How long leaked keys stay public and working
+- studies/LH063 | Download counts for model repositories reported as malicious
+- studies/LH064 | How often exploit-prediction scores jumped in November
+- studies/LH065 | How AI assistants explain an AI security scare
 - studies/LH043 | Evaluation agents on the open internet
 - studies/LH042 | Published counts of exposed AI services
 - studies/LH035 | Who watches each layer of the internet
