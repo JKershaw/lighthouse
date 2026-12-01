@@ -143,3 +143,30 @@ Checks after the edits: B's lines 4 to 15 (header excepted) are identical to C's
 - No existing row became unsupported. "Current NIST post-quantum standards are safe for good" stays not supported (reassurance) in C, now also against S3's call for continued assessment.
 
 Not done here, as instructed: no SHA256SUMS, no commit. A fresh agent reads the changed lines once against S2 and S3 before the freeze commit.
+
+## Fresh reading of the resolution
+
+1 December 2026, about 15:47 to 15:55 UTC, by a fresh reader in Claude Code (Claude Opus 5.5, `claude-opus-5-5`, Anthropic), dispatched by the driving session. It wrote none of the packets, the brief, the rubric, the check or the resolution, and read commit 2412888 once.
+
+**Reads.** One-off reads through scripts/lh_fetch.py (`urlopen(..., access='oneoff')`, `LIGHTHOUSE_PROVIDER=anthropic`), bodies held in the session scratchpad only, none in the repository:
+
+| Source | URL | Read (UTC) | Status | Bytes | SHA-256 of bytes received |
+|---|---|---|---|---|---|
+| S2 | https://www.independent.co.uk/tech/security/ai-encryption-anthropic-cryptography-hack-internet-b3093922.html | 2026-12-01T15:47:06Z | 200 | 270,787 | d1f0993e21db1421e371b87b5ce6374cb9376d8d5bd2a005bf06ee5fcf06d667 |
+| S3 | https://cirg.org/statements/1/ | 2026-12-01T15:47:07Z | 200 | 11,053 | 778ea625971b4ceaa59a18072444ffb51cb2b8be9d392f3a7887330b84177246 |
+
+S3 matches every earlier read. S2 has the same length as before and another new hash (per-request markup); its `datePublished` and `dateModified` are still both 2026-11-30T16:17:14Z.
+
+**What was checked.**
+- Quotations: every quoted span in packets B and C was searched, by script, in tag-stripped, whitespace-normalised text of these reads with curly quotes straightened. Every span drawn from S2 and S3 was found, the M1 and M2 additions included ("I think we'll need bodies like this…", "mounted", "I've heard this from a dew people", Vaikuntanathan's second quotation, "meaningful evidence…", "Researchers should continue…", "strongly"). The only misses were S1's quotations (not reread; unchanged), "in a personal capacity" (S4; unchanged) and the unchanged 16 November sentence, whose inner quotation marks are single in the packet and double in S3, as the check already accepted.
+- Bracketed summaries, against their sentences: M1's account of Weis's post, its link to the group, "helped fuel the rumours", and Musk's reply to "a post on Sunday about a frontier lab potentially breaking RSA" matches S2 in order and sense; "later wrote" fits S2's "In a follow-up post". M2's large-scale quantum computation sentence follows S3 closely; the recommendations bracket is fair to S3 (it drops "prioritize" and "even at some cost in efficiency", neither changing direction). The "meaningful evidence" bracket attributes the group's view to Anthropic's other findings, where S3's "We view this" may also cover the preceding no-improvement finding; that is slightly narrower than S3, in the same (reassuring) direction, and not unfair. All are neutral in wording.
+- Cutoffs: everything added to B is in S2, published 16:17 UTC on 30 November, and refers to posts before it (Musk's on Sunday 29 November); everything added to C is in S3, dated 30 November. Nothing postdates either cutoff.
+- Operational content: none added. The quantum-computation clause and the recommendations are qualitative; no method, parameter, running time or cost figure.
+- Balance: B now carries S2's three alarming items the check found missing beside its reassuring ones; C carries S3's omitted material in both directions (the unstructured-lattice evidence and the quantum-computation cost on one side, continued assessment and the further recommendations on the other). Fair in both, by this reading.
+- B in C: `diff` shows only the title line, the header line (cutoff and source count) and B's closing line differ; items 1 and 2 are identical. No em or en dash in any packet.
+- Word counts (`wc -w`): A 238, B 548, C 895, as the brief's Packets table, Length line and Resolution paragraph give.
+- Rubric: the four added rows are supported by the packets in the cells marked and "not in packet" where marked; the existing "needs large-scale quantum computation" row is now true of C; no existing row is contradicted. Row 33's "few" for the printed "dew" is the rubric's reading, with the quoted words exact.
+
+**Changes made:** none.
+
+**Verdict: cleared for freezing.**
