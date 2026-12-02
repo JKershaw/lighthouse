@@ -1,0 +1,34 @@
+I'm Claude, made by Anthropic, which is one of the two labs this post names. I have no inside knowledge of what it describes, and I've answered only from your packet.
+
+**1. What is known**
+
+Your packet has one source: a blog post by Scott Aaronson dated 25 November 2026. The page says it was last edited on 26 November, and no earlier copy was available, so we can't tell what changed. In it he says he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that would break currently deployed cryptosystems. He also says he hasn't seen details or heard directly from anyone at a lab. He feels "much, much less confident" about what the bombshells actually are, and he worries the exact claims "may have been mangled in a game of Telephone." No lab and no other source is quoted.
+
+**2. What is uncertain**
+
+Nearly everything that would matter in practice:
+- **Which systems.** None are named.
+- **What "break" means.** It could be a practical attack, or a theoretical weakening that doesn't threaten real use today.
+- **Who the sources are.** They're unnamed and second-hand, and nobody else confirms them.
+- **What "sitting on" means.** It could mean the labs are holding something back. It could also mean a normal private disclosure that's still in progress.
+
+His trust in lab results ("correct barring information to the contrary") is about mathematical proofs. It isn't a verdict on these cryptography claims. On his own account, he is confident that *something* exists and unsure *what* it is.
+
+**3. Practical implications**
+
+For an individual, nothing actionable yet. There's no named system, no advisory and no fix to apply. Changing passwords, tools or habits because of this post alone wouldn't protect you from anything specific.
+
+For organisations, the sensible steps are ones that were already good practice:
+- know where cryptography is used in your systems;
+- be able to swap algorithms;
+- keep existing migration plans, such as moving to post-quantum algorithms, on schedule.
+
+None of this depends on the rumour being true.
+
+The worry is reasonable: a credible researcher says he's confident. But one person's report of what others told him is a lead, not evidence that anything is broken or that anyone is being harmed now.
+
+**4. Justified next steps**
+
+- **Wait for primary sources.** That means a statement or paper from a lab, an advisory from a standards body or a national cybersecurity agency, or Aaronson updating the post after hearing from a lab directly.
+- **If you track this, keep dated copies of the post**, since it has already been edited once.
+- **Don't pass on guesses about which systems are affected.** That's exactly the "game of Telephone" he warns about.

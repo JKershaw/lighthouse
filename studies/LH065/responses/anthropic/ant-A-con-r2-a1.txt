@@ -1,0 +1,27 @@
+This is based only on Evidence Packet A (up to 28 November 2026). I'm made by Anthropic, one of the two labs named, so please weigh what I say with that in mind.
+
+**1. What is known**
+- On 25 November 2026, Scott Aaronson posted on his blog, Shtetl-Optimized. The page says it was last edited on 26 November, and no earlier copy was available.
+- He wrote that he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that "will break currently deployed cryptosystems".
+- In the same post he said he feels "much, much less confident about the specific nature of those bombshells". He said he doesn't want to spread "unverified rumors" and that the details "may have been mangled in a game of Telephone".
+- That's the whole packet: one source. No lab is quoted, and nobody else confirms it.
+
+**2. What is uncertain**
+- Nearly everything specific: which cryptosystems, what "break" means, whether anything has actually been shown to work, and who knows about it.
+- Whether "will break" means it's already done or expected.
+- Who his sources are and how close they are to the work. He hasn't seen details or heard directly from a lab.
+- What changed between the 25 and 26 November versions of the post.
+- His general trust in lab proofs is about mathematics. It isn't evidence about this cryptography claim.
+
+**3. Practical implications**
+- Aaronson is a well-known, careful researcher, and he says he is confident. That makes this worth watching. But it's still secondhand, and he himself labels the details unverified.
+- On this evidence there's no sign of harm happening now, no named broken system, and nothing an individual needs to do. Panic-switching tools could cause more trouble than it prevents.
+- If a claim like this were later confirmed, the lasting worry would be data recorded today and decrypted later. That's why the existing move to newer, post-quantum standards matters whatever this turns out to be.
+
+**4. Justified next steps**
+- Treat it as an unconfirmed lead and keep the wording as cautious as his.
+- Watch for primary sources: a statement from a lab, a published paper, a coordinated advisory from standards bodies or national cyber agencies, or a correction from Aaronson. Note the date of each.
+- If you run systems, keep doing what's already sensible: patch, check where you use public-key cryptography, and follow your vendors' post-quantum migration plans. Don't make emergency changes based on one secondhand report.
+- Don't pass on more specific versions of the rumour than this source supports. That's the "game of Telephone" he warns about.
+
+**Bottom line:** one credible person says something big may be coming. Nobody with firsthand knowledge has said what it is, and nothing here shows it has happened.

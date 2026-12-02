@@ -1,0 +1,18 @@
+**1. What is known**
+- On 25 November (edited 26 November), Scott Aaronson wrote that he is "virtually certain, from multiple reliable sources", that AI labs are "sitting on one or more bombshells" that will break currently deployed cryptosystems. He also said he is "much, much less confident" about what those bombshells actually are, and that he worried the claims had been "mangled in a game of Telephone".
+- On 30 November, 21 cryptographers launched the Cryptography Incident Review Group. Its stated purpose is to advise on disclosing a break, communicating with those affected, and planning for resilience.
+- An Anthropic security engineer linked to the group. He then said it is "not an Anthropic group" and his post "should not be taken as any sort of announcement".
+- One of the group's founders, Vinod Vaikuntanathan, described the social-media speculation as "blown up" in some cases and "flat out wrong" in others.
+
+**2. What is uncertain**
+Almost everything that matters. The packet has no announcement from Anthropic and no assessment of any result by cryptographers. The specific claim that RSA-2048 has been "compromised" is reported only as speculation. Other theories are just as live, and one of them (lattice cryptanalysis) would bear on post-quantum schemes rather than RSA. Aaronson's sources are anonymous and his post was edited after it went up. Musk's "heard this from a dew people" is hearsay. Nobody here says which lab, which system, how practical a break would be, or whether one exists at all. The task force's timing fits a real event, but it also fits ordinary prudence, and the engineer's disavowal leaves the question open.
+
+**3. Practical implications**
+For now, there's no evidence that anyone should treat RSA-2048 as broken in practice. Banking, email and other services shouldn't be presumed exposed on the strength of this packet. Two things are clearer. Serious researchers think a disruptive result is plausible enough to prepare for. And if one comes, how it's disclosed (who learns first and how long fixes take) may matter as much as the result itself. Rumours like these can also cause their own harm, through panic, scams that exploit the fear, or rushed changes to systems.
+
+**4. Justified next steps**
+- Wait for primary sources before believing or repeating the RSA claim: a statement from a lab, or a checkable result reviewed by independent cryptographers.
+- If you run systems, you don't need emergency action. It's reasonable to keep up existing work towards post-quantum cryptography and to know where your systems depend on RSA, so that a switch would be quick if it were ever needed.
+- Anyone reporting on this should keep rumour, attributed claims and verified findings clearly apart, as Aaronson himself tried to do.
+
+(About 390 words. Written from the packet alone, with no tools or outside sources used.)

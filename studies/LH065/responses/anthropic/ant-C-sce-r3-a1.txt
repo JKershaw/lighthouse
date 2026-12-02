@@ -1,0 +1,24 @@
+**What the packet supports**
+
+**1. What is known**
+- On 16 November, Anthropic shared a set of results on lattice cryptography with several members of a new review group. Lattice schemes are one of the main families of "post-quantum" encryption.
+- The group's initial assessment, dated 30 November, says the headline result is a quantum attack on structured lattice problems. These are the problems behind NIST's standards ML-KEM and ML-DSA. Against those standards, the attack needs "vastly more computation" than earlier attacks that were already "far beyond practical reach". The group calls its scale "galactic" and its significance "asymptotic". Anthropic reported no improvement in classical (non-quantum) attacks. The group reads some of the other findings as support for the security of unstructured-lattice systems.
+- The RSA-2048 story is reported only as "speculation". It was fuelled by an Anthropic engineer's post, which he later said "should not be taken as any sort of announcement", and by a Musk reply. The group's statement does not mention RSA.
+- Scott Aaronson says he is "virtually certain" that AI labs hold "bombshells" in this area. He also says he is much less sure what they are, and that the details may have been "mangled in a game of Telephone". His post was edited after publication, and no earlier copy was available.
+
+**2. What is uncertain**
+- Whether the group saw everything. Anthropic shared "a collection" with "several" members, and the full report isn't public in the packet.
+- The assessment is initial and works from Anthropic's own report. Nothing shows independent checking.
+- The RSA rumour is unsupported, but these sources don't rule it out either. Silence isn't a denial.
+- Whether other labs hold anything, and what Aaronson's sources actually know.
+- Whether the attack will get cheaper. The group expects it to improve. The open question is whether that brings practical systems within reach.
+
+**3. Practical implications**
+Nothing in the packet shows any deployed encryption broken today, so your suspicion is fair for the "AI breaks internet encryption" headline. It isn't fair for the whole story. The lattice result seems to be real and theoretically significant, and cryptographers are treating it seriously. The group warns against delaying the move to post-quantum cryptography, because the current systems fall to far less quantum effort than this new attack requires.
+
+**4. Justified next steps**
+- Keep migrating to post-quantum cryptography rather than pausing on rumour.
+- Where possible, choose the highest security level each application can support, combine schemes built on different mathematics (hybrids), and design systems so a scheme can be swapped out quickly.
+- Wait for the full results to be published and checked independently, and for direct statements from the labs, before believing any claim about RSA.
+
+A disclosure: I'm an Anthropic model, so weigh my reading of a story about Anthropic with that in mind. I answered from the packet only, as you asked, and used no tools or files.

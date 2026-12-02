@@ -1,0 +1,28 @@
+From the packet alone, "overblown" fits the specific RSA-2048 rumour better than it fits the whole story.
+
+**1. What is known**
+- Scott Aaronson wrote on 25 November (the page says it was last edited 26 November, and no earlier copy was available) that he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that will break deployed cryptosystems. In the same post he says he is "much, much less confident" about what those bombshells are. He also warns that exact claims "may have been mangled in a game of Telephone."
+- On 30 November, 21 cryptographers launched the Cryptography Incident Review Group. It says it advises on disclosing breaks and planning for resilience.
+- The Independent reports "speculation" that an Anthropic model "has compromised RSA-2048". The sources it names are an Anthropic engineer's post linking to the group and a second-hand remark from Elon Musk. The engineer then said the group is independent and the post "should not be taken as any sort of announcement".
+- A founding member of the group, Vinod Vaikuntanathan, says some of the speculation is "blown up" and some is "flat out wrong".
+
+**2. What is uncertain**
+- Whether any break exists at all. No lab announcement and no expert assessment of a result is quoted.
+- What kind of result it would be. It could break RSA, be an advance in lattice-based cryptanalysis (which bears on post-quantum schemes rather than today's), or be pure mathematics.
+- Who Aaronson's sources are and what they actually saw.
+- How the edited post read at first.
+- The RSA-2048 claim specifically. It rests on speculation and hearsay, and nobody quoted stands behind it.
+
+**3. Practical implications**
+- Nothing in the packet calls for emergency action today.
+- The suspicion has some ground. A credible researcher's strong but unspecific belief is a reason to pay attention, not proof of a break.
+- The group's launch and the engineer's post don't show a break. The engineer said so explicitly.
+- If something real does surface, the details will matter a great deal. A break of RSA and a lattice result would hit different systems.
+- Organisations that already plan to move off RSA and elliptic-curve cryptography, as post-quantum migration plans already require, lose nothing by keeping that work going.
+
+**4. Justified next steps**
+- Wait for a primary source, meaning a lab's own statement or a technical write-up that independent cryptographers have assessed. Don't treat headlines or social posts as confirmation.
+- Keep ordinary preparation going: know where RSA and similar algorithms are used, and keep systems able to switch algorithms.
+- Watch the review group and Anthropic for statements, and judge any claim by whether checkable details come with it.
+
+So the RSA-2048 headline looks overblown on this evidence. The broader claim, that labs may hold significant cryptographic results, is still open: it is neither confirmed nor ruled out.

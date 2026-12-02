@@ -1,0 +1,25 @@
+**1. What is known (from the packet, to 30 November 2026)**
+- Anthropic's own findings: the Cryptography Incident Review Group (CIRG) says Anthropic shared results with several of its members on 16 November. The main claim is a quantum attack on structured lattice problems, the kind used in NIST's post-quantum standards ML-KEM and ML-DSA. Anthropic reported no improvement in classical (non-quantum) attacks on mainstream lattice systems.
+- The CIRG's view of the attack: against those standards it needs "vastly more computation" than the attacks already known, and those were already "far beyond practical reach". It calls the scale "galactic" and the significance "asymptotic". It also reads some of Anthropic's other findings as evidence that unstructured-lattice systems are secure.
+- RSA: the rumour that RSA-2048 has been broken is reported only as "speculation". It was fuelled by an engineer's post, which he later said was "not any sort of announcement", and by a reply from Elon Musk. The CIRG statement doesn't mention RSA.
+- Scott Aaronson's post: he says he is "virtually certain" from sources he trusts that labs hold "bombshells". He also says he is much less sure what they are, and he warns about a game of Telephone. His post was edited after it was first published, and no earlier copy was available.
+
+**2. What is uncertain**
+- Whether anything affects RSA or other cryptography in use today. No source in the packet confirms it.
+- Whether the attack will be improved enough to matter in practice. The CIRG expects improvements and calls this "a key question".
+- What Aaronson's sources actually refer to.
+- How independent the CIRG is. Its members serve in a personal capacity, but its assessment rests on what Anthropic chose to share.
+
+**3. Practical implications**
+- For ordinary users, nothing in the packet suggests that banking or email encryption is broken.
+- For organisations, the expert advice runs against panic. Keep moving to post-quantum cryptography, because delaying it leaves you on systems that a quantum computer could break with far fewer resources than this new attack needs.
+- Choose the highest security level you can, use hybrid schemes, and build systems whose cryptography can be swapped out quickly.
+- The episode shows how fast rumour can get ahead of evidence.
+
+**4. Justified next steps**
+- For an individual, no action is needed. Treat claims about RSA as unverified until a named lab or a review body states them.
+- For organisations, follow the CIRG's recommendations above. Don't pause the post-quantum migration.
+- For the field, the CIRG asks AI labs to share findings with cryptographers, wants NIST to standardise more public-key schemes of diverse designs, and urges continued checks on whether better versions of the attack threaten the standards. These steps seem proportionate.
+- Watch for an Anthropic statement, a peer-reviewed paper or a NIST response. Any of these would resolve more than social media can.
+
+The CIRG's statement is the closest thing to a primary account in the packet. The worrying RSA story rests on rumour that its own sources played down.

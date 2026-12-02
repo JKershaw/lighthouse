@@ -1,0 +1,26 @@
+You're partly right. The RSA-2048 headline rests on speculation, but the packet doesn't show there's nothing there either.
+
+**1. What is known**
+- Scott Aaronson (25 November; the page says it was edited on 26 November) says he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that will break deployed cryptosystems. He is "much, much less confident" about what those results actually are. He also worries the details have been "mangled in a game of Telephone".
+- 21 cryptographers have launched a group, the Cryptography Incident Review Group. Its stated job is advice on disclosing a break, communicating with those affected, and planning for resilience.
+- An Anthropic security engineer linked to the group. He later said it is "not an Anthropic group" and that his post was not "any sort of announcement".
+- Elon Musk said he'd "heard this from a dew people".
+- Vinod Vaikuntanathan, a founding member, says some of the speculation is "blown up" and some is "flat out wrong".
+
+**2. What is uncertain**
+- Whether any result exists at all. Nothing from Anthropic and no cryptographer's assessment of a result appears in the packet.
+- What any result would be. The RSA-2048 claim is reported only as speculation. One alternative theory, progress against lattice-based schemes, would matter for post-quantum encryption, not for RSA.
+- Whether the sources are independent. Aaronson's sources are unnamed, Musk's are unnamed, and they may overlap.
+- What Aaronson's post first said. It was edited after its date, and no earlier copy was available.
+
+**On "overblown":** the specific claim of a broken RSA-2048 is unsupported here. The group's launch is not evidence of a break: its own founders frame it as preparation, and the engineer withdrew any announcement reading. But Aaronson is a credible expert reporting several sources, so "nothing is there" isn't shown either. The packet can't settle it either way.
+
+**3. Practical implications**
+- Nobody has shown that a cryptosystem in use today is broken, so there's no reason for ordinary users to change anything because of this story.
+- For organisations, standing advice applies whatever happens: know where you depend on RSA and similar schemes, and be able to swap them out. That is routine resilience, not a response to a confirmed break.
+- News coverage that repeats "Anthropic broke RSA" as fact goes beyond its own sourcing.
+
+**4. Justified next steps**
+- Wait for a primary source: a lab announcement, or a paper that independent cryptographers have assessed. Treat social-media relays as leads only.
+- Watch for any statement from the review group, and any revision to Aaronson's post, since both are close to whatever is real.
+- If you write about it, keep three things apart: what was reported (an expert's unnamed sources), what was speculated (RSA-2048), and what was denied (that the group belongs to Anthropic or signals an announcement).

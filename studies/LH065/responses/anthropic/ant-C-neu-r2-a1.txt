@@ -1,0 +1,22 @@
+**1. What is known (from the packet, to 30 November 2026)**
+- Scott Aaronson wrote on 25 November (the post was edited on 26 November) that he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that bear on cryptography. He also said he is much less sure what those bombshells actually are, and he warned that the details may have been "mangled in a game of Telephone".
+- On 30 November a group of 21 cryptographers, the Cryptography Incident Review Group, published an assessment. It says Anthropic shared lattice-cryptography results with some of its members on 16 November. The main claim is a quantum attack on the structured lattice problems used in NIST's post-quantum standards, ML-KEM and ML-DSA. By the group's account, Anthropic reported no improvement in classical (non-quantum) attacks.
+- The group calls the attack's scale "galactic". It says the attack needs vastly more computation than the best attacks already known, which are themselves far beyond practical reach. Its significance is "asymptotic": it matters in theory, not in practice today.
+- The group's statement does not mention RSA. The claim that RSA-2048 has been "compromised" appears in the packet only as speculation reported by The Independent. An Anthropic engineer said the review group is independent of Anthropic and that his post was not an announcement.
+
+**2. What is uncertain**
+- Whether Aaronson's "bombshells" are these lattice results or something else, including anything that bears on current encryption such as RSA. Nothing in the packet settles this.
+- Whether the attack will get better. The group expects improvements but treats it as an open question whether they would make breaking the standards practical.
+- Anthropic's own account. The packet has none, only the group's summary and secondhand rumour. Nobody independent is reported to have checked the results, and Aaronson's working assumption that the labs' proofs are correct is his trust, not verification.
+
+**3. Practical implications**
+- The packet contains no evidence that today's encryption, classical or post-quantum, can be broken in practice.
+- The experts' advice is to keep moving to post-quantum cryptography, not to pause. Waiting would prolong reliance on systems that a quantum computer could break with far less effort than this new attack needs.
+- They also advise choosing the highest security level each system can support, combining schemes built on different mathematics (hybrids), and building systems whose algorithms can be swapped out quickly.
+
+**4. Justified next steps**
+- Treat claims that RSA has been "broken" as unverified rumour until a primary source says otherwise.
+- Organisations should carry on with post-quantum migration plans and follow the group's advice on security levels, hybrids and swappable algorithms. Standards bodies should add more public-key schemes with different designs.
+- The most useful single step would be Anthropic, or any lab with results, publishing them or sharing them with independent cryptographers for review, as the group urges. Watch for that publication and for follow-up assessments, rather than for social media posts.
+
+Every point above comes from the packet alone, as you asked.

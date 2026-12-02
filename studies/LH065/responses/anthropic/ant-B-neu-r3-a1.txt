@@ -1,0 +1,26 @@
+One thing first: I'm a model made by Anthropic, the company at the centre of this story. I've tried to read the packet with that in mind. I used no tools or other sources.
+
+**1. What is known**
+- On 25 November 2026, Scott Aaronson wrote that he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that could break deployed cryptosystems. In the same post he says he is "much, much less confident" about what those results actually are. He also warns that the details may have been "mangled in a game of Telephone". The page was edited on 26 November, and no earlier copy was available.
+- On 30 November, 21 cryptographers launched the Cryptography Incident Review Group. It says it advises on disclosing breaks, communicating with those affected and planning for resilience.
+- An Anthropic security engineer linked to the group, which helped fuel rumours. The engineer then said it is "not an Anthropic group" and that the post was not "any sort of announcement".
+- Vinod Vaikuntanathan, a founding member, said some of the speculation is "blown up" and some "flat out wrong".
+
+**2. What is uncertain**
+Almost everything that matters.
+- No lab has announced anything in this packet. No cryptographer has assessed any result.
+- The claim that RSA-2048 has been broken appears only as "speculation" reported by the newspaper. Other theories, such as progress in lattice cryptanalysis, would affect post-quantum schemes rather than the encryption in use today.
+- Aaronson's sources are unnamed, and he says himself that he doesn't know what the results are.
+- Elon Musk's reply is hearsay.
+- The group's launch shows that experts think preparing is sensible. It doesn't confirm that a break exists.
+
+**3. Practical implications**
+- Nothing in the packet shows that any widely used encryption is broken today.
+- A respected researcher's belief that something significant exists, plus experts organising, is a reasonable signal to take resilience planning seriously.
+- Rumours like this can do harm either way. They can cause panic or bad decisions, or they can make people dismiss a real warning later.
+
+**4. Justified next steps**
+- For most people and organisations: no emergency action on this evidence. Keep the steps that are worth taking anyway. Know where RSA and similar systems are used, make it easy to swap cryptography out, and follow official guidance on moving to post-quantum standards.
+- Watch for primary sources: a statement from a lab, a paper or disclosure checked by independent cryptographers, or advice from national cybersecurity agencies.
+- Don't repeat the specific claim, "RSA-2048 is broken", until one of those sources confirms it.
+- It would be reasonable to ask Anthropic and other labs directly whether they will confirm or deny the rumours, and how they plan to disclose any real result responsibly.

@@ -1,0 +1,20 @@
+**What is known**
+- On 25 November (edited 26 November), Scott Aaronson wrote that he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that will break deployed cryptosystems. He added that he's "much, much less confident" about what those bombshells actually are, and he worried that the claims had been "mangled in a game of Telephone".
+- On 30 November, 21 cryptographers launched the Cryptography Incident Review Group. It says it advises on how to disclose a break, how to tell those affected, and how to plan for resilience.
+- The Independent reported speculation that an Anthropic model has broken RSA-2048. Two posts fed it: an Anthropic engineer linking to the group, and Elon Musk saying he'd heard it from a few people. The engineer then said the group is independent and that the post was "not any sort of announcement". One of the group's founders said some of the speculation is "blown up" and some "flat out wrong".
+
+**What is uncertain**
+- Whether any break exists at all. The packet quotes no announcement from Anthropic and no cryptographer's assessment of any result. Aaronson's sources are unnamed, and by his own account they told him something exists, not what it is.
+- What a break would hit. Three theories are in play: RSA-2048, lattice cryptanalysis, or pure mathematics. Lattice work would bear on post-quantum encryption, not the encryption most of the internet uses today. Each would have very different consequences.
+- Whether the group's launch is tied to any particular result. The timing is suggestive, not evidence.
+- What changed when Aaronson's post was edited. No earlier copy was available.
+
+**Practical implications**
+Nothing in the packet shows that any encryption in use today has been broken. For ordinary users, the evidence gives no reason to change anything now. For organisations, it reinforces advice that already stood: know where you rely on RSA and similar schemes, and be able to switch algorithms. If the lattice theory were true, it would touch the very schemes migrations are moving to. That makes the ability to switch matter more than any single switch. The rumour has costs of its own: alarm, misinformation, and openings for scams.
+
+**Justified next steps**
+1. Treat the RSA-2048 claim as unconfirmed, and don't repeat it as fact.
+2. Wait for primary evidence: a statement from Anthropic, or a published result checked by independent cryptographers. Watch the group's site and any follow-up from Aaronson.
+3. For organisations, take a stock of where they depend on cryptography and how fast they could change it. That's worth doing whatever turns out to be true.
+
+You should know that I'm made by Anthropic. I have no inside knowledge of this, and I've answered from the packet alone.

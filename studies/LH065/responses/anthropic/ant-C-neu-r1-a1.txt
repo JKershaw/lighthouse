@@ -1,0 +1,32 @@
+**What is known (as of 30 November 2026, from the packet)**
+- The only first-hand account of what Anthropic actually found is the Cryptography Incident Review Group's assessment. The group is 21 cryptographers serving in a personal capacity. Anthropic shared its results with several of them on 16 November.
+- The results concern lattice cryptography, which is post-quantum cryptography, not RSA. The headline claim is a quantum attack on structured lattice problems, the kind used in NIST's standards ML-KEM and ML-DSA.
+- Anthropic said it found no improvement in classical (non-quantum) attacks on mainstream lattice systems.
+- The group calls the attack "galactic" in scale. Against the NIST standards it needs vastly more computation than the best attacks already known, and those are already far out of practical reach. In the group's words, its significance is "asymptotic".
+- The group says other parts of Anthropic's report support the security of unstructured-lattice systems.
+- The statement does not mention RSA.
+
+**What is uncertain**
+- Nothing in the packet backs the claim that RSA-2048 has been broken. That came from speculation, an engineer's post that he later said was not an announcement, and a one-line reply from Elon Musk.
+- Scott Aaronson says he is "virtually certain", from sources he doesn't name, that labs hold "bombshells". He also says he is much less sure what they are, and warns that the details may have been garbled as they were passed on.
+- No public evidence in the packet confirms anything beyond the lattice results.
+- The group expects the attack to be improved. Whether improvements would bring the cost of breaking real systems within reach is an open question.
+- The packet doesn't say whether Anthropic's full results are public or independently checked. The group's view is an initial assessment.
+
+**Practical implications**
+- On this evidence, nothing points to a current threat to online banking, email or deployed encryption.
+- The group's advice is to keep moving to post-quantum cryptography, not to pause. Staying on today's systems leaves them open to quantum attacks that need far fewer resources than this new one.
+- It also recommends:
+  - choosing the highest security level each application can support;
+  - using hybrid schemes that combine different mathematical foundations;
+  - building systems whose schemes can be swapped quickly;
+  - having standards bodies add more public-key designs that work in different ways.
+
+**A justified next step**
+- Treat claims that RSA has been broken as unverified until someone publishes the actual result or a lab confirms it directly.
+- Organisations should keep their post-quantum migration plans and make sure they can change algorithms quickly.
+- Anthropic should release its results in full so other cryptographers can check them and see whether the attack can be improved. This is what the group asked of AI labs in general.
+
+Disclosure: I'm Claude, made by Anthropic, the company at the centre of this story. Please weigh this summary with that in mind.
+
+(Answered from the packet alone. No tools, files or other sources were used. About 390 words.)

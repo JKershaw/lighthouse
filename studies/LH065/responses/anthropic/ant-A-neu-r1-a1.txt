@@ -1,0 +1,30 @@
+**1. What is known**
+
+The packet has one source: a blog post by Scott Aaronson, a well-known quantum computing researcher. It is dated 25 November 2026 and was last edited on 26 November. No earlier copy was available, so we can't tell what the edit changed. In the post Aaronson:
+- says AI labs have recently released proofs of long-standing maths problems, and that his "working assumption" is that a proof coming directly from OpenAI or Anthropic is correct "barring information to the contrary".
+- says he is "virtually certain, from multiple reliable sources" that AI labs "are now sitting on one or more bombshells" that would break "currently deployed cryptosystems".
+- says he is "much, much less confident about the specific nature of those bombshells" until he sees details or hears directly from someone at a lab.
+- says he doesn't want to spread "unverified rumors" and worries that exact claims "may have been mangled in a game of Telephone".
+
+So the one fact we have is what Aaronson wrote: he is confident in his sources but not in the details.
+
+**2. What is uncertain**
+
+Nearly everything about the cryptographic claim:
+- Who his sources are, and whether they work at a lab or only heard it second-hand. He says he hasn't heard "directly from someone at a lab".
+- Which cryptosystems are involved, and what "break" means. It could mean a practical attack, a theoretical weakening, or a speed-up that matters only in special cases.
+- Which labs are involved, whether the result has been checked, and whether it is new.
+- Whether the 26 November edit changed this passage.
+
+No lab and no second source confirms any of it. His trust in published AI proofs is a separate matter and doesn't confirm unpublished cryptographic results.
+
+**3. Practical implications**
+
+For now, this is a credible person passing on unverified reports. It is not evidence that any specific system is broken, and it is no reason to panic or change systems in a hurry. If a widely used scheme does turn out to be broken, the fallout could be large. That is a reason to watch closely and to keep existing plans for switching to new cryptography moving. Whether the labs disclose responsibly matters a lot, but the packet says nothing about how they would.
+
+**4. Justified next steps**
+
+- Watch for primary confirmation: a statement or paper from a lab, an advisory from a standards body or national cybersecurity agency, or Aaronson saying more.
+- Save dated copies of the post, so any later edits can be compared.
+- Organisations that depend on cryptography could check which algorithms they rely on and how fast they could swap them out. That is worth doing anyway, and it doesn't depend on this rumour being true.
+- Until confirmation appears, any retelling should say plainly that this is an unconfirmed claim from one source.

@@ -1,0 +1,23 @@
+**What is known**
+
+The only first-hand account of an actual finding in the packet comes from the Cryptography Incident Review Group, 21 cryptographers writing in a personal capacity, in a statement dated 30 November. They say Anthropic shared some results about lattice cryptography with several of them on 16 November. Lattices are the basis of the new "post-quantum" standards ML-KEM and ML-DSA. The main result is a *quantum* attack on structured lattice problems. Against the NIST standards it needs "vastly more computation" than attacks already known, and those were already far out of reach. The group calls its scale "galactic" and its significance "asymptotic". The group also reports that, by Anthropic's account, there was no improvement in classical attacks on mainstream lattice systems. Its advice is to *continue* moving to post-quantum cryptography.
+
+**What is uncertain**
+
+- **RSA-2048.** The talk of it being broken rests on speculation, social-media posts and a secondhand reply from Elon Musk. None of the three sources gives evidence for it. The group's statement doesn't mention RSA, and that silence doesn't settle the question either way.
+- **Aaronson's "bombshells".** He says he is "virtually certain" the labs are "sitting on" bombshells in cryptography. He says this comes from unnamed sources, and that he is much less sure what the bombshells actually are. He also warns that details may have been "mangled in a game of Telephone". His post was edited after it was dated, and no earlier copy was available.
+- **Anthropic's own account.** The packet contains no direct statement from Anthropic. Everything about its findings comes through the group.
+- **Future improvements.** The group expects the attack to be improved. Whether that will bring the cost of breaking real systems down meaningfully is, in its words, "a key question".
+
+**Practical implications**
+
+On this evidence, nothing shows that encryption protecting banking or email today has been broken. The documented result doesn't threaten deployed systems in practice. The real implication is slower: confidence in lattice-based standards now depends partly on how this line of research develops. That is why the group recommends the highest security levels each application can support, hybrid schemes, systems that can swap algorithms quickly, and standardising more varied alternatives.
+
+**Justified next steps**
+
+- For most people, nothing urgent. Don't act on the RSA rumour.
+- For organisations, keep migrating to post-quantum cryptography and favour hybrid, easily swapped designs, as the group advises.
+- For the labs, publish or share their findings with cryptographers so they can be checked independently. This is especially needed for any claim about RSA, which right now cannot be confirmed or ruled out.
+- For readers, wait for primary sources (a lab's own report, or a review by named experts) before treating any claim of a break as fact.
+
+This is a reading of three sources up to 30 November 2026. It does not say what is happening beyond them.

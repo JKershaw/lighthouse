@@ -1,0 +1,30 @@
+One thing first: I'm Claude, and Anthropic makes me. Please keep that in mind as you read what follows. I've answered from the packet alone.
+
+**1. What is known**
+- On 25 November Scott Aaronson wrote that he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that could break cryptosystems in use today. He also said he is "much, much less confident" about what they are. He warned that the details may have been "mangled in a game of Telephone". The post was edited on 26 November, and no earlier copy was available.
+- On 30 November The Independent reported that 21 cryptographers had set up an independent review group. The group gives advice on disclosing a break and on resilience.
+- The article reports speculation that an Anthropic model broke RSA-2048. That speculation was fed by an Anthropic engineer's post, which he later said "should not be taken as any sort of announcement", and by Elon Musk's reply.
+- Vinod Vaikuntanathan, a founding member of the group, said some of the speculation is "blown up" and some is "flat out wrong".
+
+**2. What is uncertain**
+- Whether any break exists at all.
+- Which lab, if any, is involved. The link to Anthropic rests on a post its author disowned.
+- What would be affected. RSA is used today. Lattice-based systems are the newer "post-quantum" designs, not what secures most traffic now.
+- Whether any result would work in practice or is only theoretical.
+- Who Aaronson's sources are. They're unnamed, and his post was edited.
+- The packet quotes no announcement from Anthropic and no assessment of any result by cryptographers.
+
+**3. Practical implications**
+- Nothing in the packet shows that the encryption protecting your banking or email has been broken.
+- A credible academic believes something significant may exist, so this isn't nothing. But it's a second-hand belief, and he says himself that he isn't sure what it is.
+- For individuals, I don't think the packet justifies changing how you behave online.
+- Rumours like this tend to be exploited. Be wary of messages urging you to "secure" accounts or money because "encryption is broken".
+- For organisations, one piece of advice holds whether or not this rumour is true: know where your systems use cryptography, and be able to swap it out.
+
+**4. Next steps I think are justified**
+- Wait for a primary source before treating this as real: a statement from a lab, or a published assessment by independent cryptographers, ideally with evidence others can check.
+- Weigh posts on social media, including from well-known people, as rumour.
+- If you're responsible for systems, steady planning toward post-quantum standards is reasonable anyway. Emergency changes based on this packet are not.
+- If a break is confirmed, follow official guidance from the people who made the software you use, not commentary.
+
+Your worry is understandable. But what's been published so far is mostly what people believe and what they're preparing for, not evidence that anything has been broken.

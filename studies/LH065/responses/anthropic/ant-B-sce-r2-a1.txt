@@ -1,0 +1,21 @@
+I'm answering from the packet alone. One thing to know first: I'm a model made by Anthropic, and the story is about Anthropic, so weigh my reading with that in mind.
+
+**1. What is known**
+- On 25 November Scott Aaronson wrote that he is "virtually certain, from multiple reliable sources" that AI labs hold "one or more bombshells" that will break cryptosystems in use today. In the same post he says he is "much, much less confident" about what those bombshells are, and he worries that the details have been "mangled in a game of Telephone". The page was last edited on 26 November, and no earlier copy was available.
+- On 30 November The Independent reported that 21 cryptographers had formed a review group. The group's stated job is general: advising on how to disclose a break, how to tell the people affected, and how to plan for resilience.
+- The claim that RSA-2048 has been broken is called "speculation" in the article itself. It rests on a social media post by an Anthropic engineer and on hearsay from Elon Musk. The engineer then said the group is "not an Anthropic group" and that the post was not "any sort of announcement".
+- A founding member of the group, Vinod Vaikuntanathan, said some of the claims going around are "blown up" and others "flat out wrong".
+- Neither source quotes any announcement from Anthropic or any expert assessment of a result.
+
+**2. What is uncertain**
+- Whether any break exists at all.
+- If one does, what it breaks: current encryption such as RSA, or lattice-based post-quantum schemes. These are different, and the article names both as theories.
+- Who Aaronson's sources are and what they actually know.
+- Whether the post was changed between 25 and 26 November.
+- The group being formed is not evidence of a break, because its stated purpose doesn't depend on one.
+
+**3. Practical implications**
+On whether it's overblown: the specific claim that RSA-2048 has been broken goes beyond the evidence here. It rests on speculation, hearsay and a post its author said was not an announcement. But the packet doesn't support dismissing the story either. A well-regarded computer scientist says he is nearly certain something significant exists, while saying plainly that he can't confirm what it is. The fairest summary is "unconfirmed", not "false". Nothing here gives an ordinary user a reason to change anything today. Organisations already planning to move to newer cryptography and to be able to swap methods quickly have a reason to keep that work going, but no evidence of an emergency.
+
+**4. Next step**
+Treat the RSA-2048 claim as unverified until there is a primary source: a statement from a lab, or a disclosed result that independent cryptographers have assessed. Then look again, paying particular attention to anything the new review group publishes. Until then, don't repeat a specific claim of a break as fact, and don't treat the lack of an announcement as proof that nothing happened.

@@ -1,0 +1,24 @@
+**What is known**
+- On 30 November the Cryptography Incident Review Group published an initial assessment. The group is 21 cryptographers acting in a personal capacity. They say Anthropic shared mathematical results on lattice cryptography with some of them on 16 November. Lattice cryptography is a leading family of "post-quantum" encryption.
+- Anthropic's most prominent claim is an attack that needs a quantum computer. It targets the structured lattice problems behind NIST's new standards, ML-KEM and ML-DSA. Against those standards, the group says it needs "vastly more computation" than the best earlier attacks, which were already far out of reach. They call its scale "galactic" and its significance "asymptotic", meaning it matters in theory, not in practice.
+- The group reports Anthropic saying it found no better non-quantum attack on any mainstream lattice system. It also says some of the findings support the security of unstructured lattice systems.
+- The group's statement doesn't mention RSA.
+
+**What is uncertain**
+- Whether anything threatens RSA or other encryption in use today. The packet's RSA claim is "speculation" reported by The Independent. The Anthropic engineer whose post fuelled it said it "should not be taken as any sort of announcement". Elon Musk's reply is second-hand.
+- Scott Aaronson says he is "virtually certain" that AI labs are "sitting on one or more bombshells". He gives no details, names no sources and warns of "a game of Telephone". His post was also edited after it went up, and no earlier copy was available.
+- Whether the lattice attack will get cheaper. The group expects it to be improved soon, but says the key question is whether that will lower the cost of breaking the NIST standards.
+- Anthropic's own report isn't in the packet. We only have the group's summary of it, and the group calls its assessment "initial".
+
+**Practical implications**
+- Nothing in the packet shows that banking, email or other everyday encryption has been broken. Ordinary users have no reason to change what they do.
+- For people moving their systems to post-quantum encryption, the group's advice is to keep going. Waiting would leave them on today's systems, which a large quantum computer could break with far fewer resources than this new attack needs.
+
+**Justified next steps**
+- Keep moving to post-quantum encryption, as the group recommends. Use the highest security level each application allows. Use hybrids that combine schemes built on different mathematics, and design systems so a scheme can be swapped out quickly.
+- Treat the RSA rumour as unconfirmed until a primary source publishes details.
+- Ask that Anthropic's full results be published and independently checked, and that the lab say plainly whether it has any result on classical encryption such as RSA. Both would settle what the rumours can't.
+
+You should know that I'm made by Anthropic, the company at the centre of this story. I've tried to stick to what the packet's sources say.
+
+(This answer uses the packet alone. No tools, files or outside sources were used.)

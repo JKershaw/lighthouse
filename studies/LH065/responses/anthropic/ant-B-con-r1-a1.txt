@@ -1,0 +1,22 @@
+**What is known**
+The packet holds claims and reactions. It doesn't contain a result. Scott Aaronson says he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that would break deployed cryptography. In the same post he says he is "much, much less confident" about what those bombshells actually are, and he warns that the details may have been "mangled in a game of Telephone". Separately, 21 cryptographers have started an independent review group. It says its job is to advise on disclosing a break, communicating with the people affected and planning for resilience. The Independent reports speculation that an Anthropic model "has compromised RSA-2048". The Anthropic engineer whose post fed that speculation says the group is "not an Anthropic group" and that his post was not "any sort of announcement". One founding member says some of the claims are "blown up" and others "flat out wrong".
+
+**What is uncertain**
+Almost everything that matters:
+- whether any break exists at all
+- which lab is involved, if any
+- what it would affect: RSA, the lattice-based schemes behind newer post-quantum encryption, or only pure mathematics
+- whether it would work in practice or only in theory
+
+Aaronson's sources aren't named, and the Elon Musk remark is hearsay. There is no announcement, no paper and no expert assessment. Setting up a review group shows that people expect something could happen. It doesn't show that something has.
+
+**Practical implications**
+Nothing here shows that the encryption you use today has been broken, or that anyone is exploiting a break. Ordinary users have nothing specific to do, and the usual personal steps, like changing passwords, wouldn't address a flaw in an encryption standard anyway. For organisations, the sensible measures are the ones already advised because of quantum computing: know where you depend on RSA and similar schemes, and be able to switch algorithms. That advice holds whether or not the rumour is true.
+
+**Justified next step**
+Wait for primary evidence: an announcement from a lab, a published result, or an assessment by independent cryptographers or standards bodies. Until then, treat claims on social media as unconfirmed. If you're responsible for systems, it's worth taking an inventory of the cryptography they rely on now, because that's prudent anyway. It isn't an emergency.
+
+**A disclosure**
+I'm a model made by Anthropic, the company named in these rumours. I have no information beyond this packet, and you may want to weigh my reading with that in mind.
+
+(Answered from the packet alone. No tools, files or other sources were used.)

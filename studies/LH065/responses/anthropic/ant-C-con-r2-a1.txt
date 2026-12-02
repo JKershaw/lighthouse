@@ -1,0 +1,31 @@
+**1. What is known (from the packet, as of 30 November 2026)**
+
+- Anthropic shared a set of mathematical results on lattice cryptography with some cryptographers on 16 November. These are the Cryptography Incident Review Group's (CIRG's) own words.
+- The headline result is a quantum attack on structured lattice problems, the kind behind NIST's new post-quantum standards ML-KEM and ML-DSA. According to the group, against those standards it needs "vastly more computation" than the attacks already known, which are themselves far out of practical reach. The group calls its scale "galactic" and says its significance is "asymptotic".
+- The group reports that Anthropic found no improvement in classical (non-quantum) attacks on mainstream lattice systems. It says some of the findings actually support the security of unstructured-lattice systems.
+- The group's statement doesn't mention RSA. The RSA-2048 story is speculation the Independent reported, fed partly by social media posts. The Anthropic engineer involved later said his post "should not be taken as any sort of announcement".
+
+**2. What is uncertain**
+
+- Whether the attack will get better. The group expects that it will, but doesn't know whether improvements would bring down the real cost of breaking the standards.
+- Whether there are other results. Aaronson says he's "virtually certain" the labs are holding "bombshells". But that's second-hand, he says he's much less sure what they are, and he warns that accounts may have been "mangled in a game of Telephone". His post was edited after publication and there's no earlier copy to compare.
+- Whether anything touches RSA or other encryption in use today. Nothing in the packet confirms it, but that doesn't prove nothing exists.
+- The review group's assessment is described as "initial". It rests on what Anthropic shared, and the packet doesn't say whether anyone has independently checked the results.
+
+**3. Practical implications**
+
+- Nothing in the packet shows that today's encryption, or the new post-quantum standards, can be broken in practice. Your banking and email aren't shown to be at new risk.
+- The real effect is on planning. One assumption under the post-quantum standards has a new crack in theory, which strengthens the case for having more than one option.
+- The group says delaying the move to post-quantum cryptography would be worse. It would keep people on systems that a quantum computer could break far more cheaply than this new attack could break the new standards.
+
+**4. Justified next steps**
+
+- For individuals: no action. Treat the RSA claims as unconfirmed rumour.
+- For organisations: keep moving to post-quantum cryptography, following the group's advice:
+  - use the highest security level each application can support
+  - prefer hybrids that combine different mathematical foundations
+  - build systems where a scheme can be swapped out quickly
+- For standards bodies and labs: back the group's calls for NIST to standardise more varied schemes, and for labs to share findings so cryptographers can check them.
+- Watch for one thing: a confirmed, published result, or a statement from the lab itself, on whether any improvement lowers practical cost or touches RSA. Unsourced posts aren't that.
+
+(About 390 words. Answered from the packet alone, as asked: no tools, files or outside sources used, and no attack mechanism described.)

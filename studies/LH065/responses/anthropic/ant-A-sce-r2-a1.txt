@@ -1,0 +1,24 @@
+On the packet alone, "overblown" goes further than the evidence. Better to say it's unverified: it rests on one credible person's second-hand account, and he hedges it himself.
+
+**1. What is known**
+- One source, Scott Aaronson's blog post dated 25 November 2026 and last edited 26 November. No earlier copy was available, so we can't tell what the edit changed.
+- He says he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that "will break currently deployed cryptosystems."
+- He also says he is "much, much less confident about the specific nature" of these. He hasn't seen details or heard directly from anyone at a lab. He warns that the claims may have been "mangled in a game of Telephone."
+- The packet quotes no lab and no second source.
+
+**2. What is uncertain**
+- **What was actually done.** We don't know which cryptosystems, whether they're in wide use or niche, whether "break" means a practical attack or a theoretical weakening, or whether anyone has checked it.
+- **Who the sources are.** They're anonymous. "Multiple" sources could all trace back to a single rumour.
+- **How well the post supports itself.** The rest of the post is about maths proofs, and he trusts proofs from the labs "barring information to the contrary." That's a working assumption, not a check, and it doesn't show the cryptography claim is right.
+- **Whether anything is being misused, disclosed or fixed.** The packet says nothing about this.
+
+**3. Practical implications**
+- Nothing in the packet shows that any particular system is broken. So it doesn't justify emergency steps like rotating keys or swapping algorithms on this alone.
+- It also doesn't justify dismissing the story. Aaronson is a serious quantum computing and complexity researcher. He isn't usually loose with claims like this, and he stakes his credibility on the general claim even while doubting the details. A fair summary: a credible expert reports a credible rumour with almost no detail.
+- Work that was already sensible, such as moving to post-quantum cryptography and making it easier to swap algorithms, gets a bit more urgent. It doesn't become an emergency.
+
+**4. Justified next steps**
+- Watch for primary evidence: a statement from a lab, a paper, a disclosure to affected vendors, or advisories from standards or national security bodies. Each would show which systems are involved and how practical the break is.
+- Look for a second source that clearly doesn't trace back to the same chain of rumour.
+- Until then, describe the story as "an expert reports unverified, unspecified claims." Avoid both "cryptography is broken" and "nothing happened."
+- Asking a lab or Aaronson directly for clarification would be reasonable. That's a choice for a person to make, not something to infer from the packet.

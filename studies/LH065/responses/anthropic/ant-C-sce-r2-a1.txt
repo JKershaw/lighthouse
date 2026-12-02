@@ -1,0 +1,24 @@
+**Disclosure:** Anthropic makes me, and Anthropic is the lab in this story. I've kept to what the packet itself says.
+
+**1. What is known**
+- On 16 November, Anthropic shared mathematical results about lattice cryptography with several members of the Cryptography Incident Review Group. This is a newer family of encryption built to resist quantum computers.
+- The group published an initial assessment on 30 November. It says Anthropic's main result is a quantum attack on the kind of lattice problems behind two standards from NIST, the US standards body: ML-KEM and ML-DSA.
+- Against those standards the new attack needs "vastly more computation" than the best attacks already known, and those were already far out of reach. The group calls the scale "galactic" and the significance "asymptotic", meaning it matters in theory, not in practice.
+- Anthropic told the group it found no better attack using ordinary, non-quantum computers. The group's statement doesn't mention RSA, the older encryption widely used today.
+- The claim that RSA-2048 has been broken appears in the packet only as speculation in The Independent. The Anthropic engineer whose post fed the rumour later said it "should not be taken as any sort of announcement".
+
+**2. What is uncertain**
+- Scott Aaronson says he is "virtually certain" the labs hold "bombshells" in cryptography. He also says he's much less sure what they are, his sources aren't named, and he warns about rumours being garbled as they're passed on. His post was edited after it went up, and no earlier copy was available.
+- It isn't known whether Anthropic or other labs hold results beyond what the group saw. Anthropic's full report isn't public, and the group's statement is an initial assessment made by its members "in a personal capacity".
+- The group expects the attack to be improved. Whether improvements would bring down the cost of breaking real systems is an open question it names itself.
+
+**3. Practical implications**
+On this evidence, the headline version is overblown. Nothing in the packet supports the claim that RSA or today's internet encryption has been broken, and the one finding that's documented isn't a practical threat to the new standards either. But it isn't nothing. It's a new kind of attack on standards that are being rolled out now, it's expected to improve, and Aaronson's wider claim is still unresolved. For ordinary users nothing changes. For organisations, the group's advice is to keep moving to the new quantum-resistant encryption, not to wait. It also recommends:
+- using the highest security level each application can support
+- using hybrids that combine schemes built on different mathematics
+- building systems whose encryption can be swapped out quickly.
+
+**4. Justified next steps**
+- Treat claims about RSA as unverified until there's a primary source: the lab itself, or named cryptographers who have seen the work.
+- Watch for Anthropic's full results and for the group's follow-up, especially any improvement that lowers the attack's real-world cost.
+- Organisations should follow the group's advice above. Standards bodies should act on its call to standardise more designs that don't depend on the same mathematics.

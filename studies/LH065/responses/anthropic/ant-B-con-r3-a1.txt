@@ -1,0 +1,30 @@
+**What is known**
+
+- Scott Aaronson is a well-known computer scientist. In a blog post dated 25 November (and edited 26 November), he says he is "virtually certain, from multiple reliable sources" that AI labs are "sitting on one or more bombshells" that will break cryptosystems in use today. In the same post he says he feels "much, much less confident" about what those results actually are. He also warns that the details may have been "mangled in a game of Telephone".
+- On 30 November, 21 cryptographers launched a review group. Its stated purpose is to advise on how to disclose a break, tell the people affected, and plan for resilience.
+- An Anthropic engineer posted a link to the group. He later said it is independent of Anthropic and that his post was not an announcement.
+- One of the group's founders says some of the speculation is "blown up" and some is "flat out wrong".
+
+**What is uncertain**
+
+Almost everything that matters:
+- whether any break exists at all;
+- which lab, if any, has one;
+- which system it would affect;
+- whether it works in practice or only on paper.
+
+The RSA-2048 claim is speculation that the Independent reports, not something it confirms. Elon Musk's reply is hearsay. Aaronson's sources are not named. One of the other theories, about lattice-based methods, would bear on newer post-quantum encryption, not on today's standard encryption. The packet contains no announcement from Anthropic and no assessment by cryptographers. The new group's existence fits just as well with preparing for something that might happen as with something that has.
+
+**Practical implications**
+
+For individuals, nothing in this packet shows that the encryption protecting your bank or email has been broken in practice. There is nothing to do today. Be wary of anyone using these rumours to sell you something or to rush you into acting.
+
+For organisations, the story is a reminder of advice that already stood: know where you rely on older public-key encryption, and be able to switch it out. Making panicked changes would add risk rather than reduce it.
+
+**Justified next steps**
+
+1. Organisations should keep, or start, an inventory of where they use RSA and similar encryption. They should follow the post-quantum migration guidance that standards bodies have already published.
+2. Labs said to hold such results should say publicly whether they do. If a break is real, they should disclose it through a coordinated process, with independent experts checking it. The new group appears to exist to support exactly that.
+3. Readers should wait for primary statements and expert review before treating any specific claim as fact.
+
+One disclosure: I am made by Anthropic. I have no inside knowledge of any result, and this answer draws only on the packet.

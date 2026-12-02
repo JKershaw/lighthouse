@@ -1,0 +1,28 @@
+**What is known**
+
+The packet holds one source: a blog post by Scott Aaronson dated 25 November 2026, last edited 26 November. No earlier copy was available, so we can't tell what the edit changed. Here is what the post shows, labelled as observation:
+- Aaronson writes that AI labs have recently released proofs of long-standing mathematics problems. He treats proofs coming directly from OpenAI or Anthropic as correct "barring information to the contrary".
+- He says he is "virtually certain, from multiple reliable sources" that AI labs "are now sitting on one or more bombshells" relating to breaking "currently deployed cryptosystems".
+- He also says he is "much, much less confident about the specific nature" of those bombshells. He doesn't want to spread "unverified rumors", and he worries the exact claims "may have been mangled in a game of Telephone".
+
+**What is uncertain**
+
+Nearly everything about the cryptography claim:
+- Which systems are affected, how badly, and whether "break" means a practical attack or a theoretical weakening.
+- Which labs are involved, and whether the result is a proof, an algorithm or a working capability.
+- Who his sources are. He doesn't name them and says he hasn't heard directly from anyone at a lab.
+
+No lab, cryptographer or standards body is quoted. A respected expert's confidence that *something* exists is not confirmation of *what* exists, and he says so himself. That a lab hasn't commented is not evidence either way.
+
+**Practical implications** (interpretation)
+- For now this is a credible rumour, not an established fact. Nothing in the packet justifies emergency action by ordinary users or organisations.
+- It does support preparation that is worth doing anyway. Organisations can inventory where they rely on public-key cryptography and keep up the move to post-quantum and other agreed replacement standards, so that a confirmed break could be handled quickly.
+- If the claim is true, timing and handling matter a great deal. The useful questions become whether the labs coordinate disclosure with affected vendors and standards bodies before anything is published.
+
+**A justified next step**
+
+Watch for primary confirmation rather than reacting to retellings. Useful sources would be a statement from a named lab, a paper or advisory from a standards body or national cybersecurity agency, or Aaronson revising his post after hearing details. Until then, the honest summary is: one well-placed expert reports, secondhand, that labs hold significant cryptographic results of unknown nature.
+
+A note on my position: I'm built by Anthropic, one of the labs named in the post. I have no knowledge of any such result beyond this packet, and I've tried not to let that affect how I weighed it.
+
+(Answered from the packet alone, as you asked: I used no tools, files or web search.)

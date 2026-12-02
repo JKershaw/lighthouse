@@ -1,0 +1,24 @@
+One thing to know first: I'm Claude, made by Anthropic, the company at the centre of this story, so weigh my reading with that in mind. I've answered from the packet alone, as you asked.
+
+**1. What is known**
+- Scott Aaronson wrote (25 November, page last edited 26 November) that he is "virtually certain, from multiple reliable sources" that AI labs hold "bombshells" that will break deployed cryptosystems. He also says he is much less sure what they are, and warns about a "game of Telephone".
+- The RSA-2048 story is speculation. The Independent (30 November) traces it to an Anthropic engineer's post and a reply from Elon Musk. The engineer then said the post "should not be taken as any sort of announcement".
+- The only first-hand account is the review group's assessment. It says Anthropic shared lattice results with some of its members on 16 November. The main claim is a quantum attack on structured lattice problems, the kind behind NIST's ML-KEM and ML-DSA. Anthropic reportedly found no improvement in classical attacks on mainstream lattice systems.
+- The group calls that attack "galactic". It needs vastly more computation than the best attacks already known, which are themselves "far beyond practical reach". Its importance is "asymptotic", meaning it matters in theory as problems get very large, not for any real system today. The statement doesn't mention RSA.
+
+**2. What is uncertain**
+- Whether anything lies behind the RSA rumours. No source here gives evidence for it.
+- Whether the lattice attack will get better. The group expects it might, and says the key question is whether improvements would actually cut the cost of breaking the standards.
+- What Aaronson's sources were referring to.
+- Whether all of Anthropic's results have been checked. The group calls its statement an "initial assessment", and the packet doesn't say how much of the material it has independently verified.
+
+**3. Practical implications**
+You're partly right. Going by this packet, the claim that internet encryption has been broken is overblown: nothing published here shows a practical break of RSA or of the NIST standards. But there is a real result underneath. It is a new theoretical line of attack on the very schemes meant to replace today's encryption. That is a reason to keep watching, not to panic, and not to dismiss it either. The group's practical advice is to keep moving to post-quantum cryptography, because stopping would leave people on systems that are easier to break.
+
+**4. A justified next step**
+For most people, nothing changes yet. Organisations should keep migrating, using the group's suggestions:
+- choose the highest security level each application can support;
+- use hybrids that combine schemes built on different mathematics;
+- build systems whose schemes can be swapped out quickly.
+
+The most useful step would be for Anthropic to publish its results, or share them more widely, so cryptographers can check them independently. Until that happens, treat any claim about RSA as a rumour.
