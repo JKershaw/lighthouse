@@ -366,6 +366,14 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Cost: one gated one-off read of each public release-notes page for the 20 hotfix builds, or fewer if one index page dates them; no login.
 - Next step: the gate decides; a brief fixes which pages count and how an undated page is classed before any is read, and makes no claim about any device.
 
+### P-0064 Was 21 November a busy day for EPSS by other months' standards? LH064's count, fixed in advance, over months it has not read
+
+- Kind: deepening (of LH064 and LH036). Priority: normal. Status: backlog, new and unranked, proposed by the Research run of 2 December 2026 from LH064's record 0.3 and reader review [R-0207](notes/R-0207-lh064-reader.md), for the next sweep to gate. Investigation: [when a model finds the bug](investigations/model-found-bugs.md).
+- Source: [studies/LH064/LH064.md](studies/LH064/LH064.md), version 0.3: 84 steps on 20 to 21 November, rank 3 of 29 pairs. Post hoc readings: leaving out 23 to 25 November it ties for the highest of 26 pairs (34 large steps against at most 14), and it is second of 29 by scores changed at all (R-0206).
+- Why: those readings were made after November's counts were seen, so they need data the study has not read. The same host publishes daily files for other months; a count under LH064's unchanged rules over, say, September, October and December 2026 would say whether 84 steps is a busy day by EPSS's usual standards, without reading November again. A second, optional part: an aggregate breakdown of 21 November's steps by an attribute fixed in advance (for instance, Linux kernel or not) to tell an isolated jump from a cluster, aggregates only.
+- Cost: small. At most about 92 more dated files from the same host, LH064's collector and counter unchanged, offline counting.
+- Next step: the gate decides; a brief fixes the months, the thresholds for "busy" and the breakdown before any new file is opened, and names no CVE beyond those already public.
+
 ### P-0023 One shared fetcher for every collector and ad hoc read
 
 - Kind: repair of method. Priority: high. Status: backlog (proposed by LH047, 8 November 2026, for the next sweep to gate). Investigation: none; every study that reads other people's sites.
