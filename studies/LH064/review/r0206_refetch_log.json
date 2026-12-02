@@ -1,0 +1,821 @@
+{
+ "study": "LH064",
+ "label": "2026-12-02T151801Z",
+ "provider": "anthropic",
+ "gets": 30,
+ "max_gets": 60,
+ "cache_outside_repo": true,
+ "replay": "re-run collect.py into an empty cache outside the repository, check every sha256 against this log, then python3 -I studies/LH064/scripts/count.py --cache <dir> --log <this file>",
+ "files": [
+  {
+   "date": "2026-11-01",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-01.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:01Z",
+     "status": 200,
+     "content_length": "2797262",
+     "last_modified": "Sun, 01 Nov 2026 13:30:36 GMT",
+     "etag": "\"3936d8f920b043d7ece30cbe05045bf8\"",
+     "location": null,
+     "bytes": 2797262,
+     "sha256": "3b55e2c91409b126634d7e77ce0adc51d1af7f028edd38b1f0403acb54216687"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2797262,
+   "sha256": "3b55e2c91409b126634d7e77ce0adc51d1af7f028edd38b1f0403acb54216687"
+  },
+  {
+   "date": "2026-11-02",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-02.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:02Z",
+     "status": 200,
+     "content_length": "2796673",
+     "last_modified": "Mon, 02 Nov 2026 13:30:38 GMT",
+     "etag": "\"68d2b2e08c5ac610421a34e06559d779\"",
+     "location": null,
+     "bytes": 2796673,
+     "sha256": "86885067d459c6f3ca888bfeb6219d536b428afda9a776c14b48c82bb6a85635"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2796673,
+   "sha256": "86885067d459c6f3ca888bfeb6219d536b428afda9a776c14b48c82bb6a85635"
+  },
+  {
+   "date": "2026-11-03",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-03.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:02Z",
+     "status": 200,
+     "content_length": "2801395",
+     "last_modified": "Tue, 03 Nov 2026 13:30:37 GMT",
+     "etag": "\"645a309626dd1bb36022495531bd824a\"",
+     "location": null,
+     "bytes": 2801395,
+     "sha256": "8ab213cda736e3867e0d326977c1220ea20bdf12af5b7fb09ec805c1fb4b4312"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2801395,
+   "sha256": "8ab213cda736e3867e0d326977c1220ea20bdf12af5b7fb09ec805c1fb4b4312"
+  },
+  {
+   "date": "2026-11-04",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-04.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:03Z",
+     "status": 200,
+     "content_length": "2805897",
+     "last_modified": "Wed, 04 Nov 2026 13:30:36 GMT",
+     "etag": "\"c41e70113a9bd07297a519e23de3e1bc\"",
+     "location": null,
+     "bytes": 2805897,
+     "sha256": "9ad7fe451cb1de8c806fe0e95b8dba08f8a12a60cfd5170c82127a0bdbd17c3b"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2805897,
+   "sha256": "9ad7fe451cb1de8c806fe0e95b8dba08f8a12a60cfd5170c82127a0bdbd17c3b"
+  },
+  {
+   "date": "2026-11-05",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-05.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:04Z",
+     "status": 200,
+     "content_length": "2808842",
+     "last_modified": "Thu, 05 Nov 2026 13:30:39 GMT",
+     "etag": "\"cf3fe3444c0107d5cedd6aa3ccc88095\"",
+     "location": null,
+     "bytes": 2808842,
+     "sha256": "cac7485b3aa46d0741d3cfa26b22ed86b4bf9c885648eb2dc011537becb46ca7"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2808842,
+   "sha256": "cac7485b3aa46d0741d3cfa26b22ed86b4bf9c885648eb2dc011537becb46ca7"
+  },
+  {
+   "date": "2026-11-06",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-06.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:04Z",
+     "status": 200,
+     "content_length": "2811554",
+     "last_modified": "Fri, 06 Nov 2026 13:30:39 GMT",
+     "etag": "\"32232f115ec9626d4b92162f141cfe5a\"",
+     "location": null,
+     "bytes": 2811554,
+     "sha256": "8106a2d5d5e1569a47bffac3471557c4b26edf40cf3e952ddf6ed1bd8d05409f"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2811554,
+   "sha256": "8106a2d5d5e1569a47bffac3471557c4b26edf40cf3e952ddf6ed1bd8d05409f"
+  },
+  {
+   "date": "2026-11-07",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-07.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:05Z",
+     "status": 200,
+     "content_length": "2817190",
+     "last_modified": "Sat, 07 Nov 2026 13:30:36 GMT",
+     "etag": "\"fbfb885d8fd86569e6785d9c5cb96c9a\"",
+     "location": null,
+     "bytes": 2817190,
+     "sha256": "2ecb94b5788af0b9e5f71b303b752c7e6b63a9ec83385a524a65383a4e398e5d"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2817190,
+   "sha256": "2ecb94b5788af0b9e5f71b303b752c7e6b63a9ec83385a524a65383a4e398e5d"
+  },
+  {
+   "date": "2026-11-08",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-08.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:05Z",
+     "status": 200,
+     "content_length": "2818450",
+     "last_modified": "Sun, 08 Nov 2026 13:30:37 GMT",
+     "etag": "\"b70e9b6407452511731bc3e5c99e0bc7\"",
+     "location": null,
+     "bytes": 2818450,
+     "sha256": "8014978e643bdd4401a53d542365299e0445674c190981fedf39fe7829edf46b"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2818450,
+   "sha256": "8014978e643bdd4401a53d542365299e0445674c190981fedf39fe7829edf46b"
+  },
+  {
+   "date": "2026-11-09",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-09.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:06Z",
+     "status": 200,
+     "content_length": "2820519",
+     "last_modified": "Mon, 09 Nov 2026 13:30:38 GMT",
+     "etag": "\"7846e38a42c4efc865a3bdd58467c602\"",
+     "location": null,
+     "bytes": 2820519,
+     "sha256": "23bda31009c5c72fe7cdce2bc60b06bc9f41d113d631f13971192f4657ed714a"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2820519,
+   "sha256": "23bda31009c5c72fe7cdce2bc60b06bc9f41d113d631f13971192f4657ed714a"
+  },
+  {
+   "date": "2026-11-10",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-10.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:07Z",
+     "status": 200,
+     "content_length": "2823707",
+     "last_modified": "Tue, 10 Nov 2026 13:30:39 GMT",
+     "etag": "\"6325350f2f0d57d5a01a803b89ce66cb\"",
+     "location": null,
+     "bytes": 2823707,
+     "sha256": "0b5fea6b725cb1a01ec7f1cc266b8422eeeaa00034c306ccf57f0e11b2c69f8d"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2823707,
+   "sha256": "0b5fea6b725cb1a01ec7f1cc266b8422eeeaa00034c306ccf57f0e11b2c69f8d"
+  },
+  {
+   "date": "2026-11-11",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-11.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:07Z",
+     "status": 200,
+     "content_length": "2837556",
+     "last_modified": "Wed, 11 Nov 2026 13:30:41 GMT",
+     "etag": "\"e288217205d593722e307d79dc0c834a\"",
+     "location": null,
+     "bytes": 2837556,
+     "sha256": "1f57c666e70798638d84923302d2d54bc52b3da71e49984bc8f13e22291818e7"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2837556,
+   "sha256": "1f57c666e70798638d84923302d2d54bc52b3da71e49984bc8f13e22291818e7"
+  },
+  {
+   "date": "2026-11-12",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-12.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:07Z",
+     "status": 200,
+     "content_length": "2841325",
+     "last_modified": "Thu, 12 Nov 2026 13:30:39 GMT",
+     "etag": "\"c0d6a1858751ae5d9a9c3500e090fdd2\"",
+     "location": null,
+     "bytes": 2841325,
+     "sha256": "c786d3941114d010a9b63f382e6a96ff10f8b7504dd0f1a3499fee7d335370d7"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2841325,
+   "sha256": "c786d3941114d010a9b63f382e6a96ff10f8b7504dd0f1a3499fee7d335370d7"
+  },
+  {
+   "date": "2026-11-13",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-13.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:08Z",
+     "status": 200,
+     "content_length": "2845761",
+     "last_modified": "Fri, 13 Nov 2026 13:30:36 GMT",
+     "etag": "\"018e00f774d322b92cbe8e20f1da77a4\"",
+     "location": null,
+     "bytes": 2845761,
+     "sha256": "7bf2ccdde4c325bf58893dd213b273fe2b65b251c6425960514b3ef9224748ff"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2845761,
+   "sha256": "7bf2ccdde4c325bf58893dd213b273fe2b65b251c6425960514b3ef9224748ff"
+  },
+  {
+   "date": "2026-11-14",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-14.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:08Z",
+     "status": 200,
+     "content_length": "2849094",
+     "last_modified": "Sat, 14 Nov 2026 13:30:37 GMT",
+     "etag": "\"fe9fe6723181759900b87d5734022196\"",
+     "location": null,
+     "bytes": 2849094,
+     "sha256": "54c08501bdf3d354935d92092b79e4ff1e64f459ae2052226e3025321c8b8c38"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2849094,
+   "sha256": "54c08501bdf3d354935d92092b79e4ff1e64f459ae2052226e3025321c8b8c38"
+  },
+  {
+   "date": "2026-11-15",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-15.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:09Z",
+     "status": 200,
+     "content_length": "2849232",
+     "last_modified": "Sun, 15 Nov 2026 13:30:36 GMT",
+     "etag": "\"77d6dbc6b66c9f00d4921882ccdd9a02\"",
+     "location": null,
+     "bytes": 2849232,
+     "sha256": "4d8312933ed44df83077ed2c120f418ecdfc6309f66b677666fe4b71f46e5675"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2849232,
+   "sha256": "4d8312933ed44df83077ed2c120f418ecdfc6309f66b677666fe4b71f46e5675"
+  },
+  {
+   "date": "2026-11-16",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-16.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:09Z",
+     "status": 200,
+     "content_length": "2849542",
+     "last_modified": "Mon, 16 Nov 2026 13:30:37 GMT",
+     "etag": "\"26d18e8c19e888edd46eb91440203ccc\"",
+     "location": null,
+     "bytes": 2849542,
+     "sha256": "ed50c47e22890dae2c6dcf24c94545c75671e0a52f9bc0a342d2cf4ceee84991"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2849542,
+   "sha256": "ed50c47e22890dae2c6dcf24c94545c75671e0a52f9bc0a342d2cf4ceee84991"
+  },
+  {
+   "date": "2026-11-17",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-17.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:10Z",
+     "status": 200,
+     "content_length": "2853425",
+     "last_modified": "Tue, 17 Nov 2026 13:30:41 GMT",
+     "etag": "\"e48182af354ae24efe6af69a8366b68a\"",
+     "location": null,
+     "bytes": 2853425,
+     "sha256": "c5461cfbe0eda5d148b28df723d5b13239c4aedcb5123dd5338de0c0b20c0de3"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2853425,
+   "sha256": "c5461cfbe0eda5d148b28df723d5b13239c4aedcb5123dd5338de0c0b20c0de3"
+  },
+  {
+   "date": "2026-11-18",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-18.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:10Z",
+     "status": 200,
+     "content_length": "2861458",
+     "last_modified": "Wed, 18 Nov 2026 13:30:38 GMT",
+     "etag": "\"f83d0d6a46a7e8adc241e91045a76242\"",
+     "location": null,
+     "bytes": 2861458,
+     "sha256": "3b77048ef8d0b3cec3d7a941bf8d0e39212f40e48071307f61074a6a69fa7b3d"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2861458,
+   "sha256": "3b77048ef8d0b3cec3d7a941bf8d0e39212f40e48071307f61074a6a69fa7b3d"
+  },
+  {
+   "date": "2026-11-19",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-19.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:11Z",
+     "status": 200,
+     "content_length": "2866725",
+     "last_modified": "Thu, 19 Nov 2026 13:30:40 GMT",
+     "etag": "\"366efdb66c7d27a2877d3005392e4b2e\"",
+     "location": null,
+     "bytes": 2866725,
+     "sha256": "9725c7b5370afe71f34529930379a640d20c618d7b98962469061520219bcd2e"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2866725,
+   "sha256": "9725c7b5370afe71f34529930379a640d20c618d7b98962469061520219bcd2e"
+  },
+  {
+   "date": "2026-11-20",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-20.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:11Z",
+     "status": 200,
+     "content_length": "2873592",
+     "last_modified": "Fri, 20 Nov 2026 13:30:37 GMT",
+     "etag": "\"c3003aad0fb0f5dc9c5e513c43eb3b92\"",
+     "location": null,
+     "bytes": 2873592,
+     "sha256": "d4821701cd00f6c2b7af21ff5c7e131a976668c4367d5d8931298c1c95ac93a2"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2873592,
+   "sha256": "d4821701cd00f6c2b7af21ff5c7e131a976668c4367d5d8931298c1c95ac93a2"
+  },
+  {
+   "date": "2026-11-21",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-21.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:12Z",
+     "status": 200,
+     "content_length": "2877485",
+     "last_modified": "Sat, 21 Nov 2026 13:30:34 GMT",
+     "etag": "\"beb1880aa31e24d959c16b7c564c5f26\"",
+     "location": null,
+     "bytes": 2877485,
+     "sha256": "759a333907ec8b9aa8a31d6f3abbf182bdc9b3dc725d51053aa0c919b9a3241e"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2877485,
+   "sha256": "759a333907ec8b9aa8a31d6f3abbf182bdc9b3dc725d51053aa0c919b9a3241e"
+  },
+  {
+   "date": "2026-11-22",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-22.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:12Z",
+     "status": 200,
+     "content_length": "2880337",
+     "last_modified": "Sun, 22 Nov 2026 13:30:33 GMT",
+     "etag": "\"406827eca8305a2247436b5e68fd8455\"",
+     "location": null,
+     "bytes": 2880337,
+     "sha256": "cd8fb93ef86b3feecd46ea79ceee9c9073353c841115bf294a30e7ed68d9a1db"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2880337,
+   "sha256": "cd8fb93ef86b3feecd46ea79ceee9c9073353c841115bf294a30e7ed68d9a1db"
+  },
+  {
+   "date": "2026-11-23",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-23.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:13Z",
+     "status": 200,
+     "content_length": "2880698",
+     "last_modified": "Mon, 23 Nov 2026 13:30:39 GMT",
+     "etag": "\"484342beec75876e3f0b65aa3cd7d4fb\"",
+     "location": null,
+     "bytes": 2880698,
+     "sha256": "bba0ae3392eedbb7a8658c9eac34d5c8b6a8ae3e84bb7c7b10769a82bd18545d"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2880698,
+   "sha256": "bba0ae3392eedbb7a8658c9eac34d5c8b6a8ae3e84bb7c7b10769a82bd18545d"
+  },
+  {
+   "date": "2026-11-24",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-24.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:13Z",
+     "status": 200,
+     "content_length": "2885252",
+     "last_modified": "Tue, 24 Nov 2026 13:30:35 GMT",
+     "etag": "\"5d0ff01a4d386a881130db4eb3d29676\"",
+     "location": null,
+     "bytes": 2885252,
+     "sha256": "cb462a38ca3321282a72caaf4cad4ee8414bee0d0aeefb7b63344fd57c1c48d0"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2885252,
+   "sha256": "cb462a38ca3321282a72caaf4cad4ee8414bee0d0aeefb7b63344fd57c1c48d0"
+  },
+  {
+   "date": "2026-11-25",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-25.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:14Z",
+     "status": 200,
+     "content_length": "2863319",
+     "last_modified": "Wed, 25 Nov 2026 13:30:36 GMT",
+     "etag": "\"099ebcacd730758b7780a07bcb0dd2dd\"",
+     "location": null,
+     "bytes": 2863319,
+     "sha256": "741a237a9989a939bb7afa52ac00f5f69da0ce54bc3fb17646028193286146ee"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2863319,
+   "sha256": "741a237a9989a939bb7afa52ac00f5f69da0ce54bc3fb17646028193286146ee"
+  },
+  {
+   "date": "2026-11-26",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-26.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:15Z",
+     "status": 200,
+     "content_length": "2866690",
+     "last_modified": "Thu, 26 Nov 2026 13:30:35 GMT",
+     "etag": "\"e6d2d1efb17264c0abfb21551eb67a4f\"",
+     "location": null,
+     "bytes": 2866690,
+     "sha256": "7d002768523501d6f1d6ee076a777f2eaa6aabf3e2546773eeeda795653a8c0e"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2866690,
+   "sha256": "7d002768523501d6f1d6ee076a777f2eaa6aabf3e2546773eeeda795653a8c0e"
+  },
+  {
+   "date": "2026-11-27",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-27.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:15Z",
+     "status": 200,
+     "content_length": "2870156",
+     "last_modified": "Fri, 27 Nov 2026 13:30:35 GMT",
+     "etag": "\"816cd64ebe3e6f3a6e3fb5b3a506c239\"",
+     "location": null,
+     "bytes": 2870156,
+     "sha256": "e8e47529a5e976bad6e7a8e8993f9243c921c7fdbe5aa8be4b7775462d6a6d94"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2870156,
+   "sha256": "e8e47529a5e976bad6e7a8e8993f9243c921c7fdbe5aa8be4b7775462d6a6d94"
+  },
+  {
+   "date": "2026-11-28",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-28.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:16Z",
+     "status": 200,
+     "content_length": "2872544",
+     "last_modified": "Sat, 28 Nov 2026 13:30:35 GMT",
+     "etag": "\"3345f12066a287ee7a6d66e905d6388b\"",
+     "location": null,
+     "bytes": 2872544,
+     "sha256": "e83714ebd4f50fd8b42a9a86fd3d61e6ea43208bc09001dcf68a6546fa0864c3"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2872544,
+   "sha256": "e83714ebd4f50fd8b42a9a86fd3d61e6ea43208bc09001dcf68a6546fa0864c3"
+  },
+  {
+   "date": "2026-11-29",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-29.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:16Z",
+     "status": 200,
+     "content_length": "2872417",
+     "last_modified": "Sun, 29 Nov 2026 13:30:33 GMT",
+     "etag": "\"c23248466a3ce74307cf36e98d6bc6f8\"",
+     "location": null,
+     "bytes": 2872417,
+     "sha256": "5fe3e06284de180ed41874847a8fc7410f101606f3e61415e3d33b5db3507b20"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2872417,
+   "sha256": "5fe3e06284de180ed41874847a8fc7410f101606f3e61415e3d33b5db3507b20"
+  },
+  {
+   "date": "2026-11-30",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-30.csv.gz",
+   "attempts": [
+    {
+     "utc": "2026-12-02T15:18:17Z",
+     "status": 200,
+     "content_length": "2875596",
+     "last_modified": "Mon, 30 Nov 2026 13:30:36 GMT",
+     "etag": "\"46356b99b2d014e185e6789436213e16\"",
+     "location": null,
+     "bytes": 2875596,
+     "sha256": "e3089f47fe7b350a6d8b6ba0082131cb22869de02ccfe59972fbd797c3a4f3aa"
+    }
+   ],
+   "robots_strict": {
+    "allowed": true,
+    "reason": "robots.txt answered 403: no rules",
+    "decided_by": null,
+    "robots_status": 403,
+    "robots_sha256": "a824bc7739e226e1b40ea0f8c4e4f4c6f796fc3b4abfa6e9abe3bd119a30d938"
+   },
+   "keep_decision": "(True, 'robots.txt answered 403: no rules')",
+   "class": "received",
+   "bytes": 2875596,
+   "sha256": "e3089f47fe7b350a6d8b6ba0082131cb22869de02ccfe59972fbd797c3a4f3aa"
+  }
+ ]
+}
