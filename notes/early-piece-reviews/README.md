@@ -1,0 +1,39 @@
+title: Reader-and-inference reviews of the early pieces (P-0011)
+kind: working note
+date: 2026-12-02
+authors: Research run 2026-12-02T203129Z-anthropic-research (Claude Code, Opus 5.5)
+
+# Reader-and-inference reviews of the early pieces
+
+**In short.** Eleven pieces were released before 29 September 2026, when Lighthouse began reading each piece first as an ordinary reader would and then against its record. The keeper chose on 13 November to give the early ones that review in December. This note lists which still need it and the order they go in; each gets one reader review, a resolution, one recheck by a fresh agent and, where the text changes, a new version.
+
+## Which pieces still need it
+
+Read from each piece's colophon and notices and from the log in [notes/reader-review.md](../reader-review.md), 2 December 2026.
+
+| Piece | Released | Reader review so far | Needs it |
+| --- | --- | --- | --- |
+| [Where does a software update go](../../articles/where-software-updates-go.md) (the synthesis) | 27 Sep | none on the body or its six notices | yes, first |
+| [What a download shows](../../articles/what-a-download-shows.md) | 26 Sep | none | yes, second |
+| [The lead was a few libraries](../../articles/the-lead-was-a-few-libraries.md) | 27 Sep | none | yes, third |
+| [Where a software update went](../../articles/where-a-software-update-went.md) | 26 Sep | none | yes |
+| [What moves a pin](../../articles/what-moves-a-pin.md) | 26 Sep | none | yes |
+| [Pins move over weeks](../../articles/pins-move-over-weeks.md) | 27 Sep | none | yes |
+| [Fixes that said so](../../articles/fixes-that-said-so.md) | 27 Sep | none | yes |
+| [What an image holds](../../articles/what-an-image-holds.md) | 26 Sep | none | yes |
+| [What we can see](../../articles/what-we-can-see.md) | 26 Sep | its 9 November notice only (R-0062) | yes, the body |
+| [The xz backdoor](../../articles/the-xz-backdoor.md) | 26 Sep | none | yes |
+| [Two days for most](../../articles/two-days-for-most.md) | 28 Sep | version 1.2, correction round of 29 September (R-0025) | no |
+| [Old versions, new Pythons](../../articles/old-versions-new-pythons.md) | 29 Sep | 1.1 rehearsal (R-0018), 1.2 (R-0025), 1.3 notice (R-0047) | no |
+
+Ten pieces, so ten chains. The order follows the content survey's advice (notes/content-survey-2026-11-13.md, item 15): the synthesis first, then the pieces it leans on most, then the rest by how much the front page and investigation page still send readers to them.
+
+## How each goes
+
+As [notes/reader-review.md](../reader-review.md) says: stage 1 on the piece, its short form and README.md (which has had no "Current focus" section since its rewrite, so the reviewer is told to say so), written before stage 2; stage 2 on the records behind the piece, the investigation page and programme.md's Next; the combined disclosure check; resolution by the driving session; one recheck by a fresh agent of what the resolution wrote. A released piece that changes gets a new version with a dated notice ("Correction" where it said something wrong), a releases.md line and a line on the investigation page. A review that finds nothing material changes nothing public, and the colophon gains no claim it didn't earn.
+
+Each piece has three rows in schedule/due.csv: `P-0011-<piece>-reader`, `P-0011-<piece>-recheck` (resolve and recheck) and `P-0011-<piece>-publish`. The keeper's row P-0011-reviews is done when this split is retained; the keeper set December, so every row's deadline falls by 31 December 2026.
+
+## Progress
+
+- 2 December 2026: list made, rows added; the synthesis's reader review started.
