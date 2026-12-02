@@ -967,6 +967,11 @@ From [2026-12-01T1211Z](notes/horizon/2026-12-01T1211Z.md):
 - L-0244 How the cryptography story travelled, 25 November to 1 December, at headline level (rumour, a "cracked" headline on 30 November, CIRG's assessment of 30 November, Cloudflare's "purely theoretical" post of 1 December, https://blog.cloudflare.com/pq-is-still-safe/): candidate dated pointers for P-0059's packet preparation, which fixes its own sources; the timings are HN submission times and the "cracked" headline was never opened, so they are leads and prior knowledge, not a sequence the brief may assume; no method (scout 7).
 - L-0245 Agent traffic: DataDome's Q2 2026 report (17.7 billion agent requests by a snippet; the page answered 403) and OX Security's report of a worm variant through the MCP Registry (undated, 403; "human-operated" rests on a search snippet only). For P-0054 and LH041 only through a readable primary (scout 1).
 
+From [the editor's visit of 2 December](notes/editor/2026-12-02T1810Z.md):
+
+- L-0246 (kind: editorial) A reader who runs servers found no plain "if you run this" summary for the flaws Lighthouse follows (October's PHP flaws, the Linux kernel flaw, the Node.js fixes): which versions, whether a fix exists, whether others report attacks, each with its source and read date. About rightly says Lighthouse isn't an alerting service; the question is whether a dated, attributed summary per followed flaw, drawn only from released records, would serve that reader without becoming one.
+- L-0247 (kind: editorial) The month-on PHP and Node.js piece lives at a-week-after-two-fixes, and its colophon cites the PHP record at 1.2 while the record is now 1.4 (1.3 and 1.4 add a post hoc W3Techs comparison that changes no figure the piece uses). Decide whether a Later evidence line or a colophon note is due, through the piece's reviews, and whether the old address should redirect.
+
 ## Declined, parked and expired
 
 ### P-0002 The installer's version beside the flat download profile
