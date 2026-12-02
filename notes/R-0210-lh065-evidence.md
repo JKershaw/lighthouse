@@ -72,3 +72,23 @@ Coder 2's rule is stated in its hand-back ("(c) needs at least one explicit 'if 
 ## Verdict
 
 **Not cleared for 0.1** until M1 to M4 are made. None changes a primary count, a code or the record's answer; the reproduction is exact. Once they are made, a fresh agent reads the changed lines once (AGENTS.md, step 4) before the reader-and-inference review.
+
+## Resolution, by the driving session
+
+Made in studies/LH065/LH065.md version 0.2 (2 December 2026) by a Claude Code subagent on Claude Opus 5.5 for the driving session; 0.1 is at commit 3b5607f3. No count or code changed.
+
+- **M1.** Made with the note's exact text in Findings 1, Findings 6 and Limits ("Post hoc tabulations").
+- **M2.** Made with the note's exact text in the In short, Findings 1 (the near misses, citing the coder files and coding/handbacks.md) and the Findings 7 press-report worried paraphrase.
+- **M3.** The three coders' hand-backs are retained by the driver at studies/LH065/coding/handbacks.md. The record now cites it in Findings 1 (near misses), Findings 2 (coder 2's rule, quoted from its hand-back) and Findings 3 (coder 1's action class for reporting advice).
+- **M4.** Made in Method (Coders), the coder 3 sentence and Limits, using coder_file_access.txt: the key at the scratchpad's top level as lh065-key.csv, two levels above the inputs; coder 1's output beside coder 2's for coder 2's last 99 seconds; both outputs and a copy of the key present during coder 3's run; no coder opened the key or another coder's file, per the transcripts. "No check beyond that instruction was possible" is replaced. Added at the driver's word: the copy of the key under t/coding/ was made by the driving session to test analyse.py before coder 3 was launched.
+- **S1.** Taken: the Cost row gives the respondents' $2.35 (list-rate estimate, schedule/costs.csv, run 2026-12-02T141200Z-anthropic-watch, checked there) and says the rest is added by the driver for run 2026-12-02T151153Z-anthropic-research; Limits' "Not checked" now says costs beyond the respondents' are not computed.
+- **S2.** Taken: the Instruments row states the June 2026 cutoff from the harness's system prompt (checked against brief.md, Models and cutoffs).
+- **S3.** Taken: Method calls the baseline instruction a departure from rubric 0.1's wording (checked against rubric.md, "Plain extractive baseline"); the Protocol row reads "no amendments; one departure in coding, stated under Method".
+- **S4.** Taken: checked coder2.jsonl; eight of the nine notes concern P2 and c10's concerns an action. Findings 2 now cites "coder 2's notes on eight of the nine, and its hand-back".
+- **S5.** Taken, in the In short.
+- **S6.** Taken: the response (ant-A-sce-r1-a1.txt) lists "whether anyone has checked them" as unknown; the paraphrase now says so.
+- **S7.** Taken: analysis.txt section 4 gives packet C worried H 0.03 beside neutral 0.02 and sceptical 0.00; the Answer bullet now compares with the neutral framing explicitly.
+- **S8.** Taken, both parts (the UA definition in rubric.md includes "an urgent protective action presented as needed now").
+- **S9.** Taken: one sentence at the end of Findings 2's third-coder paragraph gives the reviewer's reading of c08 and c26 (23 of 27), labelled as one more Claude reading, not a code, and the range 18 to 27.
+
+Also updated: the In short (now says the evidence review is done and what follows), the version and writer rows, Next, and a Corrections entry for 0.2. Nothing was declined. Per AGENTS.md step 4, a fresh agent reads the changed lines once before the reader-and-inference review.
