@@ -69,3 +69,24 @@ None of this bears on Campaign 1, and the answer doesn't change.
 **Not cleared for version 0.7.** M1 to M6 must be resolved. None of them changes the answer (inconclusive), Amazon's six codings or the choice to rest. M5 changes the round 3 status counts. After resolution, the record goes to the reader-and-inference review, and a fresh agent reads once whatever the resolutions wrote, as AGENTS.md requires.
 
 Calculations kept: studies/LH055/review/r3_evidence_checks.py, output in r3_evidence_checks_output.txt (`python3 -I studies/LH055/review/r3_evidence_checks.py`).
+
+## Resolution, by the driving session
+
+Resolved in record version 0.8 (2 December 2026) by a Claude Opus 5.5 subagent (claude-opus-5-5) for the driver of run 2026-12-02T151153Z-anthropic-research, with nothing fetched. Each fix was checked against the retained source lines before it was written: H02 line 159 (C3), H01 line 148 and the link in H01's retained body (C5), R03 lines 315, 323 and 324 (C4), S01 line 23, S04 line 245, S07 lines 144 and 156, R04 lines 60 and 66 (C6), P05 lines 56, 72, 89, 130 and 153, S17 lines 25 and 70, S01 lines 64 to 66, S04 line 222 and S07 line 134 (C7). Version 0.7 is at commit 50c5e309.
+
+- **M1.** Done as given, in the record's In short and in the opening of checkpoints/2026-12-02-round3.md. Each opening's last sentence now says the evidence review's fixes are made and the reader review and recheck follow.
+- **M2.** Done as given: 8c's *Inference* ends with the replacement text, and reading 1's round 3 note is replaced.
+- **M3.** Done as given in the Answer's question 1 bullet, reading 6 (title and text; the rest of the paragraph kept) and the checkpoint's "What changed in the record".
+- **M4.** Done as given in the Findings 3 bracket (Wiz sentences kept) and the Answer's Repetition bullet.
+- **M5.** C212 added in scripts/r3_claims_rows.py with the passage, locator (H02 line 159), basis, campaign, topic and limitation given; S16 L1 recoded claimed in scripts/r3_links_rows.py, citing C198, C202 and C212. claims.csv's round 3 rows and links_r3.csv were regenerated from the scripts (the round 3 rows of claims.csv were first confirmed byte-identical to the script's output before any change). Counts carried through: header cites, Answer (question 2 bullet, now saying the second claimed coding is Microsoft's guidance line), 8a table and derived line (with a sentence on the recoding), 8d (the sentence given), Method 9, the checkpoint, the Corrections entry. Regenerated outputs confirm 45 round 3 claims (C168 to C212), 182 rows in claims.csv, and 4 supported, 2 claimed, 0 contradicted, 18 unknown over 24 codings, none bearing on Campaign 1; round 3 basis labels now 23 publisher interpretation. r3_tables.py and r2_tables.py end "all checks passed"; r1_tables.py's output is byte-identical.
+- **M6.** Done as given: 8a parenthesis, 8d sentence, reading 5's note opening and end, the Limits collection-gaps bullet, and C185 and C186 evidence_origin. Also, in sources.md, the "LLMjacking" lead now gives the address as linked from S15 (never opened), and Next's drafted follow-on proposal names the report as linked from S15's table of tactics rather than its related articles.
+- **S1.** Taken: one sentence in 8a gives why L3 and L5 of S15 are coded differently; both codings kept.
+- **S2.** Taken: the Answer gives the 27 as our count of the table Check Point calls "a summary of all user prompts", over the operator's two consoles in roughly two weeks; the Repetition bullet adds Equixly's "about 27 prompts" (R04 line 60) as a relay now checked against its origin; 8c notes the round 1 statement had been overtaken by that relay at round 2; C174's limitation says the same.
+- **S3.** Taken: "Microsoft's other reports (S08 in round 2, C130; S16, C192)".
+- **S4.** Taken in 8c and in C181's statement and limitation, with the line numbers.
+- **S5.** Taken: the checkpoint says the page changed at three reads (24 and 27 November, 1 December) with its metadata's modified date moving twice; M1 and M3 applied there too.
+- **S6.** Taken in Limits (collection gaps), after confirming the card's drop in checkpoint 2026-11-20.
+- **S7.** Taken in 8f.
+- **S8.** Taken in C197's limitation.
+
+None declined. Also updated: header version, status and authors; the Answer's round 3 status line, Limits' round 3 bullet and Next's Reviews bullet; the proposed investigation line's version label; sources.md's In short. Your check script (`python3 -I studies/LH055/review/r3_evidence_checks.py`) reproduces r3_evidence_checks_output.txt byte for byte: it reads only retained data, so none of its checks moves with these changes. Next, the reader-and-inference review; then, as AGENTS.md requires, a fresh agent reads once what the resolutions wrote, before release.

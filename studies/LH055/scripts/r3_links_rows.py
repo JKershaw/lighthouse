@@ -5,6 +5,7 @@ the three intake documents S15 to S17), by campaign as well as by link, under th
 Usage (from the repository root): python3 -I studies/LH055/scripts/r3_links_rows.py
 links.csv (round 1) and links_r2.csv (round 2) are left unchanged; round 1's S05 rows ('unknown, not read')
 are superseded for S05 by the rows here. Links L3 to L6 are coded for acquired credentials, as before.
+Version 0.8: S16 L1 recoded claimed (R-0209 M5).
 """
 import csv, os
 
@@ -35,7 +36,7 @@ ROWS = [
  ("S15", GL, NX, "L4", S, "Billing and call volumes from incident response: single-day charges over $100,000, cumulative abuse up to $1 million, millions of calls in about 24 hours.", "LH055-C183; LH055-C184"),
  ("S15", GL, NX, "L5", C, "One sentence in a table of observed tactics says an actor ran agentic frameworks on compromised GPU instances to automate further exploitation of the compromised network. Stated as observed, but pooled across intrusions with no case described, the acquired resource is compute rather than a key, and 'further exploitation' is wider than further credential hunting; so claimed, and the coding is weak either way.", "LH055-C185"),
  ("S15", GL, NX, "L6", U, "Resale of access to stolen resources is monetisation; no further usable resources are said to come back from the consumption.", "LH055-C186; LH055-C187"),
- ("S16", MS, NF, "L1", U, "The credentials it describes for Storm-0940 are application credentials the actor supplied or stole, used against Microsoft 365; its one AI-agent secret-hunting case links to the 5 November report (S08) and adds no evidence about AI credentials.", "LH055-C198; LH055-C202"),
+ ("S16", MS, NF, "L1", C, "One guidance line asserts that AI agents have focused on credentials for AI services, with no case, count or evidence in the document, most likely restating S08's GitHub hunting for AI inference keys, and not said to be ARTEX's agents; the credentials it describes for Storm-0940 are application credentials the actor supplied or stole, used against Microsoft 365, and its one AI-agent secret-hunting case links to the 5 November report (S08). So claimed without sufficient disclosed support, by the origin publisher's restatement (recoded from unknown in version 0.8, notes/R-0209-lh055-r3-evidence.md M5).", "LH055-C198; LH055-C202; LH055-C212"),
  ("S16", MS, NF, "L2", U, "Not addressed for AI credentials.", ""),
  ("S16", MS, NF, "L3", U, "Describes an optional ARTEX pool function that switches models or keys when one fails: a design feature, as Datadog describes, showing no acquired key loaded into it.", "LH055-C194; LH055-C195"),
  ("S16", MS, NF, "L4", U, "AI compute hijacking appears only in defensive guidance and alert lists, with no observed case; the 5 November report's 'abuse of Azure AI services' is neither restated nor withdrawn.", "LH055-C200; LH055-C201"),
