@@ -1,0 +1,134 @@
+== 1. round 3 retained hashes
+read-2026-11-18T1417Z P05: body match; text = pass 3 'after': match; status 200, 203804 bytes received, started 2026-11-18T14:17:33Z
+intake-2026-11-18T1419Z H01: body match; text has no logged hash (sha256 22211ce3040d115c): match; status 200, 392035 bytes received, started 2026-11-18T14:19:18Z
+intake-2026-11-27T1415Z H02: body match; text has no logged hash (sha256 eda77903cc75309e): match; status 200, 371755 bytes received, started 2026-11-27T14:15:32Z
+intake-2026-12-01T1416Z H03: body match; text = pass 3 'after': match; status 200, 473073 bytes received, started 2026-12-01T14:16:34Z
+
+== 2. round 3 claim passages
+44 round 3 claims checked (C168 to C211); 0 problems; claims.csv holds 181 rows in all
+round 3 claims by source: S05 14, S15 10, S16 12, S17 8
+round 3 basis labels: agent-reported action/outcome 4, direct telemetry described by the publisher 25, operator instruction/intent 3, publisher interpretation 22
+
+== 3. round 3 link codings
+24 codings; 0 problems
+  supported by the stated evidence: 4
+  claimed without sufficient disclosed support: 1
+  contradicted: 0
+  unknown: 19
+  S05: unknown 6
+  S15: claimed 1, supported 4, unknown 1
+  S16: unknown 6
+  S17: unknown 6
+  bearing on Amazon's Campaign 1: 0
+
+== 4. panel comparison across the baseline and nine dated reads (extracted text; whitespace, withholding markers and link numbers normalised)
+P01: changed lines against the previous read: baseline: first copy; 2026-11-18: 0; 2026-11-19: 0; 2026-11-20: 0; 2026-11-21: 0; 2026-11-22: 0; 2026-11-23: 0; 2026-11-24: 0; 2026-11-27: 0; 2026-12-01: 0
+P01: changed lines, first copy against 1 December: 0
+P02: changed lines against the previous read: baseline: first copy; 2026-11-18: 0; 2026-11-19: 0; 2026-11-20: 0; 2026-11-21: 0; 2026-11-22: 0; 2026-11-23: 0; 2026-11-24: 0; 2026-11-27: 0; 2026-12-01: 0
+P02: changed lines, first copy against 1 December: 0
+P03: changed lines against the previous read: baseline: first copy; 2026-11-18: 0; 2026-11-19: 0; 2026-11-20: 0; 2026-11-21: 0; 2026-11-22: 0; 2026-11-23: 0; 2026-11-24: 2; 2026-11-27: 12; 2026-12-01: 19
+P03: changed lines, first copy against 1 December: 33
+    - ARTEX abuse expands as cybercriminals target financial sector | Microsoft Security Blog Skip to content
+    + ARTEX abuse expands as cybercriminals target financial sector | Microsoft Security Blog Skip to content Skip to content
+    + - ARTEX
+    + - Cloud Security
+    + - Endpoint Security
+    - - Microsoft Defender for Cloud
+    - - Microsoft Defender for Endpoint
+    - ## THREAT ACTORS USING ARTEX
+    - Search public GitHub repositories for exposed secrets ›
+    + ## ARTEX
+    + What defenders need to know ›
+    + ## THREAT ACTORS ABUSE ARTEX
+    + To search public repositories for exposed secrets ›
+    + Figure 1. Example commands that ARTEX agents used to download RATs to compromised systems.
+    - ## Storm-0940 ARTEX-driven attacks
+    - Automated attacks, including supply chain compromise ›
+    - Figure 1. Example commands that ARTEX agents used to download RATs to compromised systems.
+    + [image: Perception threat insights article]
+    + November 29 6 min read
+    + ### Defending against ARTEX with Microsoft Perception
+    + ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, 
+    + [image: Photo of a developer looking at code, with the AI threats icon in overlay]
+    + November 25 30 min read
+    + ### What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
+    + The AI-powered penetration testing framework ARTEX has been abused by threat actors like Storm-0940, Storm-3358, Onyx Sl
+    - [image: A graphic showing a phishing hook representing social engineering and phishing]
+    - November 16 8 min read
+    - ### High volume phishing campaign uses Microsoft 365 outage lures to target multiple industry sectors
+    - Microsoft Threat Intelligence observed a high-volume phishing campaign using Microsoft 365 outage-themed lures to target
+    - [image: Graphic icon of a computer screen]
+    - November 13 16 min read
+    - ### SCKit abuses ScreenConnect to deploy remote access and target technician sessions
+    - SCKit abuses ScreenConnect to deploy unauthorized remote access and target technicians.
+P04: changed lines against the previous read: baseline: first copy; 2026-11-18: 8; 2026-11-19: 12; 2026-11-20: 8; 2026-11-21: 0; 2026-11-22: 0; 2026-11-23: 0; 2026-11-24: 0; 2026-11-27: 0; 2026-12-01: 0
+P04: changed lines, first copy against 1 December: 16
+    - AI SOC: Build or buy, context matters most.
+    - Get The Report X
+    + Censys ARC is actively tracking NGINX2Root.
+    + See Global Exposures X
+    - November 12, 2026
+    + November 19, 2026
+    - ### ARTEX and AI Attack Tools: Why Threat Intelligence Must Originate From First-Party Data
+    + ### An AI SOC Is Only as Good as Its Context Layer
+    - November 6, 2026
+    + November 18, 2026
+    - ### What Refrigerator Hacks Reveal About ICS Exposure
+    + ### nginx2root: A simple test for the HTTP/2 flaw and three use-after-free reproductions
+    - November 5, 2026
+    + November 17, 2026
+    - ### European Refrigeration Controller Exposure: A Second Attack Wave
+    + ### MCH and Caishen: supply chain poisoning pushes iOS exploits
+P05: changed lines against the previous read: baseline: no text; 2026-11-18: first copy; 2026-11-19: 8; 2026-11-20: 0; 2026-11-21: 0; 2026-11-22: 0; 2026-11-23: 0; 2026-11-24: 2; 2026-11-27: 2; 2026-12-01: 2
+P05: changed lines, first copy against 1 December: 10
+    - - AI Research 23
+    + - AI Research 24
+    - - Artificial Intelligence 5
+    + - Artificial Intelligence 6
+    - - Check Point Research Publications 483
+    + - Check Point Research Publications 485
+    - - Crypto 2
+    + - Crypto 3
+    - - Global Cyber Attack Reports 434
+    + - Global Cyber Attack Reports 436
+P06: changed lines against the previous read: baseline: first copy; 2026-11-18: 0; 2026-11-19: 2; 2026-11-20: 0; 2026-11-21: 0; 2026-11-22: 0; 2026-11-23: 2; 2026-11-24: 2; 2026-11-27: 0; 2026-12-01: 2
+P06: changed lines, first copy against 1 December: 0
+P03 dateModified by read:
+  baseline-2026-11-17T2030Z: 2026-11-10T01:06:08+00:00
+  read-2026-11-18T1417Z: 2026-11-10T01:06:08+00:00
+  read-2026-11-19T1417Z: 2026-11-10T01:06:08+00:00
+  read-2026-11-20T1416Z: 2026-11-10T01:06:08+00:00
+  read-2026-11-21T1414Z: 2026-11-10T01:06:08+00:00
+  read-2026-11-22T1412Z: 2026-11-10T01:06:08+00:00
+  read-2026-11-23T1418Z: 2026-11-10T01:06:08+00:00
+  read-2026-11-24T1416Z: 2026-11-23T18:42:01+00:00
+  read-2026-11-27T1414Z: 2026-11-23T18:42:01+00:00
+  read-2026-12-01T1414Z: 2026-11-30T23:48:59+00:00
+P05 article lines 43 to 170 identical on 18 November and 1 December: True
+
+== 5. counts and absence checks
+Check Point's certificate campaign: 27 rows in its operator-prompt table (lines 91 to 117)
+S05 article text contains 'api key': False
+S05 article text contains 'llm key': False
+S05 article text contains 'openai': False
+S05 article text contains 'billing': False
+S05 article lines containing 'stolen': [129]; context: 'ly installing users run a client with the receiving address stolen or rewritten embedded in it; '
+S05 article text: 'Campaign 2' prompts section says None: True; gaming section the same: True
+S15 mentions Amazon: False
+S15 lines naming ARTEX: [68, 81, 93, 215]; any inside its section on abusing and monetising AI access (lines 141 to 168): False
+S15 line 82 ('independently observed') names CAIRN and PentAGI, not ARTEX: True
+S16 contains 'abuse of azure ai services': False
+S16 contains 'datadog': False
+S16 contains 'amazon': False
+S08 contains 'five minutes': True
+S17 article (lines 1 to 117) contains 'inference': False
+S17 article (lines 1 to 117) contains 'api key': False
+S17 article (lines 1 to 117) contains 'llm': False
+S17 article (lines 1 to 117) contains 'model': False
+S17 indicator rows marked as Microsoft-attributed: 3
+
+== 6. budget against the brief
+distinct documents read under the protocol: 18 (S01 to S17 and the weighed H04) of 24
+discovery queries: 10 of 10; prospective intake: 3 of 4 admitted; dated panel reads: 9 of 9, six endpoints each
+
+all checks passed
