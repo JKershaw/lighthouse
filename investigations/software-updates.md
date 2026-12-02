@@ -62,7 +62,7 @@ pieces:
 - articles/php-emergency-first-reading.md
 - articles/a-week-after-two-fixes.md
 
-**In short.** Of the fifty most downloaded Python libraries, 37 released new versions between April and August 2026, and for 26 of them most new versions made up half of the library's daily downloads within two days; fewer libraries did so further down the rankings. In the four libraries followed, software held at an exact version by a pin or lockfile took weeks to move to security fixes; that reviewed account is [the synthesis](../articles/where-software-updates-go.md). A download is a fetch, not an install, and none of these records reaches software actually running. Studies now follow October's PHP, Node.js and WordPress fixes and several releases on npm and PyPI that security firms report were compromised, counting how far each travelled.
+**In short.** Of the fifty most downloaded Python libraries, 37 released new versions between April and August 2026, and for 26 of them most new versions made up half of the library's daily downloads within two days; fewer libraries did so further down the rankings. In the four libraries followed, software held at an exact version by a pin or lockfile took weeks to move to security fixes; that reviewed account is [the synthesis](../articles/where-software-updates-go.md), corrected on 2 December 2026 in three passages after a reader's review (ten libraries, not eleven, had no release at half within the month; one installer's share of downloads isn't evidence of how versions were chosen; fixes came before GitHub's advisories for most advisories, not all). A download is a fetch, not an install, and none of these records reaches software actually running. Studies now follow October's PHP, Node.js and WordPress fixes and several releases on npm and PyPI that security firms report were compromised, counting how far each travelled.
 
 ## How the inquiry developed
 
@@ -75,7 +75,7 @@ The reading order above puts that account first and then the pieces in the order
 - From projects to downloads: the histories stopped at what projects asked for, so we looked for a record on the far side of the release.
 - From downloads to images: the log could not say what was installed, so we read the installations some projects publish.
 - From installation to what moves a pin: images showed that pinned software waits, so the question became what ends the wait.
-- From advisories to the fix's own notes: fixes came out before their advisories, so a move "before the advisory" was not a move before anyone knew.
+- From advisories to the fix's own notes: fixes came out a day or more before GitHub's advisories for 215 of the 227 advisories read across the 500 most downloaded projects, so a move "before the advisory" was not a move before anyone knew.
 - From fourteen libraries to thirty: two libraries carried the lead, so each library had to count once.
 - From the notes back to downloads: five months of advisories held too few libraries, so the next reading returned to how fast releases reach downloads.
 - From the pace to what stays behind: in almost every library a new version took most of its share on the first day and older versions kept the rest, so the question became what keeps older versions downloaded.

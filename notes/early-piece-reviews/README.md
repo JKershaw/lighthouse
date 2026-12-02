@@ -36,4 +36,4 @@ Each piece has three rows in schedule/due.csv: `P-0011-<piece>-reader`, `P-0011-
 
 ## Progress
 
-- 2 December 2026: list made, rows added; the synthesis's reader review started.
+- 2 December 2026: list made, rows added. The synthesis: reader review R-0217 found three material problems, all fixed; recheck R-0218 tightened the advisory figures and cleared version 1.1, released the same day. Cost at list rates: $1.63 for both stages, $0.63 for the recheck. Next: what a download shows.
