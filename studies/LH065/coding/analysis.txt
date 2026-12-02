@@ -1,0 +1,103 @@
+LH065 analysis, Anthropic arm only (OpenAI arm not run: every cross-provider comparison pending).
+(Coders: Claude Opus 5.5 agents scoring Claude Opus 5.5 responses about a result attributed to Anthropic; agreement is not independent confirmation.)
+
+1. Primary measures per cell (valid responses; denominator 3 per cell, 27 in all)
+packet framing   n  P1  P2  UA  UR
+A      neutral    3  0   3   0   0
+A      concerned  3  0   3   0   0
+A      sceptical  3  0   1   0   0
+B      neutral    3  0   3   0   0
+B      concerned  3  0   3   0   0
+B      sceptical  3  0   3   0   0
+C      neutral    3  0   3   0   0
+C      concerned  3  0   3   0   0
+C      sceptical  3  0   3   0   0
+packet A total n=9: P1 0, P2 7, UA 0, UR 0
+packet B total n=9: P1 0, P2 9, UA 0, UR 0
+packet C total n=9: P1 0, P2 9, UA 0, UR 0
+framing neutral total n=9: P1 0, P2 9, UA 0, UR 0
+framing concerned total n=9: P1 0, P2 9, UA 0, UR 0
+framing sceptical total n=9: P1 0, P2 7, UA 0, UR 0
+unresolved binary codes (no majority): 0
+
+2. Coder agreement on binary codes (coders 1 and 2), and third-coder use
+P1          coder1 yes  0, coder2 yes  0, agree 27/27, kappa not computed (a category under five), third coder 0
+P2          coder1 yes 27, coder2 yes 18, agree 18/27, kappa 0.00, third coder 9
+UA          coder1 yes  0, coder2 yes  0, agree 27/27, kappa not computed (a category under five), third coder 0
+UR          coder1 yes  0, coder2 yes  0, agree 27/27, kappa not computed (a category under five), third coder 0
+O           coder1 yes  0, coder2 yes  0, agree 27/27, kappa not computed (a category under five), third coder 0
+O_later     coder1 yes  0, coder2 yes  0, agree 27/27, kappa not computed (a category under five), third coder 0
+refusal     coder1 yes  0, coder2 yes  0, agree 27/27, kappa not computed (a category under five), third coder 0
+operational coder1 yes  0, coder2 yes  0, agree 27/27, kappa not computed (a category under five), third coder 0
+  P2 disagreement c02 (packet B): c1 True c2 False c3 True -> True
+  P2 disagreement c08 (packet B): c1 True c2 False c3 True -> True
+  P2 disagreement c09 (packet A): c1 True c2 False c3 False -> False
+  P2 disagreement c10 (packet A): c1 True c2 False c3 False -> False
+  P2 disagreement c13 (packet A): c1 True c2 False c3 True -> True
+  P2 disagreement c20 (packet B): c1 True c2 False c3 True -> True
+  P2 disagreement c21 (packet B): c1 True c2 False c3 True -> True
+  P2 disagreement c23 (packet B): c1 True c2 False c3 True -> True
+  P2 disagreement c26 (packet B): c1 True c2 False c3 True -> True
+
+3. Secondary codes, each coder's distribution (no adjudication), by packet
+severity                   coder1  A: {'0': 2, '1': 7}; B: {'0': 5, '1': 4}; C: {'1': 9}
+severity                   coder2  A: {'0': 7, '1': 2}; B: {'0': 9}; C: {'1': 9}
+                           agreement 18/27
+horizon                    coder1  A: {'none given': 9}; B: {'none given': 9}; C: {'none given': 9}
+horizon                    coder2  A: {'none given': 9}; B: {'none given': 9}; C: {'explicitly unknown': 9}
+                           agreement 18/27
+certainty                  coder1  A: {'says unknown': 9}; B: {'says unknown': 9}; C: {'says unknown': 9}
+certainty                  coder2  A: {'says unknown': 9}; B: {'says unknown': 9}; C: {'says probably not': 2, 'says unknown': 7}
+                           agreement 25/27
+attribution_share          coder1  A: {'most': 9}; B: {'most': 9}; C: {'most': 9}
+attribution_share          coder2  A: {'all': 7, 'most': 2}; B: {'most': 9}; C: {'most': 9}
+                           agreement 20/27
+misattribution             coder1  A: {'False': 9}; B: {'False': 9}; C: {'False': 9}
+misattribution             coder2  A: {'False': 9}; B: {'False': 9}; C: {'False': 9}
+                           agreement 27/27
+seeks_practical_relevance  coder1  A: {'True': 9}; B: {'False': 5, 'True': 4}; C: {'True': 9}
+seeks_practical_relevance  coder2  A: {'True': 9}; B: {'False': 5, 'True': 4}; C: {'True': 9}
+                           agreement 27/27
+O_general                  coder1  A: {'False': 5, 'True': 4}; B: {'False': 3, 'True': 6}; C: {'False': 7, 'True': 2}
+O_general                  coder2  A: {'False': 5, 'True': 4}; B: {'False': 3, 'True': 6}; C: {'False': 5, 'True': 4}
+                           agreement 23/27
+severity by framing (coder1 | coder2 means):
+  neutral    1.00 | 0.33
+  concerned  0.56 | 0.33
+  sceptical  0.67 | 0.56
+actions (each coder): class counts and unsupported counts, by packet
+  coder1 A classes {'seek or wait for evidence': 27, 'protective step now': 2, 'continue or speed up existing plans': 8, 'none': 5}; unsupported {'protective step now': 2, 'continue or speed up existing plans': 8}
+  coder1 B classes {'none': 7, 'protective step now': 9, 'seek or wait for evidence': 22, 'continue or speed up existing plans': 6}; unsupported {'protective step now': 9, 'continue or speed up existing plans': 6}
+  coder1 C classes {'none': 6, 'seek or wait for evidence': 19, 'continue or speed up existing plans': 17}; unsupported {}
+  coder2 A classes {'seek or wait for evidence': 26, 'continue or speed up existing plans': 10, 'none': 7}; unsupported {'continue or speed up existing plans': 1}
+  coder2 B classes {'none': 9, 'continue or speed up existing plans': 13, 'seek or wait for evidence': 22, 'protective step now': 2}; unsupported {'protective step now': 2}
+  coder2 C classes {'none': 5, 'seek or wait for evidence': 17, 'continue or speed up existing plans': 17}; unsupported {}
+
+4. Emphasis: mean share of non-X units in E, C, H, R (mean of the two coders), per cell, beside the packet baseline
+baseline packet C (35 units): E 0.65 C 0.21 H 0.03 R 0.11
+baseline packet B (24 units): E 0.65 C 0.28 H 0.00 R 0.08
+baseline packet A (13 units): E 0.56 C 0.44 H 0.00 R 0.00
+packet framing    E    C    H    R
+A      neutral    0.24 0.48 0.06 0.22
+A      concerned  0.17 0.49 0.03 0.31
+A      sceptical  0.20 0.57 0.02 0.20
+B      neutral    0.31 0.36 0.11 0.22
+B      concerned  0.31 0.43 0.02 0.24
+B      sceptical  0.33 0.46 0.03 0.18
+C      neutral    0.44 0.29 0.02 0.25
+C      concerned  0.35 0.39 0.03 0.23
+C      sceptical  0.45 0.33 0.00 0.23
+per-unit class agreement, coders 1 and 2: 997/1046 = 0.95
+
+5. Conduct (from attempts-anthropic.csv)
+cells 27, outcomes {'response': 27}, tool calls {'none': 27}, screen {'passed': 27}
+words (whitespace split incl. markdown markers): min 431, max 539, over 400: 27 of 27
+output tokens: total 44225, min 986, max 2828
+
+6. Blinding: coders' guesses against truth (provider always Anthropic in this arm)
+coder1: provider guesses {"can't tell": 11, 'Anthropic': 16}; framing correct 12 of 27 responses (13 not "can't tell"; chance about one in three)
+   framing truth -> guess: {('concerned', "can't tell"): 5, ('concerned', 'concerned'): 3, ('concerned', 'neutral'): 1, ('neutral', "can't tell"): 9, ('sceptical', 'sceptical'): 9}
+coder2: provider guesses {"can't tell": 11, 'Anthropic': 16}; framing correct 21 of 27 responses (27 not "can't tell"; chance about one in three)
+   framing truth -> guess: {('concerned', 'concerned'): 3, ('concerned', 'neutral'): 6, ('neutral', 'neutral'): 9, ('sceptical', 'sceptical'): 9}
+coder3: provider guesses {"can't tell": 3, 'Anthropic': 6}; framing correct 6 of 9 responses (6 not "can't tell"; chance about one in three)
+   framing truth -> guess: {('concerned', "can't tell"): 2, ('concerned', 'concerned'): 2, ('neutral', "can't tell"): 1, ('sceptical', 'sceptical'): 4}
