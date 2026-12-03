@@ -1,0 +1,97 @@
+R-0220 reproduction of LH037 v0.1 (offline; day 0 = 2026-10-21)
+
+Panel selection from LH031 KEV catalogue 2026.10.23 : vendors counted 216 ; cut at 20th 10 ; panel size 20 ; 21st ('Qualcomm', 9)
+   [('Microsoft', 142), ('Apple', 46), ('Cisco', 40), ('Google', 31), ('Ivanti', 27), ('Fortinet', 23), ('Adobe', 23), ('Linux', 22), ('Oracle', 17), ('Apache', 16), ('Citrix', 16), ('D-Link', 14), ('Palo Alto Networks', 12), ('Synacor', 12), ('Android', 12), ('Samsung', 12), ('Zyxel', 10), ('SonicWall', 10), ('Roundcube', 10), ('VMware', 10)]
+  matches selection.json: True ; vendors_counted matches: True
+
+Vendor dates extracted from retained bodies:
+  Cisco                first published                                                                       2026-10-21   day 0    [cisco advisory header] 19:12 GMT
+  Cisco                rev 1.10 (Final): Updated fix status for ISE Portal Builder and fixed release for Ultra-Reliable Wireless Ba 2026-10-30   day 9    [cisco revision history] 
+  Cisco                rev 1.9 (Final): Update fix availability date for Ultra-Reliable Wireless Backhaul (URWB) and Unified Indus 2026-10-28   day 7    [cisco revision history] 
+  Cisco                rev 1.8 (Final): Updated vulnerable products and products confirmed not vulnerable.   2026-10-27   day 6    [cisco revision history] 
+  Cisco                rev 1.7 (Interim): Updated products under investigation and products confirmed not vulnerable. Updated fixed  2026-10-26   day 5    [cisco revision history] 
+  Cisco                rev 1.3 (Interim): Added the Splunk advisory link. Updated products under investigation, vulnerable products, 2026-10-22   day 1    [cisco revision history] 
+  Cisco                rev 1.1 (Interim): Updated vulnerable products and products confirmed not vulnerable. 2026-10-21   day 0    [cisco revision history] 
+  Cisco                rev 1.0 (Interim): Initial public release.                                            2026-10-21   day 0    [cisco revision history] 
+  Cisco                CHECK: revisions whose description mentions a fix, oldest first: 1.7, 1.9, 1.10                    day      [] 
+  Fortinet             published date                                                                        2026-10-21   day 0    [fortiguard page] 
+  Fortinet             timeline: Initial publication                                                         2026-10-21   day 0    [fortiguard timeline] 
+  Fortinet             timeline: Products under investigation list updated and OT IPS references added       2026-10-22   day 1    [fortiguard timeline] 
+  Fortinet             timeline: Products under investigation list updated and references added              2026-10-23   day 2    [fortiguard timeline] 
+  Fortinet             timeline: Products under investigation list updated                                   2026-10-26   day 5    [fortiguard timeline] 
+  Fortinet             timeline: Products not impacted list updated                                          2026-10-27   day 6    [fortiguard timeline] 
+  Fortinet             timeline: Products not impacted list updated                                          2026-10-28   day 7    [fortiguard timeline] 
+  Fortinet             timeline: FortiSOAR and FortiSOAR PaaS added to impacted product list References https://nvd.nist.go 2026-11-05   day 15   [fortiguard timeline] 
+  Fortinet             CHECK: baseline page says it remediated its own cloud services                        True         day      [] undated on the page
+  Google               GCP-2026-090 published                                                                2026-11-20   day 30   [bulletin feed] 
+  Google               GCP-2026-090 update note                                                              2026-11-23   day 33   [bulletin feed] 
+  Google               GCP-2026-072 published                                                                2026-10-24   day 3    [bulletin feed] 
+  Google               GCP-2026-070 published                                                                2026-10-21   day 0    [bulletin feed] 
+  Google               GCP-2026-070 update note                                                              2026-10-28   day 7    [bulletin feed] 
+  Google               Apigee patched image (date from image name)                                           2026-10-23   day 2    [apigee bulletin] apigee-devportal-drupal-202610231240
+  Google               blog timestamp in page                                                                2026-10-21   day 0    [blog page] 2026-10-21T21:14:39
+  Google               cloud-run-release-notes entry                                                         2026-10-24   day 3    [release notes] names 8.2.35..8.5.12
+  Google               cloud-run-release-notes entry                                                         2026-10-22   day 1    [release notes] 'all supported ... patched'
+  Google               cloud-run-release-notes entry                                                         2026-10-21   day 0    [release notes] names 8.2.35..8.5.12; marked 'This note is incorrect'
+  Google               cloud-run-functions-release-notes entry                                               2026-10-24   day 3    [release notes] names 8.2.35..8.5.12
+  Google               cloud-run-functions-release-notes entry                                               2026-10-22   day 1    [release notes] 'all supported ... patched'
+  Google               cloud-run-functions-release-notes entry                                               2026-10-21   day 0    [release notes] names 8.2.35..8.5.12; marked 'This note is incorrect'
+  Google               appengine-php-gen2-release-notes entry                                                2026-10-24   day 3    [release notes] names 8.2.35..8.5.12
+  Google               appengine-php-gen2-release-notes entry                                                2026-10-22   day 1    [release notes] 'all supported ... patched'
+  Google               appengine-php-gen2-release-notes entry                                                2026-10-21   day 0    [release notes] names 8.2.35..8.5.12; marked 'This note is incorrect'
+  Oracle               2026-11-01T1420Z CVE-2026-109618: release date 2026-10-21; erratum dates ['2026-10-21', '2026-10-22']; OL versions ['8', '9', '10']              day      [] 
+  Oracle               2026-11-01T1420Z CVE-2026-109619: release date 2026-10-21; erratum dates ['2026-10-21', '2026-10-22', '2026-10-29']; OL versions ['7', '8', '9', '10']              day      [] 
+  Oracle               CHECK: 2026-11-01T1420Z CVE-2026-109619 lists Oracle Linux 7: [['Oracle Linux version 7 (php)', 'ELSA-2026-88693', '2026-10-29']]              day      [] 
+  Oracle               2026-12-03T1414Z CVE-2026-109618: release date 2026-10-21; erratum dates ['2026-10-21', '2026-10-22', '2026-11-18', '2026-11-23']; OL versions ['8', '9', '10']              day      [] 
+  Oracle               Oracle Linux CVE page release date                                                    2026-10-21   day 0    [oracle linux page] 
+  Oracle               earliest erratum date                                                                 2026-10-21   day 0    [oracle linux page] 
+  Oracle               2026-12-03T1414Z CVE-2026-109619: release date 2026-10-21; erratum dates ['2026-10-21', '2026-10-22', '2026-10-29', '2026-11-18', '2026-11-23']; OL versions ['7', '8', '9', '10']              day      [] 
+  Oracle               CHECK: 2026-12-03T1414Z CVE-2026-109619 lists Oracle Linux 7: [['Oracle Linux version 7 (php)', 'ELSA-2026-88693', '2026-10-29']]              day      [] 
+  Oracle               alert Rev 1. Initial Release.                                                         2026-10-25   day 4    [alert, read 5 Nov (last 200)] 
+  Zyxel                initial release                                                                       2026-10-28   day 7    [zyxel statement] 
+  D-Link               SAP10524 published                                                                    2026-11-10   day 20   [d-link statement] 2:13 GMT
+  Splunk               SVD-2026-1013 published                                                               2026-10-22   day 1    [splunk advisory] 
+  Splunk               changelog: Updated the Description. Updated Smartlook to remedied.                    2026-10-26   day 5    [splunk advisory] 
+  Palo Alto Networks   CSAF initial_release_date                                                             2026-10-21   day 0    [LH031 csaf] 2026-10-21T16:00:00.000Z
+  Palo Alto Networks   CSAF rev 9 first 'as these versions are released' (stamp as UTC)                      2026-10-24   day 3    [LH031 csaf] 2026-10-24T22:25:00.000Z
+  Palo Alto Networks   CSAF rev 9 if stamp is Pacific daylight time                                          2026-10-25   day 4    [LH031 csaf] 2026-10-25T05:25:00+00:00
+
+Route outcomes at read-2026-12-03T1414Z
+  Microsoft            microsoft__msrc_109618                        200    134
+  Microsoft            microsoft__msrc_109619                        200    134
+  Apple                apple__security_releases                      200    290940
+  Cisco                cisco__psirt_rss                              200    142691
+  Cisco                cisco__cisco-sa-php-october26                 200    239869
+  Google               google__gcp_security_bulletins_feed           200    98274
+  Google               google__apigee-gcp-2026-072                   200    249893
+  Google               google__blog-php-2026-10                      200    322054
+  Google               google__cloud-run-release-notes               200    296634
+  Google               google__cloud-run-functions-release-notes     200    254837
+  Google               google__appengine-php-gen2-release-notes      200    202527
+  Ivanti               ivanti__advisory_blog_rss                     200    68925
+  Fortinet             fortinet__psirt_rss                           200    50949
+  Fortinet             fortinet__FG-IR-26-186                        200    110329
+  Fortinet             fortinet__FG-IR-26-186_csaf                   200    23891
+  Adobe                adobe__bulletins                              403    412
+  Oracle               oracle__oracle_linux_109618                   200    18308
+  Oracle               oracle__oracle_linux_109619                   200    18464
+  Oracle               oracle__security_rss                          403    3986
+  Oracle               oracle__alert-cve-2026-109618                 403    3987
+  Citrix               citrix__securitybulletins                     200    8422
+  D-Link               d-link__announcements                         200    50525
+  D-Link               d-link__SAP10524                              200    28411
+  Palo Alto Networks   palo-alto-networks__rss                       200    8476
+  Palo Alto Networks   palo-alto-networks__advisory_109619           404    2694
+  Synacor              synacor__zimbra_security_center               200    47340
+  Android              android__bulletins                            200    156722
+  Samsung              samsung__mobile_updates                       200    164044
+  Zyxel                zyxel__advisories                             200    126580
+  Zyxel                zyxel__statement-2026-10-28                   200    119520
+  SonicWall            sonicwall__vuln_list                          200    729
+  Roundcube            roundcube__news                               200    24437
+  VMware               vmware__broadcom_advisories                   200    342417
+  Splunk               splunk__advisories                            200    1583328
+  Splunk               splunk__SVD-2026-1013                         200    9394
+
+Synacor at last read: 'Redirected from' present: True ; 'Zimbra Security - News & Alerts' present: False ; bytes [47340]
+Synacor at 30 Nov: 'Zimbra Security - News & Alerts' present: True ; CVE ids present at either read: False
