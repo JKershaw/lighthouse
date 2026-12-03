@@ -1,0 +1,102 @@
+LH056 tabulator output, read 2026-12-03T1415Z, compared with 2026-11-20T1415Z
+Retained bodies match their logged SHA-256: True (7 checked)
+Fetch log statuses: Q1_daily_totals 200 attempt 1; Q2_daily_by_version 200 attempt 1; Q3_installer 200 attempt 1; Q4_file_type 200 attempt 1; Q5_system 200 attempt 1; Q6_ci 200 attempt 1; pypistats_overall 200 attempt 1
+Daily totals held: 2026-08-01 to 2026-12-01, 123 days; duplicate keys after the SQL sum: {'Q1_daily_totals': 0, 'Q2_daily_by_version': 0, 'Q3_installer': 0, 'Q4_file_type': 0, 'Q5_system': 0, 'Q6_ci': 0}
+Gap days (brief rule): ['2026-08-29', '2026-08-30', '2026-09-05', '2026-09-12', '2026-09-13', '2026-09-19', '2026-09-20', '2026-10-17', '2026-10-18', '2026-11-14', '2026-11-15', '2026-11-21', '2026-11-22', '2026-11-28', '2026-11-29']
+
+Measure 1: day-0 count, 17 November 2026 (every C0 includes any fetch logged after that version's quarantine the same day)
+  agent-framework daily total, 17 November: 7542 (gap: False)
+  1.26.1: C0 266; S0 3.527%; by file type {'bdist_wheel': 266}
+  1.26.2: C0 161; S0 2.135%; by file type {'bdist_wheel': 161}
+  case: C0 427; S0 5.662%; by file type {'bdist_wheel': 427}
+  1.26.1 day-0 total by table: {'Q2_daily_by_version': 266, 'Q3_installer': 266, 'Q4_file_type': 266, 'Q5_system': 266, 'Q6_ci': 266}
+  1.26.2 day-0 total by table: {'Q2_daily_by_version': 161, 'Q3_installer': 161, 'Q4_file_type': 161, 'Q5_system': 161, 'Q6_ci': 161}
+
+Measure 2: fetches on days 1 to 14 (18 November to 1 December); a day with no row is "no record"
+  1.26.1: sum over 10 days with a row = 126; days with no record: 0 []; gap days: 4
+    by day: 11-18 57, 11-19 16, 11-20 13, 11-21 unknown (gap), 11-22 unknown (gap), 11-23 7, 11-24 5, 11-25 2, 11-26 3, 11-27 2, 11-28 unknown (gap), 11-29 unknown (gap), 11-30 15, 12-01 6
+  1.26.2: sum over 10 days with a row = 111; days with no record: 0 []; gap days: 4
+    by day: 11-18 45, 11-19 17, 11-20 13, 11-21 unknown (gap), 11-22 unknown (gap), 11-23 5, 11-24 4, 11-25 4, 11-26 3, 11-27 3, 11-28 unknown (gap), 11-29 unknown (gap), 11-30 13, 12-01 4
+  NOT A MEASURE (gap days are unknown under the brief): rows ClickPy holds on the 4 gap days ['11-21', '11-22', '11-28', '11-29']: {'1.26.1': [('11-21', 4), ('11-22', 5), ('11-28', 3), ('11-29', 1)], '1.26.2': [('11-21', 2), ('11-22', 4), ('11-28', 3), ('11-29', 1)]}; package totals [('11-21', 3132), ('11-22', 2786), ('11-28', 2213), ('11-29', 2376)]; by installer, both versions: {'(none)': 7, 'Browser': 16}
+    gap test 2026-11-21: total 3132, half the median of d-3 to d+3 3160.5, weekday Saturday
+    gap test 2026-11-22: total 2786, half the median of d-3 to d+3 3160.5, weekday Sunday
+    gap test 2026-11-28: total 2213, half the median of d-3 to d+3 2647.0, weekday Saturday
+    gap test 2026-11-29: total 2376, half the median of d-3 to d+3 2477.2, weekday Sunday
+  weekdays of all 15 gap days, 1 August to 1 December: {'Saturday': 8, 'Sunday': 7}
+  both versions, days with a row for both: 10 days, 237 fetches
+  tail by installer (days 1 to 14, both versions 237): Browser 78+71=149 (62.9%); (none) 37+35=72 (30.4%); requests 11+5=16 (6.8%)
+  tail by type (days 1 to 14, both versions 237): bdist_wheel 126+111=237 (100.0%)
+  tail installer fetches (pip, uv, poetry, pdm) by day, both versions: 
+
+Measure 3: per-hour share index I = S0 / (h/24)
+  comparison h from E5 agree with the brief's to 4 decimals: True (13 checked); case upload times on E5 agree with the brief: True
+  case h (hours): Aikido 1.26.1 0.5553; Aikido 1.26.2 0.1892; Aikido case 0.7444; StepSecurity 1.26.1 0.5156; StepSecurity 1.26.2 0.1347; StepSecurity case 0.6503
+  [all fetches] comparison releases with a known share: 13 of 13; I min 0.0897, median 0.2952, max 0.4589; band 0.30 to 1.55 times the median
+    comparison I: 1.14.0 0.0897, 1.15.0 0.2103, 1.16.0 0.3066, 1.17.0 0.3149, 1.18.0 0.2952, 1.19.0 0.2970, 1.20.0 0.2613, 1.21.0 0.2145, 1.22.0 0.1230, 1.23.0 0.2110, 1.24.0 0.4589, 1.25.0 0.4282, 1.26.0 0.2965
+    1.26.1 under StepSecurity: S0 3.527%, h 0.5156, I 1.6418, rank 1 of 14 (1 = highest), 5.56 times the median, above the range (3.58 times the comparison maximum; described, not part of the rule)
+    1.26.1 under Aikido: S0 3.527%, h 0.5553, I 1.5244, rank 1 of 14 (1 = highest), 5.16 times the median, above the range (3.32 times the comparison maximum; described, not part of the rule)
+    1.26.2 under StepSecurity: S0 2.135%, h 0.1347, I 3.8029, rank 1 of 14 (1 = highest), 12.88 times the median, above the range (8.29 times the comparison maximum; described, not part of the rule)
+    1.26.2 under Aikido: S0 2.135%, h 0.1892, I 2.7084, rank 1 of 14 (1 = highest), 9.17 times the median, above the range (5.90 times the comparison maximum; described, not part of the rule)
+    case under StepSecurity: S0 5.662%, h 0.6503, I 2.0896, rank 1 of 14 (1 = highest), 7.08 times the median, above the range (4.55 times the comparison maximum; described, not part of the rule)
+    case under Aikido: S0 5.662%, h 0.7444, I 1.8252, rank 1 of 14 (1 = highest), 6.18 times the median, above the range (3.98 times the comparison maximum; described, not part of the rule)
+  [installer fetches only] comparison releases with a known share: 13 of 13; I min 0.0611, median 0.1618, max 0.2664; band 0.38 to 1.65 times the median
+    comparison I: 1.14.0 0.0845, 1.15.0 0.0611, 1.16.0 0.2500, 1.17.0 0.2568, 1.18.0 0.2426, 1.19.0 0.2388, 1.20.0 0.1779, 1.21.0 0.1577, 1.22.0 0.0747, 1.23.0 0.1218, 1.24.0 0.1457, 1.25.0 0.2664, 1.26.0 0.1618
+    1.26.1 under StepSecurity: S0 0.661%, h 0.5156, I 0.3076, rank 1 of 14 (1 = highest), 1.90 times the median, above the range (1.15 times the comparison maximum; described, not part of the rule)
+    1.26.1 under Aikido: S0 0.661%, h 0.5553, I 0.2856, rank 1 of 14 (1 = highest), 1.77 times the median, above the range (1.07 times the comparison maximum; described, not part of the rule)
+    1.26.2 under StepSecurity: S0 0.126%, h 0.1347, I 0.2242, rank 6 of 14 (1 = highest), 1.39 times the median, within the range (0.84 times the comparison maximum; described, not part of the rule)
+    1.26.2 under Aikido: S0 0.126%, h 0.1892, I 0.1597, rank 8 of 14 (1 = highest), 0.99 times the median, within the range (0.60 times the comparison maximum; described, not part of the rule)
+    case under StepSecurity: S0 0.787%, h 0.6503, I 0.2903, rank 1 of 14 (1 = highest), 1.79 times the median, above the range (1.09 times the comparison maximum; described, not part of the rule)
+    case under Aikido: S0 0.787%, h 0.7444, I 0.2536, rank 3 of 14 (1 = highest), 1.57 times the median, within the range (0.95 times the comparison maximum; described, not part of the rule)
+  1.26.1: reading on all fetches "faster"; on installer fetches only "faster"; floor met True; comparison known 13; PRE-SET READING: faster
+  1.26.2: reading on all fetches "faster"; on installer fetches only "was fetched as an ordinary newest release was in its first hours"; floor met True; comparison known 13; PRE-SET READING: not made [(b) reading differs on installer fetches only ("was fetched as an ordinary newest release was in its first hours" against "faster")]
+  case: reading on all fetches "faster"; on installer fetches only "depends on the clock"; floor met True; comparison known 13; PRE-SET READING: not made [(b) reading differs on installer fetches only ("depends on the clock" against "faster")]
+  installer fetches (pip, uv, poetry, pdm) on 17 November: 1.26.1 42, 1.26.2 8, package 6357
+  POST HOC (one comparison, chosen after the counts were seen): day-0 fetches outside pip, uv, poetry and pdm, per release, not scaled by hours: comparison min 221, median 282, max 450 (1.14.0 358, 1.15.0 221, 1.16.0 450, 1.17.0 310, 1.18.0 390, 1.19.0 291, 1.20.0 281, 1.21.0 282, 1.22.0 251, 1.23.0 268, 1.24.0 221, 1.25.0 291, 1.26.0 264); 1.26.1 224, 1.26.2 153; installer fetches on day 0: comparison min 89, median 468, max 4424; 1.26.1 42, 1.26.2 8
+
+Measure 4: 1.26.1 beside 1.26.2 (description): see measures 1 and 3; C0 266 and 161; S0 3.527% and 2.135%
+  StepSecurity clock: I 1.6418 and 3.8029 (ratio 1.26.2 / 1.26.1 = 2.32)
+  Aikido clock: I 1.5244 and 2.7084 (ratio 1.26.2 / 1.26.1 = 1.78)
+
+Measure 5: who fetched on day 0 (shares of each unit's day-0 fetches; comparison median and range over the 13 releases). Categories with no fetch for any of the 15 releases are listed, not compared.
+  installer pip: 1.26.1 39 (14.66%, below); 1.26.2 8 (4.97%, below); case 47 (11.01%, below); comparison median 51.83%, range 26.05% to 83.42%
+  installer uv: 1.26.1 3 (1.13%, within); 1.26.2 0 (0.00%, below); case 3 (0.70%, within); comparison median 8.72%, range 0.32% to 18.23%
+  installer poetry: 1.26.1 0 (0.00%, within); 1.26.2 0 (0.00%, within); case 0 (0.00%, within); comparison median 0.00%, range 0.00% to 0.38%
+  installer pdm: none recorded for any of the 15 releases
+  installer mirror tools: 1.26.1 0 (0.00%, below); 1.26.2 1 (0.62%, below); case 1 (0.23%, below); comparison median 2.14%, range 0.65% to 3.94%
+  installer Browser: 1.26.1 79 (29.70%, above); 1.26.2 51 (31.68%, above); case 130 (30.44%, above); comparison median 6.11%, range 0.82% to 10.29%
+  installer requests: 1.26.1 22 (8.27%, within); 1.26.2 14 (8.70%, above); case 36 (8.43%, above); comparison median 2.84%, range 0.71% to 8.39%
+  installer other names: none recorded for any of the 15 releases
+  installer no installer name: 1.26.1 123 (46.24%, within); 1.26.2 87 (54.04%, within); case 210 (49.18%, within); comparison median 24.17%, range 5.06% to 55.48%
+  system Darwin: 1.26.1 1 (0.38%, within); 1.26.2 0 (0.00%, below); case 1 (0.23%, below); comparison median 2.37%, range 0.32% to 3.69%
+  system HarmonyOS: 1.26.1 0 (0.00%, within); 1.26.2 0 (0.00%, within); case 0 (0.00%, within); comparison median 0.00%, range 0.00% to 0.11%
+  system Linux: 1.26.1 40 (15.04%, below); 1.26.2 8 (4.97%, below); case 48 (11.24%, below); comparison median 55.14%, range 25.40% to 83.04%
+  system Windows: 1.26.1 1 (0.38%, below); 1.26.2 0 (0.00%, below); case 1 (0.23%, below); comparison median 5.52%, range 0.65% to 14.14%
+  system no system: 1.26.1 224 (84.21%, above); 1.26.2 153 (95.03%, above); case 377 (88.29%, above); comparison median 37.52%, range 7.49% to 71.29%
+  CI share (pip and uv): 1.26.1 9 of 42 = 21.43%, within; not known 224 of 266
+  CI share (pip and uv): 1.26.2 4 of 8 = 50.00%, above; not known 153 of 161
+  CI share (pip and uv): case 13 of 50 = 26.00%, within; not known 377 of 427
+  CI share comparison median 35.35%, range 14.61% to 48.66%
+  categories compared per unit: 13; outside the comparison range: 1.26.1 6 ['installer pip (below)', 'installer mirror tools (below)', 'installer Browser (above)', 'system Linux (below)', 'system Windows (below)', 'system no system (above)']; 1.26.2 10 ['installer pip (below)', 'installer uv (below)', 'installer mirror tools (below)', 'installer Browser (above)', 'installer requests (above)', 'system Darwin (below)', 'system Linux (below)', 'system Windows (below)', 'system no system (above)', 'CI share (above)']; case 8 ['installer pip (below)', 'installer mirror tools (below)', 'installer Browser (above)', 'installer requests (above)', 'system Darwin (below)', 'system Linux (below)', 'system Windows (below)', 'system no system (above)']
+  installers by own name on day 0: 1.26.1 {'(none)': 123, 'Browser': 79, 'pip': 39, 'requests': 22, 'uv': 3}; 1.26.2 {'(none)': 87, 'Browser': 51, 'bandersnatch': 1, 'pip': 8, 'requests': 14}; case {'(none)': 210, 'Browser': 130, 'pip': 47, 'requests': 36, 'uv': 3, 'bandersnatch': 1}
+
+Measure 6: the displaced version, 16 to 19 November (description; no rate attributed to the quarantine)
+  2026-11-16: 1.26.0 1314 (21.23% of package), 1.26.1 not yet uploaded, 1.26.2 not yet uploaded, package 6189
+  2026-11-17: 1.26.0 1544 (20.47% of package), 1.26.1 266, 1.26.2 161, package 7542
+  2026-11-18: 1.26.0 1402 (19.36% of package), 1.26.1 57, 1.26.2 45, package 7242
+  2026-11-19: 1.26.0 1169 (16.22% of package), 1.26.1 16, 1.26.2 17, package 7209
+
+pypistats.org cross-check ("with mirrors"), 3 November to 2026-12-01: 29 days, 0 differ by more than 5% (rule: inconclusive if more than a fifth, i.e. more than 5.8); largest -1.41% on 2026-11-17 (ClickPy 7542, pypistats 7650)
+  17 November: ClickPy 7542, pypistats with mirrors 7650, without mirrors 6858
+  described, not a rule: all 123 days both hold (2026-08-01 to 2026-12-01): 0 differ by more than 5%
+
+Re-read comparison against 2026-11-20T1415Z (dates to 2026-11-19, its last day held); its bodies match their logged SHA-256: True (7 checked)
+  Q1_daily_totals: 111 cells compared, 0 differ; on 17 November 1 cells, 0 differ
+  Q2_daily_by_version: 6374 cells compared, 0 differ; on 17 November 69 cells, 0 differ
+  Q3_installer: 3628 cells compared, 0 differ; on 17 November 290 cells, 0 differ
+  Q4_file_type: 1830 cells compared, 0 differ; on 17 November 115 cells, 0 differ
+  Q5_system: 2597 cells compared, 0 differ; on 17 November 160 cells, 0 differ
+  Q6_ci: 126 cells compared, 0 differ; on 17 November 12 cells, 0 differ
+
+Measure 7: event-record state (pre-brief read 18 November against closure read 3 December)
+  prebrief: PyPI page challenge False, lists 1.26.1/1.26.2 {'1.26.1': True, '1.26.2': True}, quarantine labels 2; OSV [('MAL-2026-20101', '2026-11-17T22:12:19Z', '2026-11-17T23:15:03.541420800Z', None, ['1.26.1', '1.26.2'])]; posts Last-Modified {'stepsecurity_post': 'Wed, 18 Nov 2026 09:55:26 GMT', 'aikido_post': 'Wed, 18 Nov 2026 11:01:02 GMT'}; Aikido "Last updated" None, date shown before its title November 17, 2026, "By 21:20 UTC both versions had been removed" present True; maintainers listed 2; Socket body kept: derived file
+  closure: PyPI page challenge True, lists 1.26.1/1.26.2 unavailable (challenge), quarantine labels unavailable (challenge); OSV [('MAL-2026-20101', '2026-11-17T22:12:19Z', '2026-11-24T20:45:03.257449442Z', None, ['1.26.1', '1.26.2']), ('PYSEC-2026-4388', '2026-11-17T23:18:29Z', '2026-11-18T14:30:03.846633591Z', None, ['1.26.1', '1.26.2'])]; posts Last-Modified {'stepsecurity_post': 'Thu, 03 Dec 2026 14:44:04 GMT', 'aikido_post': 'Thu, 03 Dec 2026 15:07:55 GMT'}; Aikido "Last updated" November 24, 2026, date shown before its title November 17, 2026, "By 21:20 UTC both versions had been removed" present True; maintainers listed unavailable (challenge); Socket body kept: no: Bytespider (a training or archiving crawler) is refused at this path

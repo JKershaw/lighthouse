@@ -1,0 +1,228 @@
+reads: 13 ['2026-11-21T1411Z', '2026-11-22T1410Z', '2026-11-23T1417Z', '2026-11-24T1414Z', '2026-11-25T1413Z', '2026-11-26T1412Z', '2026-11-27T1412Z', '2026-11-28T1411Z', '2026-11-29T1411Z', '2026-11-30T1414Z', '2026-12-01T1413Z', '2026-12-02T1412Z', '2026-12-03T1412Z']
+
+## Fetch log: outcome rows 13
+2026-11-21T1411Z 2026-11-21T14:11:48Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-22T1410Z 2026-11-22T14:10:46Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-23T1417Z 2026-11-23T14:17:32Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-24T1414Z 2026-11-24T14:14:48Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-25T1413Z 2026-11-25T14:13:10Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-26T1412Z 2026-11-26T14:12:28Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-27T1412Z 2026-11-27T14:12:15Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-28T1411Z 2026-11-28T14:11:20Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-29T1411Z 2026-11-29T14:11:26Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-11-30T1414Z 2026-11-30T14:14:39Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-12-01T1413Z 2026-12-01T14:13:24Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-12-02T1412Z 2026-12-02T14:12:35Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+2026-12-03T1412Z 2026-12-03T14:12:17Z status 200 bytes 4194304 time match True hash match True same UTC day as label True attempt attempt 1
+
+## Measure 1 by read
+2026-11-21T1411Z 2026-11-21T13:50:49Z [271475, 231876, 39599, 1305, 1305, 25, 25, 773, 4, 12] 21 November 2026 21 Oct 2026
+2026-11-22T1410Z 2026-11-22T13:51:03Z [276155, 236321, 39834, 1305, 1305, 25, 25, 775, 1, 12] 22 November 2026 21 Oct 2026
+2026-11-23T1417Z 2026-11-23T13:51:04Z [277756, 237759, 39997, 1305, 1305, 25, 25, 780, 0, 12] 23 November 2026 21 Oct 2026
+2026-11-24T1414Z 2026-11-24T13:51:34Z [280669, 239944, 40725, 1305, 1305, 25, 25, 782, 2, 12] 24 November 2026 21 Oct 2026
+2026-11-25T1413Z 2026-11-25T13:49:13Z [282659, 241595, 41064, 1305, 1305, 25, 25, 789, 4, 12] 25 November 2026 21 Oct 2026
+2026-11-26T1412Z 2026-11-26T13:49:29Z [285538, 244189, 41349, 1305, 1305, 25, 25, 793, 4, 12] 26 November 2026 21 Oct 2026
+2026-11-27T1412Z 2026-11-27T13:49:37Z [288545, 247118, 41427, 1305, 1305, 25, 25, 795, 2, 12] 27 November 2026 21 Oct 2026
+2026-11-28T1411Z 2026-11-28T13:50:23Z [291110, 249437, 41673, 1305, 1305, 25, 25, 799, 1, 12] 28 November 2026 21 Oct 2026
+2026-11-29T1411Z 2026-11-29T13:49:59Z [293660, 251954, 41706, 1305, 1305, 25, 25, 801, 1, 12] 29 November 2026 21 Oct 2026
+2026-11-30T1414Z 2026-11-30T13:49:11Z [295663, 253126, 42537, 1305, 1305, 25, 25, 810, 5, 12] 30 November 2026 21 Oct 2026
+2026-12-01T1413Z 2026-12-01T14:06:31Z [298120, 255567, 42553, 30, 30, 24, 24, 811, 1, 12] 1 December 2026 None
+2026-12-02T1412Z 2026-12-02T12:39:12Z [301269, 258476, 42793, 45, None, 26, None, 815, 2, 12] 2 December 2026 None
+2026-12-03T1412Z 2026-12-03T09:02:25Z [303180, 260349, 42831, 45, None, 26, None, 816, 1, 12] 3 December 2026 None
+attempts + reconnaissance == sessions at every read: True
+
+## Measure 1 changes (later minus earlier)
+2026-11-21 -> 2026-11-22 24.0 [4680, 4445, 235, 0, 0, 2]
+2026-11-22 -> 2026-11-23 24.0 [1601, 1438, 163, 0, 0, 5]
+2026-11-23 -> 2026-11-24 24.01 [2913, 2185, 728, 0, 0, 2]
+2026-11-24 -> 2026-11-25 23.96 [1990, 1651, 339, 0, 0, 7]
+2026-11-25 -> 2026-11-26 24.0 [2879, 2594, 285, 0, 0, 4]
+2026-11-26 -> 2026-11-27 24.0 [3007, 2929, 78, 0, 0, 2]
+2026-11-27 -> 2026-11-28 24.01 [2565, 2319, 246, 0, 0, 4]
+2026-11-28 -> 2026-11-29 23.99 [2550, 2517, 33, 0, 0, 2]
+2026-11-29 -> 2026-11-30 23.99 [2003, 1172, 831, 0, 0, 9]
+2026-11-30 -> 2026-12-01 24.29 [2457, 2441, 16, -1275, -1, 1]
+2026-12-01 -> 2026-12-02 22.54 [3149, 2909, 240, 15, 2, 4]
+2026-12-02 -> 2026-12-03 20.39 [1911, 1873, 38, 0, 0, 1]
+first to last: sessions +31705 attempts +28473 recon +3232 addresses +43 hours 283.19
+sessions earlier nine range 1601 4680 30Nov->1Dec 2457 inside
+attempts earlier nine range 1172 4445 30Nov->1Dec 2441 inside
+reconnaissance earlier nine range 33 831 30Nov->1Dec 16 below all
+addresses_total earlier nine range 2 9 30Nov->1Dec 1 below all
+addresses_total rose at every read: True
+sessions rose at every read: True
+attempts rose at every read: True
+reconnaissance rose at every read: True
+
+## Measure 2 successes
+available reads: ['2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30']
+ read 2026-11-21 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-22 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-23 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-24 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-25 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-26 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-27 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-28 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-29 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+ read 2026-11-30 rows 1305 first 2026-10-27 last 2026-11-20 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 1305}
+  2026-10-27 1
+  2026-10-28 4
+  2026-10-29 188
+  2026-10-30 5
+  2026-10-31 982
+  2026-11-01 no row listed (0)
+  2026-11-02 no row listed (0)
+  2026-11-03 no row listed (0)
+  2026-11-04 36
+  2026-11-05 no row listed (0)
+  2026-11-06 no row listed (0)
+  2026-11-07 no row listed (0)
+  2026-11-08 no row listed (0)
+  2026-11-09 no row listed (0)
+  2026-11-10 6
+  2026-11-11 3
+  2026-11-12 5
+  2026-11-13 no row listed (0)
+  2026-11-14 no row listed (0)
+  2026-11-15 35
+  2026-11-16 no row listed (0)
+  2026-11-17 39
+  2026-11-18 no row listed (0)
+  2026-11-19 no row listed (0)
+  2026-11-20 1
+  2026-11-21 no row listed (0)
+  2026-11-22 no row listed (0)
+  2026-11-23 no row listed (0)
+  2026-11-24 no row listed (0)
+  2026-11-25 no row listed (0)
+  2026-11-26 no row listed (0)
+  2026-11-27 no row listed (0)
+  2026-11-28 no row listed (0)
+  2026-11-29 no row listed (0)
+  2026-11-30 unavailable
+  2026-12-01 unavailable
+  2026-12-02 unavailable
+  2026-12-03 unavailable
+ revisions:
+ distinct success addresses per read: [35, 35, 35, 35, 35, 35, 35, 35, 35, 35]
+
+## Measure 3 entries
+available reads: ['2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30']
+ read 2026-11-21 rows 768 first 2026-10-27 last 2026-11-21 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 768}
+ read 2026-11-22 rows 765 first 2026-10-27 last 2026-11-22 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 765}
+ read 2026-11-23 rows 759 first 2026-10-27 last 2026-11-22 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 759}
+ read 2026-11-24 rows 754 first 2026-10-27 last 2026-11-24 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 754}
+ read 2026-11-25 rows 751 first 2026-10-27 last 2026-11-25 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 751}
+ read 2026-11-26 rows 747 first 2026-10-27 last 2026-11-26 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 747}
+ read 2026-11-27 rows 740 first 2026-10-27 last 2026-11-27 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 740}
+ read 2026-11-28 rows 740 first 2026-10-27 last 2026-11-28 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 740}
+ read 2026-11-29 rows 740 first 2026-10-27 last 2026-11-29 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 740}
+ read 2026-11-30 rows 738 first 2026-10-27 last 2026-11-30 unparsed 0 tables rows {'complete': True, 'rows_with_cells': 738}
+  2026-10-27 395
+  2026-10-28 16
+  2026-10-29 21
+  2026-10-30 19
+  2026-10-31 52
+  2026-11-01 7
+  2026-11-02 28
+  2026-11-03 10
+  2026-11-04 58
+  2026-11-05 31
+  2026-11-06 17
+  2026-11-07 11
+  2026-11-08 11
+  2026-11-09 5
+  2026-11-10 28
+  2026-11-11 9
+  2026-11-12 2
+  2026-11-13 5
+  2026-11-14 3
+  2026-11-15 8
+  2026-11-16 2
+  2026-11-17 3
+  2026-11-18 2
+  2026-11-19 11
+  2026-11-20 8
+  2026-11-21 7
+  2026-11-22 6
+  2026-11-23 no row listed (0)
+  2026-11-24 5
+  2026-11-25 4
+  2026-11-26 4
+  2026-11-27 5
+  2026-11-28 2
+  2026-11-29 5
+  2026-11-30 unavailable
+  2026-12-01 unavailable
+  2026-12-02 unavailable
+  2026-12-03 unavailable
+ revisions:
+   2026-10-27 [('2026-11-21', 395), ('2026-11-22', 390), ('2026-11-23', 379), ('2026-11-24', 372), ('2026-11-25', 362), ('2026-11-26', 354), ('2026-11-27', 345), ('2026-11-28', 341), ('2026-11-29', 339), ('2026-11-30', 332)] max change 63 over a tenth True
+   2026-10-28 [('2026-11-21', 16), ('2026-11-22', 16), ('2026-11-23', 16), ('2026-11-24', 16), ('2026-11-25', 16), ('2026-11-26', 16), ('2026-11-27', 16), ('2026-11-28', 16), ('2026-11-29', 16), ('2026-11-30', 15)] max change 1 over a tenth False
+   2026-10-29 [('2026-11-21', 21), ('2026-11-22', 21), ('2026-11-23', 21), ('2026-11-24', 21), ('2026-11-25', 21), ('2026-11-26', 21), ('2026-11-27', 21), ('2026-11-28', 21), ('2026-11-29', 21), ('2026-11-30', 20)] max change 1 over a tenth False
+   2026-10-30 [('2026-11-21', 19), ('2026-11-22', 19), ('2026-11-23', 19), ('2026-11-24', 19), ('2026-11-25', 19), ('2026-11-26', 19), ('2026-11-27', 19), ('2026-11-28', 19), ('2026-11-29', 19), ('2026-11-30', 18)] max change 1 over a tenth False
+   2026-10-31 [('2026-11-21', 52), ('2026-11-22', 52), ('2026-11-23', 52), ('2026-11-24', 52), ('2026-11-25', 52), ('2026-11-26', 52), ('2026-11-27', 52), ('2026-11-28', 52), ('2026-11-29', 52), ('2026-11-30', 51)] max change 1 over a tenth False
+
+## Measure 4
+2026-11-21 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 768 vs total 773 gap 5
+      Technical Similarity Clustering heading 65 rows 208
+      Fingerprints with inconsistent GreyNoise counts heading 127 rows 127
+2026-11-22 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 765 vs total 775 gap 10
+      Technical Similarity Clustering heading 65 rows 202
+      Fingerprints with inconsistent GreyNoise counts heading 130 rows 130
+2026-11-23 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 759 vs total 780 gap 21
+      Technical Similarity Clustering heading 65 rows 194
+      Fingerprints with inconsistent GreyNoise counts heading 135 rows 135
+2026-11-24 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 754 vs total 782 gap 28
+      Technical Similarity Clustering heading 63 rows 197
+      Fingerprints with inconsistent GreyNoise counts heading 128 rows 128
+2026-11-25 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 751 vs total 789 gap 38
+      Technical Similarity Clustering heading 60 rows 197
+      Fingerprints with inconsistent GreyNoise counts heading 126 rows 126
+2026-11-26 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 747 vs total 793 gap 46
+      Technical Similarity Clustering heading 60 rows 190
+      Fingerprints with inconsistent GreyNoise counts heading 132 rows 132
+2026-11-27 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 740 vs total 795 gap 55
+      Technical Similarity Clustering heading 57 rows 181
+      Fingerprints with inconsistent GreyNoise counts heading 132 rows 132
+2026-11-28 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 740 vs total 799 gap 59
+      Technical Similarity Clustering heading 57 rows 174
+      Fingerprints with inconsistent GreyNoise counts heading 130 rows 131
+2026-11-29 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 740 vs total 801 gap 61
+      Technical Similarity Clustering heading 56 rows 173
+      Fingerprints with inconsistent GreyNoise counts heading 131 rows 131
+2026-11-30 succ rows 1305 summary 1305 stats 1305 | distinct 35 vs 25 25 | infra rows 738 vs total 810 gap 72
+      Technical Similarity Clustering heading 57 rows 175
+      Fingerprints with inconsistent GreyNoise counts heading 129 rows 129
+2026-12-01 succ rows None summary 30 stats 30 | distinct None vs 24 24 | infra rows None vs total 811 gap None
+2026-12-02 succ rows None summary 45 stats None | distinct None vs 26 None | infra rows None vs total 815 gap None
+2026-12-03 succ rows None summary 45 stats None | distinct None vs 26 None | infra rows None vs total 816 gap None
+
+## Measure 5
+2026-11-21 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-22 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-23 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-24 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-25 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-26 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-27 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-28 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-29 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-11-30 ['CVE-2026-109618', 'CVE-2026-109619'] True False True True ['t_age', 't_all', 't_block', 't_groups', 't_incons', 't_new', 't_success', 't_success_det', 't_ua']
+2026-12-01 ['CVE-2026-109618', 'CVE-2026-109619'] True False False True []
+   timeline changed: [('First successful exploitation observed', '2026-10-28T05:14:01Z')] from [('First successful exploitation observed', '2026-10-27T16:25:05Z')]
+   sections: [('Relevant CVEs', 3), ('Attacker Activity', None), ('Full detail: every request, command and file', 11934), ('Reconnaissance9,811 · 9,811 network10 Nov 07:15 UTC to 20 No', None), ('Initial access668 · 668 network10 Nov 07:15 UTC to 20 Nov 16', None)]
+2026-12-02 ['CVE-2026-109618', 'CVE-2026-109619'] True False False True ['t_files', 't_u_cmds', 't_u_domains', 't_u_files', 't_u_ips', 't_u_urls']
+   sections: [('Relevant CVEs', 3), ('Attacker Activity', None), ('Full detail: every request, command and file', 13706), ('Reconnaissance10,912 · 10,912 network10 Nov 07:15 UTC to 20 ', None), ('Initial access729 · 729 network10 Nov 07:15 UTC to 20 Nov 16', None), ('Execution287 · 257 host, 30 file11 Nov 06:07 UTC to 20 Nov 1', None), ('Discovery1,573 · 1,573 host10 Nov 15:07 UTC to 20 Nov 16:57 ', None), ('Persistence and C2125 · 119 host, 6 file15 Nov 12:12 UTC to ', None), ('Other traffic80 · 80 network20 Nov 17:31 UTC to 20 Nov 18:15', None), ('Full detail: every request, command and file', 2250), ('Reconnaissance1,512 · 1,512 network30 Nov 08:26 UTC to 30 No', None), ('Initial access637 · 637 network30 Nov 08:33 UTC to 30 Nov 10', None), ('Execution17 · 3 network, 3 host, 11 file30 Nov 10:45 UTC to ', None), ('Discovery45 · 45 host30 Nov 11:20 UTC to 30 Nov 14:48 UTC', None), ('Persistence and C231 · 30 host, 1 file30 Nov 11:20 UTC to 30', None), ('Other traffic8 · 8 network30 Nov 10:45 UTC to 30 Nov 10:45 U', None), ('Other Unclustered Attack Activity', 5), ('IP Addresses', 10), ('Domains', 7), ('URLs', 34), ('Files', 67), ('Process Command Lines', 1225), ('Files Created or Modified by Attackers', 5323)]
+2026-12-03 ['CVE-2026-109618', 'CVE-2026-109619'] True False False True ['t_files', 't_u_cmds', 't_u_domains', 't_u_files', 't_u_ips', 't_u_urls']
+   sections: [('Relevant CVEs', 3), ('Attacker Activity', None), ('Full detail: every request, command and file', 13706), ('Reconnaissance10,912 · 10,912 network10 Nov 07:15 UTC to 20 ', None), ('Initial access729 · 729 network10 Nov 07:15 UTC to 20 Nov 16', None), ('Execution287 · 257 host, 30 file11 Nov 06:07 UTC to 20 Nov 1', None), ('Discovery1,573 · 1,573 host10 Nov 15:07 UTC to 20 Nov 16:57 ', None), ('Persistence and C2125 · 119 host, 6 file15 Nov 12:12 UTC to ', None), ('Other traffic80 · 80 network20 Nov 17:31 UTC to 20 Nov 18:15', None), ('Full detail: every request, command and file', 2250), ('Reconnaissance1,512 · 1,512 network30 Nov 08:26 UTC to 30 No', None), ('Initial access637 · 637 network30 Nov 08:33 UTC to 30 Nov 10', None), ('Execution17 · 3 network, 3 host, 11 file30 Nov 10:45 UTC to ', None), ('Discovery45 · 45 host30 Nov 11:20 UTC to 30 Nov 14:48 UTC', None), ('Persistence and C231 · 30 host, 1 file30 Nov 11:20 UTC to 30', None), ('Other traffic8 · 8 network30 Nov 10:45 UTC to 30 Nov 10:45 U', None), ('Other Unclustered Attack Activity', 5), ('IP Addresses', 10), ('Domains', 7), ('URLs', 34), ('Files', 67), ('Process Command Lines', 1225), ('Files Created or Modified by Attackers', 5323)]
+
+## Comparison conditions and the two medians
+window days held complete: 9 ['2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29']
+window days not held: ['2026-11-30', '2026-12-01', '2026-12-02']
+earlier: days 25 median 0 range 0 982 sum 1305
+window (held days only): days 9 median 0 range 0 0
+(computed by the reviewer for checking only; the record, applying the brief's stop condition, does not make the comparison)
+success list rows == headline at some available read: True
+reads with no individual success list: ['2026-12-01', '2026-12-02', '2026-12-03']
