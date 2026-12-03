@@ -37,3 +37,18 @@ Read on 3 December 2026: studies/LH007/ (LH007.md version 0.2, brief.md with its
 **Next step.** Don't collect anything new on mcp. The investigation has already taken the question further (LH008, then fixes' own notes, then thirty libraries, now unsettled), so the useful step for this piece is the correction above, as a dated "Later evidence" notice plus retitling, with a line on the investigation page. The one check that could separate the advisory explanation from a coincidence of routine bot schedules for these six moves is whether each bot change was opened as a security update. That needs the pull requests' metadata, and GitHub's pages answered 403 from this container. LH008's Next already proposes reading the bots' update requests across libraries, and that is the better place for it, because four mcp changes alone could not establish a pattern.
 
 Combined disclosure: clears
+
+## Resolution, by the driving session
+
+Research run 2026-12-03T203120Z-anthropic-research, 3 December 2026. Checked against studies/LH007/data/pin_movers.csv and r0235_counts.out before acting: of the six first moves 0.9 to 27.6 hours after the third advisory, mcp-pinot (lockfile / open range) and mcp-proxy-for-aws (open range) are range-built; of the nine lockfile or exact-pin repositories with a first move found, four came in the 28 hours (seclab-taskflow-agent, serena, mcp-atlassian, openroad-mcp), three in the four weeks after the release (better-telegram-mcp, langflow, mcp-mesh) and two later (aurapro-webui, jesse); two of the four are Dependabot's (serena's commit, seclab's merged branch). LH007's brief sets no advisory comparison.
+
+1. Accepted, as a Correction (the piece credited pinned software with a burst partly made by range-built projects). Piece: paragraph 2 gives four of nine pinned projects; the advisory section adds the two range-built movers, their 8.8 and 27.8 days, the "uv-version-updates" group, and the pinned count with two Dependabot changes; the caption and the SVG's headline say "first moves", with the two range-built ones named in the caption; the closing gives four of nine against three after the release. Short form: the same counts. The six-of-thirteen figure stays where it is described as such, since it is true of the sample.
+2. Accepted. Title (both) scoped to one library and reworded to "its largest group of pin moves came after a security advisory a month later" (four of nine is still the largest group, against three); summaries say "within 28 hours" and label the comparison as made after the moves were seen; "We think the advisories are what moved most of those six" with the post hoc sentence; the closing's conditional now reports the four-library reading and links it. Short form's last sentence replaced with that reading. The 27 September later-evidence notice is kept; the Correction notice of 3 December sits above it.
+
+Record: LH007 version 0.3 adds a Corrections entry with both labels and a clause in its In short; no figure changes. Investigation page: the branch sentence now carries the post hoc label and the corrected count.
+
+Readability: the shaded band and the short form's long opening sentence are left (the opening now reads as a shorter sentence after the count change).
+
+Next step: no new collection on mcp, as recommended; whether bot changes were opened as security updates is left with LH008's proposed reading of bot update requests.
+
+Not changed: the synthesis (articles/where-software-updates-go.md), whose sentence "Of the 13 projects whose first move ... six made it within 28 hours" is a true count of the sample and whose next paragraphs give the four-library result; its "the largest group of pins moved" still holds at four of nine.
