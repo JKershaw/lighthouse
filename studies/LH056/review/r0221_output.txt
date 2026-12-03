@@ -1,0 +1,142 @@
+== 0. retained bodies against logged SHA-256
+read-2026-11-20T1415Z [('Q1_daily_totals', True, '200', '1', '0'), ('Q2_daily_by_version', True, '200', '1', '0'), ('Q3_installer', True, '200', '1', '0'), ('Q4_file_type', True, '200', '1', '0'), ('Q5_system', True, '200', '1', '0'), ('Q6_ci', True, '200', '1', '0'), ('pypistats_overall', True, '200', '1', '0')]
+read-2026-12-03T1415Z [('Q1_daily_totals', True, '200', '1', '0'), ('Q2_daily_by_version', True, '200', '1', '0'), ('Q3_installer', True, '200', '1', '0'), ('Q4_file_type', True, '200', '1', '0'), ('Q5_system', True, '200', '1', '0'), ('Q6_ci', True, '200', '1', '0'), ('pypistats_overall', True, '200', '1', '0')]
+duplicate keys 0 0 0 0 0 0
+
+== 1. releases from E5 (18 Nov) and h
+releases parsed 69
+non-final releases since 1 March 2026: ['1.0.0rc3', '1.0.0rc4', '1.0.0rc5', '1.0.0rc6']
+comparison set from E5 rule: ['1.14.0', '1.15.0', '1.16.0', '1.17.0', '1.18.0', '1.19.0', '1.20.0', '1.21.0', '1.22.0', '1.23.0', '1.24.0', '1.25.0', '1.26.0']
+  1.14.0 day0 2026-08-14 up 02:39:00 h 21.3500 higher-on-day0 False
+  1.15.0 day0 2026-08-21 up 23:22:28 h 0.6256 higher-on-day0 False
+  1.16.0 day0 2026-08-28 up 01:10:24 h 22.8267 higher-on-day0 False
+  1.17.0 day0 2026-09-03 up 09:53:29 h 14.1086 higher-on-day0 False
+  1.18.0 day0 2026-09-10 up 09:28:42 h 14.5217 higher-on-day0 False
+  1.19.0 day0 2026-09-18 up 10:57:28 h 13.0422 higher-on-day0 False
+  1.20.0 day0 2026-10-02 up 14:38:16 h 9.3622 higher-on-day0 False
+  1.21.0 day0 2026-10-08 up 10:39:04 h 13.3489 higher-on-day0 False
+  1.22.0 day0 2026-10-15 up 09:54:59 h 14.0836 higher-on-day0 False
+  1.23.0 day0 2026-10-22 up 17:01:38 h 6.9728 higher-on-day0 False
+  1.24.0 day0 2026-10-30 up 21:37:49 h 2.3697 higher-on-day0 False
+  1.25.0 day0 2026-11-07 up 15:41:25 h 8.3097 higher-on-day0 False
+  1.26.0 day0 2026-11-12 up 18:24:57 h 5.5842 higher-on-day0 False
+E5 case times 2026-11-17 20:35:20+00:00 2026-11-17 21:08:39+00:00
+StepSecurity {'1.26.1': 0.5156, '1.26.2': 0.1347, 'pair': 0.6503}
+Aikido {'1.26.1': 0.5553, '1.26.2': 0.1892, 'pair': 0.7444}
+
+== 2. gap rule
+123 days held; 15 gaps: ['2026-08-29', '2026-08-30', '2026-09-05', '2026-09-12', '2026-09-13', '2026-09-19', '2026-09-20', '2026-10-17', '2026-10-18', '2026-11-14', '2026-11-15', '2026-11-21', '2026-11-22', '2026-11-28', '2026-11-29']
+weekdays: ['Sat', 'Sun']
+sensitivity, window excluding d: ['2026-08-25', '2026-08-29', '2026-08-30', '2026-09-05', '2026-09-06', '2026-09-12', '2026-09-13', '2026-09-19', '2026-09-20', '2026-10-03', '2026-10-17', '2026-10-18', '2026-11-14', '2026-11-15', '2026-11-21', '2026-11-22', '2026-11-28', '2026-11-29']
+17 Nov gap? False ; comparison day0 gaps: []
+level: mean total 1-24 Aug 55032 ; mean total 25 Aug-1 Dec 6290
+weekend totals before 25 Aug: [('2026-08-01', 49321), ('2026-08-02', 43778), ('2026-08-08', 52761), ('2026-08-09', 55091), ('2026-08-15', 58316), ('2026-08-16', 58613), ('2026-08-22', 59877), ('2026-08-23', 55602)]
+
+== 3. measure 1
+1.26.1 266 3.527%
+1.26.2 161 2.135%
+pair 427 5.662%
+1.26.1 by table: 266 266 266 266 {'bdist_wheel': 266}
+1.26.2 by table: 161 161 161 161 {'bdist_wheel': 161}
+
+== 4. measure 3
+[all] known 13; min 0.0897 median 0.2952 max 0.4589; band 0.30 to 1.55
+   {'1.14.0': 0.0897, '1.15.0': 0.2103, '1.16.0': 0.3066, '1.17.0': 0.3149, '1.18.0': 0.2952, '1.19.0': 0.297, '1.20.0': 0.2613, '1.21.0': 0.2145, '1.22.0': 0.123, '1.23.0': 0.211, '1.24.0': 0.4589, '1.25.0': 0.4282, '1.26.0': 0.2965}
+   1.26.1 StepSecurity S0 3.527% I 1.6418 rank 1/14 x median 5.56 x max 3.578 above
+   1.26.1 Aikido       S0 3.527% I 1.5244 rank 1/14 x median 5.16 x max 3.322 above
+   1.26.2 StepSecurity S0 2.135% I 3.8029 rank 1/14 x median 12.88 x max 8.287 above
+   1.26.2 Aikido       S0 2.135% I 2.7084 rank 1/14 x median 9.17 x max 5.902 above
+   pair   StepSecurity S0 5.662% I 2.0896 rank 1/14 x median 7.08 x max 4.554 above
+   pair   Aikido       S0 5.662% I 1.8252 rank 1/14 x median 6.18 x max 3.978 above
+[inst] known 13; min 0.0611 median 0.1618 max 0.2664; band 0.38 to 1.65
+   {'1.14.0': 0.0845, '1.15.0': 0.0611, '1.16.0': 0.25, '1.17.0': 0.2568, '1.18.0': 0.2426, '1.19.0': 0.2388, '1.20.0': 0.1779, '1.21.0': 0.1577, '1.22.0': 0.0747, '1.23.0': 0.1218, '1.24.0': 0.1457, '1.25.0': 0.2664, '1.26.0': 0.1618}
+   1.26.1 StepSecurity S0 0.661% I 0.3076 rank 1/14 x median 1.90 x max 1.154 above
+   1.26.1 Aikido       S0 0.661% I 0.2856 rank 1/14 x median 1.77 x max 1.072 above
+   1.26.2 StepSecurity S0 0.126% I 0.2242 rank 6/14 x median 1.39 x max 0.841 within
+   1.26.2 Aikido       S0 0.126% I 0.1597 rank 8/14 x median 0.99 x max 0.599 within
+   pair   StepSecurity S0 0.787% I 0.2903 rank 1/14 x median 1.79 x max 1.090 above
+   pair   Aikido       S0 0.787% I 0.2536 rank 3/14 x median 1.57 x max 0.952 within
+installer counts 17 Nov: 42 8 6357
+reading 1.26.1: all=faster inst=faster floor(C0=266)=True -> faster
+reading 1.26.2: all=faster inst=ordinary floor(C0=161)=True -> not made
+reading pair: all=faster inst=depends on the clock floor(C0=427)=True -> not made
+sensitivity (not the brief): installer-only comparison without 1.14.0, 1.15.0: max 0.2664 min 0.0747
+1.26.1 StepSecurity: installer fetches at which I equals the comparison max: 36.4 (observed 42)
+1.26.1 Aikido: installer fetches at which I equals the comparison max: 39.2 (observed 42)
+
+== 5. post hoc: non-installer day-0 counts
+comparison non-installer {'1.14.0': 358, '1.15.0': 221, '1.16.0': 450, '1.17.0': 310, '1.18.0': 390, '1.19.0': 291, '1.20.0': 281, '1.21.0': 282, '1.22.0': 251, '1.23.0': 268, '1.24.0': 221, '1.25.0': 291, '1.26.0': 264} min 221 median 282 max 450
+comparison installer min/median/max 89 468 4424
+case non-installer 224 153
+
+== 6. measure 2
+1.26.1 [('2026-11-18', 57), ('2026-11-19', 16), ('2026-11-20', 13), ('2026-11-21', 'gap'), ('2026-11-22', 'gap'), ('2026-11-23', 7), ('2026-11-24', 5), ('2026-11-25', 2), ('2026-11-26', 3), ('2026-11-27', 2), ('2026-11-28', 'gap'), ('2026-11-29', 'gap'), ('2026-11-30', 15), ('2026-12-01', 6)] sum non-gap 126
+1.26.2 [('2026-11-18', 45), ('2026-11-19', 17), ('2026-11-20', 13), ('2026-11-21', 'gap'), ('2026-11-22', 'gap'), ('2026-11-23', 5), ('2026-11-24', 4), ('2026-11-25', 4), ('2026-11-26', 3), ('2026-11-27', 3), ('2026-11-28', 'gap'), ('2026-11-29', 'gap'), ('2026-11-30', 13), ('2026-12-01', 4)] sum non-gap 111
+tail by installer (non-gap) {'': 72, 'Browser': 149, 'requests': 16} 237
+tail by type (non-gap) {'bdist_wheel': 237}
+gap-day rows [('2026-11-21', 4, 2, 3132), ('2026-11-22', 5, 4, 2786), ('2026-11-28', 3, 3, 2213), ('2026-11-29', 1, 1, 2376)]
+
+== 7. measure 5
+installer names on comparison day 0s: {'': 2734, 'Browser': 513, 'Nexus': 14, 'bandersnatch': 254, 'pip': 9215, 'poetry': 22, 'requests': 364, 'uv': 1532}
+  installer pip: 1.26.1 39 (14.66%, below); 1.26.2 8 (4.97%, below); pair 47 (11.01%, below); comp median 51.83% range 26.05-83.42%
+  installer uv: 1.26.1 3 (1.13%, within); 1.26.2 0 (0.00%, below); pair 3 (0.70%, within); comp median 8.72% range 0.32-18.23%
+  installer poetry: 1.26.1 0 (0.00%, within); 1.26.2 0 (0.00%, within); pair 0 (0.00%, within); comp median 0.00% range 0.00-0.38%
+  installer pdm: 1.26.1 0 (0.00%, within); 1.26.2 0 (0.00%, within); pair 0 (0.00%, within); comp median 0.00% range 0.00-0.00%
+  installer mirror: 1.26.1 0 (0.00%, below); 1.26.2 1 (0.62%, below); pair 1 (0.23%, below); comp median 2.14% range 0.65-3.94%
+  installer Browser: 1.26.1 79 (29.70%, above); 1.26.2 51 (31.68%, above); pair 130 (30.44%, above); comp median 6.11% range 0.82-10.29%
+  installer requests: 1.26.1 22 (8.27%, within); 1.26.2 14 (8.70%, above); pair 36 (8.43%, above); comp median 2.84% range 0.71-8.39%
+  installer other: 1.26.1 0 (0.00%, within); 1.26.2 0 (0.00%, within); pair 0 (0.00%, within); comp median 0.00% range 0.00-0.00%
+  installer none: 1.26.1 123 (46.24%, within); 1.26.2 87 (54.04%, within); pair 210 (49.18%, within); comp median 24.17% range 5.06-55.48%
+  system Linux: 1.26.1 40 (15.04%, below); 1.26.2 8 (4.97%, below); pair 48 (11.24%, below); comp median 55.14% range 25.40-83.04%
+  system none: 1.26.1 224 (84.21%, above); 1.26.2 153 (95.03%, above); pair 377 (88.29%, above); comp median 37.52% range 7.49-71.29%
+  system Windows: 1.26.1 1 (0.38%, below); 1.26.2 0 (0.00%, below); pair 1 (0.23%, below); comp median 5.52% range 0.65-14.14%
+  system Darwin: 1.26.1 1 (0.38%, within); 1.26.2 0 (0.00%, below); pair 1 (0.23%, below); comp median 2.37% range 0.32-3.69%
+  system HarmonyOS: 1.26.1 0 (0.00%, within); 1.26.2 0 (0.00%, within); pair 0 (0.00%, within); comp median 0.00% range 0.00-0.11%
+CI comp median 35.35 range 14.61 48.66
+  CI 1.26.1: 9 of 42 = 21.43%
+  CI 1.26.2: 4 of 8 = 50.00%
+  CI pair: 13 of 50 = 26.00%
+
+== 8. measure 6
+2026-11-16 1314 21.23% None None 6189
+2026-11-17 1544 20.47% 266 161 7542
+2026-11-18 1402 19.36% 57 45 7242
+2026-11-19 1169 16.22% 16 17 7209
+
+== 9. pypistats cross-check
+29 days; >5%: 0 ; largest ('2026-11-17', -0.01411764705882353)
+17 Nov 7542 7650 6858
+all days 123 >5%: 0
+
+== 10. re-read comparison (read 1 cells against read 2)
+Q1_daily_totals cells 111 differ 0 new cells in read 2 to 2026-11-19 0 17 Nov cells 1
+Q2_daily_by_version cells 6374 differ 0 new cells in read 2 to 2026-11-19 0 17 Nov cells 69
+Q3_installer cells 3628 differ 0 new cells in read 2 to 2026-11-19 0 17 Nov cells 290
+Q4_file_type cells 1830 differ 0 new cells in read 2 to 2026-11-19 0 17 Nov cells 115
+Q5_system cells 2597 differ 0 new cells in read 2 to 2026-11-19 0 17 Nov cells 160
+Q6_ci cells 126 differ 0 new cells in read 2 to 2026-11-17 0 17 Nov cells 12
+
+== 11. measure 7 (closure files)
+closure page bytes 3038 ; "Client Challenge" present True ; mentions 1.26.1 False
+prebrief page: "Release quarantined" count 2
+prebrief [('MAL-2026-20101', '2026-11-17T22:12:19Z', '2026-11-17T23:15:03.541420800Z', None, ['1.26.1', '1.26.2'])]
+   stepsecurity_post 200 2026-11-18T13:19:14Z 194548 Wed, 18 Nov 2026 09:55:26 GMT 
+   socket_post 200 2026-11-18T13:19:15Z 401144  
+   aikido_post 200 2026-11-18T13:19:15Z 307750 Wed, 18 Nov 2026 11:01:02 GMT 
+   osv_query_agent_framework 200 2026-11-18T13:19:16Z 7128  
+   pypi_project_page 200 2026-11-18T13:19:16Z 198551  
+   pypi_simple_index NotFetched 2026-11-18T13:19:16Z   
+closure [('MAL-2026-20101', '2026-11-17T22:12:19Z', '2026-11-24T20:45:03.257449442Z', None, ['1.26.1', '1.26.2']), ('PYSEC-2026-4388', '2026-11-17T23:18:29Z', '2026-11-18T14:30:03.846633591Z', None, ['1.26.1', '1.26.2'])]
+   stepsecurity_post 200 2026-12-03T15:14:48Z 193590 Thu, 03 Dec 2026 14:44:04 GMT 
+   socket_post 200 2026-12-03T15:14:48Z 451232  no: Bytespider (a training or archiving crawler) is refused at this path
+   aikido_post 200 2026-12-03T15:14:49Z 310320 Thu, 03 Dec 2026 15:07:55 GMT 
+   osv_query_agent_framework 200 2026-12-03T15:14:50Z 11923  
+   pypi_project_page 200 2026-12-03T15:14:50Z 3038  
+   pypi_simple_index NotFetched 2026-12-03T15:14:51Z   
+
+== 12. reviewer checks: table agreement on comparison day 0s; h against non-installer counts
+  table totals differ 1.16.0 Q2 1562 Q3..Q6 [1563, 1563, 1563, 1562]
+  Q2 minus installers: Spearman rho (h, non-installer day-0 count) = 0.846; OLS count = 203.9 + 8.38 per hour
+    fitted at h=0.5156: 208; at h=0.1347: 205; observed 224, 153
+  Q3 non-installer: Spearman rho (h, non-installer day-0 count) = 0.846; OLS count = 203.7 + 8.40 per hour
+    fitted at h=0.5156: 208; at h=0.1347: 205; observed 224, 153
