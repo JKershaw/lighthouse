@@ -1,0 +1,19 @@
+1. weekend mean / weekday mean, by week (Mon-Sun)
+   all_versions: weeks of 6, 13, 20 April: [0.95, 0.81, 0.64]
+   1.27.0: weeks of 6, 13, 20 April: [1.24, 0.91, 0.62]
+   1.26.0: weeks of 6, 13, 20 April: [0.55, 0.48, 0.52]
+   local comparison: weekend mean / mean of Thu, Fri before and Mon, Tue after
+   all_versions: weekends of 11, 18, 25 April: [0.81, 0.79, 0.75]
+   1.27.0: weekends of 11, 18, 25 April: [0.92, 0.9, 0.8]
+   1.26.0: weekends of 11, 18, 25 April: [0.54, 0.49, 0.54]
+2. CI-flagged share by installer and version class, 3 to 22 April
+   uv   1.25.0     2,514,622 of    3,727,966 =  67.5%
+   uv   1.26.0     8,369,896 of   14,203,830 =  58.9%
+   uv   1.27.0     6,079,257 of   76,356,260 =   8.0%
+   uv   other     29,520,747 of   35,474,739 =  83.2%
+   pip  1.25.0       197,948 of      677,894 =  29.2%
+   pip  1.26.0       550,948 of    3,493,837 =  15.8%
+   pip  1.27.0     3,861,502 of   17,257,304 =  22.4%
+   pip  other      4,712,701 of   11,071,489 =  42.6%
+3. neighbours (all cohort packages except mcp) as share of mcp window downloads
+   2,226,011 of 219,835,062 = 1.01%
