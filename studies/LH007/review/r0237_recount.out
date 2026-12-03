@@ -1,0 +1,31 @@
+project                  record class             images before move           images after              day   adv_h  window
+cloudsmith-cli           unknown                  unknown                      -                       56.55   638.5  later | a person
+langflow                 lockfile                 lockfile                     lockfile                 7.10  -548.3  within 28 days of release | a person
+jesse                    exact pin                exact pin                    -                       42.76   307.7  later | a person, merging a branch opened by dependabot
+chemgraph                open range               open range                   -                       40.72   258.6  later | a person
+aurapro-webui            exact pin                -                            exact pin               40.16   245.2  later | a person
+mcp-mesh                 exact pin / open range   open range                   exact pin               20.81  -219.2  within 28 days of release | a person | image held 1.28.x before move from 2026-06-29T03:18:48Z
+seclab-taskflow-agent    exact pin                -                            exact pin               30.80    20.6  0-28 h after advisory | a person, merging a branch opened by dependabot
+better-telegram-mcp      lockfile                 lockfile                     lockfile                 0.68  -702.4  within 28 days of release | renovate[bot]
+serena                   exact pin                exact pin                    -                       30.58    15.3  0-28 h after advisory | dependabot[bot]
+mcp-atlassian            lockfile                 lockfile                     lockfile                31.09    27.6  0-28 h after advisory | mcp-atlassian-maintainer[bot]
+mcp-pinot                lockfile / open range    open range                   lockfile                29.98     0.9  0-28 h after advisory | dependabot[bot] | image held 1.28.x before move from 2026-07-08T01:05:54Z
+openroad-mcp             lockfile                 lockfile                     lockfile                30.52    13.9  0-28 h after advisory | a person
+mcp-proxy-for-aws        open range               open range                   open range              30.46    12.3  0-28 h after advisory | dependabot[bot] | image held 1.28.x before move from 2026-06-19T12:37:16Z
+
+A: record's classes, mcp-mesh pinned (as the piece): pinned projects with a first move = 9
+  0-28 h after advisory: 4 ['seclab-taskflow-agent', 'serena', 'mcp-atlassian', 'openroad-mcp']
+  within 28 days of release: 3 ['langflow', 'mcp-mesh', 'better-telegram-mcp']
+  later: 2 ['jesse', 'aurapro-webui']
+  dependabot among 0-28 h: ['seclab-taskflow-agent', 'serena']
+
+B: class of images built before the move: pinned projects with a first move = 8
+  0-28 h after advisory: 4 ['seclab-taskflow-agent', 'serena', 'mcp-atlassian', 'openroad-mcp']
+  within 28 days of release: 2 ['langflow', 'better-telegram-mcp']
+  later: 2 ['jesse', 'aurapro-webui']
+  dependabot among 0-28 h: ['seclab-taskflow-agent', 'serena']
+
+range-built 0-28 h movers, days their images held 1.28.x before the lockfile moved:
+  python-runtime -8.57
+  mcp-pinot -8.84
+  mcp-proxy-for-aws -27.84
