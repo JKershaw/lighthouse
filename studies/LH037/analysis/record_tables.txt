@@ -21,7 +21,7 @@ Classes by vendor and read (rule panel, then named stratum). Codes: N = no state
   Cisco *               AFS   AFS   AFS   AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA  
   Google                U     AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS  
   Ivanti                U     N     N     N     N     N     N     N     N     N     N    
-  Fortinet *            INV   INV   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS  
+  Fortinet *            AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS  
   Adobe                 U     U     U     U     U     U     U     U     U     U     U    
   Linux                 NR    NR    NR    NR    NR    NR    NR    NR    NR    NR    NR   
   Oracle                AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA  
@@ -29,7 +29,7 @@ Classes by vendor and read (rule panel, then named stratum). Codes: N = no state
   Citrix                U     U     U     U     U     U     U     U     U     U     U    
   D-Link                N     N     N     N     AFA   AFA   AFA   AFA   AFA   AFA   AFA  
   Palo Alto Networks *  AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS   AFS  
-  Synacor               N     N     N     N     N     N     N     N     N     N     N    
+  Synacor               N     N     N     N     N     N     N     N     N     N     U    
   Android               N     N     N     N     N     N     N     N     N     N     N    
   Samsung               N     N     N     N     N     N     N     N     N     N     N    
   Zyxel                 NA    NA    NA    NA    NA    NA    NA    NA    NA    NA    NA   
@@ -39,36 +39,47 @@ Classes by vendor and read (rule panel, then named stratum). Codes: N = no state
   named stratum
   Splunk                AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA   AFA  
 
+Classes the record sets differently from the checkpoints (after outcomes were seen; R-0220):
+  Fortinet at 2026-11-01T1420Z: checkpoint INV, record AFS: page already reports four FortiClient cloud services remediated beside three products under investigation; read as a whole, as at 5 November and as D-Link, Splunk and Cisco ISE Portal Builder are (R-0068)
+  Fortinet at 2026-11-02T1530Z: checkpoint INV, record AFS: as at 1 November
+  Synacor at 2026-12-03T1414Z: checkpoint N, record U: route answered 200 with the wiki main page "(Redirected from Security Center)", without the Security Center content, so it could not show a statement
+
 Rule panel counts per read (20 vendors; Microsoft unavailable under the 200-byte rule, and as its body reads)
   with a statement naming the CVEs                      5   6   6   6   7   7   7   7   7   7   7
   with a statement, excluding the three flagged vendors  2   3   3   3   4   4   4   4   4   4   4
-  no statement found                                    6   7   7   7   6   6   6   6   6   6   6
-  unavailable                                           7   5   5   5   5   5   5   5   5   5   5
+  no statement found                                    6   7   7   7   6   6   6   6   6   6   5
+  unavailable                                           7   5   5   5   5   5   5   5   5   5   6
   no route                                              2   2   2   2   2   2   2   2   2   2   2
-  Microsoft read as its body: no statement found        7   8   8   8   7   7   7   7   7   7   7
-  Microsoft read as its body: unavailable               6   4   4   4   4   4   4   4   4   4   4
+  Microsoft read as its body: no statement found        7   8   8   8   7   7   7   7   7   7   6
+  Microsoft read as its body: unavailable               6   4   4   4   4   4   4   4   4   4   5
   classes among those with a statement:
-    investigating                                       1   1   0   0   0   0   0   0   0   0   0
+    investigating                                       0   0   0   0   0   0   0   0   0   0   0
     not affected                                        1   1   1   1   1   1   1   1   1   1   1
     affected, no fix                                    0   0   0   0   0   0   0   0   0   0   0
-    affected, fixed for some                            2   3   4   3   3   3   3   3   3   3   3
+    affected, fixed for some                            3   4   4   3   3   3   3   3   3   3   3
     affected, fixed for all listed                      1   1   1   2   3   3   3   3   3   3   3
 
 Vendor dates and days from 21 October (vendor clock; never Lighthouse's)
   [rule panel] Cisco *: first published: 2026-10-21, day 0 (exact (19:12 GMT)). Source: checkpoints/2026-11-01T1420Z.md; verified in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
-  [rule panel] Cisco *: first fixed release named: 2026-10-26, day 5 (ceiling only: revision 1.7 is the first to mention fixed release information ("Updated fixed release information"), so one was named by then; no release date given). Source: retained advisory, revision history; verified in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
+  [rule panel] Cisco *: fixed-release information first mentioned (revision 1.7): 2026-10-26, day 5 (ceiling only: revision 1.7 is the first to mention fixed-release information ("Updated fixed release information"; that one was then named is our reading of "Updated"); which products' releases it named is not recorded; no release date given). Source: retained advisory, revision history; verified in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
+  [rule panel] Cisco *: fix status for ISE Portal Builder updated (revision 1.10): 2026-10-30, day 9 (exact day; the advisory as read at the baseline (1.10) gives ISE Portal Builder "Fix deployed, no customer action required"). Source: retained advisory, revision history; verified in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
   [rule panel] Cisco *: fix listed for every vulnerable product: 2026-11-06, day 16 (exact day (revision 1.11, 14:21 GMT)). Source: checkpoints/2026-11-09T1429Z.md; verified in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
   [rule panel] Fortinet *: first published: 2026-10-21, day 0 (exact day (no time given)). Source: checkpoints/2026-11-01T1420Z.md; verified in read-2026-12-03T1414Z/fortinet__FG-IR-26-186.raw.gz
-  [rule panel] Fortinet *: first fixed release named (FortiSOAR 8.0.1; patches for 8.0.0, 7.6.7, 7.5.4): 2026-11-05, day 15 (the advisory revision that adds them; no release or patch date given); its own FortiClient cloud services are reported remediated at the baseline, undated. Source: checkpoints/2026-11-05T1414Z.md; verified in read-2026-12-03T1414Z/fortinet__FG-IR-26-186.raw.gz
+  [rule panel] Fortinet *: first fix reported: four FortiClient cloud services remediated: 2026-10-28, day 7 (ceiling only: undated in the advisory, present on the page Fortinet dates "Updated Date Oct 28, 2026" at the baseline). Source: checkpoints/2026-11-01T1420Z.md; verified in read-2026-11-01T1420Z/fortinet__FG-IR-26-186.raw.gz
+  [rule panel] Fortinet *: first fixed release named (FortiSOAR 8.0.1; patches for 8.0.0, 7.6.7, 7.5.4): 2026-11-05, day 15 (the advisory revision that adds them; no release or patch date given); its first fixed release for a product customers run. Source: checkpoints/2026-11-05T1414Z.md; verified in read-2026-12-03T1414Z/fortinet__FG-IR-26-186.raw.gz
   [rule panel] Google: first published (GCP-2026-070; blog): 2026-10-21, day 0 (exact day). Source: checkpoints/2026-11-02T1530Z.md; verified in read-2026-12-03T1414Z/google__gcp_security_bulletins_feed.raw.gz
   [rule panel] Google: Apigee bulletin GCP-2026-072 (first statement of affected products): 2026-10-24, day 3 (exact day). Source: checkpoints/2026-11-02T1530Z.md; verified in read-2026-12-03T1414Z/google__gcp_security_bulletins_feed.raw.gz
-  [rule panel] Google: first fixed build named (runtime builds 8.2.35 to 8.5.12, release notes): 2026-10-21, day 0 (exact day; Google marked its 21 October note "incorrect" and on 22 October said redeploying is needed). Source: checkpoints/2026-11-05T1414Z.md; verified in read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz
+  [rule panel] Google: runtime builds 8.2.35 to 8.5.12 named in a release note Google later marked incorrect: 2026-10-21, day 0 (exact day; the note now begins "This note is incorrect; follow guidance in the entry for October 22, 2026", with no reason given). Source: checkpoints/2026-11-05T1414Z.md; verified in read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz
+  [rule panel] Google: first fix statement not withdrawn ("All supported versions of PHP 8.2 and later are patched"): 2026-10-22, day 1 (exact day (release notes)). Source: retained release notes; verified in read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz
+  [rule panel] Google: runtime builds 8.2.35 to 8.5.12 listed again as security updates: 2026-10-24, day 3 (exact day (release notes)). Source: retained release notes; verified in read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz
   [rule panel] Google: first patched image for an affected product (Apigee Kickstart): 2026-10-23, day 2 (from the image name apigee-devportal-drupal-202610231240, not a date the bulletin gives). Source: checkpoints/2026-11-02T1530Z.md; verified in read-2026-12-03T1414Z/google__apigee-gcp-2026-072.raw.gz
   [rule panel] Oracle: first published (Oracle Linux CVE pages): 2026-10-21, day 0 (exact day ("Release Date")). Source: checkpoints/2026-11-01T1420Z.md; verified in read-2026-12-03T1414Z/oracle__oracle_linux_109618.raw.gz
   [rule panel] Oracle: first fixed release named (Oracle Linux errata): 2026-10-21, day 0 (exact day (errata release date)). Source: checkpoints/2026-11-01T1420Z.md; verified in read-2026-12-03T1414Z/oracle__oracle_linux_109618.raw.gz
+  [rule panel] Oracle: Oracle Linux 7 erratum (ELSA-2026-88693, CVE-2026-109619 page only): 2026-10-29, day 8 (exact day (errata release date); present at the baseline, though the baseline checkpoint says neither page lists Oracle Linux 7). Source: retained Oracle Linux page; verified in read-2026-11-01T1420Z/oracle__oracle_linux_109619.raw.gz
   [rule panel] Oracle: security alert for other Oracle products, Rev 1: 2026-10-25, day 4 (exact day; patches named with no date). Source: checkpoints/2026-11-02T1530Z.md; verified in read-2026-11-05T1414Z/oracle__alert-cve-2026-109618.raw.gz
   [rule panel] Palo Alto Networks *: first published: 2026-10-21, day 0 (exact day (advisory as kept on 30 October; LH031)). Source: checkpoints/2026-11-01T1420Z.md
-  [rule panel] Palo Alto Networks *: first fixed build recorded as released: 2026-10-24, day 3 (ceiling only: CSAF revision 9 stamped 2026-10-24T22:25:00.000Z (25 October if the stamp is Pacific time, as LH031 infers); no floor). Source: ../LH031/LH031.md, Findings 4
+  [rule panel] Palo Alto Networks *: first fixed build recorded as released: 2026-10-24, day 3 (ceiling only: CSAF revision 9 stamped 2026-10-24T22:25:00.000Z (25 October if the stamp is Pacific time, as LH031 infers, and as the advisory's own timeline dates revision 9); no floor). Source: ../LH031/LH031.md, Findings 4
+  [rule panel] Palo Alto Networks *: signature coverage (a mitigation, not a fix) for some customers, Threat ID 543004: 2026-10-21, day 0 ("released at 10:21 PM PT on Oct 20", 21 October 05:21 UTC taking PT as daylight time (LH031)). Source: ../LH031/LH031.md, Findings 4
   [rule panel] Zyxel: first published (not affected): 2026-10-28, day 7 (exact day ("Initial release")). Source: checkpoints/2026-11-01T1420Z.md; verified in read-2026-12-03T1414Z/zyxel__statement-2026-10-28.raw.gz
   [rule panel] D-Link: first published (SAP10524): 2026-11-10, day 20 (exact (02:13 GMT)). Source: checkpoints/2026-11-12T1416Z.md; verified in read-2026-12-03T1414Z/d-link__SAP10524.raw.gz
   [rule panel] D-Link: remediation of its mydlink portal reported complete: 2026-11-10, day 20 (ceiling only: reported in the statement of that date; no date of the work, no release). Source: checkpoints/2026-11-12T1416Z.md; verified in read-2026-12-03T1414Z/d-link__SAP10524.raw.gz
@@ -80,13 +91,13 @@ Lighthouse's observation intervals (after the read without it, at or before the 
   Google: statements first seen (route replaced after the baseline; no lower bound): after (no earlier read), at or before 2026-11-02T15:30:46Z
   Oracle: security alert first in the feed: after 2026-11-01T14:20:22Z, at or before 2026-11-02T15:30:46Z
   Google: GCP-2026-070 update note dated 28 October first in the feed: after 2026-11-02T15:30:46Z, at or before 2026-11-05T14:14:53Z
-  Fortinet: FortiSOAR added, investigating -> affected, fixed for some: after 2026-11-02T15:30:46Z, at or before 2026-11-05T14:14:53Z
+  Fortinet: FortiSOAR added (within affected, fixed for some, as the record classes it; investigating -> affected, fixed for some in the checkpoints): after 2026-11-02T15:30:46Z, at or before 2026-11-05T14:14:53Z
   Cisco: revision 1.11, fixed for some -> fixed for all listed: after 2026-11-05T14:14:53Z, at or before 2026-11-09T14:29:30Z
   D-Link: SAP10524 listed, no statement found -> affected, fixed for all listed: after 2026-11-09T14:29:30Z, at or before 2026-11-12T14:16:35Z
   Oracle Linux: OL9 errata ELSA-2026-97880 (dated 18 November) added: after 2026-11-19T14:23:57Z, at or before 2026-11-23T14:25:34Z
   Oracle Linux: OL10 php8.4 erratum ELSA-2026-98609 (dated 23 November) added: after 2026-11-23T14:25:34Z, at or before 2026-11-26T14:14:58Z
   Fortinet: page drops FortiSOAR on-premise 7.2 and 7.0 rows (CSAF unchanged): after 2026-11-26T14:14:58Z, at or before 2026-11-30T14:18:13Z
-  Synacor: route redirects to the wiki main page: after 2026-11-30T14:18:13Z, at or before 2026-12-03T14:14:26Z
+  Synacor: route redirects to the wiki main page, no statement found -> unavailable (record): after 2026-11-30T14:18:13Z, at or before 2026-12-03T14:14:26Z
 
 PHP branches stated by a vendor (quoted), and whether PHP's 21 October releases fix that branch
   Google: Apigee Developer Portal Kickstart (Marketplace and Docker images): 8.3 ('PHP 8.3.36'): fixed by 21 October releases
@@ -128,7 +139,7 @@ Route outcomes at the last read, by vendor:
   VMware: broadcom_advisories 200 342417B
   Splunk: advisories 200 1583328B; SVD-2026-1013 200 9394B
 
-Checks: 528, failures: 0
+Checks: 539, failures: 0
   ok: 2026-11-01T1420Z: a table row for Microsoft
   ok: 2026-11-01T1420Z: Microsoft class 'unavailable' matches the checkpoint ("unavailable (by the brief's 200-byte rul")
   ok: 2026-11-01T1420Z: a table row for Apple
@@ -404,27 +415,27 @@ Checks: 528, failures: 0
   ok: 2026-11-19T1423Z: Roundcube named in the Classes paragraph
   ok: 2026-11-19T1423Z: VMware named in the Classes paragraph
   ok: 2026-11-19T1423Z: Splunk (named stratum) named in the Classes paragraph
-  ok: 2026-11-19T1423Z: Microsoft carried unchanged
-  ok: 2026-11-19T1423Z: Apple carried unchanged
-  ok: 2026-11-19T1423Z: Cisco carried unchanged
-  ok: 2026-11-19T1423Z: Google carried unchanged
-  ok: 2026-11-19T1423Z: Ivanti carried unchanged
-  ok: 2026-11-19T1423Z: Fortinet carried unchanged
-  ok: 2026-11-19T1423Z: Adobe carried unchanged
-  ok: 2026-11-19T1423Z: Linux carried unchanged
-  ok: 2026-11-19T1423Z: Oracle carried unchanged
-  ok: 2026-11-19T1423Z: Apache carried unchanged
-  ok: 2026-11-19T1423Z: Citrix carried unchanged
-  ok: 2026-11-19T1423Z: D-Link carried unchanged
-  ok: 2026-11-19T1423Z: Palo Alto Networks carried unchanged
-  ok: 2026-11-19T1423Z: Synacor carried unchanged
-  ok: 2026-11-19T1423Z: Android carried unchanged
-  ok: 2026-11-19T1423Z: Samsung carried unchanged
-  ok: 2026-11-19T1423Z: Zyxel carried unchanged
-  ok: 2026-11-19T1423Z: SonicWall carried unchanged
-  ok: 2026-11-19T1423Z: Roundcube carried unchanged
-  ok: 2026-11-19T1423Z: VMware carried unchanged
-  ok: 2026-11-19T1423Z: Splunk carried unchanged
+  ok: 2026-11-19T1423Z: Microsoft carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Apple carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Cisco carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Google carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Ivanti carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Fortinet carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Adobe carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Linux carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Oracle carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Apache carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Citrix carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: D-Link carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Palo Alto Networks carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Synacor carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Android carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Samsung carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Zyxel carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: SonicWall carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Roundcube carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: VMware carried unchanged in the checkpoint
+  ok: 2026-11-19T1423Z: Splunk carried unchanged in the checkpoint
   ok: 2026-11-23T1425Z: a Classes paragraph
   ok: 2026-11-23T1425Z: classes stated unchanged for all 20 vendors
   ok: 2026-11-23T1425Z: Microsoft named in the Classes paragraph
@@ -448,27 +459,27 @@ Checks: 528, failures: 0
   ok: 2026-11-23T1425Z: Roundcube named in the Classes paragraph
   ok: 2026-11-23T1425Z: VMware named in the Classes paragraph
   ok: 2026-11-23T1425Z: Splunk not restated in Classes; SVD-2026-1013 listed byte for byte the same, class carried
-  ok: 2026-11-23T1425Z: Microsoft carried unchanged
-  ok: 2026-11-23T1425Z: Apple carried unchanged
-  ok: 2026-11-23T1425Z: Cisco carried unchanged
-  ok: 2026-11-23T1425Z: Google carried unchanged
-  ok: 2026-11-23T1425Z: Ivanti carried unchanged
-  ok: 2026-11-23T1425Z: Fortinet carried unchanged
-  ok: 2026-11-23T1425Z: Adobe carried unchanged
-  ok: 2026-11-23T1425Z: Linux carried unchanged
-  ok: 2026-11-23T1425Z: Oracle carried unchanged
-  ok: 2026-11-23T1425Z: Apache carried unchanged
-  ok: 2026-11-23T1425Z: Citrix carried unchanged
-  ok: 2026-11-23T1425Z: D-Link carried unchanged
-  ok: 2026-11-23T1425Z: Palo Alto Networks carried unchanged
-  ok: 2026-11-23T1425Z: Synacor carried unchanged
-  ok: 2026-11-23T1425Z: Android carried unchanged
-  ok: 2026-11-23T1425Z: Samsung carried unchanged
-  ok: 2026-11-23T1425Z: Zyxel carried unchanged
-  ok: 2026-11-23T1425Z: SonicWall carried unchanged
-  ok: 2026-11-23T1425Z: Roundcube carried unchanged
-  ok: 2026-11-23T1425Z: VMware carried unchanged
-  ok: 2026-11-23T1425Z: Splunk carried unchanged
+  ok: 2026-11-23T1425Z: Microsoft carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Apple carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Cisco carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Google carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Ivanti carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Fortinet carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Adobe carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Linux carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Oracle carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Apache carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Citrix carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: D-Link carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Palo Alto Networks carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Synacor carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Android carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Samsung carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Zyxel carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: SonicWall carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Roundcube carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: VMware carried unchanged in the checkpoint
+  ok: 2026-11-23T1425Z: Splunk carried unchanged in the checkpoint
   ok: 2026-11-26T1414Z: a Classes paragraph
   ok: 2026-11-26T1414Z: classes stated unchanged for all 20 vendors
   ok: 2026-11-26T1414Z: Microsoft named in the Classes paragraph
@@ -492,27 +503,27 @@ Checks: 528, failures: 0
   ok: 2026-11-26T1414Z: Roundcube named in the Classes paragraph
   ok: 2026-11-26T1414Z: VMware named in the Classes paragraph
   ok: 2026-11-26T1414Z: Splunk (named stratum) named in the Classes paragraph
-  ok: 2026-11-26T1414Z: Microsoft carried unchanged
-  ok: 2026-11-26T1414Z: Apple carried unchanged
-  ok: 2026-11-26T1414Z: Cisco carried unchanged
-  ok: 2026-11-26T1414Z: Google carried unchanged
-  ok: 2026-11-26T1414Z: Ivanti carried unchanged
-  ok: 2026-11-26T1414Z: Fortinet carried unchanged
-  ok: 2026-11-26T1414Z: Adobe carried unchanged
-  ok: 2026-11-26T1414Z: Linux carried unchanged
-  ok: 2026-11-26T1414Z: Oracle carried unchanged
-  ok: 2026-11-26T1414Z: Apache carried unchanged
-  ok: 2026-11-26T1414Z: Citrix carried unchanged
-  ok: 2026-11-26T1414Z: D-Link carried unchanged
-  ok: 2026-11-26T1414Z: Palo Alto Networks carried unchanged
-  ok: 2026-11-26T1414Z: Synacor carried unchanged
-  ok: 2026-11-26T1414Z: Android carried unchanged
-  ok: 2026-11-26T1414Z: Samsung carried unchanged
-  ok: 2026-11-26T1414Z: Zyxel carried unchanged
-  ok: 2026-11-26T1414Z: SonicWall carried unchanged
-  ok: 2026-11-26T1414Z: Roundcube carried unchanged
-  ok: 2026-11-26T1414Z: VMware carried unchanged
-  ok: 2026-11-26T1414Z: Splunk carried unchanged
+  ok: 2026-11-26T1414Z: Microsoft carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Apple carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Cisco carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Google carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Ivanti carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Fortinet carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Adobe carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Linux carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Oracle carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Apache carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Citrix carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: D-Link carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Palo Alto Networks carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Synacor carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Android carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Samsung carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Zyxel carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: SonicWall carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Roundcube carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: VMware carried unchanged in the checkpoint
+  ok: 2026-11-26T1414Z: Splunk carried unchanged in the checkpoint
   ok: 2026-11-30T1418Z: a Classes paragraph
   ok: 2026-11-30T1418Z: classes stated unchanged for all 20 vendors
   ok: 2026-11-30T1418Z: Microsoft named in the Classes paragraph
@@ -536,27 +547,27 @@ Checks: 528, failures: 0
   ok: 2026-11-30T1418Z: Roundcube named in the Classes paragraph
   ok: 2026-11-30T1418Z: VMware named in the Classes paragraph
   ok: 2026-11-30T1418Z: Splunk (named stratum) named in the Classes paragraph
-  ok: 2026-11-30T1418Z: Microsoft carried unchanged
-  ok: 2026-11-30T1418Z: Apple carried unchanged
-  ok: 2026-11-30T1418Z: Cisco carried unchanged
-  ok: 2026-11-30T1418Z: Google carried unchanged
-  ok: 2026-11-30T1418Z: Ivanti carried unchanged
-  ok: 2026-11-30T1418Z: Fortinet carried unchanged
-  ok: 2026-11-30T1418Z: Adobe carried unchanged
-  ok: 2026-11-30T1418Z: Linux carried unchanged
-  ok: 2026-11-30T1418Z: Oracle carried unchanged
-  ok: 2026-11-30T1418Z: Apache carried unchanged
-  ok: 2026-11-30T1418Z: Citrix carried unchanged
-  ok: 2026-11-30T1418Z: D-Link carried unchanged
-  ok: 2026-11-30T1418Z: Palo Alto Networks carried unchanged
-  ok: 2026-11-30T1418Z: Synacor carried unchanged
-  ok: 2026-11-30T1418Z: Android carried unchanged
-  ok: 2026-11-30T1418Z: Samsung carried unchanged
-  ok: 2026-11-30T1418Z: Zyxel carried unchanged
-  ok: 2026-11-30T1418Z: SonicWall carried unchanged
-  ok: 2026-11-30T1418Z: Roundcube carried unchanged
-  ok: 2026-11-30T1418Z: VMware carried unchanged
-  ok: 2026-11-30T1418Z: Splunk carried unchanged
+  ok: 2026-11-30T1418Z: Microsoft carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Apple carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Cisco carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Google carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Ivanti carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Fortinet carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Adobe carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Linux carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Oracle carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Apache carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Citrix carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: D-Link carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Palo Alto Networks carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Synacor carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Android carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Samsung carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Zyxel carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: SonicWall carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Roundcube carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: VMware carried unchanged in the checkpoint
+  ok: 2026-11-30T1418Z: Splunk carried unchanged in the checkpoint
   ok: 2026-12-03T1414Z: a Classes paragraph
   ok: 2026-12-03T1414Z: classes stated unchanged for all 20 vendors
   ok: 2026-12-03T1414Z: Microsoft named in the Classes paragraph
@@ -580,27 +591,27 @@ Checks: 528, failures: 0
   ok: 2026-12-03T1414Z: Roundcube named in the Classes paragraph
   ok: 2026-12-03T1414Z: VMware named in the Classes paragraph
   ok: 2026-12-03T1414Z: Splunk (named stratum) named in the Classes paragraph
-  ok: 2026-12-03T1414Z: Microsoft carried unchanged
-  ok: 2026-12-03T1414Z: Apple carried unchanged
-  ok: 2026-12-03T1414Z: Cisco carried unchanged
-  ok: 2026-12-03T1414Z: Google carried unchanged
-  ok: 2026-12-03T1414Z: Ivanti carried unchanged
-  ok: 2026-12-03T1414Z: Fortinet carried unchanged
-  ok: 2026-12-03T1414Z: Adobe carried unchanged
-  ok: 2026-12-03T1414Z: Linux carried unchanged
-  ok: 2026-12-03T1414Z: Oracle carried unchanged
-  ok: 2026-12-03T1414Z: Apache carried unchanged
-  ok: 2026-12-03T1414Z: Citrix carried unchanged
-  ok: 2026-12-03T1414Z: D-Link carried unchanged
-  ok: 2026-12-03T1414Z: Palo Alto Networks carried unchanged
-  ok: 2026-12-03T1414Z: Synacor carried unchanged
-  ok: 2026-12-03T1414Z: Android carried unchanged
-  ok: 2026-12-03T1414Z: Samsung carried unchanged
-  ok: 2026-12-03T1414Z: Zyxel carried unchanged
-  ok: 2026-12-03T1414Z: SonicWall carried unchanged
-  ok: 2026-12-03T1414Z: Roundcube carried unchanged
-  ok: 2026-12-03T1414Z: VMware carried unchanged
-  ok: 2026-12-03T1414Z: Splunk carried unchanged
+  ok: 2026-12-03T1414Z: Microsoft carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Apple carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Cisco carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Google carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Ivanti carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Fortinet carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Adobe carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Linux carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Oracle carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Apache carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Citrix carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: D-Link carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Palo Alto Networks carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Synacor carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Android carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Samsung carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Zyxel carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: SonicWall carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Roundcube carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: VMware carried unchanged in the checkpoint
+  ok: 2026-12-03T1414Z: Splunk carried unchanged in the checkpoint
   ok: 2026-11-01T1420Z: microsoft__msrc_109618.raw.gz is an empty list under 200 bytes
   ok: 2026-11-01T1420Z: microsoft__msrc_109619.raw.gz is an empty list under 200 bytes
   ok: 2026-11-02T1530Z: microsoft__msrc_109618.raw.gz is an empty list under 200 bytes
@@ -624,18 +635,29 @@ Checks: 528, failures: 0
   ok: 2026-12-03T1414Z: microsoft__msrc_109618.raw.gz is an empty list under 200 bytes
   ok: 2026-12-03T1414Z: microsoft__msrc_109619.raw.gz is an empty list under 200 bytes
   ok: Synacor 3 December body says it was redirected
+  ok: Synacor 30 November body is the Security Center page
+  ok: Synacor 3 December body is the wiki main page, without the Security Center content: unavailable (record)
+  ok: 2026-11-01T1420Z: Fortinet page reports four cloud services remediated beside three under investigation, updated 28 October: affected, fixed for some (record)
+  ok: 2026-11-02T1530Z: Fortinet page reports four cloud services remediated beside three under investigation, updated 28 October: affected, fixed for some (record)
   ok: LH031 Findings 4 gives revision 9 at 2026-10-24T22:25Z
+  ok: LH031 Findings 4: advisory timeline dates revision 9 to 25 October
+  ok: LH031 Findings 4 quotes Threat ID 543004 released 10:21 PM PT on Oct 20
   ok: Cisco: '2026 October 21 19:12 GMT' in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
   ok: Cisco: 'Updated fixed release information. Affected Products Interim 2026-OCT-26' in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
+  ok: Cisco: 'Updated fix status for ISE Portal Builder' in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
   ok: Cisco: 'as being available. Affected Products Final 2026-NOV-06' in read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz
   ok: Fortinet: '2026-10-21: Initial publication' in read-2026-12-03T1414Z/fortinet__FG-IR-26-186.raw.gz
+  ok: Fortinet: 'Fortinet has remediated this issue in following FortiClient Cloud Services' in read-2026-11-01T1420Z/fortinet__FG-IR-26-186.raw.gz
   ok: Fortinet: '2026-11-05: FortiSOAR and FortiSOAR PaaS added to impacted product list' in read-2026-12-03T1414Z/fortinet__FG-IR-26-186.raw.gz
   ok: Google: 'Published: 2026-10-21 Updated: 2026-10-28' in read-2026-12-03T1414Z/google__gcp_security_bulletins_feed.raw.gz
   ok: Google: 'Published: 2026-10-24' in read-2026-12-03T1414Z/google__gcp_security_bulletins_feed.raw.gz
-  ok: Google: 'This note is incorrect' in read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz
+  ok: Google: 'This note is incorrect; follow guidance in the entry for October 22, 2026' in read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz
+  ok: Google: 'All supported versions of PHP 8.2 and later are patched' in read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz
+  ok: Google: 'PHP 8.2 and later : 8.2.35 , 8.3.36 , 8.4.27 , 8.5.12' in read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz
   ok: Google: 'apigee-devportal-drupal-202610231240' in read-2026-12-03T1414Z/google__apigee-gcp-2026-072.raw.gz
   ok: Oracle: 'Release Date: 2026-10-21' in read-2026-12-03T1414Z/oracle__oracle_linux_109618.raw.gz
   ok: Oracle: 'Oracle Linux version 10 (php) ELSA-2026-87070 2026-10-21' in read-2026-12-03T1414Z/oracle__oracle_linux_109618.raw.gz
+  ok: Oracle: 'Oracle Linux version 7 (php) ELSA-2026-88693 2026-10-29' in read-2026-11-01T1420Z/oracle__oracle_linux_109619.raw.gz
   ok: Oracle: '2026-October-25' in read-2026-11-05T1414Z/oracle__alert-cve-2026-109618.raw.gz
   ok: Zyxel: '2026-10-28: Initial release' in read-2026-12-03T1414Z/zyxel__statement-2026-10-28.raw.gz
   ok: D-Link: 'SAP10524' in read-2026-12-03T1414Z/d-link__SAP10524.raw.gz

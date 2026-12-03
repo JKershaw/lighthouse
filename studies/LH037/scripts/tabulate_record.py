@@ -3,7 +3,9 @@
 
 Offline only: reads the checkpoints, the read logs and (to verify quoted dates) a few retained bodies under
 studies/LH037/data/, and studies/LH031/LH031.md for Palo Alto Networks' fixed-build ceiling (the brief's overlap).
-Nothing is fetched. Written for the record, version 0.1 (3 December 2026).
+Nothing is fetched. Written for the record, version 0.1 (3 December 2026); revised for version 0.2 (3 December
+2026, after evidence review R-0220): two classes set by the record after outcomes were seen (RECLASS below),
+Cisco's, Fortinet's, Google's, Oracle's and Palo Alto Networks' dated events as the review found them.
 
 The classes are transcribed from the checkpoints, which are the study's classifications (unreviewed except
 D-Link's class at 12 November, R-0068). For the six checkpoints written as a per-vendor table (1 to 16 November)
@@ -53,7 +55,7 @@ def series(*spans):
     return out
 
 
-CLASSES = {
+CHECKPOINT_CLASSES = {
     'Microsoft': series(('U', 11)),  # unavailable by the 200-byte rule; the body is an empty list (both readings)
     'Apple': series(('N', 11)),
     'Cisco': series(('AFS', 3), ('AFA', 8)),
@@ -76,6 +78,22 @@ CLASSES = {
     'VMware': series(('U', 11)),
     'Splunk': series(('AFA', 11)),
 }
+
+# Classes the record (version 0.2, after R-0220) sets differently from the checkpoints, after outcomes were seen.
+# Each: (vendor, read) -> (checkpoint class, record class, reason). Verified against the retained bodies below.
+RECLASS = {
+    ('Fortinet', READS[0]): ('INV', 'AFS', 'page already reports four FortiClient cloud services remediated beside '
+                             'three products under investigation; read as a whole, as at 5 November and as D-Link, '
+                             'Splunk and Cisco ISE Portal Builder are (R-0068)'),
+    ('Fortinet', READS[1]): ('INV', 'AFS', 'as at 1 November'),
+    ('Synacor', READS[10]): ('N', 'U', 'route answered 200 with the wiki main page "(Redirected from Security Center)", '
+                             'without the Security Center content, so it could not show a statement'),
+}
+CLASSES = {v: list(cs) for v, cs in CHECKPOINT_CLASSES.items()}
+for (v, label), (old, new, _) in RECLASS.items():
+    i = READS.index(label)
+    assert CHECKPOINT_CLASSES[v][i] == old, (v, label)
+    CLASSES[v][i] = new
 
 checks = []
 
@@ -119,7 +137,7 @@ for i, label in enumerate(TABLE_READS):
     for v in RULE + NAMED:
         check(v in rows, f'{label}: a table row for {v}')
         got = norm_class(rows[v][2])
-        check(got == CLASSES[v][i], f'{label}: {v} class {C[CLASSES[v][i]]!r} matches the checkpoint ({rows[v][2][:40]!r})')
+        check(got == CHECKPOINT_CLASSES[v][i], f'{label}: {v} class {C[CHECKPOINT_CLASSES[v][i]]!r} matches the checkpoint ({rows[v][2][:40]!r})')
 for i, label in enumerate(PROSE_READS, start=len(TABLE_READS)):
     text = cp_path(label).read_text()
     m = re.search(r'## Classes\n\n(.*?)\n\n', text, re.S)
@@ -135,7 +153,7 @@ for i, label in enumerate(PROSE_READS, start=len(TABLE_READS)):
         check("Splunk's SVD-2026-1013" in text and 'Byte for byte the same' in text,
               f'{label}: Splunk not restated in Classes; SVD-2026-1013 listed byte for byte the same, class carried')
     for v in RULE + NAMED:
-        check(CLASSES[v][i] == CLASSES[v][i - 1], f'{label}: {v} carried unchanged')
+        check(CHECKPOINT_CLASSES[v][i] == CHECKPOINT_CLASSES[v][i - 1], f'{label}: {v} carried unchanged in the checkpoint')
 
 # 2. Read times and route outcomes from the logs.
 reads = {}
@@ -183,6 +201,19 @@ def body_text(rel):
 
 check('Redirected from' in body_text('read-2026-12-03T1414Z/' + syn + '.raw.gz'),
       'Synacor 3 December body says it was redirected')
+# Evidence for the record's reclassifications (RECLASS).
+check('Zimbra Security - News & Alerts' in body_text('read-2026-11-30T1418Z/' + syn + '.raw.gz'),
+      'Synacor 30 November body is the Security Center page')
+check('Zimbra Security - News & Alerts' not in body_text('read-2026-12-03T1414Z/' + syn + '.raw.gz')
+      and 'Welcome to the Zimbra Tech Center' in body_text('read-2026-12-03T1414Z/' + syn + '.raw.gz'),
+      'Synacor 3 December body is the wiki main page, without the Security Center content: unavailable (record)')
+for label in READS[:2]:
+    ft = body_text('read-' + label + '/fortinet__FG-IR-26-186.raw.gz')
+    check('Fortinet has remediated this issue in following FortiClient Cloud Services' in ft
+          and 'Products Under Investigation: FortiDDoS FortiSOAR FortiSOAR PaaS' in ft
+          and 'Updated Date Oct 28, 2026' in ft,
+          f'{label}: Fortinet page reports four cloud services remediated beside three under investigation, '
+          'updated 28 October: affected, fixed for some (record)')
 
 # 3. Vendor dates. Each: vendor, stratum, event, vendor date, bound, quoted source, verification.
 D = []
@@ -195,29 +226,44 @@ def ev(vendor, event, vdate, bound, source, verify=None, note=''):
 
 ev('Cisco', 'first published', '2026-10-21', 'exact (19:12 GMT)', 'checkpoints/2026-11-01T1420Z.md',
    ('read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz', '2026 October 21 19:12 GMT'))
-ev('Cisco', 'first fixed release named', '2026-10-26', 'ceiling only: revision 1.7 is the first to mention fixed '
-   'release information ("Updated fixed release information"), so one was named by then; no release date given',
+ev('Cisco', 'fixed-release information first mentioned (revision 1.7)', '2026-10-26', 'ceiling only: revision 1.7 '
+   'is the first to mention fixed-release information ("Updated fixed release information"; that one was then named '
+   'is our reading of "Updated"); which products\' releases it named is not recorded; no release date given',
    'retained advisory, revision history',
    ('read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz', 'Updated fixed release information. Affected Products Interim 2026-OCT-26'))
+ev('Cisco', 'fix status for ISE Portal Builder updated (revision 1.10)', '2026-10-30', 'exact day; the advisory as '
+   'read at the baseline (1.10) gives ISE Portal Builder "Fix deployed, no customer action required"',
+   'retained advisory, revision history',
+   ('read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz', 'Updated fix status for ISE Portal Builder'))
 ev('Cisco', 'fix listed for every vulnerable product', '2026-11-06', 'exact day (revision 1.11, 14:21 GMT)',
    'checkpoints/2026-11-09T1429Z.md',
    ('read-2026-12-03T1414Z/cisco__cisco-sa-php-october26.raw.gz', 'as being available. Affected Products Final 2026-NOV-06'))
 ev('Fortinet', 'first published', '2026-10-21', 'exact day (no time given)', 'checkpoints/2026-11-01T1420Z.md',
    ('read-2026-12-03T1414Z/fortinet__FG-IR-26-186.raw.gz', '2026-10-21: Initial publication'))
+ev('Fortinet', 'first fix reported: four FortiClient cloud services remediated', '2026-10-28',
+   'ceiling only: undated in the advisory, present on the page Fortinet dates "Updated Date Oct 28, 2026" at the baseline',
+   'checkpoints/2026-11-01T1420Z.md',
+   ('read-2026-11-01T1420Z/fortinet__FG-IR-26-186.raw.gz', 'Fortinet has remediated this issue in following FortiClient Cloud Services'))
 ev('Fortinet', 'first fixed release named (FortiSOAR 8.0.1; patches for 8.0.0, 7.6.7, 7.5.4)', '2026-11-05',
    'the advisory revision that adds them; no release or patch date given',
    'checkpoints/2026-11-05T1414Z.md',
    ('read-2026-12-03T1414Z/fortinet__FG-IR-26-186.raw.gz', '2026-11-05: FortiSOAR and FortiSOAR PaaS added to impacted product list'),
-   note='its own FortiClient cloud services are reported remediated at the baseline, undated')
+   note='its first fixed release for a product customers run')
 ev('Google', 'first published (GCP-2026-070; blog)', '2026-10-21', 'exact day', 'checkpoints/2026-11-02T1530Z.md',
    ('read-2026-12-03T1414Z/google__gcp_security_bulletins_feed.raw.gz', 'Published: 2026-10-21 Updated: 2026-10-28'))
 ev('Google', 'Apigee bulletin GCP-2026-072 (first statement of affected products)', '2026-10-24', 'exact day',
    'checkpoints/2026-11-02T1530Z.md',
    ('read-2026-12-03T1414Z/google__gcp_security_bulletins_feed.raw.gz', 'Published: 2026-10-24'))
-ev('Google', 'first fixed build named (runtime builds 8.2.35 to 8.5.12, release notes)', '2026-10-21',
-   'exact day; Google marked its 21 October note "incorrect" and on 22 October said redeploying is needed',
-   'checkpoints/2026-11-05T1414Z.md',
-   ('read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz', 'This note is incorrect'))
+ev('Google', 'runtime builds 8.2.35 to 8.5.12 named in a release note Google later marked incorrect', '2026-10-21',
+   'exact day; the note now begins "This note is incorrect; follow guidance in the entry for October 22, 2026", '
+   'with no reason given', 'checkpoints/2026-11-05T1414Z.md',
+   ('read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz', 'This note is incorrect; follow guidance in the entry for October 22, 2026'))
+ev('Google', 'first fix statement not withdrawn ("All supported versions of PHP 8.2 and later are patched")', '2026-10-22',
+   'exact day (release notes)', 'retained release notes',
+   ('read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz', 'All supported versions of PHP 8.2 and later are patched'))
+ev('Google', 'runtime builds 8.2.35 to 8.5.12 listed again as security updates', '2026-10-24', 'exact day (release notes)',
+   'retained release notes',
+   ('read-2026-12-03T1414Z/google__cloud-run-release-notes.raw.gz', 'PHP 8.2 and later : 8.2.35 , 8.3.36 , 8.4.27 , 8.5.12'))
 ev('Google', 'first patched image for an affected product (Apigee Kickstart)', '2026-10-23',
    'from the image name apigee-devportal-drupal-202610231240, not a date the bulletin gives',
    'checkpoints/2026-11-02T1530Z.md',
@@ -228,6 +274,10 @@ ev('Oracle', 'first published (Oracle Linux CVE pages)', '2026-10-21', 'exact da
 ev('Oracle', 'first fixed release named (Oracle Linux errata)', '2026-10-21', 'exact day (errata release date)',
    'checkpoints/2026-11-01T1420Z.md',
    ('read-2026-12-03T1414Z/oracle__oracle_linux_109618.raw.gz', 'Oracle Linux version 10 (php) ELSA-2026-87070 2026-10-21'))
+ev('Oracle', 'Oracle Linux 7 erratum (ELSA-2026-88693, CVE-2026-109619 page only)', '2026-10-29', 'exact day (errata '
+   'release date); present at the baseline, though the baseline checkpoint says neither page lists Oracle Linux 7',
+   'retained Oracle Linux page',
+   ('read-2026-11-01T1420Z/oracle__oracle_linux_109619.raw.gz', 'Oracle Linux version 7 (php) ELSA-2026-88693 2026-10-29'))
 ev('Oracle', 'security alert for other Oracle products, Rev 1', '2026-10-25', 'exact day; patches named with no date',
    'checkpoints/2026-11-02T1530Z.md',
    ('read-2026-11-05T1414Z/oracle__alert-cve-2026-109618.raw.gz', '2026-October-25'))
@@ -235,7 +285,10 @@ ev('Palo Alto Networks', 'first published', '2026-10-21', 'exact day (advisory a
    'checkpoints/2026-11-01T1420Z.md')
 ev('Palo Alto Networks', 'first fixed build recorded as released', '2026-10-24',
    'ceiling only: CSAF revision 9 stamped 2026-10-24T22:25:00.000Z (25 October if the stamp is Pacific time, '
-   'as LH031 infers); no floor', '../LH031/LH031.md, Findings 4')
+   'as LH031 infers, and as the advisory\'s own timeline dates revision 9); no floor', '../LH031/LH031.md, Findings 4')
+ev('Palo Alto Networks', 'signature coverage (a mitigation, not a fix) for some customers, Threat ID 543004',
+   '2026-10-21', '"released at 10:21 PM PT on Oct 20", 21 October 05:21 UTC taking PT as daylight time (LH031)',
+   '../LH031/LH031.md, Findings 4')
 ev('Zyxel', 'first published (not affected)', '2026-10-28', 'exact day ("Initial release")',
    'checkpoints/2026-11-01T1420Z.md',
    ('read-2026-12-03T1414Z/zyxel__statement-2026-10-28.raw.gz', '2026-10-28: Initial release'))
@@ -253,6 +306,8 @@ ev('Splunk', 'Smartlook marked remedied (its only affected product)', '2026-10-2
 
 lh031 = (ROOT.parent / 'LH031' / 'LH031.md').read_text()
 check('revision 9, stamped 2026-10-24T22:25:00.000Z' in lh031, 'LH031 Findings 4 gives revision 9 at 2026-10-24T22:25Z')
+check("the advisory's own timeline dates revision 9 to 25 October" in lh031, 'LH031 Findings 4: advisory timeline dates revision 9 to 25 October')
+check('which was released at 10:21 PM PT on Oct 20' in lh031, 'LH031 Findings 4 quotes Threat ID 543004 released 10:21 PM PT on Oct 20')
 for d in D:
     d['days_from_21_october'] = (date.fromisoformat(d['vendor_date']) - DAY0).days
     if d['verify']:
@@ -273,13 +328,14 @@ INTERVALS = [
     ('Google: statements first seen (route replaced after the baseline; no lower bound)', None, READS[1]),
     ('Oracle: security alert first in the feed', READS[0], READS[1]),
     ('Google: GCP-2026-070 update note dated 28 October first in the feed', READS[1], READS[2]),
-    ('Fortinet: FortiSOAR added, investigating -> affected, fixed for some', READS[1], READS[2]),
+    ('Fortinet: FortiSOAR added (within affected, fixed for some, as the record classes it; investigating -> '
+     'affected, fixed for some in the checkpoints)', READS[1], READS[2]),
     ('Cisco: revision 1.11, fixed for some -> fixed for all listed', READS[2], READS[3]),
     ('D-Link: SAP10524 listed, no statement found -> affected, fixed for all listed', READS[3], READS[4]),
     ('Oracle Linux: OL9 errata ELSA-2026-97880 (dated 18 November) added', READS[6], READS[7]),
     ('Oracle Linux: OL10 php8.4 erratum ELSA-2026-98609 (dated 23 November) added', READS[7], READS[8]),
     ('Fortinet: page drops FortiSOAR on-premise 7.2 and 7.0 rows (CSAF unchanged)', READS[8], READS[9]),
-    ('Synacor: route redirects to the wiki main page', READS[9], READS[10]),
+    ('Synacor: route redirects to the wiki main page, no statement found -> unavailable (record)', READS[9], READS[10]),
 ]
 intervals = [{'change': c, 'after': at(a) if a else None, 'at_or_before': at(b)} for c, a, b in INTERVALS]
 
@@ -345,6 +401,9 @@ for v in RULE + ['---'] + NAMED:
         continue
     name = v + (' *' if v in FLAGGED else '')
     lines.append('  ' + name.ljust(22) + ' '.join(c.ljust(5) for c in CLASSES[v]))
+lines += ['', 'Classes the record sets differently from the checkpoints (after outcomes were seen; R-0220):']
+for (v, label), (old, new, why) in RECLASS.items():
+    lines.append(f'  {v} at {label}: checkpoint {old}, record {new}: {why}')
 lines += ['', 'Rule panel counts per read (20 vendors; Microsoft unavailable under the 200-byte rule, and as its body reads)']
 keys = ['with a statement naming the CVEs', 'with a statement, excluding the three flagged vendors', 'no statement found',
         'unavailable', 'no route', 'Microsoft read as its body: no statement found', 'Microsoft read as its body: unavailable']
@@ -380,6 +439,9 @@ lines += ['  ' + c for c in checks]
 (OUT / 'record_tables.txt').write_text('\n'.join(lines) + '\n')
 (OUT / 'record_tables.json').write_text(json.dumps({
     'reads': reads, 'classes': {v: dict(zip(READS, CLASSES[v])) for v in RULE + NAMED}, 'codes': C,
+    'checkpoint_classes': {v: dict(zip(READS, CHECKPOINT_CLASSES[v])) for v in RULE + NAMED},
+    'reclassified_by_record': [{'vendor': v, 'read': l, 'checkpoint': o, 'record': n, 'why': w}
+                               for (v, l), (o, n, w) in RECLASS.items()],
     'counts': counts, 'vendor_dates': D, 'intervals': intervals, 'branches': branches,
     'third_party_branch': third_party, 'synacor': synacor_note, 'checks': checks}, indent=1) + '\n')
 print('\n'.join(lines[:80]))
