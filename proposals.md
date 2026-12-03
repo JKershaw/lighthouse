@@ -366,6 +366,14 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Cost: one gated one-off read of each public release-notes page for the 20 hotfix builds, or fewer if one index page dates them; no login.
 - Next step: the gate decides; a brief fixes which pages count and how an undated page is classed before any is read, and makes no claim about any device.
 
+### P-0066 Does dividing first-day downloads by minutes as newest overstate how fast a short-lived release is fetched? Testing the per-hour index on packages not yet read
+
+- Kind: repair of a measurement (of the index used by LH040 and LH056). Priority: normal. Status: backlog, new and unranked, proposed by the Research run of 3 December 2026 from LH056 record 0.3 and reader review [R-0224](notes/R-0224-lh056-reader.md), for the next sweep to gate. Investigation: [where software updates go](investigations/software-updates.md).
+- Source: [studies/LH056/LH056.md](studies/LH056/LH056.md), version 0.3, measure 3 and Next: across agent-framework's thirteen ordinary releases, day-0 fetches outside the four installers ran from about 220 to 450 and rose only modestly with hours as newest (R-0221: Spearman rho 0.85, about 204 plus 8.4 per hour), so dividing them by minutes as newest made the two compromised releases look 5 to 13 times the median. A post hoc reading on the data that suggested it.
+- Why: the index decides the pre-set word in LH040 and LH056, and would decide it in any later study of a release live for minutes. A test on releases of other packages, fixed in advance and not yet read, would say whether non-installer first-day fetches behave as a per-release volume, and whether counts over a fixed window, or installer-only counts, describe short-lived releases better. Overlap: LH040, LH049, LH053, LH056 (no data reused).
+- Cost: small: ClickPy queries on packages chosen by a rule before reading, no BigQuery, no paid service.
+- Next step: the gate decides; a brief fixes the packages, the alternative measures and what would count as the index overstating, before any count is read.
+
 ### P-0065 What incident responders and AI providers publish about stolen AI access being used, and whether any account shows that use feeding further attacks
 
 - Kind: deepening (of the shared-internet costs investigation: activity on the open internet; load). Priority: normal. Status: backlog, new and unranked, proposed by the Research run of 2 December 2026 from LH055 round 3 and R-0213, for the next sweep to gate. Investigation: [what AI activity costs the shared internet](investigations/ai-cost-and-spread.md).

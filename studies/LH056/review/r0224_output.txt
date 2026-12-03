@@ -1,0 +1,17 @@
+Comparison releases, installer basis: release, day0, h, installer_C0, I, installer fetches per hour as newest
+  1.15.0 2026-08-21 h=0.626 inst=89 I=0.0611 per_h=142.3
+  1.24.0 2026-10-30 h=2.370 inst=90 I=0.1457 per_h=38.0
+  1.26.0 2026-11-12 h=5.584 inst=279 I=0.1618 per_h=50.0
+  1.23.0 2026-10-22 h=6.973 inst=318 I=0.1218 per_h=45.6
+  1.25.0 2026-11-07 h=8.310 inst=344 I=0.2664 per_h=41.4
+  1.20.0 2026-10-02 h=9.362 inst=468 I=0.1779 per_h=50.0
+  1.19.0 2026-09-18 h=13.042 inst=806 I=0.2388 per_h=61.8
+  1.21.0 2026-10-08 h=13.349 inst=635 I=0.1577 per_h=47.6
+  1.22.0 2026-10-15 h=14.084 inst=322 I=0.0747 per_h=22.9
+  1.17.0 2026-09-03 h=14.109 inst=891 I=0.2568 per_h=63.2
+  1.18.0 2026-09-10 h=14.522 inst=991 I=0.2426 per_h=68.2
+  1.14.0 2026-08-14 h=21.350 inst=4424 I=0.0845 per_h=207.2
+  1.16.0 2026-08-28 h=22.827 inst=1112 I=0.2500 per_h=48.7
+1.26.1 StepSecurity: installer fetches needed to exceed comparison max 0.2664: >36.39; observed 42; margin 5.61 fetches
+1.26.1 Aikido: installer fetches needed to exceed comparison max 0.2664: >39.19; observed 42; margin 2.81 fetches
+installer I, comparison releases with h<3: [0.061149, 0.1457]  median of h>=3: 0.1779
