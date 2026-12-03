@@ -24,7 +24,7 @@ summaries:
 - articles/rarer-further-down.md | A wider sample tests the two-day download pattern below Python's top fifty.
 - articles/old-versions-new-pythons.md | Which explanations for older downloads the log can test, and which it cannot.
 - articles/two-days-for-most.md | Early download shares, older versions and the limits of reading uptake from fetches.
-- articles/the-lead-was-a-few-libraries.md | The apparent lead changes with the way libraries are counted; the question remains unsettled.
+- articles/the-lead-was-a-few-libraries.md | By our rule, both ways of counting lean towards fixes whose notes said so, and neither can tell the lean from chance; the question remains unsettled.
 - articles/fixes-that-said-so.md | An earlier apparent lead, carried by a few libraries and unsettled by a wider reading.
 - articles/pins-move-over-weeks.md | A four-library reading of pin moves after security releases and advisories.
 - articles/the-xz-backdoor.md | A historical case of public evidence and the running-code symptom that exposed it.
