@@ -1,6 +1,6 @@
 # A more continuous horizon
 
-Design record, 4 December 2026. The keeper agreed to improve the discovery methodology and prompts, rather than accumulate rules, and to prepare the combined changes for review. This is a proposed process change, not a finding, a commissioned study or permission to change an existing brief.
+Design record, 4 December 2026. The keeper agreed to improve the discovery methodology and prompts, rather than accumulate rules, and to prepare the combined changes for review. This records the agreed methodology design, not a finding, a commissioned study or permission to change an existing brief.
 
 ## What prompted it
 
@@ -33,6 +33,18 @@ For retrospective comparisons, distinguish evidence available at the time from l
 
 The evaluation may recommend retaining, simplifying, changing or reverting the method. It should be judged on whether Lighthouse notices material changes, keeps competing explanations alive and uses attention well, not whether it follows the example that motivated the design.
 
+## Distillation before adoption
+
+The keeper agreed that examples and decision history should not be loaded at every execution: remember generously, retrieve selectively, instruct sparingly. The operational plan now contains current behaviour rather than the incidents that prompted it. The proposal register contains current thread notes, not a narrative of their introduction. The programme has no added historical decision paragraph; this record is the decision history, available on demand, and the evaluation above remains a proposed checkpoint rather than a task.
+
+Historical provenance for the source-access instructions is retained in the [earlier plan at its exact commit](https://github.com/JKershaw/lighthouse/blob/4c81094a134d1a4d59e30784373240c9c94668e9/notes/horizon/plan.md) and these underlying records:
+- 20 November: [ungated fetch incident](../incidents/2026-11-20-ungated-pdf/README.md); gate every newly encountered URL immediately before fetching, record its gate result, and recheck opened URLs before integration.
+- 24 November: [gate decision](2026-11-24T1213Z.md#gate); recurring strict discovery and separately authorised one-off study reads differ, and the NANOG sister-host restriction needed a check.
+- 27 November: [sweep](2026-11-27T1212Z.md#outward-the-seven-scouts) settled the NANOG question; retain the current strict/no-copy permission for lists.nanog.org and do not read mailman.nanog.org. The earlier conditional instruction has served its purpose.
+- The dated introduction of the feed checks and the physical-authority remit are in the earlier plan. Their current source panel and active scope remain in the live plan; the extra-read trigger and dates are authoritative in LH050's unchanged brief.
+
+No example from this record is to be put in routine dispatch prompts. This is history, not a required read. Existing historical records and unrelated operational documents are outside this change; a broader review of routinely loaded context is separate.
+
 ## Review and rollout
 
-This proposal changes documentation only. Review the whole diff against the current charter, gate, queue, source-access and disclosure boundaries before merging. An independent reader should look for ambiguous ownership, unintended changes to commissioning authority, excessive working memory or follow-up, and any weakening of scientific safeguards. No historical record, active study, scheduled row, trigger or executable instrument needs changing. After approval and merge, the existing Horizon kickoff reads the revised instructions at its next eligible run. Existing historical sweep files remain historical; rollback is a new documentation change, not restoration of an old queue or deletion of newer records.
+This proposal changes documentation only. Review the whole diff against the current charter, gate, queue, source-access and disclosure boundaries before merging. An independent reader should look for ambiguous ownership, unintended changes to commissioning authority, excessive working memory or follow-up, and any weakening of scientific safeguards. No historical record, active study, scheduled row, trigger or executable instrument needs changing. The keeper subsequently authorised adoption on main after the distillation pass. The existing Horizon kickoff reads the revised instructions at its next eligible run. Existing historical sweep files remain historical; rollback is a new documentation change, not restoration of an old queue or deletion of newer records.
