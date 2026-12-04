@@ -9,7 +9,7 @@ Everything Lighthouse might look into, ranked: events worth watching, follow-ups
 ## How it works
 
 - **The horizon sweep discovers and proposes.** Twice a week seven scouts look outward and the driving session looks inward at the programme, records and open questions, follows developing threads, and reads the discoveries together, as [the sweep plan](notes/horizon/plan.md) says. It updates the working memory and proposals here, re-ranks the backlog and rewrites "For the next review".
-- **A fresh agent gates.** Each new or materially revised proposal is read by an agent that did not write it, against the charter and the priorities below, and put in one of three lanes:
+- **A fresh agent gates.** Each new or materially revised uncommissioned proposal is read by an agent that did not write it, against the charter and the priorities below, and put in one of three lanes:
   - **Started without review:** an urgent watch (an event whose start is lost if nobody looks in time), a deepening of an active investigation, or a repair of an instrument. The run writes its brief and rows and starts it. The keeper sees it at the next review and can stop or extend it.
   - **Waiting for the keeper:** a new investigation, a change of direction, a paid service or account.
   - **Backlog:** everything else, ranked, until it is the next priority or the keeper picks it.
