@@ -13,7 +13,7 @@ A second review before release, after the evidence review of AGENTS.md step 4, w
 - Dispatch it after the evidence review's fixes are in, on the text as it would be released.
 - Give the reviewer the two task texts below, the repository path and the paths they name, and nothing else: not the working conversation, the conclusion the round hopes for, the evidence review's verdict or note, or any list of problems already known. Tell it not to read keys from the environment and to keep searches out of harbour/.session/.
 - **Stage 1 paths**: the full piece, its short form, and the "Current focus" section of README.md. **Stage 2 paths**: the study's directory (record, brief, amendments, sources, data, scripts), the investigation page, the relevant checkpoint in programme.md's Next, and the next study's brief or, if it has none, its issue.
-- The stages run in order. Where the harness can continue an agent (in Claude Code, SendMessage to the same agent), send stage 2 only after stage 1 has written its assessment and returned. Otherwise give both in one prompt and require that the stage 1 assessment be written to the note before any other file is opened. No tooling used so far can stop a reviewer opening other files, so the driving session checks the reviewer's transcript for files opened during stage 1 and says in the note what it found.
+- The stages run in order. Where the harness can continue an agent (in Claude Code, SendMessage to the same agent), send stage 2 only after stage 1 has written its assessment and returned. Otherwise give both in one prompt and require that the stage 1 assessment be written to the note before any other file is opened. These reading instructions are not an isolation boundary. The driving session checks the reviewer's transcript for files opened during stage 1, records inherited context and any material deviation, and says in the note what it could verify.
 - A fresh agent is not an independent one: it runs on the same family of models and reads the same record. Its agreement is a review contribution, not independent confirmation, and no page says otherwise.
 
 ## Stage 1, the task text
@@ -34,8 +34,8 @@ Resolve every material claim problem before release, or write in the note why th
 
 ## Log
 
-The driving session records each review round in [reader-review-history.md](reader-review-history.md). Do not include that history in review dispatches.
+The driving session records each review round in [reader-review-history.md](reader-review-history.md) using the existing log format; do not move that log back into these instructions. Do not include that history in review dispatches.
 
 ## Known-answer replay, 29 September 2026 (studies/LH016)
 
-See the [retained replay account](reader-review-history.md#known-answer-replay-29-september-2026-studieslh016), when evaluating the method.
+See the [retained replay account](reader-review-history.md) when evaluating the method.
