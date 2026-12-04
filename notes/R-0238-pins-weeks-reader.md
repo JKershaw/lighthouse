@@ -48,3 +48,13 @@ LH009, the next study, asks the right question (announced against silent fixes).
 ## Driving session's transcript check
 
 Research run 2026-12-04T151000Z-anthropic-research, 4 December 2026: the reviewer's transcript shows only articles/pins-move-over-weeks.md, articles/short/pins-move-over-weeks.md and README.md opened before the stage 1 text was written to this note; the study directory was opened only afterwards. Reviewer: a general-purpose subagent on Opus 5.5 (Claude Code), dispatched with both stages in one prompt. Version reviewed: articles/pins-move-over-weeks.md 1.0 as on main at commit 99ab9d8. Resolution and recheck are row P-0011-pins-weeks-recheck.
+
+## Resolution, by the driving session
+
+Research run 2026-12-04T151000Z-anthropic-research, 4 December 2026. All three problems accepted; no figure changed.
+
+1. Release notes: confirmed from studies/LH009/brief.md amendment 1 (urllib3 2.7.0 and pyjwt 2.13.0 announced, a "Security" section naming the GHSA ids; cryptography 48.0.1 and starlette 1.1.0 silent). The piece gains a "Later evidence" notice near the opening (the colophon's 27 September update moved forward), a sentence after "two moments" and a clause in "What this does to what we said before"; the short form's notice and limits sentence say the same.
+2. Superseded comparison: confirmed from articles/what-moves-a-pin.md version 1.1's correction of 3 December (four of the nine pinned projects whose first move was found, within 28 hours). "Six of the thirteen" becomes "four of the nine" in the piece and short form with a dated Correction notice; LH008.md's Answer carries LH007's correction, and LH008 goes to version 0.3.
+3. Short form's summary now carries its window: "All 68 high or critical advisories we found against the 200 most downloaded Python projects, late March to late August 2026, came after their fixes were out."
+
+Readability suggestions not taken (optional). Next step: agreed, no new study from this piece; the pull-request labels remain the deciding measurement. Versions: piece and short form 1.1, sent to one fresh recheck.
