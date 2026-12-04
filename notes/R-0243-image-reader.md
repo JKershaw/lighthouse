@@ -48,3 +48,13 @@ Revise rather than collect. The record's three Next items have mostly been overt
 ## Driving session's transcript check
 
 Research run 2026-12-04T203100Z-anthropic-research, 4 December 2026: the reviewer's transcript shows only articles/what-an-image-holds.md, articles/short/what-an-image-holds.md and the first 40 lines of README.md opened before this note was created; the study directory was opened afterwards. Reviewer: a general-purpose subagent on Opus 5.5 (Claude Code), both stages in one prompt. Version reviewed: articles/what-an-image-holds.md 1.0 and its short form 1.0, as on main at commit 4c81094. Resolution and recheck: row P-0011-image-recheck.
+
+## Resolution, by the driving session
+
+Research run 2026-12-04T203100Z-anthropic-research, 4 December 2026 (Claude Code, Opus 5.5). Checked against studies/LH006/review/r0243_checks.txt (8 April image unlabelled, +07:00, 16.2 days before the pin; 22 April automated image 1.6 days before; 0.12.4 of 12 April onward not read), the piece's own "That image is an odd one" passage, and studies/LH005/LH005.md's Corrections, version 0.3. All three problems are accepted.
+
+1. **Sixteen days.** Summary, short form summary and opening, the caption, the agentcrew paragraph and the closing paragraph now give the sixteen days to an image that looks hand-built and a day and a half to the automated build of 22 April, saying the automated builds between were not read. A dated Correction notice opens the piece and the short form. The figure is unchanged (the 8 April tick is where it was); the caption now says which tick is which. The synthesis's agentcrew passage is revised the same way, with its own Correction notice, to version 1.3.
+2. **"Chosen".** The title now ends "what its lockfile named"; the line "What the repository records is what the project asked for" now contrasts the lockfile with the range the image's build asked for; the notice says lockfiles were our earlier proxy for what a project had taken up.
+3. **Download log.** A Later evidence notice cites the 3 December reading; "Beside these, the download log fits" becomes "consistent with this, though it can't test it", and the installers sentence now says the log can't show which kind carried the downloads and the images show both kinds exist, not their shares.
+
+Readability: the alt text's lower-case sentence start is fixed; the second suggestion is taken under problem 3. The record, studies/LH006/LH006.md, already labels the 8 April image and the range cause as interpretation and needs no change; programme.md's LH006 entry and the investigation page's line now say the same as the piece. Next step: agreed, revise rather than collect; reading agentcrew's unread automated builds stays optional and is not promised.
