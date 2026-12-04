@@ -66,7 +66,7 @@ parts = []
 for lab, sec, cls, mv, days, n, rate in rows:
     parts.append(f"{'after the advisory' if sec == 'a' else 'after the release'}, {lab}, {'said so' if cls == 'announced' else 'silent'}: {rate:.1f} on {n} moves ({mv['bot']} by bots, {mv[AUTH[1]]} merged from a bot, {mv['person']} by people)")
 desc += '; '.join(parts) + '. '
-desc += ('Before the advisory, the two classes ran at about the same pace in the first two days and from day 7 to day 30; in days 2 to 7 fixes that said so drew moves at about twice the pace, mostly made by people. '
+desc += ('Before the advisory, the two classes ran at about the same pace in the first two days and from day 7 to day 30; in days 2 to 7 fixes that said so drew moves at about twice the pace, mostly made by people; these windows were chosen after the moves were seen. '
          '257 repository and library pairs, 152 on seven libraries and 105 on seven, one fixed release per library, released 31 March to 23 July 2026, histories read to 27 September 2026.')
 o.append(f'<desc id="d">{desc}</desc>')
 o.append('''<style>
@@ -79,7 +79,7 @@ text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Ari
 .val { font-size: 12px; fill: var(--ink); }
 </style>''')
 o.append(f'<rect width="{W}" height="{H}" fill="var(--bg)"/>')
-o.append('<text x="16" y="30" class="head">Before the advisory, fixes that said so drew pins faster, in days 2 to 7</text>')
+o.append('<text x="16" y="30" class="head">In windows chosen after the moves were seen, the lead was in days 2 to 7</text>')
 o.append('<text x="16" y="51" class="sub">First moves to the fix per 100 repositories still waiting, per day, by whether the release\'s own</text>')
 o.append('<text x="16" y="68" class="sub">notes said it fixed a security flaw, and by who made the move.</text>')
 ly = 98

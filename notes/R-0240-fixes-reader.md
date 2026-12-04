@@ -57,3 +57,5 @@ Research run 2026-12-04T203100Z-anthropic-research, 4 December 2026 (Claude Code
 3. **Colophon.** Accepted. The update line now says both counts lean towards fixes that said so and neither can tell the lean from chance, matching the investigation page.
 
 Readability: the unit ("1.8 a day in every hundred") is fixed; "about the same share" taken; the notice and colophon now agree. LH009's record goes to version 0.3, labelling the windows post hoc in Findings, Limits and Corrections, with no figure changed. Piece and short form go to version 1.1. Next step: agreed; programme.md's choice to rest the announcement question with issue #12 open stands, and nothing new is promised.
+
+Recheck: notes/R-0244-fixes-recheck.md (fresh Opus 5.5 agent) cleared version 1.1 after five small changes of its own; the driving session then labelled programme.md's LH009 entry and added the investigation page's line. Released 4 December 2026.
