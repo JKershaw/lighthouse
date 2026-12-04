@@ -8,8 +8,8 @@ Everything Lighthouse might look into, ranked: events worth watching, follow-ups
 
 ## How it works
 
-- **The horizon sweep proposes.** Twice a week a scheduled run sends seven scouts outward (AI activity online, security, the software supply chain, infrastructure and measurement, research, policy, and a wildcard for what the others miss) and looks inward at (what its own records, checkpoints and reviews left open), as [its plan](notes/horizon/plan.md) says, and adds proposals here. It re-ranks the backlog and rewrites "For the next review".
-- **A fresh agent gates.** Each new proposal is read by an agent that did not write it, against the charter and the priorities below, and put in one of three lanes:
+- **The horizon sweep discovers and proposes.** Twice a week seven scouts look outward and the driving session looks inward at the programme, records and open questions, follows developing threads, and reads the discoveries together, as [the sweep plan](notes/horizon/plan.md) says. It updates the working memory and proposals here, re-ranks the backlog and rewrites "For the next review".
+- **A fresh agent gates.** Each new or materially revised uncommissioned proposal is read by an agent that did not write it, against the charter and the priorities below, and put in one of three lanes:
   - **Started without review:** an urgent watch (an event whose start is lost if nobody looks in time), a deepening of an active investigation, or a repair of an instrument. The run writes its brief and rows and starts it. The keeper sees it at the next review and can stop or extend it.
   - **Waiting for the keeper:** a new investigation, a change of direction, a paid service or account.
   - **Backlog:** everything else, ranked, until it is the next priority or the keeper picks it.
@@ -48,6 +48,12 @@ Directions, blind spots and things to look at. The sweep reads this first and tr
 - 8 November 2026, on P-0022: "Good idea, perhaps a simple paper to document. In a sense we're following the rules of the road, checking for agents who might not heed requests. Documenting those rules is a useful map. Especially if we can see how effectively each is working (eg we overstepped earlier)." P-0022 started as LH047.
 - 8 November 2026, on robots.txt groups addressed to Anthropic's agents: "Lighthouse should obey the rules, and is both it's own agent, currently using this harness, model, etc. when we use OpenAI we'll follow those relevant rules, etc." Now in AGENTS.md, Rules that matter; collectors carry it from scripts/robots_tokens.json.
 - 8 November 2026, on PyPI's documented JSON API, which its robots.txt disallows: "Well, I imagine at some point our instruments move on from being agents calling. For now it's a limit. Each blocker is an opportunity to find a better way to get the information we're looking for." So reads of it stop under robots-sweep-1, and every blocker a study records names the better ways worth trying (P-0022).
+
+## Developing threads
+
+Current working memory for Horizon, not a promise of research or extra runs. Keep dated notes of what is developing, why it matters, uncertainty, relevant records, and what would change the judgement or warrant rest. Revisit at existing sweeps; retire notes that no longer merit attention. History remains in the dated sweep records and git. Research still follows the ordinary gate, brief and safety assessment.
+
+None.
 
 ## For the next review
 
