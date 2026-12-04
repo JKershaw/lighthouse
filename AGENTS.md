@@ -6,7 +6,7 @@ Lighthouse watches the internet for what AI systems do there and what their acti
 
 The schedule is the authority for work: [schedule/due.csv](schedule/due.csv), selected with `python3 schedule/check.py` under [schedule/runner.md](schedule/runner.md). Current scientific understanding lives in investigation pages and the underlying study records; [programme.md](programme.md) records decisions and answers, and [proposals.md](proposals.md) holds uncommissioned questions, keeper directions and developing threads. The [front page](README.md) and [releases.md](releases.md) show what has been published.
 
-Retrieve the relevant parts for the task, not the whole programme, backlog, other studies or historical rationale by default. A summary links to its current account rather than duplicating figures. The programme's answers, front page, investigation pages and current accounts must agree at the same certainty; the release review checks this.
+Retrieve the relevant parts for the task, not the whole programme, backlog, other studies or historical rationale by default. This does not narrow a brief's required evidence, a review's disclosure bundle or a role's required coverage. A summary links to its current account rather than duplicating figures. The programme's answers, front page, investigation pages and current accounts must agree at the same certainty; the release review checks this.
 
 ## How a session goes
 
@@ -38,7 +38,7 @@ Unknown stays unknown: a missing reading is not a negative. Use the event and cl
 
 ## Writing
 
-When fixing a brief, writing or updating a record, or preparing a piece or essay, read the relevant part of [notes/writing.md](notes/writing.md). It defines the required openings, protocol and record fields, publication forms and style. Reviewers read the applicable instructions without overriding their staged reading limits.
+When fixing a brief, writing or updating a record, or preparing a piece or essay, read the relevant sections of [notes/writing.md](notes/writing.md). It defines the required openings, protocol and record fields, publication forms and style. Reviewers read the applicable instructions without overriding their staged reading limits.
 
 ## Where things are
 
