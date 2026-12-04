@@ -58,3 +58,5 @@ Research run 2026-12-04T203100Z-anthropic-research, 4 December 2026 (Claude Code
 3. **Download log.** A Later evidence notice cites the 3 December reading; "Beside these, the download log fits" becomes "consistent with this, though it can't test it", and the installers sentence now says the log can't show which kind carried the downloads and the images show both kinds exist, not their shares.
 
 Readability: the alt text's lower-case sentence start is fixed; the second suggestion is taken under problem 3. The record, studies/LH006/LH006.md, already labels the 8 April image and the range cause as interpretation and needs no change; programme.md's LH006 entry and the investigation page's line now say the same as the piece. Next step: agreed, revise rather than collect; reading agentcrew's unread automated builds stays optional and is not promised.
+
+Recheck: notes/R-0245-image-recheck.md (fresh Opus 5.5 agent) cleared version 1.1 after six small changes; the driving session then aligned the where-a-software-update-went notice and site/sections.md as it suggested and linked the recheck in the colophons. Released 4 December 2026.

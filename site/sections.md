@@ -29,7 +29,7 @@ summaries:
 - articles/pins-move-over-weeks.md | A four-library reading of pin moves after security releases and advisories.
 - articles/the-xz-backdoor.md | A historical case of public evidence and the running-code symptom that exposed it.
 - articles/what-a-download-shows.md | One release's download trail stops before installation or a run.
-- articles/what-an-image-holds.md | Published images show what was installed, which can differ from a project's chosen versions.
+- articles/what-an-image-holds.md | Published images show what was installed, which can differ from the versions a project's lockfile names.
 - articles/what-moves-a-pin.md | A burst after one library's advisories that did not recur across four others.
 - articles/who-watches-the-internet.md | Forty-eight public instruments placed on ten layers of the internet, each with where it stops.
 - articles/what-we-can-see.md | Seventeen partial sources whose counts cannot be added into a total of AI activity.

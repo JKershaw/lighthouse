@@ -3,6 +3,7 @@ summary: We followed one new release of a Python library into nine projects that
 status: released
 investigation: software-updates
 revised:
+- 2026-12-04: The later-evidence notice now says the 8 April image looks hand-built and gives the automated build of 22 April the open-range recipe, matching the corrected reading of published images (recheck notes/R-0245-image-recheck.md).
 - 2026-12-03: Version 1.1 adds a later-evidence notice after a reader-and-inference review: one of the five projects counted as not taking up the new version shipped it in its published images, whose recipe ignores its lockfile, and later readings found public records of downloads and installations; the summary's window now runs from the release, and the bot test's limit is stated.
 
 # Public records show where a software update went, but not why, or whether anyone ran it
@@ -13,7 +14,7 @@ A library is code that other programs are built on, so a change to one can trave
 
 *26 September 2026 · Lighthouse*
 
-> **Later evidence, 3 December 2026.** Published container images, read after this piece, showed one of the five projects we counted as not taking up the new version shipping it all the same: agentcrew's images held 1.27.0 from 8 April, five and a half days after the release, because the recipe for its image installs from an open range and ignores the project's lockfile ([what an image holds](what-an-image-holds.md)). So the four in nine below counts repositories, and a project's repository and the software it publishes can disagree. Later readings also found public records past the projects: the registry's download log, which counts fetches ([what a download shows](what-a-download-shows.md)), and, for software published as images, what was installed. Where this piece says no source we read records what anyone installed, that holds for the sources read here; none of the later ones shows what anyone ran.
+> **Later evidence, 3 December 2026.** Published container images, read after this piece, showed one of the five projects we counted as not taking up the new version shipping it all the same: agentcrew's images held 1.27.0 from 8 April, five and a half days after the release, in an image that looks hand-built, and in its automated build of 22 April, whose recipe installs from an open range and ignores the project's lockfile ([what an image holds](what-an-image-holds.md)). So the four in nine below counts repositories, and a project's repository and the software it publishes can disagree. Later readings also found public records past the projects: the registry's download log, which counts fetches ([what a download shows](what-a-download-shows.md)), and, for software published as images, what was installed. Where this piece says no source we read records what anyone installed, that holds for the sources read here; none of the later ones shows what anyone ran.
 
 ## One release and nine neighbours
 
