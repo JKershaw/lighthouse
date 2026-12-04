@@ -51,9 +51,9 @@ Directions, blind spots and things to look at. The sweep reads this first and tr
 
 ## Developing threads
 
-A short working memory for Horizon: phenomena worth continuing to notice, not proposals, findings, commissioned watches or promises of extra runs. Attention and scientific priority are separate. Use the existing sweeps to revisit them; a study or a time-sensitive observation still needs the ordinary gate and brief. Keep a dated account of what is developing, why it matters, what remains uncertain or could change the interpretation, links to related records and when to reconsider or rest it. Keep only what merits active attention; dated sweep records and git preserve the history. Apply the research safety assessment before retaining or joining sources.
+Current working memory for Horizon, not a promise of research or extra runs. Keep dated notes of what is developing, why it matters, uncertainty, relevant records, and what would change the judgement or warrant rest. Revisit at existing sweeps; retire notes that no longer merit attention. History remains in the dated sweep records and git. Research still follows the ordinary gate, brief and safety assessment.
 
-No threads seeded by this methodology change. The first sweep under it can select from the existing leads, proposals and new discoveries.
+None.
 
 ## For the next review
 
