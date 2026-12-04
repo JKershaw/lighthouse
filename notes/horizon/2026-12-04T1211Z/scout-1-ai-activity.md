@@ -33,7 +33,7 @@ Refused under the strict rule: https://dig.watch/updates/aws-machine-speed-intru
 4. "exposed AI agent servers MCP OpenClaw internet scan December 2026": only earlier-2026 counts (OpenClaw 40,000 to 135,000, differing methods); no December scan; none opened.
 5. "Google Threat Intelligence Group AI threat tracker December 2026": no December edition; latest reported is 16 Nov ("Agentic Threat Activity Crosses a Significant Threshold", snippet only), naming multi-agent tools ARTEX, CAIRN, CyberStrikeAI, PentAGI and a patch-to-exploit agent. None opened (not found in the feed, which stops 19 Nov).
 6. "AWS MadPot autonomous AI agent 94 actions ...": ten results, all secondary or refused; snippet account below.
-7. "Hugging Face malicious model repositories ... Malspark December 2026": snippets repeat the 27 Nov Malspark report (five repositories, 2,428 downloads by 27 Nov, disabled by 29 Nov per one source, an Ollama mirror still up 30 Nov per one). No new primary. None opened. LH063 already watches.
+7. "Hugging Face malicious model repositories ... Malspark December 2026": snippets repeat the 27 Nov Malspark report (five repositories, 2,428 downloads by 27 Nov, disabled by 29 Nov per one source, a mirror on another hub still up 30 Nov per one). No new primary. None opened. LH063 already watches.
 8. "AI-found Linux kernel vulnerability exploit disclosure December 2026 Anthropic Mythos": nothing dated December; only the October disclosure and earlier. None opened.
 
 Not checked one by one against proposals L- and P- lists; grep covered Cairn, MadPot, CyberStrike, Perplexity.
@@ -49,3 +49,5 @@ Not checked one by one against proposals L- and P- lists; grep covered Cairn, Ma
 ## Gaps
 
 Not reached: the AWS primary post, The Hacker News and Aviatrix coverage, NorForge's report, the CISA guidance page, GTIG's 16 Nov post, Cloudflare Radar, DataDome Q3, Fastly, Akamai, Imperva, TollBit. No field report of self-propagating agent behaviour found; this means little. No operator-run load report dated after October found. Nothing withheld under the research safety assessment; the exposed attacker server in Perplexity's account was not visited and no identifiers are recorded.
+
+*Edited by the driving session, 4 December 2026, at the gate's request: the name of the other hub said to hold a copy of a reported model is generalised to "another hub", so the record keeps no pointer to where a copy persists.*
