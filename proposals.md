@@ -492,23 +492,6 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Cost: one clone and one run of LH032's analyser under instrument 0.3; a new brief fixes the date (a few days after PHP's next regular release) and the comparison (statuses against the 30 November read) before the read.
 - Next step: the gate decides; a later read is not part of LH032's brief and would be its own short study.
 
-### P-0058 When Palo Alto's fixed PAN-OS hotfix builds were first released, from the vendor's own release notes
-
-- Kind: repair (of the PHP account's vendor clock). Priority: low. Status: backlog, ranked high as a repair (gate of 1 December 2026: the release notes stay up and the PHP account's revision waits on php-advisory-gate, re-test by 11 December; start it when that gate opens; its brief classes undated pages as missing and makes no claim about any device). Proposed by the Research run of 30 November 2026.
-- Source: the reader-and-inference review of LH031's final record, [R-0193](notes/R-0193-lh031-v10-reader.md), 30 November 2026: the vendor's CSAF revision history records its 20 fixed builds as released by 24 to 29 October at the latest and gives no earliest release time, so it can't say whether a fixed build existed when Dream Research says devices were rooted on 23 and 24 October.
-- Why: the PHP account's pending revision needs the vendor's own floor for those releases, if one is public; without it the account keeps "a ceiling with no floor".
-- Cost: one gated one-off read of each public release-notes page for the 20 hotfix builds, or fewer if one index page dates them; no login.
-- Next step: the gate decides; a brief fixes which pages count and how an undated page is classed before any is read, and makes no claim about any device.
-
-### P-0061 Regulators' breach notices that name an AI agent as the means: a dated ledger from the first one Spain's authority reported
-
-- Kind: deepening (of the shared-internet cost investigation, activity on the open internet). Priority: normal. Status: backlog, normal (gate of 1 December 2026: not urgent, the AEPD post dates from 14 September; a new source class but one case, and a 15-document ledger that came back mostly empty would say little; watch the AEPD's own follow-up analysis).
-- Source: [scout 7](notes/horizon/2026-12-01T1211Z/scout-7-wildcard.md), lead 1, read 1 December 2026 about 12:17 UTC: Spain's data protection authority, the AEPD, wrote on 14 September 2026 (https://www.aepd.es/prensa-y-comunicacion/blog/primera-notiviacion-brecha-datos-personales-causada-por-ataque-ejecutado-mediante-agente-ia) that it had received what it calls the first breach notification in which an AI agent was reportedly used to carry out the attack; the information "procede de la notificación presentada por la organización afectada" and is still to be analysed. A dozen outlets repeat it (one source family). No earlier sweep or study had it.
-- Why: breach notifications are a channel where organisations, not vendors, say what attacked them; a regulator's count of notifications that name an AI agent would be a non-vendor series for the activity strand, beside LH055's vendor accounts. What the notifying organisation says is its claim, unverified by the authority.
-- Cost: a desk ledger: the AEPD's own pages, and the published statements and annual reports of a fixed list of data-protection and cyber authorities (for example the ICO, CNIL, the Dutch AP, the EDPB) for any statement or count naming AI agents as the means, at most 15 documents, one gated one-off read each.
-- Research safety (for the gate): proceed; no attempt to identify the notifying organisation or anyone the AEPD leaves unnamed (the line on re-identification); no claim in Lighthouse's voice that an attack happened.
-- Next step: the gate decides; a brief fixes the authorities, the window and what counts as "naming an AI agent" before any page beyond the AEPD's post is read.
-
 ### P-0032 Operators' terms that bar third-party AI agents: a dated ledger from United's ban of 11 November
 
 - Kind: deepening (of the closing web and the rules of the road). Priority: high (United gave no policy text or effective date with its announcement, so the date its terms first carry the ban is best read soon; terms usually state their own dates, so nothing is known to be lost, and it is not urgent by the plan's test). Status: backlog (gate of 13 November 2026, notes/horizon/2026-11-13T1452Z.md). Investigation: what AI activity costs the shared internet.
