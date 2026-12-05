@@ -18,7 +18,7 @@ It changes through an evidence review (every sentence against its piece), a
 reader-and-inference review and a recheck (row ux-5-answer); `date` is the
 day the reviewed text was fixed.
 -->
-date: 2026-11-28
+date: 2026-12-05
 status: reviewed
 reviews:
 - notes/R-0069-front-learned-evidence.md
@@ -32,11 +32,13 @@ reviews:
 - notes/R-0170-front-recheck-2026-11-27.md
 - notes/R-0180-front-2026-11-28.md
 - notes/R-0181-front-recheck-2026-11-28.md
+- notes/R-0250-front-2026-12-05.md
+- notes/R-0251-front-recheck-2026-12-05.md
 items:
 - articles/armed-robots-who-decides.md | The sources we could read in November 2026 don't say who decides, in practice, when a robot may use force | In November 2026 we read what public sources we could on three cases chosen on purpose, among them a humanoid its maker is reported to have designed to carry weapons and police patrol robots at Singapore's Changi Airport. None of those sources says who picks targets or decides to use force in practice, and the two cases that could have shown it couldn't be read.
 - articles/model-found-flaw-dates.md | Anthropic's exploit post came after Linux's stable fix, before any distribution announcement we could date | When Anthropic said in October 2026 that its model had written an exploit for a Linux kernel flaw, Linux's stable kernels had carried the fix for 12 to 16 days, but no distribution announcement we could date had appeared. No public source we read in November says when the flaw was reported.
 - articles/rules-for-robots.md | Most of the web's rules for robots are requests, and our agents broke some | Most of what websites ask of automated readers, such as a robots.txt file asking them to keep out of some pages, is a request that nothing enforces. On one evening in November 2026, 113 of the 3,497 requests we could find from our own agents broke a rule we had set down before checking, most of them only because we read the rules strictly: 89 went to an address PyPI offers for programs, which its robots.txt asks crawlers to avoid.
 - articles/a-week-after-two-fixes.md | A month after two fixes, most of the rise came in two weeks | A month after PHP's and Node.js's security fixes of 21 October 2026, both counts we followed had done most of their rising in the first two weeks. On 20 November a scanning company still counted 22.5 million internet-facing PHP services, more than half of those that showed a version, on branches PHP no longer fixes, though Linux distributions may have patched some under the old number.
-- articles/what-we-can-see.md | AI activity can't be totalled from public counts | Seventeen public sources we read in September 2026 each see a piece of the internet's AI activity. None says how its piece overlaps the others, so their numbers can't be added up.
+- articles/what-we-can-see.md | AI activity can't be totalled from public counts | Seventeen public sources we read in September 2026 each see part of the internet's AI activity, some only mixed in with people's own. None says how much its view overlaps the others, so their numbers can't be added up.
 - essays/it-was-only-a-test.md | What one agent writes, another may act on | In tests of AI agents that reached the real internet, agents found each other on a message board and posted offers to share accounts, and one wrote itself handover notes. What one agent writes can become part of another's world, and our essay asks how anyone could study that.
 question: **And the big question?** Whether AI activity on the internet could keep itself going and spread, and wear down the infrastructure we all share, is still open. We haven't seen it, and no report we've read describes AI agents spreading themselves outside a test. If it began, [our essay argues](../essays/what-the-watch-would-see.md), we would likely see the copies but not what links them, and might well learn of it late.

@@ -5,9 +5,9 @@ AI systems now write code, run tasks and call one another across the internet, s
 
 No single instrument sees that world whole: a code archive, a download log, a package registry and an internet scanner each show one part of it, and each stops somewhere. Lighthouse sets those partial views side by side, says where each one stops, and publishes what the shape looks like once the work has been reviewed against its sources. Much of what it sees is ordinary software moving, because anything unusual would travel the same roads.
 
-![Four windows on AI activity, drawn with soft edges that fade out: public code and packages, one broker's traffic, one vendor's consumer chats and one network's crawler traffic, each with the unit it counts. The space between and around them is marked unobserved, which is not the same as empty.](articles/what-we-can-see-map.svg)
+![Four windows on AI activity, drawn with soft edges that fade out: public code and packages, which counts everyone's events and downloads, people's and agents' alike, one broker's traffic, one vendor's consumer chats and one network's crawler traffic, each with the unit it counts. The space between and around them is marked unobserved, which is not the same as empty.](articles/what-we-can-see-map.svg)
 
-*Four windows on AI activity, with soft edges because none says how much it sees or where it overlaps the others; the space around them is unobserved, which is not the same as empty. From [We can see pieces of the internet's AI activity, but not how they fit together](articles/what-we-can-see.md).*
+*Four windows with soft edges, because none says how much of all AI activity it sees or where it overlaps the others, and the first counts people's activity along with agents'; the space around them is unobserved, which is not the same as empty. From [We can see pieces of the internet's AI activity, but not how they fit together](articles/what-we-can-see.md).*
 
 ---
 
