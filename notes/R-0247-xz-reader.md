@@ -43,4 +43,4 @@ Written 5 December 2026 by the Research run 2026-12-05T151000Z-anthropic-researc
 
 Readability (a), the maintainer's wording in the short form, was taken. (b) and (c) were not: (b) adds a fact the piece does not need for its claim, and (c) the figure is unchanged by this round. Versions: piece and short form 1.1. Next step: accepted as a recommendation to rest LH004; the baseline question on releases not chosen for their outcome (how often release files differ from their repositories, how fast distributions take new releases) is added to proposals.md for the horizon gate, since it is a new outward question needing its own brief and safety assessment.
 
-Cost: the reviewer's two stages, $1.06 at list rates (`harbour/hb tokens`, read after the stage 2 hand-back).
+Cost: the reviewer's two stages, $0.91 at list rates (`harbour/hb tokens`, read after the stage 2 hand-back).

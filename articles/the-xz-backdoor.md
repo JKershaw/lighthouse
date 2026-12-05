@@ -1,6 +1,6 @@
 published: 2026-09-26
 revised:
-- 2026-12-05: Version 1.1 corrects one sentence: the sources do not say the March memory-checker errors came from test runs, so the limit of our instruments is now stated as not reading what a memory checker or a test reports.
+- 2026-12-05: Version 1.1 corrects two sentences: the sources do not say the March memory-checker errors came from test runs, so the limit of our instruments is now stated as not reading what a memory checker or a test reports, and those who could see the errors as whoever ran the memory checker or read its reports.
 summary: In 2024 a backdoor sat in public releases of a compression library for about five weeks before one engineer followed a half-second delay in his logins to it. The evidence was there from the first day; the signs anyone noticed came from running code.
 status: released
 
@@ -12,7 +12,7 @@ Evidence that anyone could have read, and a warning that one person happened to 
 
 *26 September 2026 · Lighthouse*
 
-> **Correction, 5 December 2026.** An earlier version said the instruments we had proposed would have missed the earliest noticed sign because none of them "read the results of a test". The sources we read say a memory checker reported errors in Red Hat's distributions from 4 March; they do not say where it was run, on build and test machines or elsewhere. The sentence now says what the sources support. Nothing else in the account changed. [The record](../studies/LH004/LH004.md).
+> **Correction, 5 December 2026.** An earlier version said the instruments we had proposed would have missed the earliest noticed sign because none of them "read the results of a test". The sources we read say a memory checker reported errors in Red Hat's distributions from 4 March; they do not say where it was run, on build and test machines or elsewhere. That sentence now says what the sources support, as does one earlier sentence that named those who could see the errors as "whoever ran the affected tests"; it now says whoever ran the memory checker or read its reports. Nothing else in the account changed. [The record](../studies/LH004/LH004.md).
 
 ## Half a second
 
@@ -44,7 +44,7 @@ The slow login was not the first sign. Cox's timeline records that valgrind erro
 
 Sam James later wrote that he could not reproduce the Fedora reports on Gentoo, another Linux distribution, and wondered whether he "should have looked into why". We have not checked any of these March dates ourselves.
 
-Every one of these warnings was activity: computation happening, such as a build, a test run or a login, rather than anything it leaves behind. Freund had seen valgrind errors on his own machines too, alongside the slow logins. The evidence lay in the residue from the first day, open to everyone. The signs that people actually noticed came from code running, and they reached only those in a position to see them: whoever ran the affected tests or read their reports, and one engineer on his own machines.
+Every one of these warnings was activity: computation happening, such as a build, a test run or a login, rather than anything it leaves behind. Freund had seen valgrind errors on his own machines too, alongside the slow logins. The evidence lay in the residue from the first day, open to everyone. The signs that people actually noticed came from code running, and they reached only those in a position to see them: whoever ran the memory checker or read its reports, and one engineer on his own machines.
 
 So three different things happened, and they are worth keeping apart. The evidence became available on 24 February. Something odd was noticed in early March. By 29 March an attack had been recognised and made public. In between, the oddity was explained away. We think a memory checker's complaint is easy to read as an ordinary bug, and here the attacker supplied that reading, with a fix to back it up. The record does not say how widely the March reports travelled before that fix arrived.
 
