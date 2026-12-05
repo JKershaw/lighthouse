@@ -364,6 +364,14 @@ Agreed and not yet started: the next run takes these after the started lane (sch
 
 ## Backlog
 
+### P-0070 A baseline for the xz case: how often release files differ from their repositories, and how soon distributions build new releases, on releases not chosen for their outcome
+
+- Kind: new question (software-updates investigation; a baseline for a detected case). Priority: normal. Status: not yet gated; added 5 December 2026 by the Research run 2026-12-05T151000Z-anthropic-research for the next sweep's gate.
+- Source: the reader review of the xz piece, [notes/R-0247-xz-reader.md](notes/R-0247-xz-reader.md) (Next step), and LH004's open question (programme.md, LH004): what an undetected case of the same kind would lack, which more detected cases cannot say, since choosing them selects on the outcome.
+- Why: the xz account says the evidence sat in a release file that differed from its repository, and that distributions built it within days to weeks. Neither is known to be unusual. A sample of ordinary releases would give the baseline against which such a case can be called odd, and say whether a watch on release-versus-repository differences would be swamped by benign ones.
+- Cost: small to moderate: public package archives and distribution package records, read anonymously; a rule for "differs" fixed before reading.
+- Next step: a gate decision; if started, a brief with a research-safety assessment (the comparison must describe differences by kind, never as a recipe for hiding one).
+
 Each proposal: kind (watch, deepening, repair, new question, new investigation), priority (urgent with its deadline, high, normal, lead), status (backlog, started, waiting, agreed, declined, parked, expired, done), the investigation it belongs to, where it came from with dates read, why it is worth asking, a rough cost, and the next step. Declined and expired proposals stay at the end with the reason, so they are not proposed again unchanged.
 
 Re-ranked by the sweep of 4 December 2026: its gate started P-0067 (as LH066, an urgent watch) and P-0063 (a brief row) and put P-0064, P-0065, P-0066, P-0068 and P-0069 in the backlog. P-0066 goes sixth, after P-0061, as a repair any future study of a short-lived release needs; P-0065 seventh; P-0069 after it; P-0068 after P-0042; P-0064 last of the new, low. Nothing has gone twelve weeks untouched; the oldest untouched ones reach twelve weeks from 19 December.
