@@ -1,0 +1,81 @@
+1. Walled of read per stratum
+  baseline named 13/67
+  baseline drawn 1/26
+  read 1   named 11/68
+  read 1   drawn 6/31
+  read 2   named 12/65
+  read 2   drawn 3/28
+  read 3   named 11/66
+  read 3   drawn 3/28
+  read 4   named 12/66
+  read 4   drawn 3/30
+  named reads 1-4: walled 11 to 12, read 65 to 68
+  named baseline + reads 1-4: walled 11 to 13, read 65 to 68
+  drawn reads 1-4: walled 3 to 6, read 28 to 31
+  drawn baseline + reads 1-4: walled 1 to 6, read 26 to 31
+
+2. Walled/read by stratum, class group, route
+  baseline
+    drawn mirror-drawn direct-http  walled 0/10 read (of 20)
+    drawn repository   direct-http  walled 0/5 read (of 24)
+    drawn repository   egress-proxy walled 1/11 read (of 16)
+    named archive      egress-proxy walled 5/14 read (of 22)
+    named docs         egress-proxy walled 2/12 read (of 15)
+    named forge        egress-proxy walled 2/9 read (of 19)
+    named mirror       direct-http  walled 0/1 read (of 1)
+    named mirror       egress-proxy walled 0/8 read (of 10)
+    named opendata     egress-proxy walled 1/7 read (of 13)
+    named registry     direct       walled 0/1 read (of 3)
+    named registry     egress-proxy walled 3/15 read (of 18)
+  read 1
+    drawn mirror-drawn direct-http  walled 0/10 read (of 18)
+    drawn mirror-drawn egress-proxy walled 0/0 read (of 2)
+    drawn repository   direct-http  walled 3/9 read (of 20)
+    drawn repository   egress-proxy walled 3/12 read (of 20)
+    named archive      egress-proxy walled 5/15 read (of 22)
+    named docs         egress-proxy walled 2/13 read (of 15)
+    named forge        egress-proxy walled 2/7 read (of 19)
+    named mirror       direct-http  walled 0/1 read (of 1)
+    named mirror       egress-proxy walled 0/9 read (of 10)
+    named opendata     egress-proxy walled 1/9 read (of 13)
+    named registry     direct       walled 0/1 read (of 3)
+    named registry     egress-proxy walled 1/13 read (of 18)
+  read 2
+    drawn mirror-drawn direct-http  walled 0/10 read (of 18)
+    drawn mirror-drawn egress-proxy walled 0/0 read (of 2)
+    drawn repository   direct-http  walled 1/8 read (of 18)
+    drawn repository   egress-proxy walled 2/10 read (of 22)
+    named archive      egress-proxy walled 5/13 read (of 22)
+    named docs         egress-proxy walled 3/13 read (of 15)
+    named forge        egress-proxy walled 2/7 read (of 19)
+    named mirror       direct-http  walled 0/1 read (of 1)
+    named mirror       egress-proxy walled 0/9 read (of 10)
+    named opendata     egress-proxy walled 1/8 read (of 13)
+    named registry     direct       walled 0/1 read (of 3)
+    named registry     egress-proxy walled 1/13 read (of 18)
+  read 3
+    drawn mirror-drawn direct-http  walled 0/9 read (of 17)
+    drawn mirror-drawn egress-proxy walled 0/0 read (of 3)
+    drawn repository   direct-http  walled 1/8 read (of 18)
+    drawn repository   egress-proxy walled 2/11 read (of 22)
+    named archive      egress-proxy walled 5/14 read (of 22)
+    named docs         egress-proxy walled 2/13 read (of 15)
+    named forge        egress-proxy walled 2/7 read (of 19)
+    named mirror       direct-http  walled 0/1 read (of 1)
+    named mirror       egress-proxy walled 0/8 read (of 10)
+    named opendata     egress-proxy walled 1/9 read (of 13)
+    named registry     direct       walled 0/1 read (of 3)
+    named registry     egress-proxy walled 1/13 read (of 18)
+  read 4
+    drawn mirror-drawn direct-http  walled 0/10 read (of 18)
+    drawn mirror-drawn egress-proxy walled 0/0 read (of 2)
+    drawn repository   direct-http  walled 1/9 read (of 19)
+    drawn repository   egress-proxy walled 2/11 read (of 21)
+    named archive      egress-proxy walled 4/13 read (of 22)
+    named docs         egress-proxy walled 3/13 read (of 15)
+    named forge        egress-proxy walled 3/7 read (of 19)
+    named mirror       direct-http  walled 0/1 read (of 1)
+    named mirror       egress-proxy walled 0/9 read (of 10)
+    named opendata     egress-proxy walled 1/9 read (of 13)
+    named registry     direct       walled 0/1 read (of 3)
+    named registry     egress-proxy walled 1/13 read (of 18)
