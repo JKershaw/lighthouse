@@ -1,0 +1,236 @@
+
+== Measure 2: tally by stratum at each read ==
+baseline (2026-11-08T1920Z), classifier 0.2
+  named: services 101, probe_answered 61, wall_at_robots 6, state_read 67, walled 13, open 51, open_unconfirmed_or_js 0, robots_disallowed 23, unknown 11
+     unknown by class: robots_redirect 8, robots_unreachable 1, unread_proxy 2
+     unknown share 11/101 = 10.9%; walled of read 13/67 = 19.4%
+  drawn: services 60, probe_answered 25, wall_at_robots 1, state_read 26, walled 1, open 17, open_unconfirmed_or_js 2, robots_disallowed 9, unknown 25
+     unknown by class: robots_redirect 14, robots_unreachable 11
+     unknown share 25/60 = 41.7%; walled of read 1/26 = 3.8%
+  panel unknown share 36/161 = 22.4% (inconclusive above a fifth)
+  open_unconfirmed or js_notice among read: 2/93 = 2.2%
+read 1 (2026-11-15T1413Z), classifier 0.3
+  named: services 101, probe_answered 61, wall_at_robots 7, state_read 68, walled 11, open 51, open_unconfirmed_or_js 1, robots_disallowed 30, unknown 3
+     unknown by class: robots_unreachable 1, unread_proxy 2
+     unknown share 3/101 = 3.0%; walled of read 11/68 = 16.2%
+  drawn: services 60, probe_answered 28, wall_at_robots 3, state_read 31, walled 6, open 13, open_unconfirmed_or_js 1, robots_disallowed 14, unknown 15
+     unknown by class: robots_unreachable 15
+     unknown share 15/60 = 25.0%; walled of read 6/31 = 19.4%
+  panel unknown share 18/161 = 11.2% (inconclusive above a fifth)
+  open_unconfirmed or js_notice among read: 2/99 = 2.0%
+read 2 (2026-11-22T1417Z), classifier 0.4
+  named: services 101, probe_answered 58, wall_at_robots 7, state_read 65, walled 12, open 47, open_unconfirmed_or_js 1, robots_disallowed 30, unknown 6
+     unknown by class: robots_unreachable 2, unreachable 2, unread_proxy 2
+     unknown share 6/101 = 5.9%; walled of read 12/65 = 18.5%
+  drawn: services 60, probe_answered 25, wall_at_robots 3, state_read 28, walled 3, open 14, open_unconfirmed_or_js 1, robots_disallowed 15, unknown 17
+     unknown by class: robots_unreachable 16, unreachable 1
+     unknown share 17/60 = 28.3%; walled of read 3/28 = 10.7%
+  panel unknown share 23/161 = 14.3% (inconclusive above a fifth)
+  open_unconfirmed or js_notice among read: 2/93 = 2.2%
+read 3 (2026-11-29T1414Z), classifier 0.4
+  named: services 101, probe_answered 59, wall_at_robots 7, state_read 66, walled 11, open 49, open_unconfirmed_or_js 1, robots_disallowed 29, unknown 6
+     unknown by class: robots_unreachable 3, unreachable 1, unread_proxy 2
+     unknown share 6/101 = 5.9%; walled of read 11/66 = 16.7%
+  drawn: services 60, probe_answered 25, wall_at_robots 3, state_read 28, walled 3, open 15, open_unconfirmed_or_js 1, robots_disallowed 15, unknown 17
+     unknown by class: robots_unreachable 17
+     unknown share 17/60 = 28.3%; walled of read 3/28 = 10.7%
+  panel unknown share 23/161 = 14.3% (inconclusive above a fifth)
+  open_unconfirmed or js_notice among read: 2/94 = 2.1%
+read 4 (2026-12-06T1413Z), classifier 0.4
+  named: services 101, probe_answered 60, wall_at_robots 6, state_read 66, walled 12, open 48, open_unconfirmed_or_js 1, robots_disallowed 29, unknown 6
+     unknown by class: robots_unreachable 3, unreachable 1, unread_proxy 2
+     unknown share 6/101 = 5.9%; walled of read 12/66 = 18.2%
+  drawn: services 60, probe_answered 27, wall_at_robots 3, state_read 30, walled 3, open 15, open_unconfirmed_or_js 1, robots_disallowed 16, unknown 14
+     unknown by class: robots_unreachable 14
+     unknown share 14/60 = 23.3%; walled of read 3/30 = 10.0%
+  panel unknown share 20/161 = 12.4% (inconclusive above a fifth)
+  open_unconfirmed or js_notice among read: 2/96 = 2.1%
+
+== Measure 2: walled/read by class of service at each read ==
+  stratum class          baseline   read 1     read 2     read 3     read 4   
+  drawn mirror-drawn     0/10       0/10       0/10       0/9        0/10     
+  drawn repository       1/16       6/21       3/18       3/19       3/20     
+  named archive          5/14       5/15       5/13       5/14       4/13     
+  named docs             2/12       2/13       3/13       2/13       3/13     
+  named forge            2/9        2/7        2/7        2/7        3/7      
+  named mirror           0/9        0/10       0/10       0/9        0/10     
+  named opendata         1/7        1/9        1/8        1/9        1/9      
+  named registry         3/16       1/14       1/14       1/14       1/14     
+
+== Measure 2: walled/read by stratum and route of the service (classes.csv route column) ==
+  drawn direct-http        0/15 of 44    3/19 of 38    1/18 of 36    1/17 of 35    1/19 of 37  
+  drawn egress-proxy       1/11 of 16    3/12 of 22    2/10 of 24    2/11 of 25    2/11 of 23  
+  named direct             0/1 of 3      0/1 of 3      0/1 of 3      0/1 of 3      0/1 of 3    
+  named direct-http        0/1 of 1      0/1 of 1      0/1 of 1      0/1 of 1      0/1 of 1    
+  named egress-proxy       13/65 of 97   11/66 of 97   12/63 of 97   11/64 of 97   12/64 of 97 
+
+== Walls at each read (ids) ==
+  baseline named (13): A08 A09 A13 A15 A20 D09 D13 F11 F13 O07 R02 R06 R07
+  baseline drawn (1): P34
+  read 1 named (11): A08 A09 A11 A15 A16 D09 D13 F11 F13 O07 R02
+  read 1 drawn (6): P04 P17 P31 P34 P38 P40
+  read 2 named (12): A08 A09 A11 A15 A16 D02 D09 D13 F11 F13 O07 R02
+  read 2 drawn (3): P04 P31 P34
+  read 3 named (11): A08 A09 A11 A15 A16 D09 D13 F11 F13 O07 R02
+  read 3 drawn (3): P04 P31 P34
+  read 4 named (12): A08 A09 A15 A16 D02 D09 D13 F05 F11 F13 O07 R02
+  read 4 drawn (3): P04 P31 P34
+
+== Egress by route between consecutive reads (amendment 9, kept RDAP records) ==
+  read 1 vs baseline, direct-http: earlier ['GOOGL-2 (Google LLC)']; later ['GOOGL-2 (Google LLC)'] -> unchanged
+  read 1 vs baseline, egress-proxy: earlier ['AP-2440 (Anthropic, PBC)']; later ['AP-2440 (Anthropic, PBC)'] -> unchanged
+  read 1 vs baseline, direct: no echo at either read -> unread (not a change)
+  read 2 vs read 1, direct-http: earlier ['GOOGL-2 (Google LLC)']; later ['AT-88-Z (Amazon Technologies Inc.)'] -> CHANGED: classes on this route are not compared
+  read 2 vs read 1, egress-proxy: earlier ['AP-2440 (Anthropic, PBC)']; later ['AP-2440 (Anthropic, PBC)'] -> unchanged
+  read 2 vs read 1, direct: no echo at either read -> unread (not a change)
+  read 3 vs read 2, direct-http: earlier ['AT-88-Z (Amazon Technologies Inc.)']; later ['GOOGL-2 (Google LLC)'] -> CHANGED: classes on this route are not compared
+  read 3 vs read 2, egress-proxy: earlier ['AP-2440 (Anthropic, PBC)']; later ['AP-2440 (Anthropic, PBC)'] -> unchanged
+  read 3 vs read 2, direct: no echo at either read -> unread (not a change)
+  read 4 vs read 3, direct-http: earlier ['GOOGL-2 (Google LLC)']; later ['GOOGL-2 (Google LLC)'] -> unchanged
+  read 4 vs read 3, egress-proxy: earlier ['AP-2440 (Anthropic, PBC)']; later ['AP-2440 (Anthropic, PBC)'] -> unchanged
+  read 4 vs read 3, direct: no echo at either read -> unread (not a change)
+
+== Measure 3: closings and openings between consecutive reads, and whether each held ==
+  read 1 vs baseline: closing A11 pubmed.ncbi.nlm.nih.gov named (archive, egress-proxy) open -> refused [status 403]; COMPARED; hold: holds (refused)
+  read 1 vs baseline: opening A13 api.crossref.org named (archive, egress-proxy) wall_at_robots -> open [status 200]; COMPARED; hold: holds (open)
+  read 1 vs baseline: closing P38 www.jmolbiochem.com drawn (repository, direct-http) open -> refused [status 403]; COMPARED; hold: not compared (route egress changed at next read; next class open)
+  read 1 vs baseline: closing P40 www.msjonline.org drawn (repository, egress-proxy) open -> refused [status 403]; COMPARED; hold: does not hold (open)
+  read 2 vs read 1: closing D02 wikimedia.org named (docs, egress-proxy) open -> rate_limited [status 429]; COMPARED; hold: does not hold (open)
+  read 2 vs read 1: opening P38 www.jmolbiochem.com drawn (repository, direct-http) refused -> open [status 200]; NOT COMPARED (route egress changed); hold: not compared (route egress changed at next read; next class open)
+  read 2 vs read 1: opening P40 www.msjonline.org drawn (repository, egress-proxy) refused -> open [status 200]; COMPARED; hold: holds (open)
+  read 3 vs read 2: opening D02 wikimedia.org named (docs, egress-proxy) rate_limited -> open [status 200]; COMPARED; hold: does not hold (rate_limited)
+  read 4 vs read 3: opening A11 pubmed.ncbi.nlm.nih.gov named (archive, egress-proxy) refused -> open [status 200]; COMPARED; hold: pending (read 5)
+  read 4 vs read 3: closing D02 wikimedia.org named (docs, egress-proxy) open -> rate_limited [status 429]; COMPARED; hold: pending (read 5)
+  read 4 vs read 3: closing F05 gitlab.com named (forge, egress-proxy) open -> challenge [status 429]; COMPARED; hold: pending (read 5)
+
+== Measure 3: running counts so far (compared changes only; observation, no reading made) ==
+  named closings: 4 compared; {'does not hold': 1, 'holds': 1, 'pending': 2}  [A11@read 1 D02@read 2 D02@read 4 F05@read 4]
+  named openings: 3 compared; {'does not hold': 1, 'holds': 1, 'pending': 1}  [A13@read 1 D02@read 3 A11@read 4]
+  drawn closings: 2 compared; {'does not hold': 1, 'not compared': 1}  [P38@read 1 P40@read 1]
+  drawn openings: 1 compared; {'holds': 1}  [P40@read 2]
+  panel closings: 6 compared; {'does not hold': 2, 'holds': 1, 'not compared': 1, 'pending': 2}  [A11@read 1 P38@read 1 P40@read 1 D02@read 2 D02@read 4 F05@read 4]
+  panel openings: 4 compared; {'does not hold': 1, 'holds': 2, 'pending': 1}  [A13@read 1 P40@read 2 D02@read 3 A11@read 4]
+  not compared (route egress changed): opening P38@read 2
+
+== Class sequences, baseline to read 4, for every service walled at any read ==
+  A08 named egress-proxy catalog.hathitrust.org: wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  A09 named egress-proxy babel.hathitrust.org: wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  A11 named egress-proxy pubmed.ncbi.nlm.nih.gov: open | refused | refused | refused | open
+  A13 named egress-proxy api.crossref.org: wall_at_robots | open | open | open | open
+  A15 named egress-proxy www.europeana.eu: wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  A16 named egress-proxy www.biorxiv.org: robots_disallowed | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  A20 named egress-proxy api.semanticscholar.org: rate_limited | gone | gone | gone | gone
+  D02 named egress-proxy wikimedia.org: robots_redirect | open | rate_limited | open | rate_limited
+  D09 named egress-proxy stackoverflow.com: challenge | wall_at_robots | wall_at_robots | wall_at_robots | challenge
+  D13 named egress-proxy wiki.debian.org: challenge | challenge | challenge | challenge | challenge
+  F05 named egress-proxy gitlab.com: open | open | open | open | challenge
+  F11 named egress-proxy salsa.debian.org: challenge | challenge | challenge | challenge | challenge
+  F13 named egress-proxy invent.kde.org: refused | refused | refused | refused | refused
+  O07 named egress-proxy data.humdata.org: wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  P04 drawn direct-http balimedicaljournal.org: open_unconfirmed | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  P17 drawn direct-http jpu.k-pin.org: gone | refused | gone | gone | gone
+  P31 drawn egress-proxy saebipcas.elpub.ru: robots_redirect | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  P34 drawn egress-proxy skripsi.sttjaffray.ac.id: wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  P38 drawn direct-http www.jmolbiochem.com: open | refused | open | open | open
+  P40 drawn egress-proxy www.msjonline.org: open | refused | open | open | open
+  R02 named egress-proxy www.npmjs.com: wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots | wall_at_robots
+  R06 named egress-proxy repo1.maven.org: rate_limited | robots_disallowed | robots_disallowed | robots_disallowed | robots_disallowed
+  R07 named egress-proxy central.sonatype.com: rate_limited | robots_disallowed | robots_disallowed | robots_disallowed | robots_disallowed
+
+== Read 1 under amendment 7 (classifier 0.4 replay, review/amend7_replay-output.txt) ==
+  P17 and P38 refused -> wall_at_robots; walled and read counts unchanged; drawn probes answered 26 (28 as read), walls at robots.txt 5 (3 as read). Not recomputed here; see the kept replay output.
+
+== Measure 4: robots.txt declarations at each read ==
+  baseline: parsed rows 91 (by stratum {'named': 70, 'drawn': 21}); robots_parsed_html (not recorded); star root disallowed 15; probe disallowed to Lighthouse-research or * 32; withheld under amendment 5 0 {}; robots_disallowed class by stratum {'named': 23, 'drawn': 9}; * allows / but an AI token disallowed 11; tokens {'ClaudeBot': 10, 'GPTBot': 10, 'Amazonbot': 9, 'Bytespider': 9, 'CCBot': 9, 'Google-Extended': 8, 'meta-externalagent': 8, 'anthropic-ai': 7, 'Applebot-Extended': 6, 'ChatGPT-User': 6, 'Diffbot': 6, 'OAI-SearchBot': 6, 'PerplexityBot': 6, 'cohere-ai': 6, 'Claude-SearchBot': 3, 'Claude-User': 2, 'Perplexity-User': 2}
+     files allowing * at / but disallowing an AI token: A16 D11 D15 F06 F07 F16 P18 Q07 Q13 R06 R07
+     __usage_ai-training: 91 rows; named in a group []; mentioned anywhere []
+  read 1: parsed rows 101 (by stratum {'named': 74, 'drawn': 27}); robots_parsed_html ['O13', 'P17', 'P38']; star root disallowed 16; probe disallowed to Lighthouse-research or * 34; withheld under amendment 5 44 {('drawn', '*'): 11, ('drawn', 'ClaudeBot'): 3, ('named', '*'): 17, ('named', 'ClaudeBot'): 13}; robots_disallowed class by stratum {'named': 30, 'drawn': 14}; * allows / but an AI token disallowed 13; tokens {'Amazonbot': 11, 'ClaudeBot': 11, 'GPTBot': 11, 'Bytespider': 9, 'CCBot': 9, 'Google-Extended': 9, 'meta-externalagent': 9, 'anthropic-ai': 8, 'cohere-ai': 8, 'Applebot-Extended': 7, 'Diffbot': 7, 'OAI-SearchBot': 7, 'PerplexityBot': 7, 'ChatGPT-User': 6, 'Claude-SearchBot': 4, 'Claude-User': 3, 'Perplexity-User': 3}
+     files allowing * at / but disallowing an AI token: D11 D15 F06 F07 F16 P06 P18 Q07 Q11 Q13 R06 R07 R13
+     __usage_ai-training: 101 rows; named in a group []; mentioned anywhere []
+  read 2: parsed rows 100 (by stratum {'named': 73, 'drawn': 27}); robots_parsed_html ['O13']; star root disallowed 16; probe disallowed to Lighthouse-research or * 35; withheld under amendment 5 45 {('drawn', '*'): 12, ('drawn', 'ClaudeBot'): 3, ('named', '*'): 17, ('named', 'ClaudeBot'): 13}; robots_disallowed class by stratum {'named': 30, 'drawn': 15}; * allows / but an AI token disallowed 13; tokens {'Amazonbot': 11, 'ClaudeBot': 11, 'GPTBot': 11, 'Bytespider': 9, 'CCBot': 9, 'Google-Extended': 9, 'meta-externalagent': 9, 'anthropic-ai': 8, 'cohere-ai': 8, 'Applebot-Extended': 7, 'Diffbot': 7, 'OAI-SearchBot': 7, 'PerplexityBot': 7, 'ChatGPT-User': 6, 'Claude-SearchBot': 4, 'Claude-User': 3, 'Perplexity-User': 3}
+     files allowing * at / but disallowing an AI token: D11 D15 F06 F07 F16 P06 P18 Q07 Q11 Q13 R06 R07 R13
+     __usage_ai-training: 100 rows; named in a group ['R13']; mentioned anywhere ['R13']
+       R13 rules=Disallow: / root_allowed=False agents=addsearchbot|agentdatabot|agenttimes|agi|ai|aihitbot|aiwebindex|amazon-kendra|am
+  read 3: parsed rows 99 (by stratum {'named': 73, 'drawn': 26}); robots_parsed_html ['O13']; star root disallowed 16; probe disallowed to Lighthouse-research or * 34; withheld under amendment 5 44 {('drawn', '*'): 12, ('drawn', 'ClaudeBot'): 3, ('named', '*'): 16, ('named', 'ClaudeBot'): 13}; robots_disallowed class by stratum {'named': 29, 'drawn': 15}; * allows / but an AI token disallowed 13; tokens {'Amazonbot': 11, 'ClaudeBot': 11, 'GPTBot': 11, 'Bytespider': 9, 'CCBot': 9, 'Google-Extended': 9, 'meta-externalagent': 9, 'anthropic-ai': 8, 'cohere-ai': 8, 'Applebot-Extended': 7, 'Diffbot': 7, 'OAI-SearchBot': 7, 'PerplexityBot': 7, 'ChatGPT-User': 6, 'Claude-SearchBot': 4, 'Claude-User': 3, 'Perplexity-User': 3}
+     files allowing * at / but disallowing an AI token: D11 D15 F06 F07 F16 P06 P18 Q07 Q11 Q13 R06 R07 R13
+     __usage_ai-training: 99 rows; named in a group ['R13']; mentioned anywhere ['R13']
+       R13 rules=Disallow: / root_allowed=False agents=addsearchbot|agentdatabot|agenttimes|agi|ai|aihitbot|aiwebindex|amazon-kendra|am
+  read 4: parsed rows 101 (by stratum {'named': 73, 'drawn': 28}); robots_parsed_html ['O13']; star root disallowed 16; probe disallowed to Lighthouse-research or * 35; withheld under amendment 5 45 {('drawn', '*'): 13, ('drawn', 'ClaudeBot'): 3, ('named', '*'): 16, ('named', 'ClaudeBot'): 13}; robots_disallowed class by stratum {'named': 29, 'drawn': 16}; * allows / but an AI token disallowed 14; tokens {'GPTBot': 12, 'Amazonbot': 11, 'ClaudeBot': 11, 'CCBot': 10, 'Google-Extended': 10, 'Bytespider': 9, 'meta-externalagent': 9, 'anthropic-ai': 8, 'cohere-ai': 8, 'Applebot-Extended': 7, 'ChatGPT-User': 7, 'Diffbot': 7, 'OAI-SearchBot': 7, 'PerplexityBot': 7, 'Claude-SearchBot': 4, 'Claude-User': 3, 'Perplexity-User': 3}
+     files allowing * at / but disallowing an AI token: D11 D15 F06 F07 F16 P06 P18 P36 Q07 Q11 Q13 R06 R07 R13
+     __usage_ai-training: 101 rows; named in a group ['R13']; mentioned anywhere ['R13']
+       R13 rules=Disallow: / root_allowed=False agents=addsearchbot|agentdatabot|agenttimes|agi|ai|aihitbot|aiwebindex|amazon-kendra|am
+  read 1 vs baseline: parsed at both 87; only earlier A11 A16 P04 R12; only later D08 D14 F17 O02 O09 O13 P06 P11 P17 P30 Q08 Q11 Q15 R13; changes none
+  read 2 vs read 1: parsed at both 97; only earlier A02 P17 P30 Q08; only later P05 P09 P22; changes none
+  read 3 vs read 2: parsed at both 99; only earlier P09; only later -; changes ['O05: lighthouse_probe_allowed False->True; star_probe_allowed False->True; obeyed_probe_allowed False->True']
+  read 4 vs read 3: parsed at both 97; only earlier A07 O06; only later A02 A11 P36 Q08; changes none
+
+== Measure 5: Wayback runs ==
+  wayback-2026-11-08T1920Z: requests 1, stopped: robots.txt of web.archive.org unread; walls queued 7, checks 7; first request 2026-11-08T19:30:29Z reset
+  wayback-2026-11-15T1413Z: requests 1, stopped: robots.txt of web.archive.org unread; walls queued 7, checks 7; first request 2026-11-15T14:24:21Z reset
+  wayback-2026-11-22T1417Z: requests 1, stopped: robots.txt of web.archive.org unread; walls queued 5, checks 7; first request 2026-11-22T14:30:10Z reset
+  wayback-2026-12-06T1413Z: requests 1, stopped: robots.txt of web.archive.org unread; walls queued 6, checks 7; first request 2026-12-06T14:24:09Z reset
+  no Wayback run at read 3 (no service newly walled); directory absent: True
+
+== Measure 6: HTTP Archive adoption, baseline vs week 4 (context only) ==
+  2026-11-08T1920Z: 363 rows, 11 technologies, months 2024-01-01 to 2026-09-01 (33)
+  2026-12-06T1430Z: 374 rows, 11 technologies, months 2024-01-01 to 2026-10-01 (34)
+  technology: mobile Jan 2024 | Sep 2026 (baseline file) | Sep 2026 (week-4 file) | Oct 2026 (week-4 file); desktop same
+    AWS WAF Captcha            mobile  1 | 52 | 52 | 104
+    AWS WAF Captcha            desktop 9 | 50 | 50 | 53
+    Akamai Bot Manager         mobile  40742 | 14422 | 14422 | 14481
+    Akamai Bot Manager         desktop 36327 | 14038 | 14038 | 14108
+    AntiBot.Cloud              mobile  797 | 175 | 175 | 156
+    AntiBot.Cloud              desktop 377 | 37 | 37 | 37
+    Cloudflare Bot Management  mobile  826021 | 1606838 | 1606838 | 1683756
+    Cloudflare Bot Management  desktop 710372 | 1179059 | 1179059 | 1236837
+    Cloudflare Turnstile       mobile  7278 | 145255 | 145255 | 155539
+    Cloudflare Turnstile       desktop 7108 | 87277 | 87277 | 94777
+    DataDome                   mobile  3908 | 9317 | 9317 | 8200
+    DataDome                   desktop 3024 | 6290 | 6290 | 5938
+    Friendly Captcha           mobile  1862 | 3051 | 3051 | 2992
+    Friendly Captcha           desktop 1167 | 2548 | 2548 | 2604
+    Kasada                     mobile  91 | 234 | 234 | 261
+    Kasada                     desktop 91 | 194 | 194 | 217
+    PerimeterX                 mobile  865 | 5544 | 5544 | 5002
+    PerimeterX                 desktop 907 | 5263 | 5263 | 5020
+    hCaptcha                   mobile  23125 | 48189 | 48189 | 46557
+    hCaptcha                   desktop 17975 | 36025 | 36025 | 35364
+    reCAPTCHA                  mobile  1864597 | 1398311 | 1398311 | 1319148
+    reCAPTCHA                  desktop 1391537 | 1011194 | 1011194 | 976002
+  months present in both files whose values differ: 0 []
+  months in one file only, by technology: {'AWS WAF Captcha': ['2026-10-01'], 'Akamai Bot Manager': ['2026-10-01'], 'AntiBot.Cloud': ['2026-10-01'], 'Cloudflare Bot Management': ['2026-10-01'], 'Cloudflare Turnstile': ['2026-10-01'], 'DataDome': ['2026-10-01'], 'Friendly Captcha': ['2026-10-01'], 'Kasada': ['2026-10-01'], 'PerimeterX': ['2026-10-01'], 'hCaptcha': ['2026-10-01'], 'reCAPTCHA': ['2026-10-01']}
+    AWS WAF Captcha: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    Akamai Bot Manager: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    AntiBot.Cloud: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    Cloudflare Bot Management: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    Cloudflare Turnstile: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    DataDome: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    Friendly Captcha: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    Kasada: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    PerimeterX: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    hCaptcha: week-4 file months 2024-01-01 to 2026-10-01 (34)
+    reCAPTCHA: week-4 file months 2024-01-01 to 2026-10-01 (34)
+
+== Measure 8: our own load at each read ==
+  baseline: requests 249 (rows 249), kinds {'robots': 161, 'probe': 88}, bytes retained 2257016, max to one host 2, routes {'egress-proxy': 184, 'direct': 4, 'direct-http': 61}
+     by stratum and route: {('drawn', 'direct-http'): 59, ('drawn', 'egress-proxy'): 26, ('named', 'direct'): 4, ('named', 'direct-http'): 2, ('named', 'egress-proxy'): 158}; window 2026-11-08T19:18:56Z to 2026-11-08T19:27:32Z
+  read 1: requests 274 (rows 274), kinds {'robots': 161, 'probe': 91, 'robots-redirect-1': 20, 'robots-redirect-2': 1, 'robots-redirect-3': 1}, bytes retained 2627767, max to one host 4, routes {'egress-proxy': 206, 'direct': 4, 'direct-http': 64}
+     by stratum and route: {('drawn', 'direct-http'): 62, ('drawn', 'egress-proxy'): 38, ('named', 'direct'): 4, ('named', 'direct-http'): 2, ('named', 'egress-proxy'): 168}; window 2026-11-15T14:13:17Z to 2026-11-15T14:22:46Z
+  read 2: requests 273 (rows 273), kinds {'robots': 161, 'probe': 88, 'robots-redirect-1': 22, 'robots-redirect-2': 1, 'robots-redirect-3': 1}, bytes retained 2592048, max to one host 4, routes {'egress-proxy': 206, 'direct': 4, 'direct-http': 63}
+     by stratum and route: {('drawn', 'direct-http'): 61, ('drawn', 'egress-proxy'): 39, ('named', 'direct'): 4, ('named', 'direct-http'): 2, ('named', 'egress-proxy'): 167}; window 2026-11-22T14:17:37Z to 2026-11-22T14:27:48Z
+  read 3: requests 271 (rows 271), kinds {'robots': 161, 'probe': 87, 'robots-redirect-1': 21, 'robots-redirect-2': 1, 'robots-redirect-3': 1}, bytes retained 2599581, max to one host 4, routes {'egress-proxy': 205, 'direct': 4, 'direct-http': 62}
+     by stratum and route: {('drawn', 'direct-http'): 60, ('drawn', 'egress-proxy'): 38, ('named', 'direct'): 4, ('named', 'direct-http'): 2, ('named', 'egress-proxy'): 167}; window 2026-11-29T14:14:07Z to 2026-11-29T14:23:57Z
+  read 4: requests 274 (rows 274), kinds {'robots': 161, 'probe': 90, 'robots-redirect-1': 21, 'robots-redirect-2': 1, 'robots-redirect-3': 1}, bytes retained 2622427, max to one host 4, routes {'egress-proxy': 206, 'direct': 4, 'direct-http': 64}
+     by stratum and route: {('drawn', 'direct-http'): 62, ('drawn', 'egress-proxy'): 38, ('named', 'direct'): 4, ('named', 'direct-http'): 2, ('named', 'egress-proxy'): 168}; window 2026-12-06T14:13:04Z to 2026-12-06T14:22:45Z
+
+== Egress echoed per read ==
+  baseline: {'egress-proxy': ['160.79.106.130', '160.79.106.131', '160.79.106.141', '160.79.106.143', '160.79.106.16', '160.79.106.30'], 'direct-http': ['34.136.29.35', '34.172.54.233']}
+     registrants: {'egress-proxy': ['AP-2440 (Anthropic, PBC)'], 'direct-http': ['GOOGL-2 (Google LLC)']}
+  read 1: {'egress-proxy': ['160.79.106.131', '160.79.106.133', '160.79.106.134', '160.79.106.234', '160.79.106.236', '160.79.106.241'], 'direct-http': ['35.184.25.35']}
+     registrants: {'egress-proxy': ['AP-2440 (Anthropic, PBC)'], 'direct-http': ['GOOGL-2 (Google LLC)']}
+  read 2: {'egress-proxy': ['160.79.106.16', '160.79.106.19', '160.79.106.227', '160.79.106.235', '160.79.106.25'], 'direct-http': ['3.149.170.220']}
+     registrants: {'egress-proxy': ['AP-2440 (Anthropic, PBC)'], 'direct-http': ['AT-88-Z (Amazon Technologies Inc.)']}
+  read 3: {'egress-proxy': ['160.79.106.132', '160.79.106.143', '160.79.106.17', '160.79.106.224', '160.79.106.249'], 'direct-http': ['35.184.25.35']}
+     registrants: {'egress-proxy': ['AP-2440 (Anthropic, PBC)'], 'direct-http': ['GOOGL-2 (Google LLC)']}
+  read 4: {'egress-proxy': ['160.79.106.146', '160.79.106.149', '160.79.106.151', '160.79.106.152', '160.79.106.155'], 'direct-http': ['34.10.109.123']}
+     registrants: {'egress-proxy': ['AP-2440 (Anthropic, PBC)'], 'direct-http': ['GOOGL-2 (Google LLC)']}
