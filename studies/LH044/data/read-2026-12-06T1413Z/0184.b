@@ -1,0 +1,1 @@
+[body withheld by Lighthouse: the site's robots.txt refuses AI-training or archiving crawlers or all bots, or the page reserves itself (the keeper's decision of 21 November 2026); hash, headers and extract in 0184.withheld.json]
