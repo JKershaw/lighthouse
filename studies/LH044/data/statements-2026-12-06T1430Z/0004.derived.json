@@ -1,0 +1,24 @@
+{
+ "url": "https://stackoverflow.blog/2026/02/26/how-pay-per-crawl-is-reshaping-data-monetization/",
+ "read_utc": "2026-12-06T14:32:13Z",
+ "http_status": 200,
+ "content_type": "text/html;charset=utf-8",
+ "bytes": 71279,
+ "sha256": "c4659fe7045ff947a6277d5cfccc8110297906ae6652ce40930cf2f86666bbe8",
+ "statement": "S24",
+ "service": "D09",
+ "fetch_log": "studies/LH044/data/statements-2026-12-06T1430Z/readlog.csv (n=4)",
+ "body_kept": "no: GPTBot (a training or archiving crawler) is refused at this path",
+ "body_removed": "Body not kept under the keeper's decision of 21 November 2026 (notes/keeper/2026-11-21-robots-intent.md): the site's robots.txt refuses AI-training or archiving crawlers, or all bots, or the page reserves itself from AI use, so Lighthouse keeps the URL, read time, status, SHA-256 of the bytes received and the facts its records use, not the page.",
+ "extracted": {
+  "title": "Beyond block or allow: How pay-per-crawl is reshaping public data monetization",
+  "author": "Eira May (B2B Editor, staff)",
+  "published": "2026-02-26 (URL path; no date read in the page text)",
+  "quotation_1": "\"We needed to protect our data against commercial usage for model training, but still allow access to our community.\" (Janice Manningham, Strategic Product Leader at Stack Overflow, as quoted)",
+  "quotation_2": "\"We're basically just playing whack-a-mole,\" (Josh Zhang, Site Reliability Engineer at Stack Overflow, as quoted, on blocklists of aggressive AI crawlers)",
+  "quotation_3": "When Stack Overflow enabled pay-per-crawl, some bots that had previously received a hard 403 block simply stopped sending traffic after receiving the 402.",
+  "quotation_4": "Stack Overflow and Cloudflare have co-launched a pay-per-crawl model",
+  "words_for_the_traffic": "AI crawlers; aggressive AI crawlers; bots; AI training bots; anonymous bot traffic (of a planned Cloudflare extension)",
+  "not_in_the_page": "No mention of robots.txt served with HTTP 418, of challenges to readers, or of a date for any change to anonymous access (by the reader's reading of the text extracted from the bytes received)."
+ }
+}
