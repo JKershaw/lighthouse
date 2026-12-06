@@ -32,6 +32,11 @@
      0.3 (amendment 7); the `powf:` echo key on read 1's P04 body, with the baseline's echoes
      unchanged (amendment 8); and the egress rule by registrant organisation, from the kept RDAP
      records, on the baseline against read 1 (amendment 9).
+ 11. Amendment 11 (6 December 2026, post hoc, after read 4): read 4's retained 418 robots.txt of
+     stackoverflow.com (0106) reads as no rules under 0.4 and as rules under 0.5, which withhold
+     the probe for Lighthouse-research and for every provider; a 4xx with no rule group (a 404 page,
+     an empty body, a group with no rule) stays unavailable; a 403 challenge or a 429 at robots.txt
+     stays a wall; version_for keeps read 4 at 0.4 and read 5 at 0.5.
 
 Usage: python3 -I studies/LH044/scripts/test_lh044.py
 """
@@ -503,6 +508,34 @@ syn = compare_reads.egress({'egress_ip_echoed': {'r': ['10.0.0.1'], 's': ['10.0.
 check('egress rule: another registrant is a change; an address no kept record covers is undecided; no echo is unread',
       syn['r']['verdict'].startswith('CHANGED') and syn['s']['verdict'].startswith('undecided')
       and syn['t']['verdict'].startswith('unread'))
+
+# 11. Amendment 11
+print('\n11. amendment 11: 4xx robots.txt with rules')
+R4 = collect.ROOT / 'data' / 'read-2026-12-06T1413Z'
+log4 = {r['n']: r for r in csv.DictReader(open(R4 / 'readlog.csv'))}
+so = collect._load_resp(R4, 106)
+so.update({'error': None, 'url': log4['106']['url'], 'truncated': log4['106']['truncated']})
+o4 = collect.robots_outcome(so, '0.4')
+o5 = collect.robots_outcome(so, '0.5')
+check('D09 0106 (418 with rules): 0.4 unavailable, 0.5 parsed', o4[0] == 'unavailable' and o5[0] == 'parsed')
+probe = [x for x in json.load(open(R4 / 'services.json'))['services'] if x['id'] == 'D09'][0]['url']
+check('D09 under 0.5: probe withheld for every provider setting',
+      all(not collect.obey(o5[1], probe, pv).allowed for pv in (None, 'anthropic', 'openai')))
+def syn4(st, body, headers=None):
+    return {'error': None, 'status': st, 'headers': headers or [('Content-Type', 'text/plain')],
+            'body': body, 'url': 'https://x.example/robots.txt', 'truncated': 'False'}
+check('404 HTML page, empty 410 and a 403 group without a rule stay unavailable under 0.5',
+      collect.robots_outcome(syn4(404, b'<html><body>Not found</body></html>', [('Content-Type', 'text/html')]), '0.5')[0] == 'unavailable'
+      and collect.robots_outcome(syn4(410, b''), '0.5')[0] == 'unavailable'
+      and collect.robots_outcome(syn4(403, b'User-agent: *\n'), '0.5')[0] == 'unavailable')
+check('a 429 and a 403 Cloudflare challenge at robots.txt stay wall_at_robots under 0.5',
+      collect.robots_outcome(syn4(429, b'User-agent: *\nDisallow: /\n'), '0.5')[2] == 'wall_at_robots'
+      and collect.robots_outcome(syn4(403, b'User-agent: *\nDisallow: /\n',
+                                      [('Content-Type', 'text/html'), ('cf-mitigated', 'challenge')]), '0.5')[2] == 'wall_at_robots')
+check('a 403 robots.txt allowing all is parsed and allows the probe under 0.5',
+      collect.obey(collect.robots_outcome(syn4(403, b'User-agent: *\nAllow: /\n'), '0.5')[1], 'https://x.example/a', 'anthropic').allowed)
+check('version_for: read 4 stays 0.4, read 5 is 0.5',
+      collect.version_for('2026-12-06T1413Z') == '0.4' and collect.version_for('2026-12-13T1400Z') == '0.5')
 
 print('\n%d failed' % len(fails))
 sys.exit(1 if fails else 0)

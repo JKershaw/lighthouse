@@ -1,0 +1,1 @@
+[body withheld by Lighthouse: robots.txt at this host refuses / to every crawler (owner's intention, keeper's rule of 21 November); hash, headers and derived class in 0107.withheld.json]

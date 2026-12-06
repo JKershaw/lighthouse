@@ -294,6 +294,14 @@ def robots_outcome(res, version=CLASSIFIER_VERSION):
     if 300 <= st < 400:
         return 'redirect', None, 'robots_redirect', header(res, 'location')[:120]
     if 400 <= st < 500:
+        if version >= '0.5':
+            # amendment 11 (6 December 2026, from read 5): a 4xx answer whose body parses into at
+            # least one user-agent group carrying an allow or disallow rule states the owner's rules,
+            # and they govern as a 200's would (AGENTS.md: the owner's intention as well as the letter)
+            truncated = str(res.get('truncated', False)) == 'True'
+            groups = robots_rules.parse(robots_rules.complete_text(res['body'] or b'', truncated))
+            if any(g.agents and g.rules for g in groups):
+                return 'parsed', groups, '', ''
         return 'unavailable', [], '', ''   # RFC 9309: unavailable, crawling allowed
     return 'unreachable', None, 'robots_unreachable', str(st)
 
@@ -421,7 +429,7 @@ def do_classify(label):
     meta = json.load(open(d / 'services.json'))
     log = {r['n']: r for r in csv.DictReader(open(d / 'readlog.csv'))}
     version = version_for(label)
-    rows, robots_rows, robots_html = [], [], []
+    rows, robots_rows, robots_html, robots_4xx = [], [], [], []
     for s in meta['services']:
         cls, det, status, ra = s['pre_class'], s['pre_detail'], '', ''
         if s['robots_n'] and not s['probe_n'] and cls not in ('robots_disallowed', 'not_probed_host_cap') \
@@ -464,6 +472,8 @@ def do_classify(label):
             root = '%s://%s/' % (urlsplit(s['url']).scheme, urlsplit(s['url']).netloc)
             rbody = _load_resp(d, s['robots_n'])['body']
             rcut = log[str(s['robots_n'])]['truncated'] == 'True'
+            if str(log[str(s['robots_n'])]['status']).startswith('4'):
+                robots_4xx.append(s['id'])   # amendment 11: rules read from a 4xx answer, listed
             if rbody.lstrip()[:1] == b'<':
                 # amendment 7: a markup answer parsed as robots.txt, for the checkpoint to look at (by
                 # body, not Content-Type: export.arxiv.org serves a real robots.txt as text/html)
@@ -508,6 +518,8 @@ def do_classify(label):
         summ['by_stratum'].setdefault(r['stratum'], {}).setdefault(r['class'], 0)
         summ['by_stratum'][r['stratum']][r['class']] += 1
     summ['robots_parsed_html'] = robots_html   # amendment 7: each one listed in the checkpoint
+    if version >= '0.5':
+        summ['robots_4xx_rules'] = robots_4xx   # amendment 11: each one listed in the checkpoint
     if 'provider' in meta:   # reads made under amendment 5 name the rule and the provider they obeyed
         summ['robots_rules'], summ['provider'] = meta['robots_rules'], meta['provider']
     hosts = {}

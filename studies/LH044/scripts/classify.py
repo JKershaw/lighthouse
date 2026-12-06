@@ -20,13 +20,17 @@ reproduce the baseline's derived tables as they were made.
 import re
 from urllib.parse import urlsplit, quote, unquote
 
-CLASSIFIER_VERSION = '0.4'
+CLASSIFIER_VERSION = '0.5'
 # Amendment 4 (8 November 2026, post hoc, from read 1): reads labelled before AMENDMENT4_FROM are
 # classified as version 0.2, so the baseline stays as read; later reads as 0.3.
 AMENDMENT4_FROM = '2026-11-09'
 # Amendment 7 (16 November 2026, post hoc, after read 1 and its review R-0072, from read 2): reads
 # labelled from AMENDMENT7_FROM are classified as version 0.4; read 1 stays as read (0.3).
 AMENDMENT7_FROM = '2026-11-16'
+# Amendment 11 (6 December 2026, post hoc, after read 4, from read 5): reads labelled from
+# AMENDMENT11_FROM are version 0.5, which differs from 0.4 only in collect.robots_outcome: a 4xx
+# robots.txt (other than a wall) whose body parses into a group with a rule is read as rules.
+AMENDMENT11_FROM = '2026-12-07'
 
 
 # Amendment 5 (8 November 2026, the keeper's decision, from read 1): robots.txt groups obeyed under
@@ -35,6 +39,8 @@ AMENDMENT5_FROM = '2026-11-09'
 
 
 def version_for(label):
+    if label >= AMENDMENT11_FROM:
+        return '0.5'
     if label >= AMENDMENT7_FROM:
         return '0.4'
     return '0.3' if label >= AMENDMENT4_FROM else '0.2'
