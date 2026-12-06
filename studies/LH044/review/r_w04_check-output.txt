@@ -1,0 +1,172 @@
+== Measure 2: tallies by stratum per read ==
+read = not unknown and not declared; walled = class in WALL
+baseline | named: probe answered 61, wall at robots 6, read 67, walled 13/67 (19.4%), declared 23, unknown 11 | drawn: probe answered 25, wall at robots 1, read 26, walled 1/26 (3.8%), declared 9, unknown 25
+   panel unknown: three classes 14/161 (8.7%); with robots_redirect (22) 36/161 (22.4%); drawn alone three 11/60 (18.3%), wide 25/60 (41.7%); open_unconfirmed/js_notice 2 of 93 read
+   over one fifth (>32.2 of 161)? three classes: False; wide: True
+read 1 | named: probe answered 61, wall at robots 7, read 68, walled 11/68 (16.2%), declared 30, unknown 3 | drawn: probe answered 28, wall at robots 3, read 31, walled 6/31 (19.4%), declared 14, unknown 15
+   panel unknown: three classes 18/161 (11.2%); with robots_redirect (0) 18/161 (11.2%); drawn alone three 15/60 (25.0%), wide 15/60 (25.0%); open_unconfirmed/js_notice 2 of 99 read
+   over one fifth (>32.2 of 161)? three classes: False; wide: False
+read 2 | named: probe answered 58, wall at robots 7, read 65, walled 12/65 (18.5%), declared 30, unknown 6 | drawn: probe answered 25, wall at robots 3, read 28, walled 3/28 (10.7%), declared 15, unknown 17
+   panel unknown: three classes 23/161 (14.3%); with robots_redirect (0) 23/161 (14.3%); drawn alone three 17/60 (28.3%), wide 17/60 (28.3%); open_unconfirmed/js_notice 2 of 93 read
+   over one fifth (>32.2 of 161)? three classes: False; wide: False
+read 3 | named: probe answered 59, wall at robots 7, read 66, walled 11/66 (16.7%), declared 29, unknown 6 | drawn: probe answered 25, wall at robots 3, read 28, walled 3/28 (10.7%), declared 15, unknown 17
+   panel unknown: three classes 23/161 (14.3%); with robots_redirect (0) 23/161 (14.3%); drawn alone three 17/60 (28.3%), wide 17/60 (28.3%); open_unconfirmed/js_notice 2 of 94 read
+   over one fifth (>32.2 of 161)? three classes: False; wide: False
+read 4 | named: probe answered 60, wall at robots 6, read 66, walled 12/66 (18.2%), declared 29, unknown 6 | drawn: probe answered 27, wall at robots 3, read 30, walled 3/30 (10.0%), declared 16, unknown 14
+   panel unknown: three classes 20/161 (12.4%); with robots_redirect (0) 20/161 (12.4%); drawn alone three 14/60 (23.3%), wide 14/60 (23.3%); open_unconfirmed/js_notice 2 of 96 read
+   over one fifth (>32.2 of 161)? three classes: False; wide: False
+
+== By class of service, walled/read ==
+('drawn', 'mirror-drawn') 0/10 0/10 0/10 0/9 0/10
+('drawn', 'repository') 1/16 6/21 3/18 3/19 3/20
+('named', 'archive') 5/14 5/15 5/13 5/14 4/13
+('named', 'docs') 2/12 2/13 3/13 2/13 3/13
+('named', 'forge') 2/9 2/7 2/7 2/7 3/7
+('named', 'mirror') 0/9 0/10 0/10 0/9 0/10
+('named', 'opendata') 1/7 1/9 1/8 1/9 1/9
+('named', 'registry') 3/16 1/14 1/14 1/14 1/14
+
+== By stratum and route: walled/read of services on route ==
+named egress-proxy 13/65 of 97 11/66 of 97 12/63 of 97 11/64 of 97 12/64 of 97
+named direct-http 0/1 of 1 0/1 of 1 0/1 of 1 0/1 of 1 0/1 of 1
+named direct 0/1 of 3 0/1 of 3 0/1 of 3 0/1 of 3 0/1 of 3
+drawn egress-proxy 1/11 of 16 3/12 of 22 2/10 of 24 2/11 of 25 2/11 of 23
+drawn direct-http 0/15 of 44 3/19 of 38 1/18 of 36 1/17 of 35 1/19 of 37
+drawn direct 0/0 of 0 0/0 of 0 0/0 of 0 0/0 of 0 0/0 of 0
+routes seen: ['direct', 'direct-http', 'egress-proxy']
+
+== Class sequences of every service ever walled ==
+F05 named gitlab.com open > open > open > open > challenge
+F11 named salsa.debian.org challenge > challenge > challenge > challenge > challenge
+F13 named invent.kde.org refused > refused > refused > refused > refused
+R02 named www.npmjs.com wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+R06 named repo1.maven.org rate_limited > robots_disallowed > robots_disallowed > robots_disallowed > robots_disallowed
+R07 named central.sonatype.com rate_limited > robots_disallowed > robots_disallowed > robots_disallowed > robots_disallowed
+D02 named wikimedia.org robots_redirect > open > rate_limited > open > rate_limited
+D09 named stackoverflow.com challenge > wall_at_robots > wall_at_robots > wall_at_robots > challenge
+D13 named wiki.debian.org challenge > challenge > challenge > challenge > challenge
+A08 named catalog.hathitrust.org wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+A09 named babel.hathitrust.org wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+A11 named pubmed.ncbi.nlm.nih.gov open > refused > refused > refused > open
+A13 named api.crossref.org wall_at_robots > open > open > open > open
+A15 named www.europeana.eu wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+A16 named www.biorxiv.org robots_disallowed > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+A20 named api.semanticscholar.org rate_limited > gone > gone > gone > gone
+O07 named data.humdata.org wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+P04 drawn balimedicaljournal.org open_unconfirmed > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+P17 drawn jpu.k-pin.org gone > refused > gone > gone > gone
+P31 drawn saebipcas.elpub.ru robots_redirect > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+P34 drawn skripsi.sttjaffray.ac.id wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots > wall_at_robots
+P38 drawn www.jmolbiochem.com open > refused > open > open > open
+P40 drawn www.msjonline.org open > refused > open > open > open
+named walled at every weekly read: 10 ['F11', 'F13', 'R02', 'D09', 'D13', 'A08', 'A09', 'A15', 'A16', 'O07']; also at baseline: 9 ['F11', 'F13', 'R02', 'D09', 'D13', 'A08', 'A09', 'A15', 'O07']
+drawn walled at every weekly read: 3 ['P04', 'P31', 'P34']; also at baseline: 1 ['P34']
+
+== Egress: registrant sets per route per read (amendment 9) ==
+  kept RDAP: ('34.128.0.0', '34.191.255.255', 'NET-34-128-0-0-1', 'Google LLC', PosixPath('data/read-2026-11-15T1413Z/rdap/34.136.29.35.json'))
+  kept RDAP: ('34.128.0.0', '34.191.255.255', 'NET-34-128-0-0-1', 'Google LLC', PosixPath('data/read-2026-11-15T1413Z/rdap/34.172.54.233.json'))
+  kept RDAP: ('35.184.0.0', '35.191.255.255', 'NET-35-184-0-0-1', 'Google LLC', PosixPath('data/read-2026-11-15T1413Z/rdap/35.184.25.35.json'))
+  kept RDAP: ('3.128.0.0', '3.255.255.255', 'NET-3-128-0-0-1', 'Amazon Technologies Inc.', PosixPath('data/read-2026-11-22T1417Z/rdap/3.149.170.220.json'))
+  kept RDAP: ('34.4.5.0', '34.63.255.255', 'NET-34-4-5-0-1', 'Google LLC', PosixPath('data/read-2026-12-06T1413Z/rdap/34.10.109.123.json'))
+  kept RDAP: ('160.79.104.0', '160.79.111.255', 'NET-160-79-104-0-1', 'Anthropic, PBC', PosixPath('data/prebrief-2026-11-08T1915Z/p11.body'))
+baseline {'egress-proxy': (['160.79.106.130', '160.79.106.131', '160.79.106.141', '160.79.106.143', '160.79.106.16', '160.79.106.30'], [('Anthropic, PBC', 'NET-160-79-104-0-1')], ['D01', 'D02', 'D03', 'R21'], 6), 'direct-http': (['34.136.29.35', '34.172.54.233'], [('Google LLC', 'NET-34-128-0-0-1')], ['P04'], 2)}
+read 1 {'egress-proxy': (['160.79.106.131', '160.79.106.133', '160.79.106.134', '160.79.106.234', '160.79.106.236', '160.79.106.241'], [('Anthropic, PBC', 'NET-160-79-104-0-1')], ['A16', 'D01', 'D02', 'D03', 'R21'], 9), 'direct-http': (['35.184.25.35'], [('Google LLC', 'NET-35-184-0-0-1')], ['P04'], 1)}
+read 2 {'egress-proxy': (['160.79.106.16', '160.79.106.19', '160.79.106.227', '160.79.106.235', '160.79.106.25'], [('Anthropic, PBC', 'NET-160-79-104-0-1')], ['A16', 'D01', 'D02', 'D03', 'R21'], 9), 'direct-http': (['3.149.170.220'], [('Amazon Technologies Inc.', 'NET-3-128-0-0-1')], ['P04'], 1)}
+read 3 {'egress-proxy': (['160.79.106.132', '160.79.106.143', '160.79.106.17', '160.79.106.224', '160.79.106.249'], [('Anthropic, PBC', 'NET-160-79-104-0-1')], ['A16', 'D01', 'D02', 'D03', 'R21'], 9), 'direct-http': (['35.184.25.35'], [('Google LLC', 'NET-35-184-0-0-1')], ['P04'], 1)}
+read 4 {'egress-proxy': (['160.79.106.146', '160.79.106.149', '160.79.106.151', '160.79.106.152', '160.79.106.155'], [('Anthropic, PBC', 'NET-160-79-104-0-1')], ['D01', 'D02', 'D03', 'R21'], 8), 'direct-http': (['34.10.109.123'], [('Google LLC', 'NET-34-4-5-0-1')], ['P04'], 1)}
+  read 1 vs baseline: {'egress-proxy': False, 'direct-http': False, 'direct': None}
+  read 2 vs read 1: {'egress-proxy': False, 'direct-http': True, 'direct': None}
+  read 3 vs read 2: {'egress-proxy': False, 'direct-http': True, 'direct': None}
+  read 4 vs read 3: {'egress-proxy': False, 'direct-http': False, 'direct': None}
+
+== Measure 3: closings and openings (closing: open -> wall; opening: wall -> open) ==
+baseline>read 1 A11 pubmed.ncbi.nlm.nih.gov closing open>refused route egress-proxy egress changed False compared True; next: held (refused); later: refused > refused > open
+baseline>read 1 A13 api.crossref.org opening wall_at_robots>open route egress-proxy egress changed False compared True; next: held (open; not walled: True); later: open > open > open
+baseline>read 1 P38 www.jmolbiochem.com closing open>refused route direct-http egress changed False compared True; next: not compared (egress changed; next class open); later: open > open > open
+baseline>read 1 P40 www.msjonline.org closing open>refused route egress-proxy egress changed False compared True; next: did not hold (open); later: open > open > open
+read 1>read 2 D02 wikimedia.org closing open>rate_limited route egress-proxy egress changed False compared True; next: did not hold (open); later: open > rate_limited
+read 1>read 2 P38 www.jmolbiochem.com opening refused>open route direct-http egress changed True compared False; next: not compared (egress changed; next class open); later: open > open
+read 1>read 2 P40 www.msjonline.org opening refused>open route egress-proxy egress changed False compared True; next: held (open; not walled: True); later: open > open
+read 2>read 3 D02 wikimedia.org opening rate_limited>open route egress-proxy egress changed False compared True; next: did not hold (rate_limited; not walled: False); later: rate_limited
+read 3>read 4 F05 gitlab.com closing open>challenge route egress-proxy egress changed False compared True; next: pending (read 5); later: 
+read 3>read 4 D02 wikimedia.org closing open>rate_limited route egress-proxy egress changed False compared True; next: pending (read 5); later: 
+read 3>read 4 A11 pubmed.ncbi.nlm.nih.gov opening refused>open route egress-proxy egress changed False compared True; next: pending (read 5); later: 
+-- also: open -> unknown, unknown -> wall etc. (not changes), for transparency:
+  baseline>read 1 D02 robots_redirect>open
+  baseline>read 1 D14 robots_redirect>open
+  baseline>read 1 O13 robots_redirect>open
+  baseline>read 1 P31 robots_redirect>wall_at_robots
+  read 1>read 2 A02 open>robots_unreachable
+  read 1>read 2 A07 open>unreachable
+  read 1>read 2 O06 open>unreachable
+  read 1>read 2 P10 open>unreachable
+  read 2>read 3 M04 open>robots_unreachable
+  read 2>read 3 A07 unreachable>open
+  read 2>read 3 P10 unreachable>open
+  read 3>read 4 M04 robots_unreachable>open
+  read 3>read 4 A02 robots_unreachable>open
+  read 3>read 4 A07 open>robots_unreachable
+  read 3>read 4 A21 open>unreachable
+-- running counts (compared changes only)
+named closing 4 {'held': 1, 'did not hold': 1, 'pending': 2}
+named opening 3 {'held': 1, 'did not hold': 1, 'pending': 1}
+drawn closing 2 {'not compared': 1, 'did not hold': 1}
+drawn opening 1 {'held': 1}
+panel closing 6 {'held': 1, 'not compared': 1, 'did not hold': 2, 'pending': 2}
+panel opening 4 {'held': 2, 'did not hold': 1, 'pending': 1}
+-- set aside (not compared): [(2, 'P38', 'drawn', 'opening')]
+
+== Read 1 under the wider unknown reading ==
+If the baseline (36/161 unknown in the wide set) is kept out of measure 3, read 1 vs baseline is set aside: closings ['A11', 'P38', 'P40'] openings ['A13'] leave the counts.
+
+== Measure 4 ==
+baseline: parsed rows 91; star disallows / 15; allow * at / but disallow an AI token 11 (GPTBot 10, ClaudeBot 10, Amazonbot 9) ['A16', 'D11', 'D15', 'F06', 'F07', 'F16', 'P18', 'Q07', 'Q13', 'R06', 'R07']; withheld 32 (named 23, drawn 9) decided by {'': 32}; usage token named [] mentioned [] of 91
+read 1: parsed rows 101; star disallows / 16; allow * at / but disallow an AI token 13 (GPTBot 11, ClaudeBot 11, Amazonbot 11) ['D11', 'D15', 'F06', 'F07', 'F16', 'P06', 'P18', 'Q07', 'Q11', 'Q13', 'R06', 'R07', 'R13']; withheld 44 (named 30, drawn 14) decided by {'ClaudeBot': 16, '*': 28}; usage token named [] mentioned [] of 101
+   parsed at both 87; changed []; new ['D08', 'D14', 'F17', 'O02', 'O09', 'O13', 'P06', 'P11', 'P17', 'P30', 'Q08', 'Q11', 'Q15', 'R13']; no longer parsed ['A11', 'A16', 'P04', 'R12']
+read 2: parsed rows 100; star disallows / 16; allow * at / but disallow an AI token 13 (GPTBot 11, ClaudeBot 11, Amazonbot 11) ['D11', 'D15', 'F06', 'F07', 'F16', 'P06', 'P18', 'Q07', 'Q11', 'Q13', 'R06', 'R07', 'R13']; withheld 45 (named 30, drawn 15) decided by {'ClaudeBot': 16, '*': 29}; usage token named ['R13'] mentioned ['R13'] of 100
+   parsed at both 97; changed [('P38', ['obeyed_decided_by'])]; new ['P05', 'P09', 'P22']; no longer parsed ['A02', 'P17', 'P30', 'Q08']
+read 3: parsed rows 99; star disallows / 16; allow * at / but disallow an AI token 13 (GPTBot 11, ClaudeBot 11, Amazonbot 11) ['D11', 'D15', 'F06', 'F07', 'F16', 'P06', 'P18', 'Q07', 'Q11', 'Q13', 'R06', 'R07', 'R13']; withheld 44 (named 29, drawn 15) decided by {'ClaudeBot': 16, '*': 28}; usage token named ['R13'] mentioned ['R13'] of 99
+   parsed at both 99; changed [('O05', ['lighthouse_probe_allowed', 'star_probe_allowed', 'obeyed_probe_allowed'])]; new []; no longer parsed ['P09']
+read 4: parsed rows 101; star disallows / 16; allow * at / but disallow an AI token 14 (GPTBot 12, ClaudeBot 11, Amazonbot 11) ['D11', 'D15', 'F06', 'F07', 'F16', 'P06', 'P18', 'P36', 'Q07', 'Q11', 'Q13', 'R06', 'R07', 'R13']; withheld 45 (named 29, drawn 16) decided by {'ClaudeBot': 16, '*': 29}; usage token named ['R13'] mentioned ['R13'] of 101
+   parsed at both 97; changed []; new ['A02', 'A11', 'P36', 'Q08']; no longer parsed ['A07', 'O06']
+
+== Measure 8 and stratum routes from readlog ==
+baseline: requests 249 (summary 249); robots/hops/probes 161/0/88; max to one host 2 (summary 2); bytes kept 2257016; routes {'egress-proxy': 184, 'direct': 4, 'direct-http': 61}; drawn plain HTTP 59 of 85; named proxied 158 of 164
+read 1: requests 274 (summary 274); robots/hops/probes 161/22/91; max to one host 4 (summary 4); bytes kept 2627767; routes {'egress-proxy': 206, 'direct': 4, 'direct-http': 64}; drawn plain HTTP 62 of 100; named proxied 168 of 174
+read 2: requests 273 (summary 273); robots/hops/probes 161/24/88; max to one host 4 (summary 4); bytes kept 2592048; routes {'egress-proxy': 206, 'direct': 4, 'direct-http': 63}; drawn plain HTTP 61 of 100; named proxied 167 of 173
+read 3: requests 271 (summary 271); robots/hops/probes 161/23/87; max to one host 4 (summary 4); bytes kept 2599581; routes {'egress-proxy': 205, 'direct': 4, 'direct-http': 62}; drawn plain HTTP 60 of 98; named proxied 167 of 173
+read 4: requests 274 (summary 274); robots/hops/probes 161/23/90; max to one host 4 (summary 4); bytes kept 2622427; routes {'egress-proxy': 206, 'direct': 4, 'direct-http': 64}; drawn plain HTTP 62 of 100; named proxied 168 of 174
+total requests 1341, bytes 12698839 (12.7 MB)
+
+== Measure 6: HTTP Archive overlap ==
+2026-11-08T1920Z bytes 34163 months 33 2024-01-01 2026-09-01 techs 11
+2026-12-06T1430Z bytes 35201 months 34 2024-01-01 2026-10-01 techs 11
+common keys 363 differing 0 [] only in baseline [] only in week 4 months ['2026-10-01']
+  AWS WAF Captcha mobile: 2024-01 1, 2026-09 52, 2026-10 104
+  Akamai Bot Manager mobile: 2024-01 40742, 2026-09 14422, 2026-10 14481
+  AntiBot.Cloud mobile: 2024-01 797, 2026-09 175, 2026-10 156
+  Cloudflare Bot Management mobile: 2024-01 826021, 2026-09 1606838, 2026-10 1683756
+  Cloudflare Turnstile mobile: 2024-01 7278, 2026-09 145255, 2026-10 155539
+  DataDome mobile: 2024-01 3908, 2026-09 9317, 2026-10 8200
+  Friendly Captcha mobile: 2024-01 1862, 2026-09 3051, 2026-10 2992
+  Kasada mobile: 2024-01 91, 2026-09 234, 2026-10 261
+  PerimeterX mobile: 2024-01 865, 2026-09 5544, 2026-10 5002
+  hCaptcha mobile: 2024-01 23125, 2026-09 48189, 2026-10 46557
+  reCAPTCHA mobile: 2024-01 1864597, 2026-09 1398311, 2026-10 1319148
+
+== Walled at read 4: prior marks in panel/named.csv ==
+F05 named gitlab.com challenge 429 cloudflare prior=''
+F11 named salsa.debian.org challenge 302 redirect:/.internal/challenge.html?original=%2fdebian%2fdevscripts&referer= prior=''
+F13 named invent.kde.org refused 403 403 prior=''
+R02 named www.npmjs.com wall_at_robots  challenge:cloudflare prior=''
+D02 named wikimedia.org rate_limited 429 429 prior='reported'
+D09 named stackoverflow.com challenge 403 cloudflare prior=''
+D13 named wiki.debian.org challenge 302 redirect:/.internal/challenge.html?original=%2fDebianTesting&referer= prior=''
+A08 named catalog.hathitrust.org wall_at_robots  challenge:cloudflare prior=''
+A09 named babel.hathitrust.org wall_at_robots  challenge:cloudflare prior=''
+A15 named www.europeana.eu wall_at_robots  challenge:cloudflare prior=''
+A16 named www.biorxiv.org wall_at_robots  challenge:cloudflare prior=''
+O07 named data.humdata.org wall_at_robots  challenge:aws-waf prior=''
+P04 drawn balimedicaljournal.org wall_at_robots  challenge:captcha-refresh prior=None
+P31 drawn saebipcas.elpub.ru wall_at_robots  challenge:recaptcha prior=None
+P34 drawn skripsi.sttjaffray.ac.id wall_at_robots  challenge:cloudflare prior=None
