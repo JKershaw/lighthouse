@@ -1,0 +1,67 @@
+
+## 1. Unknown share per read: the threshold classes (amendment 12) and the wider unknown set
+  baseline threshold classes  14 of 161 (8.7%) -> enters measure 3; wider unknown set  36 (22.4%)
+  read 1   threshold classes  18 of 161 (11.2%) -> enters measure 3; wider unknown set  18 (11.2%)
+  read 2   threshold classes  23 of 161 (14.3%) -> enters measure 3; wider unknown set  23 (14.3%)
+  read 3   threshold classes  23 of 161 (14.3%) -> enters measure 3; wider unknown set  23 (14.3%)
+  read 4   threshold classes  20 of 161 (12.4%) -> enters measure 3; wider unknown set  20 (12.4%)
+
+## 2. Closings and openings (measure 3) and their holds, under amendment 12 (2)
+  read 1 vs baseline: closing A11 (named, archive, egress-proxy) open -> refused; compared; hold: holds (refused)
+  read 1 vs baseline: opening A13 (named, archive, egress-proxy) wall_at_robots -> open; compared; hold: holds (open)
+  read 1 vs baseline: closing P38 (drawn, repository, direct-http) open -> refused; compared; hold: not compared at next read (route egress changed; next class open)
+  read 1 vs baseline: closing P40 (drawn, repository, egress-proxy) open -> refused; compared; hold: does not hold (open)
+  read 2 vs read 1: closing D02 (named, docs, egress-proxy) open -> rate_limited; compared; hold: does not hold (open)
+  read 2 vs read 1: opening P38 (drawn, repository, direct-http) refused -> open; NOT COMPARED; hold: not compared (route egress changed)
+  read 2 vs read 1: opening P40 (drawn, repository, egress-proxy) refused -> open; compared; hold: holds (open)
+  read 3 vs read 2: opening D02 (named, docs, egress-proxy) rate_limited -> open; compared; hold: does not hold (rate_limited)
+  read 4 vs read 3: opening A11 (named, archive, egress-proxy) refused -> open; compared; hold: pending (next read)
+  read 4 vs read 3: closing D02 (named, docs, egress-proxy) open -> rate_limited; compared; hold: pending (next read)
+  read 4 vs read 3: closing F05 (named, forge, egress-proxy) open -> challenge; compared; hold: pending (next read)
+
+## 3. Pre-set readings to date (brief, The comparison that matters), counting events
+  Each held closing and each held opening counts once, in the comparison that found it; a later
+  reversal is its own event. Comparisons ending at weekly reads 1 on; the first is with the baseline.
+  Shown with and without the baseline comparison (amendment 12 (1), sensitivity view).
+  with the baseline comparison:
+    named held closings 1 [A11@read 1], held openings 1 [A13@read 1]; distinct services 2; more than one held event: none -> held (to date; the reading is made at read 13)
+    drawn held closings 0 [], held openings 1 [P40@read 2]; distinct services 1; more than one held event: none -> held (to date; the reading is made at read 13)
+    panel held closings 1 [A11@read 1], held openings 2 [A13@read 1 P40@read 2]; distinct services 3; more than one held event: none -> held (to date; the reading is made at read 13)
+  without it (weekly reads only):
+    named held closings 0 [], held openings 0 []; distinct services 0; more than one held event: none -> held (to date; the reading is made at read 13)
+    drawn held closings 0 [], held openings 1 [P40@read 2]; distinct services 1; more than one held event: none -> held (to date; the reading is made at read 13)
+    panel held closings 0 [], held openings 1 [P40@read 2]; distinct services 1; more than one held event: none -> held (to date; the reading is made at read 13)
+
+## 4. Per service, first and last known weekly read (description only, not a reading)
+  named: {'fewer than two known weekly reads': 33, 'read_not_walled -> read_not_walled': 55, 'read_not_walled -> walled': 2, 'walled -> read_not_walled': 1, 'walled -> walled': 10}
+    read_not_walled -> walled: D02 F05
+    walled -> read_not_walled: A11
+  drawn: {'fewer than two known weekly reads': 31, 'read_not_walled -> read_not_walled': 23, 'walled -> read_not_walled': 3, 'walled -> walled': 3}
+    walled -> read_not_walled: P17 P38 P40
+
+## 5. Named against drawn within route and class of service (amendment 12 (3))
+  DRY RUN ON READS 1 TO 4, ALREADY SEEN: checks the code and the interval width; NOT THE TEST (read 1, read 2, read 3, read 4)
+  Unit: the service at a read, in the cell given by its stratum, class group and its probe URL's
+  route (fixed per service). Known = walled or read and not walled. Share = walled
+  service-reads over known service-reads in the cell. Interval: 95% percentile, 10000 resamples of
+  services with replacement within each group (seeded); a group needs at least 5 services with a
+  known service-read in the cell, else the comparison is unread.
+  Known service-reads whose deciding request went by another route than the probe URL's: 0
+  A (primary): proxied route, named archive class against drawn repositories
+    first group : 15 services, walled 19 of 55 service-reads (34.5%)
+    second group: 12 services, walled 9 of 44 service-reads (20.5%)
+    difference (first minus second) +14.1 points, 95% interval -19.3 to +46.1 -> no difference found (interval includes zero)
+  B (R-0254 reading on new data): proxied route, all named against drawn repositories
+    first group : 67 services, walled 46 of 257 service-reads (17.9%)
+    second group: 12 services, walled 9 of 44 service-reads (20.5%)
+    difference (first minus second) -2.6 points, 95% interval -28.2 to +19.5 -> no difference found (interval includes zero)
+  C (route within the drawn stratum): drawn repositories, proxied against plain HTTP
+    first group : 12 services, walled 9 of 44 service-reads (20.5%)
+    second group: 10 services, walled 6 of 34 service-reads (17.6%)
+    difference (first minus second) +2.8 points, 95% interval -27.9 to +33.5 -> no difference found (interval includes zero)
+  Mirrors: named mirrors went by the proxy (and one by plain HTTP), drawn Debian mirrors by plain
+  HTTP, so no within-route mirror comparison exists; mirrors are described, not compared.
+    read 1: named mirrors walled/known 0/10; drawn Debian mirrors 0/10
+    read 2: named mirrors walled/known 0/10; drawn Debian mirrors 0/10
+    read 3: named mirrors walled/known 0/9; drawn Debian mirrors 0/9
+    read 4: named mirrors walled/known 0/10; drawn Debian mirrors 0/10
