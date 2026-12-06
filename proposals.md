@@ -364,6 +364,14 @@ Agreed and not yet started: the next run takes these after the started lane (sch
 
 ## Backlog
 
+### P-0071 Whether a wall met from Anthropic's addresses is set for everyone: LH044's probes read over a second route
+
+- Kind: deepening (of LH044, the closing web; cost-and-spread investigation). Priority: normal. Status: not yet gated; added 6 December 2026 by the Research run 2026-12-06T151000Z-anthropic-research for the next sweep's gate.
+- Source: the reader-and-inference review of LH044 record 0.1, [notes/R-0254-lh044-w04-reader.md](notes/R-0254-lh044-w04-reader.md) (Next step), and the brief's own limit (studies/LH044/brief.md, Limits stated now): one request from one address block can't tell a wall set for that block, for a labelled bot or for everyone.
+- Why: most of LH044's walls are met from addresses registered to Anthropic, which runs crawlers. Without a second vantage the study can't say whether what it sees is the closing of shared infrastructure or a response to its own provider's traffic, which is the reading that matters most for the investigation.
+- Cost: small per read, but it needs a route whose address is not Anthropic's or a cloud provider's, and possibly a second, unlabelled request form, which raises honesty and robots.txt questions to settle before any brief; no such route is available to the scheduled runs now, so a separately briefed study waits on one.
+- Next step: a gate decision; if started, a brief that fixes the second route, keeps LH044's request ceiling and robots.txt rule, and never disguises the client.
+
 ### P-0070 A baseline for the xz case: how often release files differ from their repositories, and how soon distributions build new releases, on releases not chosen for their outcome
 
 - Kind: new question (software-updates investigation; a baseline for a detected case). Priority: normal. Status: not yet gated; added 5 December 2026 by the Research run 2026-12-05T151000Z-anthropic-research for the next sweep's gate.
