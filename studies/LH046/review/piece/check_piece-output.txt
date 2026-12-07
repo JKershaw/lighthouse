@@ -1,0 +1,82 @@
+== 1. Distinct files, presence, emptiness (first run)
+distinct files 452 dated (datetime.date(2026, 1, 1), 12) to (datetime.date(2026, 11, 8), 12)
+HTTP 200: 452 empty (events==0): 0
+Last-Modified minus end of hour, first run, all rows: min 5.03 max 5.38 min
+Last-Modified minus end of hour, recheck, all 122 rows: min 5.05 max 5.12 min
+first run read times: 2026-11-08T19:39:21Z to 2026-11-08T20:01:03Z
+recheck read times: 2026-12-07T14:14:46Z to 2026-12-07T14:18:55Z
+
+== 2. Opening files
+2026-12-02-15: events 5805 PR 2277 Issues 1033 IssueComment 822 Watch 354 Push 0 Create 0 Delete 0 minutes_with_events 60
+  minutes rows 60 with events >0: 60
+2026-10-01-12: events 92323 push 70908 share 0.768
+
+== 3. Panel shares and co-absence
+panel files 272
+no push 90
+files (all rows, both runs) where push/create/delete are not all-present or all-absent: []
+1 Sep-14 Oct: 26/176
+15 Oct-7 Nov: 64/96
+  from 15 Oct hour  0: 17/24
+  from 15 Oct hour  6: 15/24
+  from 15 Oct hour 12: 16/24
+  from 15 Oct hour 18: 16/24
+panel(+latest) runs: [('2026-09-01-12', '2026-09-05-6', 16), ('2026-09-09-18', '2026-09-10-0', 2), ('2026-09-21-18', '2026-09-21-18', 1), ('2026-10-07-0', '2026-10-08-0', 5), ('2026-10-09-18', '2026-10-10-0', 2), ('2026-10-15-0', '2026-10-18-6', 14), ('2026-10-22-18', '2026-10-24-0', 6), ('2026-10-26-12', '2026-11-02-12', 29), ('2026-11-03-0', '2026-11-04-18', 8), ('2026-11-06-0', '2026-11-06-0', 1), ('2026-11-06-12', '2026-11-08-6', 8)]
+  first run ('2026-09-01-12', '2026-09-05-6', 16) longest 29
+
+== 4. December re-check
+recheck files 116 HTTP 200 116 empty 0
+no push 79/116 = 68.1%
+runs 16 longest 18 2026-12-01-3 to 2026-12-05-9
+days 29 days with no push in all four files 9
+
+== 5. Medians of PushEvents in files with pushes
+reference files 16 all with pushes True
+ref median push 124358.0 events 158693.0
+panel 1 Sep-14 Oct with push median 61826.5
+panel 15 Oct-7 Nov with push median 35699.5
+recheck with push median 7770 n 37
+panel 15 Oct-7 Nov no-push events median 3955.5
+
+== 6. Control ratios, December, against September nearest-hour medians
+September control medians {0: 6939.5, 6: 4364.5, 12: 3602.5, 18: 5116.5}
+ratio median no push 0.641 (n=79); with push 0.532 (n=37)
+
+== 7. Other types wholly absent (zero) in files without pushes
+  first-run panel, no push n=90 {'PullRequestReviewCommentEvent': 8, 'PublicEvent': 1, 'DiscussionEvent': 18}
+  recheck, no push n=79 {'PullRequestReviewCommentEvent': 22, 'GollumEvent': 3, 'CommitCommentEvent': 1, 'DiscussionEvent': 22}
+  recheck, all n=116 {'PullRequestReviewCommentEvent': 26, 'GollumEvent': 3, 'CommitCommentEvent': 1, 'DiscussionEvent': 36}
+  panel, all n=272 {'PullRequestReviewCommentEvent': 14, 'IssueCommentEvent': 1, 'PublicEvent': 8, 'GollumEvent': 2, 'DiscussionEvent': 45}
+
+== 8. Reference hours, January to August
+2026-01-01-12 PR 11989 control4 21503 push share 0.7478
+2026-05-01-12 PR 4659 control4 9447 push share 0.7875
+2026-06-01-12 PR 442 control4 998 push share 0.8597
+2026-08-01-12 PR 118 control4 212 push share 0.9758
+2026-08-15-12 PR 95 control4 189 push share 0.9789
+2026-09-05-0 push 0 PR 30009 ratio to 1 Jan PR 2.503
+
+== 9. 14 October last push minute, by hour
+2026-10-14-12 first push minute 0 last 59 push minutes 60
+2026-10-14-13 first push minute 0 last 57 push minutes 58
+2026-10-14-14 first push minute 0 last 45 push minutes 46
+2026-10-14-15 first push minute 0 last 42 push minutes 43
+2026-10-14-16 first push minute 0 last 39 push minutes 40
+2026-10-14-17 first push minute 0 last 42 push minutes 43
+2026-10-14-18 first push minute 0 last 28 push minutes 29
+2026-10-14-19 first push minute 0 last 7 push minutes 8
+2026-10-14-20 first push minute None last None push minutes 0
+2026-10-14-21 first push minute None last None push minutes 0
+2026-10-14-22 first push minute None last None push minutes 0
+2026-10-14-23 first push minute None last None push minutes 0
+
+== 10. December within-hour shape
+files with pushes 37 partial push hours 33 from minute 0 29 mid-hour start 4 fit 28 not fit [('2026-11-11-21', 16, 48), ('2026-11-14-15', 0, 57), ('2026-11-20-15', 7, 37), ('2026-11-30-9', 27, 53), ('2026-12-06-15', 21, 53)]
+
+== 11. Figure text
+files in figure 388 without push 169
+1 Sep-14 Oct events: min 1328 p10 11337 p90 115033 max 137844 share between 40k and 140k 0.82
+18-26 Oct panel files with push: [('2026-10-18-12', '19155'), ('2026-10-18-18', '24725'), ('2026-10-19-0', '29872'), ('2026-10-19-6', '37774'), ('2026-10-19-12', '46849'), ('2026-10-19-18', '51059'), ('2026-10-20-0', '43613'), ('2026-10-20-6', '48449'), ('2026-10-20-12', '58084'), ('2026-10-20-18', '52138'), ('2026-10-21-0', '50039'), ('2026-10-21-6', '50944'), ('2026-10-21-12', '53567'), ('2026-10-21-18', '65575'), ('2026-10-22-0', '47326'), ('2026-10-22-6', '50402'), ('2026-10-22-12', '55755'), ('2026-10-24-6', '22703'), ('2026-10-24-12', '31538'), ('2026-10-24-18', '34922'), ('2026-10-25-0', '34719'), ('2026-10-25-6', '54801'), ('2026-10-25-12', '81569'), ('2026-10-25-18', '79713'), ('2026-10-26-0', '83118'), ('2026-10-26-6', '85759')]
+November on: max events (44514, '2026-11-22-9')
+from 15 Nov: top 5 events [(44514, '2026-11-22-9'), (36706, '2026-11-22-15'), (30509, '2026-11-22-3'), (26714, '2026-12-05-15'), (25865, '2026-11-23-3')]
+1-14 Nov (panel+recheck): max events (17668, '2026-11-05-18')

@@ -4,17 +4,17 @@ status: draft
 investigation: ai-cost-and-spread
 revised:
 
-# In the hours we sampled from September to December 2026, GitHub's hourly public archive often held no pushes at all
+# In the hours we sampled from September to December 2026, the hourly public archive of GitHub's events often held no pushes at all
 
 The file for 15:00 UTC on 2 December 2026 holds 5,805 public events from GitHub, spread across every minute of the hour: 2,277 about pull requests, 1,033 about issues, 822 comments on issues, 354 stars. Not one of them is a push. Nor is any a new branch, or a deleted branch or tag. Pushing, sending new commits to a repository, is what these files used to be mostly made of: in the file for noon on 1 October, 70,908 of the 92,323 events were pushes.
 
-GH Archive is a free public archive that collects "the public GitHub timeline", in its own words, "aggregated into hourly archives": one file for every hour, going back to 2015. If you want to know what happens in public on GitHub, by people or by software agents, it is one of the few places you can count it, and we have leaned on it ourselves; we once described it as recording every public event on GitHub, hour by hour. So we counted what the files actually hold.
+GH Archive is a free public archive that collects "the public GitHub timeline", in its own words, "aggregated into hourly archives": one file for every hour, going back to 2011. If you want to know what happens in public on GitHub, by people or by software agents, it is one of the few places you can count it, and we have leaned on it ourselves; we once described it as recording every public event on GitHub, hour by hour. So we counted what the files actually hold.
 
 *7 December 2026 · Lighthouse*
 
 ## Every file there, many of them without pushes
 
-We read 452 of the hourly files, dated 1 January to 8 November 2026. Every one was there and none was empty. Each file's own header says it was last written about five minutes after its hour ended, which suggests, though a header is not a history, that none was replaced later; six we read again nearly 29 days on were the same to the byte.
+We read 452 of the hourly files, dated 1 January to 8 November 2026. Every one was there and none was empty. The server's Last-Modified header for each file says it was last written about five minutes after its hour ended, which suggests, though a header is not a history, that none was replaced later; six we read again nearly 29 days on were the same to the byte.
 
 What was inside was another matter. We took four hours of every day, at 00:00, 06:00, 12:00 and 18:00 UTC, from 1 September to 7 November: 272 files. Pushes were missing from 90 of them. New branches and deletions went with them: in every file we read, the three were either all there or all gone. From 1 September to 14 October they were gone from 26 of 176 files; from 15 October to 7 November, from 64 of 96, two in every three, and between 15 and 17 of 24 at each of the four hours of the day.
 
@@ -30,11 +30,11 @@ Where pushes were there, there were fewer of them. A file with pushes held a med
 
 They often stopped partway through an hour. On 14 October the last push in each hour from 14:00 fell at minute 45, 42, 39, 42 and 28, then at minute 7 of 19:00, and from 20:00 there were none. In the December sample, 33 of the 37 files that held pushes lost them before the hour was out; 29 of those had them from the first minute, and four started partway through.
 
-One shape caught our eye only after the counts were in: pushes present from the start of an hour and running out before its end looks like a budget that resets every hour and runs short. That is a guess, made after the fact. Nothing we read says so, and it would not say whose budget. On the December files, which we had not seen when we made it, 28 of the 33 hours whose pushes stopped or started partway through had that shape and five did not, which is a weak test and settles nothing; only GH Archive or GitHub could.
+One shape caught our eye only after the counts were in, one of several we looked at: pushes present from the start of an hour and running out before its end looks like a budget that resets every hour and runs short. That is a guess, made after the fact. Nothing we read says so, and it would not say whose budget. On the December files, which we had not seen when we made it, 28 of the 33 hours whose pushes stopped or started partway through had that shape and five did not, which is a weak test and settles nothing. A statement from GH Archive or GitHub could, or a comparison with an independent copy of the feed for the same hours.
 
 ## The rest thinned too
 
-The files without pushes still held pull requests, reviews, issues, comments, stars, forks, releases and the rest, a few thousand events each: a median of 3,956 a file from 15 October. But those kinds were thinner as well. Four of them that we followed throughout, pull requests, issues, issue comments and stars, stood in the December sample at a median of about two thirds of their September count in files without pushes (0.64) and about half in files with them (0.53). So the whole-type absence is specific to pushes, new branches and deletions, but nothing shows the rest of the feed is complete either.
+The files without pushes still held pull requests, reviews, issues, comments, stars, forks and releases, a few thousand events each: a median of 3,956 a file from 15 October. But those kinds were thinner as well. Four of them that we followed throughout, pull requests, issues, issue comments and stars, stood in the December sample at a median of about two thirds of their September count in files without pushes (0.64) and about half in files with them (0.53). So what marks out pushes, new branches and deletions is that they vanish together, and from most of the files; other kinds were sometimes missing from a file too, and nothing shows the rest of the feed is complete.
 
 ## Earlier in 2026, the other way
 

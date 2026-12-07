@@ -4,7 +4,7 @@ status: draft
 investigation: ai-cost-and-spread
 revised:
 
-# In the hours we sampled from September to December 2026, GitHub's hourly public archive often held no pushes at all
+# In the hours we sampled from September to December 2026, the hourly public archive of GitHub's events often held no pushes at all
 
 If you count what happens in public on GitHub through GH Archive, the free archive that keeps its public events in one file per hour, are you counting everything?
 
