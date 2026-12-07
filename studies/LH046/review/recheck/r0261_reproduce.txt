@@ -1,0 +1,95 @@
+== Finding 11: presence, status, bytes, coverage, Last-Modified
+rows in hours.csv: 122 recheck: 116 reread2: 6 sets: Counter({'recheck': 116, 'reread2': 6})
+fetch-log lines: 122 statuses: Counter({'200': 122}) attempts: Counter({'1': 122})
+hours.csv statuses: Counter({'200': 122}) attempts: Counter({'1': 122})
+gzip_ok all 1: True json_errors all 0: True
+lines==events all: True min events: 2369
+outside_hour all 0: True
+bytes sum (hours.csv, 122): 585187751  fetch-log sum: 585187751
+hours.csv sha == fetch-log sha for all: True
+re-check minutes_with_events all 60: True ; from minutes.csv: True
+first run min minutes_with_events (all sets): 57
+Last-Modified minus hour end, minutes: min 5.05 max 5.12
+read window: 2026-12-07T14:14:46Z to 2026-12-07T14:18:55Z
+read lag after hour end: min 16:18:43 max 29 days, 10:14:46
+
+== Finding 12: push/create/delete absent together
+all three present-or-absent together in every re-check file: True
+also in the 6 re-reads: True
+without pushes: 79 of 116 (68.1%)
+  hour 03: 21 of 29
+  hour 09: 22 of 29
+  hour 15: 19 of 29
+  hour 21: 17 of 29
+Wilson 95% for 79/116: 0.5916 to 0.7589
+first run panel 1 Sep-14 Oct: 26 of 176; by hour [(0, 8, 44), (6, 5, 44), (12, 5, 44), (18, 8, 44)]
+first run panel 15 Oct-7 Nov: 64 of 96; by hour [(0, 17, 24), (6, 15, 24), (12, 16, 24), (18, 16, 24)]
+
+== Finding 13: runs, days, seven-day blocks
+runs: 16 lengths: [18, 16, 10, 7, 6, 4, 3, 3, 3, 2, 2, 1, 1, 1, 1, 1]
+  run of 18: 2026-12-01-3 to 2026-12-05-9
+  run of 16: 2026-11-26-9 to 2026-11-30-3
+  run of 10: 2026-11-09-9 to 2026-11-11-15
+days: 29 days with no push in any sampled file: 9
+seven-day blocks (without, files): [(19, 28), (13, 28), (19, 28), (25, 28), (3, 4)]
+8 November files, PushEvents: [('2026-11-08-0', 0), ('2026-11-08-3', 0), ('2026-11-08-6', 0), ('2026-11-08-9', 0), ('2026-11-08-12', 2166), ('2026-11-08-15', 3895), ('2026-11-08-21', 1995)]
+
+September baselines (median of 30 panel files):
+  hour 00: events 75098.0 PushEvent 39964.5 PRReviewComment 632.5 control(sum of medians) 6945.5 control(median of sums) 6939.5
+  hour 06: events 90374.5 PushEvent 69699.5 PRReviewComment 378.0 control(sum of medians) 4380.0 control(median of sums) 4364.5
+  hour 12: events 76681.5 PushEvent 46205.5 PRReviewComment 381.0 control(sum of medians) 3626.5 control(median of sums) 3602.5
+  hour 18: events 78417.0 PushEvent 33779.0 PRReviewComment 510.5 control(sum of medians) 5116.5 control(median of sums) 5116.5
+
+== Finding 14: files with pushes held fewer
+re-check files with pushes: 37 median PushEvent 7770 range 138 34591 ; events median 13464 range 3325 44514
+  first panel 1 Sep-14 Oct with pushes: n=150 median PushEvent 61826.5 median events 83422.5
+  first panel from 15 Oct with pushes: n=32 median PushEvent 35699.5 median events 47087.5
+  Jan-Aug references (16, hour 12 on 1st/15th): n=16 median PushEvent 124358.0 median events 158693.0
+type shortfall in PushEvent (>0, <25% of nearest-hour Sept median): 25 of 37
+all events per re-check file: median 4049.0 range 2369 44514
+short hours: 115 of 116 ; not short: [('2026-11-22-9', '44514')]
+
+== Finding 15: control types
+  re-check without pushes: n=79 control median 2869 range 1890-4486; ratio median (sum of medians) 0.639; (median of sums) 0.641
+     all hold PR, PRReview, Issues, IssueComment, Watch, Fork, Release, Member, Public: 79 of 79
+  re-check with pushes: n=37 control median 2883 range 2065-3609; ratio median (sum of medians) 0.530; (median of sums) 0.532
+     all hold PR, PRReview, Issues, IssueComment, Watch, Fork, Release, Member, Public: 37 of 37
+  first panel 1 Sep-14 Oct without pushes: n=26 ratio median (sum of medians) 0.819; (median of sums) 0.820
+  first panel 1 Sep-14 Oct with pushes: n=150 ratio median (sum of medians) 0.887; (median of sums) 0.890
+  first panel from 15 Oct without pushes: n=64 ratio median (sum of medians) 0.667; (median of sums) 0.669
+  first panel from 15 Oct with pushes: n=32 ratio median (sum of medians) 0.521; (median of sums) 0.522
+Jan-Aug reference sum of medians: 16 hour-12 files 6397.0; all 17 reference rows 7297
+  re-check without: median ratio to 6397.0 = 0.448
+  re-check with: median ratio to 6397.0 = 0.451
+  first from 15 Oct without: median ratio to 6397.0 = 0.492
+  first from 15 Oct with: median ratio to 6397.0 = 0.407
+
+== Finding 16: PullRequestReviewCommentEvent
+nearest-hour Sept medians >=100 for all re-check hours: {3: 378.0, 9: 381.0, 15: 510.5, 21: 632.5}
+absent: 26 of 116 (22 without pushes); shortfall: 32; median per file 102.0
+  first Sept panel: absent 4 of 120, median 453.0
+  first panel from 15 Oct: absent 4 of 96, median 198.0
+re-check type gaps by type (baseline >=100): {'PushEvent': 79, 'CreateEvent': 79, 'DeleteEvent': 79, 'PullRequestEvent': 0, 'PullRequestReviewEvent': 0, 'PullRequestReviewCommentEvent': 26, 'IssuesEvent': 0, 'IssueCommentEvent': 0, 'WatchEvent': 0, 'ForkEvent': 0, 'ReleaseEvent': 0, 'MemberEvent': 0, 'PublicEvent': 0, 'GollumEvent': 0, 'CommitCommentEvent': 0, 'DiscussionEvent': 0}
+
+== Finding 17: within-hour shape
+partial push hours: 33 of 37 ; whole-hour push files: ['2026-11-15-9', '2026-11-22-3', '2026-11-22-9', '2026-11-23-3']
+fit (minute 0 to a last minute, contiguous, none after): 28 ; last minutes range 0 47
+do not fit: 5
+  2026-11-11-21 first 16 last 48 minutes-with-push 33 internal gaps []
+  2026-11-14-15 first 0 last 57 minutes-with-push 40 internal gaps [(29, 48)]
+  2026-11-20-15 first 7 last 37 minutes-with-push 31 internal gaps []
+  2026-11-30-9 first 27 last 53 minutes-with-push 26 internal gaps [(44, 46)]
+  2026-12-06-15 first 21 last 53 minutes-with-push 33 internal gaps []
+from minute 0 (any shape): 29 of 33
+
+== Finding 18: stability and payload
+  2026-10-01-12: first-run rows 2 (panel,reread), read 2026-11-08T19:47:11Z,2026-11-08T20:00:54Z vs 2026-12-07T14:18:44Z; identical size, sha256, events, Last-Modified: True
+  2026-10-15-12: first-run rows 2 (panel,reread), read 2026-11-08T19:49:44Z,2026-11-08T20:00:57Z vs 2026-12-07T14:18:47Z; identical size, sha256, events, Last-Modified: True
+  2026-10-26-12: first-run rows 2 (panel,reread), read 2026-11-08T19:51:15Z,2026-11-08T20:00:59Z vs 2026-12-07T14:18:49Z; identical size, sha256, events, Last-Modified: True
+  2026-11-05-3: first-run rows 2 (wholeday,reread), read 2026-11-08T19:58:35Z,2026-11-08T20:01:00Z vs 2026-12-07T14:18:51Z; identical size, sha256, events, Last-Modified: True
+  2026-11-07-12: first-run rows 2 (panel,reread), read 2026-11-08T19:52:35Z,2026-11-08T20:01:02Z vs 2026-12-07T14:18:53Z; identical size, sha256, events, Last-Modified: True
+  2026-11-07-18: first-run rows 2 (panel,reread), read 2026-11-08T19:52:37Z,2026-11-08T20:01:03Z vs 2026-12-07T14:18:55Z; identical size, sha256, events, Last-Modified: True
+payload key counts over re-check push files: {'before': 339298, 'head': 339298, 'push_id': 339298, 'ref': 339298, 'repository_id': 339298} total PushEvents 339298
+push_with_commits sum: 0
+CreateEvent ref types: {'branch': 44765} CreateEvent total: 44765
+other_types non-empty: []
