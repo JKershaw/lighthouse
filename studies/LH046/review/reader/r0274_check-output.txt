@@ -1,0 +1,38 @@
+== 1. January to August reference hours (hour 12): totals against composition
+  2026-01-01-12: events 154,722  push 115,695  non-push 39,027  control 21,503
+  2026-01-15-12: events 153,766  push 116,240  non-push 37,526  control 16,708
+  2026-02-01-12: events 159,234  push 117,135  non-push 42,099  control 21,127
+  2026-02-15-12: events 153,474  push 114,528  non-push 38,946  control 19,063
+  2026-03-01-12: events 160,422  push 121,103  non-push 39,319  control 18,294
+  2026-03-15-12: events 164,927  push 131,472  non-push 33,455  control 12,855
+  2026-04-01-12: events 155,959  push 121,708  non-push 34,251  control 10,422
+  2026-04-15-12: events 156,006  push 127,008  non-push 28,998  control  5,497
+  2026-05-01-12: events 153,453  push 120,844  non-push 32,609  control  9,447
+  2026-05-15-12: events  87,307  push  72,852  non-push 14,455  control  1,834
+  2026-06-01-12: events 158,152  push 135,957  non-push 22,195  control    998
+  2026-06-15-12: events 162,822  push 138,311  non-push 24,511  control    924
+  2026-07-01-12: events 161,121  push 138,335  non-push 22,786  control    882
+  2026-07-15-12: events 169,372  push 155,445  non-push 13,927  control    424
+  2026-08-01-12: events 169,487  push 165,377  non-push  4,110  control    212
+  2026-08-15-12: events 170,586  push 166,990  non-push  3,596  control    189
+  events: median 158,693, min 87,307, max 170,586; excluding 2026-05-15-12: min 153,453
+  control: first 21,503, last 189, ratio 114x fall
+
+== 2. Same-day hours with and without pushes (whole days, first run): control per file
+  2026-10-14: no pushes n=4 control median 4,199; with pushes n=20 control median 3,069
+  2026-10-26: no pushes n=13 control median 2,724; with pushes n=11 control median 1,737
+  2026-11-05: no pushes n=7 control median 2,951; with pushes n=17 control median 3,225
+
+== 3. Panel 1 Sep-14 Oct: control per file, files without and with pushes, same hour of day
+  hour  0: no pushes n=8 median 4,985 (max 64,843); with pushes n=36 median 4,578
+  hour  6: no pushes n=5 median 6,416 (max 58,838); with pushes n=39 median 3,916
+  hour 12: no pushes n=5 median 1,792 (max 33,058); with pushes n=39 median 3,630
+  hour 18: no pushes n=8 median 4,250 (max 61,596); with pushes n=36 median 4,138
+  largest PullRequestEvent counts: 2026-09-11-0 PR 31,450, push 14,623, events 87,540
+  largest PullRequestEvent counts: 2026-09-06-6 PR 30,625, push 31,782, events 113,827
+  largest PullRequestEvent counts: 2026-09-05-0 PR 30,009, push 0, events 81,070
+
+== 4. December control per file against the two August noon files
+  August noon control: [212, 189]; December re-check control median 2,896 (min 1,890)
+  December median / August mean: 14.4x; December minimum / August max: 8.9x
+  September noon panel control median 3,602 (September is the piece's 'thinned' baseline)

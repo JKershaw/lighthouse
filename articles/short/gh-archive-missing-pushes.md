@@ -10,7 +10,7 @@ If you count what happens in public on GitHub through GH Archive, the free archi
 
 Take the file for 15:00 UTC on 2 December 2026. It holds 5,805 events, among them 2,277 about pull requests and 1,033 about issues, and not a single push, new branch, or deleted branch or tag. On 1 October, the noon file held 70,908 pushes among 92,323 events.
 
-That file is not alone. In four hours a day from 1 September to 7 November, pushes, new branches and deletions were missing together from 90 of 272 files: 26 of 176 to 14 October, 64 of 96 after. In four other hours a day from 8 November to 6 December, a second sample rather than a repeat, they were missing from 79 of 116. Every file was there and none was empty, and the rest of the feed had thinned too. Earlier in 2026 it ran the other way: by August, the two noon files we read were about 98 per cent pushes.
+That file is not alone. In four hours a day from 1 September to 7 November, pushes, new branches and deletions were missing together from 90 of 272 files: 26 of 176 to 14 October, 64 of 96 after. In four other hours a day from 8 November to 6 December, a second sample rather than a repeat, they were missing from 79 of 116. Every file was there and none was empty, and the other kinds of event were still there, thinner than in September but far fuller than in August. Earlier in 2026 it ran the other way: by August, the two noon files we read were about 98 per cent pushes.
 
 So a file that arrives is not thereby whole. Before reading activity from an hour, count what its file holds, and check whether a whole kind of event is missing.
 
