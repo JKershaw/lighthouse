@@ -1,0 +1,77 @@
+Command: python3 -I studies/LH041/review/groupings_b_unknown.py 2026-12-07T1418Z (run 2026-12-07; read 1, 2026-11-08T1910Z, gives the same table line for line)
+LH041 record 1.0, post hoc disclosure beside Amendment 2 grouping (b), read 2026-12-07T1418Z
+b  = groupings.py (b): all-dropped packages kept as their own clusters (R3)
+b' = the same, with all-dropped packages counted as maintainers unknown
+view,wave,scope,npm_packages,b_known_both,b_share,b_clusters,b_reach,b_reading,bp_known_both,bp_share,bp_clusters,bp_reach,bp_reading,reading_changes
+brief,W01,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+brief,W01,indicator+window,203,188,0.926,113,112,spread across clusters,90,0.443,15,14,unknown,1
+brief,W02,indicator,788,728,0.924,179,178,spread across clusters,638,0.81,89,88,spread across clusters,0
+brief,W02,indicator+window,791,728,0.92,179,178,spread across clusters,638,0.807,89,88,spread across clusters,0
+brief,W03,indicator,3,0,0.0,0,,unknown,0,0.0,0,,unknown,0
+brief,W03,indicator+window,3,0,0.0,0,,unknown,0,0.0,0,,unknown,0
+brief,W04,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+brief,W05,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+brief,W06,indicator,2,1,0.5,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+brief,W06,indicator+window,183,164,0.896,142,141,spread across clusters,32,0.175,10,9,unknown,1
+brief,W07,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+brief,W07,indicator+window,359,359,1.0,341,340,spread across clusters,27,0.075,9,8,unknown,1
+brief,W08,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+brief,W09,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+brief,W09,indicator+window,1,0,0.0,0,,unknown,0,0.0,0,,unknown,0
+brief,W10,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+brief,W10,indicator+window,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+brief,W11,indicator,444,427,0.962,341,340,spread across clusters,98,0.221,12,11,unknown,1
+brief,W11,indicator+window,445,428,0.962,342,341,spread across clusters,99,0.222,13,12,unknown,1
+brief,W12,indicator,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+brief,W12,indicator+window,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+brief,W13,indicator,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+brief,W13,indicator+window,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+posthoc,W01,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+posthoc,W01,indicator+window,203,188,0.926,113,112,spread across clusters,90,0.443,15,14,unknown,1
+posthoc,W02,indicator,788,728,0.924,179,178,spread across clusters,638,0.81,89,88,spread across clusters,0
+posthoc,W02,indicator+window,791,728,0.92,179,178,spread across clusters,638,0.807,89,88,spread across clusters,0
+posthoc,W03,indicator,3,0,0.0,0,,unknown,0,0.0,0,,unknown,0
+posthoc,W03,indicator+window,3,0,0.0,0,,unknown,0,0.0,0,,unknown,0
+posthoc,W04,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+posthoc,W05,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+posthoc,W06,indicator,2,1,0.5,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+posthoc,W06,indicator+window,183,164,0.896,142,141,spread across clusters,32,0.175,10,9,unknown,1
+posthoc,W07,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+posthoc,W07,indicator+window,359,359,1.0,341,340,spread across clusters,27,0.075,9,8,unknown,1
+posthoc,W08,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+posthoc,W08,indicator+window,106,106,1.0,93,92,spread across clusters,19,0.179,6,5,unknown,1
+posthoc,W09,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+posthoc,W09,indicator+window,0,0,,0,,unknown,0,,0,,unknown,0
+posthoc,W10,indicator,0,0,,0,,unknown,0,,0,,unknown,0
+posthoc,W10,indicator+window,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+posthoc,W11,indicator,444,427,0.962,341,340,spread across clusters,98,0.221,12,11,unknown,1
+posthoc,W11,indicator+window,445,428,0.962,342,341,spread across clusters,99,0.222,13,12,unknown,1
+posthoc,W12,indicator,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+posthoc,W12,indicator+window,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+posthoc,W13,indicator,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+posthoc,W13,indicator+window,1,1,1.0,1,0,stayed in one cluster,0,0.0,0,,unknown,1
+rows: 47; rows with at least one cluster under (b): 27
+rows whose reading differs between b and b': 23
+   brief W01 indicator+window : spread across clusters -> unknown
+   brief W06 indicator : stayed in one cluster -> unknown
+   brief W06 indicator+window : spread across clusters -> unknown
+   brief W07 indicator+window : spread across clusters -> unknown
+   brief W10 indicator+window : stayed in one cluster -> unknown
+   brief W11 indicator : spread across clusters -> unknown
+   brief W11 indicator+window : spread across clusters -> unknown
+   brief W12 indicator : stayed in one cluster -> unknown
+   brief W12 indicator+window : stayed in one cluster -> unknown
+   brief W13 indicator : stayed in one cluster -> unknown
+   brief W13 indicator+window : stayed in one cluster -> unknown
+   posthoc W01 indicator+window : spread across clusters -> unknown
+   posthoc W06 indicator : stayed in one cluster -> unknown
+   posthoc W06 indicator+window : spread across clusters -> unknown
+   posthoc W07 indicator+window : spread across clusters -> unknown
+   posthoc W08 indicator+window : spread across clusters -> unknown
+   posthoc W10 indicator+window : stayed in one cluster -> unknown
+   posthoc W11 indicator : spread across clusters -> unknown
+   posthoc W11 indicator+window : spread across clusters -> unknown
+   posthoc W12 indicator : stayed in one cluster -> unknown
+   posthoc W12 indicator+window : stayed in one cluster -> unknown
+   posthoc W13 indicator : stayed in one cluster -> unknown
+   posthoc W13 indicator+window : stayed in one cluster -> unknown
