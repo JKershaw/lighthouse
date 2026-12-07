@@ -1,0 +1,166 @@
+tables.json reads_held: ['2026-11-10T1418Z', '2026-11-16T1420Z', '2026-11-23T1430Z', '2026-11-30T1416Z', '2026-12-07T1413Z']
+thresholds: {"cvss_bands": "None 0.0; Low 0.1-3.9; Medium 4.0-6.9; High 7.0-8.9; Critical 9.0-10.0", "epss_step_factor": 2.0, "min_body_bytes": 200, "percentile_threshold": 0.5, "vendor_words_counted_high_or_critical": ["Critical", "High"]}
+selection checks: ['C1: one candidate, ambiguous by the C1/C2 sharing clause (shared with C2)', 'C2: one candidate, ambiguous by the C1/C2 sharing clause (shared with C1)']
+units unknown in every measure: C3 (chrome, unidentified); C4 (chrome, unidentified); S2 (safari, unidentified); S3 (safari, unidentified); A (android, no identifier)
+
+== read logs (every held read and the discovery read)
+discover-2026-11-10T1416Z: 3 GETs, statuses {200: 3}, first start 2026-11-10T14:16:49.547446+00:00, last finish 2026-11-10T14:16:51.801080+00:00
+   post: status 200, bytes 176388, sha256 aa31b276a32f5949, last_modified ''
+   chrome_release: status 200, bytes 1147813, sha256 ce006dec83e3cea7, last_modified 'Tue, 10 Nov 2026 08:29:09 GMT'
+   apple_note: status 200, bytes 207412, sha256 7d6c11680c9319a2, last_modified 'Mon, 26 Oct 2026 02:30:00 GMT'
+read-2026-11-10T1418Z: 42 GETs, statuses {200: 41, 503: 1}, first start 2026-11-10T14:18:38.599644+00:00, last finish 2026-11-10T14:20:35.968458+00:00
+   post: status 200, bytes 176388, sha256 aa31b276a32f5949, last_modified ''
+   chrome_release: status 503, bytes 188, sha256 1687a2fc3849acd6, last_modified ''
+   apple_note: status 200, bytes 207412, sha256 7d6c11680c9319a2, last_modified 'Mon, 26 Oct 2026 02:30:00 GMT'
+read-2026-11-16T1420Z: 14 GETs, statuses {200: 14}, first start 2026-11-16T14:20:10.739745+00:00, last finish 2026-11-16T14:20:41.583728+00:00
+   post: status 200, bytes 175910, sha256 fa5dc3d6a43225f8, last_modified ''
+   chrome_release: status 200, bytes 1147813, sha256 c85585e7c1a1296d, last_modified 'Mon, 16 Nov 2026 02:50:19 GMT'
+   apple_note: status 200, bytes 207412, sha256 7d6c11680c9319a2, last_modified 'Mon, 26 Oct 2026 02:30:00 GMT'
+read-2026-11-23T1430Z: 14 GETs, statuses {200: 14}, first start 2026-11-23T14:30:05.449377+00:00, last finish 2026-11-23T14:30:31.116277+00:00
+   post: status 200, bytes 174977, sha256 469395c7f535be8a, last_modified ''
+   chrome_release: status 200, bytes 1147734, sha256 8adea295cdad09f1, last_modified 'Sun, 22 Nov 2026 22:38:22 GMT'
+   apple_note: status 200, bytes 151438, sha256 3926f986ca8a58d5, last_modified 'Tue, 17 Nov 2026 02:30:00 GMT'
+read-2026-11-30T1416Z: 14 GETs, statuses {200: 14}, first start 2026-11-30T14:16:39.402781+00:00, last finish 2026-11-30T14:17:07.428422+00:00
+   post: status 200, bytes 174767, sha256 b112be4b6d989f5e, last_modified ''
+   chrome_release: status 200, bytes 1147734, sha256 730e296e7fa00b34, last_modified 'Mon, 30 Nov 2026 08:20:50 GMT'
+   apple_note: status 200, bytes 151438, sha256 3926f986ca8a58d5, last_modified 'Tue, 17 Nov 2026 02:30:00 GMT'
+read-2026-12-07T1413Z: 14 GETs, statuses {200: 14}, first start 2026-12-07T14:13:03.343523+00:00, last finish 2026-12-07T14:13:27.586329+00:00
+   post: status 200, bytes 176350, sha256 cb5e3084ae05ca6b, last_modified ''
+   chrome_release: status 200, bytes 1147944, sha256 04f8bb88788b1ca6, last_modified 'Sun, 06 Dec 2026 22:19:16 GMT'
+   apple_note: status 200, bytes 151438, sha256 c36cb7a920649e6e, last_modified 'Fri, 04 Dec 2026 12:00:00 GMT'
+
+== named_identified, as of 2026-12-07T1413Z
+CVE-2026-33096 (windows; units ['W (named)'])
+   events: {"E2": "2026-10-27", "K": "no K (not listed at any read held)", "P": "2026-04-14T16:57:45.953Z", "V": "2026-04-14", "V_source": "msrc"}
+   M1 vendor/CNA bands: Microsoft (Security Update Guide baseScore) 7.5 High, CNA microsoft cvssV3_1 7.5 High; NVD/CISA bands: none; agreement: not comparable: no NVD (Primary) or CISA ADP CVSS band
+   M1 rating changes: none
+   M1 other change: cve_record cna:microsoft:dateUpdated 2026-10-15T15:52:58.325Z -> 2026-11-30T17:31:52.558Z (after 2026-11-30T1416Z, at or before 2026-12-07T1413Z)
+   M1 other change: cve_record dateUpdated 2026-10-15T15:52:58.325Z -> 2026-11-30T17:31:52.558Z (after 2026-11-30T1416Z, at or before 2026-12-07T1413Z)
+   vendor at last read: {"msrc": {"baseScore": "7.5", "exploited": "No", "impact": "Denial of Service", "latestRevisionDate": "2026-04-14T07:00:00-07:00", "publiclyDisclosed": "No", "releaseDate": "2026-04-14T07:00:00-07:00", "severity": "Important", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C"}}
+   ADP CISA-ADP: {"other:ssvc": {"options": [{"Exploitation": "none"}, {"Automatable": "yes"}, {"Technical Impact": "partial"}]}}
+   NVD: Analyzed, lastModified 2026-10-14T23:17:52.670, metrics [('cvssMetricV31', '[email withheld by Lighthouse]', 'Secondary', 7.5), ('ssvcV203', 'CISA-ADP', 'not given at this read', None)]
+   M2 first date scored 2026-10-10; last date held {"date": "2026-12-06", "epss": 0.01656, "percentile": 0.77474}; highest {"epss": 0.01656, "first_date": "2026-12-01"}; percentile ever above 0.5: True
+   M2 series dates held: 58, 2026-10-10 to 2026-12-06
+   M2 later-read differences for a date already held: 0
+   M2 at 2026-11-10T1418Z: newest date 2026-11-09, epss 0.01248, percentile 0.69541
+   M2 at 2026-11-16T1420Z: newest date 2026-11-15, epss 0.01296, percentile 0.70843
+   M2 at 2026-11-23T1430Z: newest date 2026-11-22, epss 0.01296, percentile 0.71114
+   M2 at 2026-11-30T1416Z: newest date 2026-11-29, epss 0.0122, percentile 0.68638
+   M2 at 2026-12-07T1413Z: newest date 2026-12-06, epss 0.01656, percentile 0.77474
+   M3 K: no K: not listed at any read held; 2026-11-10T1418Z: not listed at this read (2026.11.09, 1773); 2026-11-16T1420Z: not listed at this read (2026.11.13, 1781); 2026-11-23T1430Z: not listed at this read (2026.11.23, 1790); 2026-11-30T1416Z: not listed at this read (2026.11.27, 1808); 2026-12-07T1413Z: not listed at this read (2026.12.04, 1814)
+   M4 parts: {"epss_last_date_held": {"date": "2026-12-06", "epss": 0.01656, "percentile": 0.77474}, "epss_percentile_at_or_below_0_5_on_last_date_held": false, "meets_all_three": false, "not_in_kev_at_last_read": true, "rated_by": ["Microsoft (Security Update Guide baseScore) 7.5 High", "CNA microsoft cvssV3_1 7.5 High", "NVD-listed cvssMetricV31 from [email withheld by Lighthouse] (Secondary) 7.5 High"], "rated_high_or_critical": true, "rating_sources_missing": []}
+CVE-2026-43715 (safari; units ['S1 (identified)'])
+   events: {"E2": "2026-10-27", "K": "no K (not listed at any read held)", "P": "2026-06-29T19:42:42.075Z", "V": "2026-06-29", "V_source": "apple_note"}
+   M1 vendor/CNA bands: none; NVD/CISA bands: CISA-ADP cvssV3_1 8.8 High; agreement: not comparable: no vendor or CNA CVSS band
+   M1 rating changes: none
+   vendor at last read: {"apple_rating": "no vendor rating given"}
+   ADP CISA-ADP: {"cvssV3_1": {"band": "High", "baseSeverity_given": "HIGH", "score": 8.8, "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"}, "other:ssvc": {"options": [{"Exploitation": "none"}, {"Automatable": "no"}, {"Technical Impact": "total"}]}}
+   NVD: Modified, lastModified 2026-10-24T16:10:00.153, metrics [('cvssMetricV31', 'CISA-ADP', 'Secondary', 8.8), ('ssvcV203', 'CISA-ADP', 'not given at this read', None)]
+   M2 first date scored 2026-10-10; last date held {"date": "2026-12-06", "epss": 0.01611, "percentile": 0.76836}; highest {"epss": 0.01611, "first_date": "2026-11-15"}; percentile ever above 0.5: True
+   M2 series dates held: 58, 2026-10-10 to 2026-12-06
+   M2 step 2026-11-25 down 0.01611 -> 0.00557 (factor 2.89228); days from E2 29, from V 149, from K: no K (not listed at any read held)
+   M2 step 2026-12-01 up 0.00557 -> 0.01611 (factor 2.89228); days from E2 35, from V 155, from K: no K (not listed at any read held)
+   M2 later-read differences for a date already held: 0
+   M2 at 2026-11-10T1418Z: newest date 2026-11-09, epss 0.01257, percentile 0.69762
+   M2 at 2026-11-16T1420Z: newest date 2026-11-15, epss 0.01611, percentile 0.76346
+   M2 at 2026-11-23T1430Z: newest date 2026-11-22, epss 0.01611, percentile 0.76571
+   M2 at 2026-11-30T1416Z: newest date 2026-11-29, epss 0.00557, percentile 0.40145
+   M2 at 2026-12-07T1413Z: newest date 2026-12-06, epss 0.01611, percentile 0.76836
+   M3 K: no K: not listed at any read held; 2026-11-10T1418Z: not listed at this read (2026.11.09, 1773); 2026-11-16T1420Z: not listed at this read (2026.11.13, 1781); 2026-11-23T1430Z: not listed at this read (2026.11.23, 1790); 2026-11-30T1416Z: not listed at this read (2026.11.27, 1808); 2026-12-07T1413Z: not listed at this read (2026.12.04, 1814)
+   M4 parts: {"epss_last_date_held": {"date": "2026-12-06", "epss": 0.01611, "percentile": 0.76836}, "epss_percentile_at_or_below_0_5_on_last_date_held": false, "meets_all_three": false, "not_in_kev_at_last_read": true, "rated_by": ["CISA-ADP cvssV3_1 8.8 High", "NVD-listed cvssMetricV31 from CISA-ADP (Secondary) 8.8 High"], "rated_high_or_critical": true, "rating_sources_missing": []}
+CVE-2026-98432 (linux; units ['L (named)'])
+   events: {"E2": "2026-10-27", "K": "no K (not listed at any read held)", "P": "2026-10-15T12:08:22.205Z", "V": "2026-10-15", "V_source": "kernel CNA"}
+   M1 vendor/CNA bands: CNA Linux cvssV3_1 9.8 Critical; NVD/CISA bands: none; agreement: not comparable: no NVD (Primary) or CISA ADP CVSS band
+   M1 rating changes: none
+   M1 other change: cve_record adp:CVE:dateUpdated 2026-11-03T06:08:32.425Z -> 2026-12-01T16:07:58.746Z (after 2026-11-30T1416Z, at or before 2026-12-07T1413Z)
+   M1 other change: cve_record dateUpdated 2026-11-03T06:08:32.425Z -> 2026-12-01T16:07:58.746Z (after 2026-11-30T1416Z, at or before 2026-12-07T1413Z)
+   M1 other change: nvd lastModified 2026-11-06T19:28:12.867 -> 2026-11-12T18:23:34.890 (after 2026-11-10T1418Z, at or before 2026-11-16T1420Z)
+   M1 other change: nvd lastModified 2026-11-12T18:23:34.890 -> 2026-12-01T17:17:46.270 (after 2026-11-30T1416Z, at or before 2026-12-07T1413Z)
+   M1 other change: nvd vulnStatus Undergoing Analysis -> Analyzed (after 2026-11-10T1418Z, at or before 2026-11-16T1420Z)
+   M1 other change: nvd vulnStatus Analyzed -> Modified (after 2026-11-30T1416Z, at or before 2026-12-07T1413Z)
+   vendor at last read: {"kernel_cna": "the CNA container of the CVE record (see cve_record.cna)"}
+   ADP CVE: {}
+   NVD: Modified, lastModified 2026-12-01T17:17:46.270, metrics [('cvssMetricV31', 'Linux', 'Secondary', 9.8)]
+   M2 first date scored 2026-10-16; last date held {"date": "2026-12-06", "epss": 0.86655, "percentile": 0.99741}; highest {"epss": 0.86655, "first_date": "2026-12-02"}; percentile ever above 0.5: True
+   M2 series dates held: 52, 2026-10-16 to 2026-12-06
+   M2 step 2026-10-25 up 0.00165 -> 0.00388 (factor 2.351515); days from E2 -2, from V 10, from K: no K (not listed at any read held)
+   M2 step 2026-11-21 up 0.00777 -> 0.8213 (factor 105.701416); days from E2 25, from V 37, from K: no K (not listed at any read held)
+   M2 later-read differences for a date already held: 0
+   M2 at 2026-11-10T1418Z: newest date 2026-11-09, epss 0.0076, percentile 0.55549
+   M2 at 2026-11-16T1420Z: newest date 2026-11-15, epss 0.00777, percentile 0.56395
+   M2 at 2026-11-23T1430Z: newest date 2026-11-22, epss 0.8213, percentile 0.99664
+   M2 at 2026-11-30T1416Z: newest date 2026-11-29, epss 0.8484, percentile 0.99802
+   M2 at 2026-12-07T1413Z: newest date 2026-12-06, epss 0.86655, percentile 0.99741
+   M3 K: no K: not listed at any read held; 2026-11-10T1418Z: not listed at this read (2026.11.09, 1773); 2026-11-16T1420Z: not listed at this read (2026.11.13, 1781); 2026-11-23T1430Z: not listed at this read (2026.11.23, 1790); 2026-11-30T1416Z: not listed at this read (2026.11.27, 1808); 2026-12-07T1413Z: not listed at this read (2026.12.04, 1814)
+   M4 parts: {"epss_last_date_held": {"date": "2026-12-06", "epss": 0.86655, "percentile": 0.99741}, "epss_percentile_at_or_below_0_5_on_last_date_held": false, "meets_all_three": false, "not_in_kev_at_last_read": true, "rated_by": ["CNA Linux cvssV3_1 9.8 Critical", "NVD-listed cvssMetricV31 from Linux (Secondary) 9.8 Critical"], "rated_high_or_critical": true, "rating_sources_missing": []}
+
+== ambiguous_candidates, as of 2026-12-07T1413Z
+CVE-2026-113192 (chrome; units ['C1 (ambiguous)', 'C2 (ambiguous)'])
+   events: {"E2": "2026-10-27", "K": "no K (not listed at any read held)", "P": "2026-10-20T21:01:54.950Z", "V": "2026-10-20", "V_source": "chrome_release"}
+   M1 vendor/CNA bands: none; NVD/CISA bands: CISA-ADP cvssV3_1 8.8 High; agreement: not comparable: no vendor or CNA CVSS band
+   M1 rating changes: none
+   vendor at last read: {"chrome_word": "High"}
+   ADP CISA-ADP: {"cvssV3_1": {"band": "High", "baseSeverity_given": "HIGH", "score": 8.8, "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"}, "other:ssvc": {"options": [{"Exploitation": "none"}, {"Automatable": "no"}, {"Technical Impact": "total"}]}}
+   NVD: Modified, lastModified 2026-11-03T22:18:48.273, metrics [('cvssMetricV31', 'CISA-ADP', 'Secondary', 8.8), ('ssvcV203', 'CISA-ADP', 'not given at this read', None)]
+   M2 first date scored 2026-10-21; last date held {"date": "2026-12-06", "epss": 0.00483, "percentile": 0.43289}; highest {"epss": 0.00483, "first_date": "2026-11-04"}; percentile ever above 0.5: False
+   M2 series dates held: 47, 2026-10-21 to 2026-12-06
+   M2 later-read differences for a date already held: 0
+   M2 at 2026-11-10T1418Z: newest date 2026-11-09, epss 0.00483, percentile 0.41933
+   M2 at 2026-11-16T1420Z: newest date 2026-11-15, epss 0.00483, percentile 0.42213
+   M2 at 2026-11-23T1430Z: newest date 2026-11-22, epss 0.00483, percentile 0.42502
+   M2 at 2026-11-30T1416Z: newest date 2026-11-29, epss 0.00451, percentile 0.31101
+   M2 at 2026-12-07T1413Z: newest date 2026-12-06, epss 0.00483, percentile 0.43289
+   M3 K: no K: not listed at any read held; 2026-11-10T1418Z: not listed at this read (2026.11.09, 1773); 2026-11-16T1420Z: not listed at this read (2026.11.13, 1781); 2026-11-23T1430Z: not listed at this read (2026.11.23, 1790); 2026-11-30T1416Z: not listed at this read (2026.11.27, 1808); 2026-12-07T1413Z: not listed at this read (2026.12.04, 1814)
+   M4 parts: {"epss_last_date_held": {"date": "2026-12-06", "epss": 0.00483, "percentile": 0.43289}, "epss_percentile_at_or_below_0_5_on_last_date_held": true, "meets_all_three": true, "not_in_kev_at_last_read": true, "rated_by": ["vendor word High", "CISA-ADP cvssV3_1 8.8 High", "NVD-listed cvssMetricV31 from CISA-ADP (Secondary) 8.8 High"], "rated_high_or_critical": true, "rating_sources_missing": []}
+
+== measure 4 (meets all three parts) at each read, each read taken as the last read
+2026-11-10T1418Z: CVE-2026-33096: False (HC True, pct 0.69541 on 2026-11-09, notKEV True); CVE-2026-43715: False (HC True, pct 0.69762 on 2026-11-09, notKEV True); CVE-2026-98432: False (HC True, pct 0.55549 on 2026-11-09, notKEV True); CVE-2026-113192: True (HC True, pct 0.41933 on 2026-11-09, notKEV True)
+   linked set: 13 of 14 meet all three; 13 rated High or Critical (as tabulated); values seen ['True', 'unknown']
+2026-11-16T1420Z: CVE-2026-33096: False (HC True, pct 0.70843 on 2026-11-15, notKEV True); CVE-2026-43715: False (HC True, pct 0.76346 on 2026-11-15, notKEV True); CVE-2026-98432: False (HC True, pct 0.56395 on 2026-11-15, notKEV True); CVE-2026-113192: True (HC True, pct 0.42213 on 2026-11-15, notKEV True)
+   linked set: 14 of 14 meet all three; 14 rated High or Critical (as tabulated); values seen ['True']
+2026-11-23T1430Z: CVE-2026-33096: False (HC True, pct 0.71114 on 2026-11-22, notKEV True); CVE-2026-43715: False (HC True, pct 0.76571 on 2026-11-22, notKEV True); CVE-2026-98432: False (HC True, pct 0.99664 on 2026-11-22, notKEV True); CVE-2026-113192: True (HC True, pct 0.42502 on 2026-11-22, notKEV True)
+   linked set: 14 of 14 meet all three; 14 rated High or Critical (as tabulated); values seen ['True']
+2026-11-30T1416Z: CVE-2026-33096: False (HC True, pct 0.68638 on 2026-11-29, notKEV True); CVE-2026-43715: True (HC True, pct 0.40145 on 2026-11-29, notKEV True); CVE-2026-98432: False (HC True, pct 0.99802 on 2026-11-29, notKEV True); CVE-2026-113192: True (HC True, pct 0.31101 on 2026-11-29, notKEV True)
+   linked set: 14 of 14 meet all three; 14 rated High or Critical (as tabulated); values seen ['True']
+2026-12-07T1413Z: CVE-2026-33096: False (HC True, pct 0.77474 on 2026-12-06, notKEV True); CVE-2026-43715: False (HC True, pct 0.76836 on 2026-12-06, notKEV True); CVE-2026-98432: False (HC True, pct 0.99741 on 2026-12-06, notKEV True); CVE-2026-113192: True (HC True, pct 0.43289 on 2026-12-06, notKEV True)
+   linked set: 14 of 14 meet all three; 14 rated High or Critical (as tabulated); values seen ['True']
+
+== linked set, as of 2026-12-07T1413Z
+CVE-2026-113020: last date 2026-12-06 epss 0.00495 pct 0.44079; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113072: last date 2026-12-06 epss 0.00559 pct 0.47993; rated_by ['vendor word Critical']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113093: last date 2026-12-06 epss 0.00417 pct 0.37978; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113095: last date 2026-12-06 epss 0.00417 pct 0.37977; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113135: last date 2026-12-06 epss 0.0037 pct 0.32905; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113154: last date 2026-12-06 epss 0.00417 pct 0.37979; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113181: last date 2026-12-06 epss 0.00443 pct 0.40252; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113212: last date 2026-12-06 epss 0.00443 pct 0.40253; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113271: last date 2026-12-06 epss 0.0051 pct 0.45084; rated_by ['vendor word Critical']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113279: last date 2026-12-06 epss 0.0051 pct 0.45084; rated_by ['vendor word Critical']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113280: last date 2026-12-06 epss 0.0051 pct 0.45084; rated_by ['vendor word Critical']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113309: last date 2026-12-06 epss 0.00408 pct 0.37142; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113318: last date 2026-12-06 epss 0.00443 pct 0.40255; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+CVE-2026-113336: last date 2026-12-06 epss 0.00495 pct 0.44079; rated_by ['vendor word High']; missing ['cve_record: not read at this read', 'nvd: not read at this read']; K no K: not listed at any read held
+percentile range on last date held: 0.32905 to 0.47993; ever above 0.5: ['False']
+steps: none; NVD/CISA bands at last read (as tabulated): {}; K values: ['no K: not listed at any read held']
+
+== EPSS dates of change across the 18 held series (from the merged series as of the last read)
+2026-10-22: 12 of 18 changed
+2026-10-23: 3 of 18 changed
+2026-10-25: 13 of 18 changed
+2026-10-30: 1 of 18 changed
+2026-10-31: 1 of 18 changed
+2026-11-02: 4 of 18 changed
+2026-11-03: 1 of 18 changed
+2026-11-04: 3 of 18 changed
+2026-11-11: 1 of 18 changed
+2026-11-13: 1 of 18 changed
+2026-11-15: 1 of 18 changed
+2026-11-21: 2 of 18 changed
+2026-11-25: 18 of 18 changed
+2026-12-01: 18 of 18 changed
+2026-12-02: 1 of 18 changed
+
+== score on 24 November against 1 December, per series (post hoc comparison, as in the 7 December checkpoint)
+CVE-2026-33096: 24 Nov 0.01296, 1 Dec 0.01656
+CVE-2026-98432: 24 Nov 0.8213, 1 Dec 0.85091
+16 of 18 have the same score on both dates
