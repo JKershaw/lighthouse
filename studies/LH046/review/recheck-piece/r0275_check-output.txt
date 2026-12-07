@@ -1,0 +1,34 @@
+== A. December control per file (the piece's 2,896), by push status
+  all: n=122 median 2,895.5 min 1,890 max 4,894
+  no pushes: n=83 median 2,869.0 min 1,890 max 4,486
+  with pushes: n=39 median 2,943.0 min 2,065 max 4,894
+  sets in recheck csv: ['recheck', 'reread2'] rows 122 http200 122
+  labels read more than once: {}
+  set=='recheck' only: n=116 median 2,881.5; no pushes 2,869.0; with 2,883.0
+
+== B. August noon control (212 and 189)
+  2026-08-01-12: control 212
+  2026-08-15-12: control 189
+
+== C. January to August noon totals (153,453 to 170,586 in 15 of 16)
+  n=16, in band 15, outside [('2026-05-15-12', 87307)]
+  push share by date: 01-01 0.748, 01-15 0.756, 02-01 0.736, 02-15 0.746, 03-01 0.755, 03-15 0.797, 04-01 0.780, 04-15 0.814, 05-01 0.787, 05-15 0.834, 06-01 0.860, 06-15 0.849, 07-01 0.859, 07-15 0.918, 08-01 0.976, 08-15 0.979
+
+== D. December within-hour: files with pushes from minute 0 that stop, start again
+  minutes.csv columns: ['label', 'set', 'minute', 'events', 'push_events', 'create_events']
+  with pushes 37; all hour 4; partial 33; from minute 0 29; mid-hour start 4
+  from minute 0 with a gap of 5+ minutes before the last push (stop and resume): ['2026-11-14-15']
+
+== E. Whole days, control per file: hours without pushes against hours with pushes (any) and with pushes all hour
+  2026-10-14 (24 hours): no pushes n=4 median 4,199; any pushes n=20 median 3,069; pushes all hour n=14 median 2,119
+  2026-10-26 (24 hours): no pushes n=13 median 2,724; any pushes n=11 median 1,737; pushes all hour n=7 median 1,698
+  2026-11-05 (24 hours): no pushes n=7 median 2,951; any pushes n=17 median 3,225; pushes all hour n=0
+
+== F. All other kinds (events less PushEvent, CreateEvent, DeleteEvent): August noon files against December sample
+  2026-01-01-12: other kinds 26,404 (create 9,118, delete 3,505); control 21,503
+  2026-08-01-12: other kinds 271 (create 2,818, delete 1,021); control 212
+  2026-08-15-12: other kinds 244 (create 2,348, delete 1,004); control 189
+  December all 116: other kinds median 3,623.0 (min 2,369, max 5,805)
+  December no pushes: other kinds median 3,621.0 (min 2,369, max 5,805)
+  December with pushes: other kinds median 3,672.0 (min 2,672, max 4,366)
+  September panel (120): other kinds median 6,232.5
