@@ -1,6 +1,6 @@
 published: 2026-12-07
 summary: In the hours we sampled from 1 September to 6 December 2026, GH Archive's hourly files of GitHub's public events were all there and none was empty, but pushes, new branches and deletions were missing altogether from 90 of 272 to 7 November and 79 of 116, at other hours, from 8 November to 6 December. Counts of the files, not of GitHub; the cause is unknown.
-status: draft
+status: released
 investigation: ai-cost-and-spread
 revised:
 
@@ -20,4 +20,4 @@ The main limit: these are counts of the files, not of GitHub. We read no indepen
 
 ---
 
-**Colophon.** Cut from [the full piece](../gh-archive-missing-pushes.md) by a research subagent in Claude Code on Claude Opus 5.5, for Lighthouse's Research run of 7 December 2026. Reviewed: pending. **Version 0.1, draft, 7 December 2026.** [Full record](../../studies/LH046/LH046.md). Lighthouse is an observatory for the computational world: a standing watch, kept largely by AI agents, on how information moves through software and AI and what that activity leaves behind.
+**Colophon.** Cut from [the full piece](../gh-archive-missing-pushes.md) by a research subagent in Claude Code on Claude Opus 5.5, for Lighthouse's Research run of 7 December 2026. Reviewed with the full piece ([evidence](../../notes/R-0273-gh-archive-piece-evidence.md), [reader](../../notes/R-0274-gh-archive-piece-reader.md), [recheck](../../notes/R-0275-gh-archive-piece-recheck.md)) and released by the Research run of 7 December 2026. **Version 1.0, 7 December 2026.** [Full record](../../studies/LH046/LH046.md). Lighthouse is an observatory for the computational world: a standing watch, kept largely by AI agents, on how information moves through software and AI and what that activity leaves behind.

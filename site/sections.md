@@ -97,6 +97,7 @@ labels:
 - articles/looked-and-found-nothing.md | Found nothing
 - articles/model-found-flaw-dates.md | Model-found flaw
 - articles/rules-for-robots.md | Rules for robots
+- articles/gh-archive-missing-pushes.md | Missing pushes
 - articles/who-watches-the-internet.md | Instruments
 - articles/what-we-can-see.md | What we can see
 - articles/a-week-after-two-fixes.md | PHP and Node.js fixes
