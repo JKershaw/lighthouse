@@ -1,0 +1,27 @@
+Sept hour  0: n=30 sum of type medians 6945.5 median of sums 6939.5
+Sept hour  6: n=30 sum of type medians 4380.0 median of sums 4364.5
+Sept hour 12: n=30 sum of type medians 3626.5 median of sums 3602.5
+Sept hour 18: n=30 sum of type medians 5116.5 median of sums 5116.5
+
+Control ratio medians (no pushes / with pushes):
+  re-check [sum of type medians]: 0.639 (n=79) / 0.530 (n=37)
+  first run from 15 Oct [sum of type medians]: 0.667 (n=64) / 0.521 (n=32)
+  first run 1 Sep-14 Oct [sum of type medians]: 0.819 (n=26) / 0.887 (n=150)
+  re-check [median of sums]: 0.641 (n=79) / 0.532 (n=37)
+  first run from 15 Oct [median of sums]: 0.669 (n=64) / 0.522 (n=32)
+  first run 1 Sep-14 Oct [median of sums]: 0.820 (n=26) / 0.890 (n=150)
+
+Re-check without pushes: 79 of 116
+PushEvent/CreateEvent/DeleteEvent absent together: 79 ; any one absent: 79
+
+Seven-day blocks from 8 November (files without pushes / files):
+  block 0 from 2026-11-08: 19 of 28
+  block 1 from 2026-11-15: 13 of 28
+  block 2 from 2026-11-22: 19 of 28
+  block 3 from 2026-11-29: 25 of 28
+  block 4 from 2026-12-06: 3 of 4
+  sum: 79
+
+PullRequestReviewCommentEvent absent:
+  re-check: 26 of 116 ; of which without pushes: 22
+  first run panel from 15 Oct: 4 of 96
