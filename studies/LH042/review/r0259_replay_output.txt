@@ -1,0 +1,58 @@
+problems: 0
+admitted counts: 97
+series: 59
+series with two or more dates: 6
+counts by class: 1=23, 1-2=10, 2=4, 3=10, 4=18, 5=0, 6=15, 7=15, 8=2
+publishers: 20
+
+S01 (Xu, Li, Qiu and Sun (Nankai University), IMC 2026 paper; Ollama; daily, IP addresses responding that day): 4 dates, 2025-02-14 10,473 to 2026-02-13 16,059, change +5,586 (+53.3%); lowest 10,473, highest 16,821; steps up 2, down 1
+S42 (OpenA2A Research (Exposure Prevalence Index); OpenClaw family (OpenA2A "OpenClaw gateways"); snapshot, hosts in the category): 10 dates, 2026-03-14 242,379 to 2026-12-01 360,360, change +117,981 (+48.7%); lowest 153,638, highest 360,360; steps up 7, down 2
+S43 (OpenA2A Research (Exposure Prevalence Index); LLM endpoints (OpenA2A category; Ollama and others); snapshot, hosts in the category): 10 dates, 2026-03-14 23,086 to 2026-12-01 14,717, change -8,369 (-36.3%); lowest 5,126, highest 47,369; steps up 5, down 4
+S44 (OpenA2A Research (Exposure Prevalence Index); MCP servers (OpenA2A category); snapshot, hosts in the category): 10 dates, 2026-03-14 889 to 2026-12-01 2,870, change +1,981 (+222.8%); lowest 889, highest 2,870; steps up 8, down 1
+S45 (OpenA2A Research (Exposure Prevalence Index); all AI services in OpenA2A's categories; snapshot, exposed AI services): 3 dates, 2026-03-14 294,277 to 2026-05-12 297,723, change +3,446 (+1.2%); lowest 294,277, highest 321,929; steps up 1, down 1
+S57 (OpenA2A Research (Exposure Prevalence Index); all AI services in OpenA2A's categories; snapshot, exposed AI services): 7 dates, 2026-06-26 245,111 to 2026-12-01 410,097, change +164,986 (+67.3%); lowest 204,866, highest 410,097; steps up 5, down 1
+
+# LH042 steps in OpenA2A's index categories (built by scripts/build.py; do not edit by hand)
+# rule: brief, amendment of 17 November 2026, item 3; month ranges from data/index_reads.csv, read index-2026-12-03T1414Z
+# rows of read round4-2026-11-08 restated identically in read index-2026-12-03T1414Z: 9 of 9
+
+series	from	to	step	sweeps_in_end_month	range_of_totals_in_end_month	description
+S42	2026-03-14	2026-04-11	+24,793	2	8,029	larger than the month's stated sweep variation
+S42	2026-04-11	2026-05-12	-35,690	2	12,562	larger than the month's stated sweep variation
+S42	2026-05-12	2026-06-26	-77,844	3	104,313	not distinguishable from sweep variation
+S42	2026-06-26	2026-07-22	+17,398	2	23,029	not distinguishable from sweep variation
+S42	2026-07-22	2026-08-01	+12,701	1		not assessable against sweep variation (one sweep that month)
+S42	2026-08-01	2026-09-01	+8,755	1		not assessable against sweep variation (one sweep that month)
+S42	2026-09-01	2026-10-19	+13,146	2	6,928	larger than the month's stated sweep variation
+S42	2026-10-19	2026-11-01	+234	1		not assessable against sweep variation (one sweep that month)
+S42	2026-11-01	2026-12-01	+154,488	1		not assessable against sweep variation (one sweep that month)
+S43	2026-03-14	2026-04-11	+2,042	2	8,029	not distinguishable from sweep variation
+S43	2026-04-11	2026-05-12	+675	2	12,562	not distinguishable from sweep variation
+S43	2026-05-12	2026-06-26	+21,566	3	104,313	not distinguishable from sweep variation
+S43	2026-06-26	2026-07-22	-42,243	2	23,029	larger than the month's stated sweep variation
+S43	2026-07-22	2026-08-01	+3,321	1		not assessable against sweep variation (one sweep that month)
+S43	2026-08-01	2026-09-01	+11,579	1		not assessable against sweep variation (one sweep that month)
+S43	2026-09-01	2026-10-19	-2,936	2	6,928	not distinguishable from sweep variation
+S43	2026-10-19	2026-11-01	-1,011	1		not assessable against sweep variation (one sweep that month)
+S43	2026-11-01	2026-12-01	-1,362	1		not assessable against sweep variation (one sweep that month)
+S44	2026-03-14	2026-04-11	+245	2	8,029	not distinguishable from sweep variation
+S44	2026-04-11	2026-05-12	+188	2	12,562	not distinguishable from sweep variation
+S44	2026-05-12	2026-06-26	+485	3	104,313	not distinguishable from sweep variation
+S44	2026-06-26	2026-07-22	-113	2	23,029	not distinguishable from sweep variation
+S44	2026-07-22	2026-08-01	+81	1		not assessable against sweep variation (one sweep that month)
+S44	2026-08-01	2026-09-01	+222	1		not assessable against sweep variation (one sweep that month)
+S44	2026-09-01	2026-10-19	+498	2	6,928	not distinguishable from sweep variation
+S44	2026-10-19	2026-11-01	+239	1		not assessable against sweep variation (one sweep that month)
+S44	2026-11-01	2026-12-01	+136	1		not assessable against sweep variation (one sweep that month)
+
+S42: larger than the month's stated sweep variation: 3
+S42: not assessable against sweep variation: 4
+S42: not distinguishable from sweep variation: 2
+S43: larger than the month's stated sweep variation: 1
+S43: not assessable against sweep variation: 4
+S43: not distinguishable from sweep variation: 4
+S44: not assessable against sweep variation: 4
+S44: not distinguishable from sweep variation: 5
+
+post hoc, chosen after the December read was seen (one comparison; not the amendment's rule): widest range of totals the index states for any month: 104,313 (month of 2026-06-26, 3 sweeps)
+chart palette check passed

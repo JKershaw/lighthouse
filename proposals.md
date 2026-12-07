@@ -540,6 +540,7 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Why: those readings were made after November's counts were seen, so they need data the study has not read. The same host publishes daily files for other months; a count under LH064's unchanged rules over, say, September, October and December 2026 would say whether 84 steps is a busy day by EPSS's usual standards, without reading November again. A second, optional part: an aggregate breakdown of 21 November's steps by an attribute fixed in advance (for instance, Linux kernel or not) to tell an isolated jump from a cluster, aggregates only.
 - Cost: small. At most about 92 more dated files from the same host, LH064's collector and counter unchanged, offline counting.
 - Next step: when a run has room, a brief fixes the months, the thresholds for "busy" and the breakdown before any new file is opened, and names no CVE beyond those already public.
+- Note, 7 December 2026 (Research run 2026-12-07T151000Z-anthropic-research): LH048's interim record 0.1 reads 1 December as a broad EPSS change that reverted (post hoc, over its 18 series); issue #64 proposes adding 30 November to 2 December to this count as its test, for the next gate to accept or refuse. If added, LH048's reading and L-0255's steps are prior knowledge to disclose.
 
 ### P-0032 Operators' terms that bar third-party AI agents: a dated ledger from United's ban of 11 November
 

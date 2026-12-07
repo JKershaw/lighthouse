@@ -1,0 +1,64 @@
+rows parsed: November read 9 ; December read 10
+November rows restated identically in December: 9 of 9
+new rows in December read: [{'date': '2026-12-01', 'sweeps': 1, 'total': 410097, 'lo': None, 'hi': None, 'mcp': 2870, 'llm': 14717, 'openclaw': 360360, 'a2a': 29}]
+
+S42 (openclaw)
+  2026-03-14 -> 2026-04-11  step +24,793  end-month sweeps 2  range 8029  larger
+  2026-04-11 -> 2026-05-12  step -35,690  end-month sweeps 2  range 12562  larger
+  2026-05-12 -> 2026-06-26  step -77,844  end-month sweeps 3  range 104313  not distinguishable
+  2026-06-26 -> 2026-07-22  step +17,398  end-month sweeps 2  range 23029  not distinguishable
+  2026-07-22 -> 2026-08-01  step +12,701  end-month sweeps 1  range None  not assessable
+  2026-08-01 -> 2026-09-01  step +8,755  end-month sweeps 1  range None  not assessable
+  2026-09-01 -> 2026-10-19  step +13,146  end-month sweeps 2  range 6928  larger
+  2026-10-19 -> 2026-11-01  step +234  end-month sweeps 1  range None  not assessable
+  2026-11-01 -> 2026-12-01  step +154,488  end-month sweeps 1  range None  not assessable
+  steps up 7, down 2; {'larger': 3, 'not distinguishable': 2, 'not assessable': 4}
+  min 153,638 (2026-06-26), max 360,360 (2026-12-01), last 360,360
+S43 (llm)
+  2026-03-14 -> 2026-04-11  step +2,042  end-month sweeps 2  range 8029  not distinguishable
+  2026-04-11 -> 2026-05-12  step +675  end-month sweeps 2  range 12562  not distinguishable
+  2026-05-12 -> 2026-06-26  step +21,566  end-month sweeps 3  range 104313  not distinguishable
+  2026-06-26 -> 2026-07-22  step -42,243  end-month sweeps 2  range 23029  larger
+  2026-07-22 -> 2026-08-01  step +3,321  end-month sweeps 1  range None  not assessable
+  2026-08-01 -> 2026-09-01  step +11,579  end-month sweeps 1  range None  not assessable
+  2026-09-01 -> 2026-10-19  step -2,936  end-month sweeps 2  range 6928  not distinguishable
+  2026-10-19 -> 2026-11-01  step -1,011  end-month sweeps 1  range None  not assessable
+  2026-11-01 -> 2026-12-01  step -1,362  end-month sweeps 1  range None  not assessable
+  steps up 5, down 4; {'not distinguishable': 4, 'larger': 1, 'not assessable': 4}
+  min 5,126 (2026-07-22), max 47,369 (2026-06-26), last 14,717
+S44 (mcp)
+  2026-03-14 -> 2026-04-11  step +245  end-month sweeps 2  range 8029  not distinguishable
+  2026-04-11 -> 2026-05-12  step +188  end-month sweeps 2  range 12562  not distinguishable
+  2026-05-12 -> 2026-06-26  step +485  end-month sweeps 3  range 104313  not distinguishable
+  2026-06-26 -> 2026-07-22  step -113  end-month sweeps 2  range 23029  not distinguishable
+  2026-07-22 -> 2026-08-01  step +81  end-month sweeps 1  range None  not assessable
+  2026-08-01 -> 2026-09-01  step +222  end-month sweeps 1  range None  not assessable
+  2026-09-01 -> 2026-10-19  step +498  end-month sweeps 2  range 6928  not distinguishable
+  2026-10-19 -> 2026-11-01  step +239  end-month sweeps 1  range None  not assessable
+  2026-11-01 -> 2026-12-01  step +136  end-month sweeps 1  range None  not assessable
+  steps up 8, down 1; {'not distinguishable': 5, 'not assessable': 4}
+  min 889 (2026-03-14), max 2,870 (2026-12-01), last 2,870
+
+OpenClaw step to 1 December: +154,488 = 75.04% of 205,872
+largest absolute OpenClaw step: 154488 ; is Dec highest point: True
+April to June fall: 113534
+stated within-month ranges of totals: {'2026-04-11': 8029, '2026-05-12': 12562, '2026-06-26': 104313, '2026-07-22': 23029, '2026-10-19': 6928}
+post hoc: widest stated range 104,313 (2026-06-26); December step 154,488 larger: True; ratio 1.48; excess 50,175
+December total 410,097; December sweeps listed 1
+
+admitted counts: 97 ; publishers (name before any parenthesis): 20 ; series: 59
+series with two or more dates: 6 ['S01', 'S42', 'S43', 'S44', 'S45', 'S57']
+earliest date_start: 2025-02-14 ; latest date_end: 2026-12-01
+S42-S44 counts disagreeing with the December body: 0
+
+  Rapid7 body contains '20,354': True
+  Rapid7 body contains '8,193 flagged 7,675 hold up': True
+  Rapid7 body contains '54.8% (4,209)': True
+  Rapid7 body contains '58% of the 20,354': True
+  Rapid7 body contains 'not a census': True
+  Rapid7 body contains '11,676 hosts in 115 countries': True
+  Rapid7 body contains '14,064 findings across 11,891 IP addresses': True
+  Rapid7 body contains '429 hosts': True
+  Rapid7 body contains 'Nov 18, 2026': True
+  Rapid7 body contains '10 November 2026': True
+  4,209 / 7,675 = 54.84%; 58% of 20,354 = 11,805; 11,891 - 429 = 11,462 (page's filtered sample: 11,676)

@@ -1,0 +1,86 @@
+Reads: ['read-2026-11-10T1418Z', 'read-2026-11-16T1420Z', 'read-2026-11-23T1430Z', 'read-2026-11-30T1416Z', 'read-2026-12-07T1413Z']
+
+EPSS: CVEs held: 18
+Later-read differences for a date already held (value compared numerically): 0
+
+Per-series summary and steps (day-on-day factor >= 2, consecutive dates only):
+CVE-2026-113020 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00495 pct=0.44079 max=0.00495 first_on=2026-10-25 pct>0.5 ever=False
+CVE-2026-113072 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00559 pct=0.47993 max=0.00559 first_on=2026-11-02 pct>0.5 ever=False
+CVE-2026-113093 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00417 pct=0.37978 max=0.00417 first_on=2026-10-25 pct>0.5 ever=False
+CVE-2026-113095 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00417 pct=0.37977 max=0.00417 first_on=2026-10-25 pct>0.5 ever=False
+CVE-2026-113135 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.0037 pct=0.32905 max=0.00413 first_on=2026-11-25 pct>0.5 ever=False
+CVE-2026-113154 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00417 pct=0.37979 max=0.00417 first_on=2026-10-25 pct>0.5 ever=False
+CVE-2026-113181 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00443 pct=0.40252 max=0.00443 first_on=2026-10-23 pct>0.5 ever=False
+CVE-2026-113192 [C1/C2 cand] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00483 pct=0.43289 max=0.00483 first_on=2026-11-04 pct>0.5 ever=False
+CVE-2026-113212 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00443 pct=0.40253 max=0.00443 first_on=2026-11-21 pct>0.5 ever=False
+CVE-2026-113271 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.0051 pct=0.45084 max=0.0051 first_on=2026-11-02 pct>0.5 ever=False
+CVE-2026-113279 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.0051 pct=0.45084 max=0.0051 first_on=2026-11-02 pct>0.5 ever=False
+CVE-2026-113280 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.0051 pct=0.45084 max=0.0051 first_on=2026-11-02 pct>0.5 ever=False
+CVE-2026-113309 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00408 pct=0.37142 max=0.00408 first_on=2026-11-04 pct>0.5 ever=False
+CVE-2026-113318 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00443 pct=0.40255 max=0.00443 first_on=2026-10-22 pct>0.5 ever=False
+CVE-2026-113336 [linked] dates 47 2026-10-21..2026-12-06 gaps=[] last=0.00495 pct=0.44079 max=0.00495 first_on=2026-10-25 pct>0.5 ever=False
+CVE-2026-33096 [W] dates 58 2026-10-10..2026-12-06 gaps=[] last=0.01656 pct=0.77474 max=0.01656 first_on=2026-12-01 pct>0.5 ever=True
+CVE-2026-43715 [S1] dates 58 2026-10-10..2026-12-06 gaps=[] last=0.01611 pct=0.76836 max=0.01611 first_on=2026-11-15 pct>0.5 ever=True
+    STEP ('2026-11-25', 0.01611, 0.00557, 2.89, 'down') fromE2=29 fromV=149
+    STEP ('2026-12-01', 0.00557, 0.01611, 2.89, 'up') fromE2=35 fromV=155
+CVE-2026-98432 [L] dates 52 2026-10-16..2026-12-06 gaps=[] last=0.86655 pct=0.99741 max=0.86655 first_on=2026-12-02 pct>0.5 ever=True
+    STEP ('2026-10-25', 0.00165, 0.00388, 2.35, 'up') fromE2=-2 fromV=10
+    STEP ('2026-11-21', 0.00777, 0.8213, 105.7, 'up') fromE2=25 fromV=37
+
+Newest-date score at each read (chains):
+CVE-2026-33096 [('2026-11-09', 0.01248), ('2026-11-15', 0.01296), ('2026-11-22', 0.01296), ('2026-11-29', 0.0122), ('2026-12-06', 0.01656)]
+CVE-2026-43715 [('2026-11-09', 0.01257), ('2026-11-15', 0.01611), ('2026-11-22', 0.01611), ('2026-11-29', 0.00557), ('2026-12-06', 0.01611)]
+CVE-2026-98432 [('2026-11-09', 0.0076), ('2026-11-15', 0.00777), ('2026-11-22', 0.8213), ('2026-11-29', 0.8484), ('2026-12-06', 0.86655)]
+CVE-2026-113192 [('2026-11-09', 0.00483), ('2026-11-15', 0.00483), ('2026-11-22', 0.00483), ('2026-11-29', 0.00451), ('2026-12-06', 0.00483)]
+
+Dates with >4 of 18 series changed vs previous day (both days held):
+  2026-10-22: 12 of 18 held both days
+  2026-10-25: 13 of 18 held both days
+  2026-11-25: 18 of 18 held both days
+  2026-12-01: 18 of 18 held both days
+Same score on 1 Dec as on 24 Nov: 16 of 18; not: [('CVE-2026-33096', 0.01296, 0.01656), ('CVE-2026-98432', 0.8213, 0.85091)]
+  2026-11-24 CVE-2026-43715 (0.01611, 0.7645, 'read-2026-11-30T1416Z')
+  2026-11-25 CVE-2026-43715 (0.00557, 0.40096, 'read-2026-11-30T1416Z')
+  2026-11-30 CVE-2026-43715 (0.00557, 0.40154, 'read-2026-12-07T1413Z')
+  2026-12-01 CVE-2026-43715 (0.01611, 0.7666, 'read-2026-12-07T1413Z')
+
+KEV per read:
+  read-2026-11-10T1418Z: version 2026.11.09 released 2026-11-09T19:54:37.4945Z count 1773 len 1773 unique 1773 hits []
+      raw-text hits: []
+  read-2026-11-16T1420Z: version 2026.11.13 released 2026-11-13T20:24:18.3008Z count 1781 len 1781 unique 1781 hits []
+      raw-text hits: []
+  read-2026-11-23T1430Z: version 2026.11.23 released 2026-11-23T12:54:37.9646Z count 1790 len 1790 unique 1790 hits []
+      raw-text hits: []
+  read-2026-11-30T1416Z: version 2026.11.27 released 2026-11-27T18:03:12.5733Z count 1808 len 1808 unique 1808 hits []
+      raw-text hits: []
+  read-2026-12-07T1413Z: version 2026.12.04 released 2026-12-04T18:49:17.5459Z count 1814 len 1814 unique 1814 hits []
+      raw-text hits: []
+
+Ratings per read (raw CVE record, NVD, MSRC, Chrome note):
+  read-2026-11-10T1418Z: chrome note UNAVAILABLE
+    CVE-2026-113192: [('cve.adp:CISA-ADP.cvssV3_1', 8.8, 'High'), ('cve.adp:CISA-ADP.ssvc', '[{"Exploitation": "none"}, {"Automatable": "no"}, {"Technical Impact": "total"}]', None), ('nvd.status', 'Modified 2026-11-03T22:18:48.273', None), ('nvd.cvssMetricV31.Secondary.134c704f', 8.8, 'High'), ('nvd.ssvcV203', '[{"exploitation": "none"}, {"automatable": "no"}, {"technicalImpact": "total"}]', None)]
+    CVE-2026-33096: [('cve.cna.cvssV3_1', 7.5, 'High'), ('cve.adp:CISA-ADP.ssvc', '[{"Exploitation": "none"}, {"Automatable": "yes"}, {"Technical Impact": "partial"}]', None), ('nvd.status', 'Analyzed 2026-10-14T23:17:52.670', None), ('nvd.cvssMetricV31.Secondary.[email w', 7.5, 'High'), ('nvd.ssvcV203', '[{"exploitation": "none"}, {"automatable": "yes"}, {"technicalImpact": "partial"}]', None), ('msrc', ('Important', 'Denial of Service', '7.5', 'No', 'No', '2026-04-14T07:00:00-07:00'), None)]
+    CVE-2026-43715: [('cve.adp:CISA-ADP.cvssV3_1', 8.8, 'High'), ('cve.adp:CISA-ADP.ssvc', '[{"Exploitation": "none"}, {"Automatable": "no"}, {"Technical Impact": "total"}]', None), ('nvd.status', 'Modified 2026-10-24T16:10:00.153', None), ('nvd.cvssMetricV31.Secondary.134c704f', 8.8, 'High'), ('nvd.ssvcV203', '[{"exploitation": "none"}, {"automatable": "no"}, {"technicalImpact": "total"}]', None)]
+    CVE-2026-98432: [('cve.cna.cvssV3_1', 9.8, 'Critical'), ('nvd.status', 'Undergoing Analysis 2026-11-06T19:28:12.867', None), ('nvd.cvssMetricV31.Secondary.416baaa9', 9.8, 'Critical')]
+  read-2026-11-16T1420Z: chrome note 353 entries with a word
+    CVE-2026-113192: [('cve.adp:CISA-ADP.cvssV3_1', 8.8, 'High'), ('cve.adp:CISA-ADP.ssvc', '[{"Exploitation": "none"}, {"Automatable": "no"}, {"Technical Impact": "total"}]', None), ('nvd.status', 'Modified 2026-11-03T22:18:48.273', None), ('nvd.cvssMetricV31.Secondary.134c704f', 8.8, 'High'), ('nvd.ssvcV203', '[{"exploitation": "none"}, {"automatable": "no"}, {"technicalImpact": "total"}]', None), ('chrome.word', 'High', 'High')]
+    CVE-2026-98432: [('cve.cna.cvssV3_1', 9.8, 'Critical'), ('nvd.status', 'Analyzed 2026-11-12T18:23:34.890', None), ('nvd.cvssMetricV31.Secondary.416baaa9', 9.8, 'Critical')]
+  read-2026-11-23T1430Z: chrome note 353 entries with a word
+  read-2026-11-30T1416Z: chrome note 353 entries with a word
+  read-2026-12-07T1413Z: chrome note 353 entries with a word
+    CVE-2026-98432: [('cve.cna.cvssV3_1', 9.8, 'Critical'), ('nvd.status', 'Modified 2026-12-01T17:17:46.270', None), ('nvd.cvssMetricV31.Secondary.416baaa9', 9.8, 'Critical')]
+
+Measure 4 per read (HighOrCritical, newest-date percentile <= 0.5, not in KEV):
+  read-2026-11-10T1418Z W=no(0.695,yes,notKEV); S1=no(0.698,yes,notKEV); L=no(0.555,yes,notKEV); C1/C2 cand=YES(0.419,yes,notKEV); linked yes 13/14 unknown ['CVE-2026-113309'] bands_of_unknown [['Medium']]
+     linked percentile range 0.31157..0.4682
+  read-2026-11-16T1420Z W=no(0.708,yes,notKEV); S1=no(0.763,yes,notKEV); L=no(0.564,yes,notKEV); C1/C2 cand=YES(0.422,yes,notKEV); linked yes 14/14 unknown [] bands_of_unknown []
+     linked percentile range 0.3138..0.47107
+  read-2026-11-23T1430Z W=no(0.711,yes,notKEV); S1=no(0.766,yes,notKEV); L=no(0.997,yes,notKEV); C1/C2 cand=YES(0.425,yes,notKEV); linked yes 14/14 unknown [] bands_of_unknown []
+     linked percentile range 0.31571..0.47426
+  read-2026-11-30T1416Z W=no(0.686,yes,notKEV); S1=YES(0.401,yes,notKEV); L=no(0.998,yes,notKEV); C1/C2 cand=YES(0.311,yes,notKEV); linked yes 14/14 unknown [] bands_of_unknown []
+     linked percentile range 0.23925..0.32011
+  read-2026-12-07T1413Z W=no(0.775,yes,notKEV); S1=no(0.768,yes,notKEV); L=no(0.997,yes,notKEV); C1/C2 cand=YES(0.433,yes,notKEV); linked yes 14/14 unknown [] bands_of_unknown []
+     linked percentile range 0.32905..0.47993
+
+Linked set ever above 0.5 percentile: []
+Linked set steps: {}
