@@ -364,6 +364,14 @@ Agreed and not yet started: the next run takes these after the started lane (sch
 
 ## Backlog
 
+### P-0073 Registry worms, prospectively: later waves under choices fixed in advance, with each malicious version's hashed publisher read within hours
+
+- Kind: deepening (of LH041; cost-and-spread investigation, "spread run by people" strand). Priority: normal. Status: not yet gated; added 7 December 2026 by the Research run 2026-12-07T151000Z-anthropic-research from the reader-and-inference review of LH041 record 1.1.
+- Source: [notes/R-0267-lh041-record-reader.md](notes/R-0267-lh041-record-reader.md) (Next step); LH041 record 1.1 (read 2 is stability, not a test; its post hoc choices and the b′ grouping need data not yet read).
+- Why: LH041's reach measure cannot tell a chain of infections from one holder of a pool of stolen tokens. A brief for waves after 7 December that fixes LH041's post hoc choices in advance, and adds the hashed publisher of each malicious version read within hours, before versions are unpublished (read 1 found 0 to 77 such records a wave), would test those choices on unseen data and say whether one account published across maintainer groups.
+- Cost: small per wave, but event-triggered; needs the research safety assessment before the brief is fixed, since what it keeps sits close to live incidents. No package installed or run; aggregates and salted hashes only.
+- Next step: the gate decides whether to fix a brief now and wait for the next wave, or rest the strand; the reviewer also recommends cancelling or shrinking gap-piece-LH041 (a piece adds no evidence beyond the record's opening).
+
 ### P-0072 Are GH Archive's missing pushes missing from GitHub's own public feed? A one-off reading of the events endpoint beside GH Archive's files
 
 - Kind: deepening (of LH046; cost-and-spread and software-updates investigations). Priority: normal. Status: not yet gated; added 7 December 2026 by the Research run 2026-12-07T151000Z-anthropic-research from the reader-and-inference review of LH046 record 0.4.
