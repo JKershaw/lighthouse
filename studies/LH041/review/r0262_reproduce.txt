@@ -1,0 +1,120 @@
+
+## 1. Selection at both reads
+read1 selected 2244 read2 selected 2244 same ids: True
+read1 {'npm': 2198, 'PyPI': 46} withdrawn: ['MAL-2026-4377']
+read2 {'npm': 2198, 'PyPI': 46} withdrawn: ['MAL-2026-4377']
+selected records with a new `modified`: 8 ['MAL-2025-191393', 'MAL-2025-191394', 'MAL-2025-47143', 'MAL-2025-47167', 'MAL-2026-18358', 'MAL-2026-18432', 'MAL-2026-3650', 'MAL-2026-3651']
+index npm: read1 223208 read2 225417 added 2209 removed 0; published since 2025-09-01: 163919 -> 166128
+  npm added by published month: {'2026-10': 250, '2026-11': 1628, '2026-12': 331}
+index PyPI: read1 12013 read2 12165 added 152 removed 0; published since 2025-09-01: 1936 -> 2088
+added records that are selected at read 2: 0
+added records whose package is a seed (by name, index only): 0
+withdrawn newly: 4 lifted: 1 of which selected: 0
+
+## 2. Matching recomputed from raw text, read 2 (vs stored match)
+records where my match differs from the stored match: 0 of 2244
+indicator joins by wave: {'W02': 788, 'W03': 3, 'W06': 2, 'W07': 1, 'W11': 444, 'W12': 2, 'W13': 1} total 1241
+ambiguous: {'W02+W10': 4}
+
+## 3. Tables: read 1 vs read 2, byte comparison
+  brief/clusters.csv: identical sha256 0fab33cff335
+  brief/records.csv: DIFFERS sha256 b58eb328017c (rows only in read 2: 5)
+  brief/seeds.csv: identical sha256 2e730fffb861
+  brief/spotcheck.csv: identical sha256 4e1664561b91
+  brief/summary.json: DIFFERS sha256 c43b18a2804c
+  brief/timeline.csv: identical sha256 b472fd564b3a
+  brief/waves.csv: identical sha256 2206658aa6aa
+  posthoc/clusters.csv: identical sha256 0d0f85097a81
+  posthoc/records.csv: DIFFERS sha256 5c1ba2763de2 (rows only in read 2: 5)
+  posthoc/seeds.csv: identical sha256 aca882361441
+  posthoc/spotcheck.csv: identical sha256 4e1664561b91
+  posthoc/summary.json: DIFFERS sha256 953025c2d284
+  posthoc/timeline.csv: identical sha256 ebdb30712208
+  posthoc/waves.csv: identical sha256 e4d5adb1296c
+figure-reach.svg sha256 ccccf9fcea6e
+
+## 4. Malicious versions removed from npm version lists between the reads
+packuments 200 at both reads: 2114 | statuses read1 {200: 2114, 404: 84} read2 {200: 2114, 404: 84}
+packages with malicious versions removed: 38; versions: 102; publish time kept 102, lost 0
+packages losing any `time` key: 0 | packages over 400 listed (count-only): 119
+  of which count fell: 0
+  (brief wave/join, post hoc wave/join) ('W06', 'W06'): 3 packages, 17 versions
+  (brief wave/join, post hoc wave/join) ('W07', 'W07'): 8 packages, 8 versions
+  (brief wave/join, post hoc wave/join) ('window-ambiguous:W08+W09', 'W08'): 27 packages, 77 versions
+packages whose maintainer hash list changed: 357
+
+## 5. PyPI release reads at read 2 (requests.csv)
+pypi.org rows: 85 statuses: {'not fetched': 85}
+notes: {'disallowed by robots.txt (robots https://pypi.org/robots.txt, status 200, group *, rule Disallow: /pypi/*/*/json)': 85}
+all rows by host and status:
+   ('osv-vulnerabilities.storage.googleapis.com', '200') 2
+   ('pypi.org', 'not fetched') 85
+   ('raw.githubusercontent.com', '200') 20
+   ('registry.npmjs.org', '200') 2114
+   ('registry.npmjs.org', '404') 84
+read 1 pypi.org rows: 85 {'404': 85} same URLs as read 2: True
+
+## 6. Own clusters, (b) and b' for indicator joins of W02 and W11, both views, read 2
+W02 brief {"npm_packages": 788, "known_maint": 728, "known_both_brief": 728, "hashes_dropped": 1, "brief": {"known": 728, "share": 0.924, "clusters": 88, "reach": 87, "reading": "spread across clusters"}, "b": {"known": 728, "share": 0.924, "clusters": 179, "reach": 178, "reading": "spread across clusters"}, "b_prime": {"known": 638, "share": 0.81, "clusters": 89, "reach": 88, "reading": "spread across clusters"}}
+W02 post hoc {"npm_packages": 788, "known_maint": 728, "known_both_brief": 728, "hashes_dropped": 1, "brief": {"known": 728, "share": 0.924, "clusters": 88, "reach": 87, "reading": "spread across clusters"}, "simultaneous": {"later": 87, "gap_under_1s": 3, "same_clock_second": 2, "within_60s": 14, "within_60s_of_first": 1}, "b": {"known": 728, "share": 0.924, "clusters": 179, "reach": 178, "reading": "spread across clusters"}, "b_prime": {"known": 638, "share": 0.81, "clusters": 89, "reach": 88, "reading": "spread across clusters"}}
+W11 brief {"npm_packages": 444, "known_maint": 427, "known_both_brief": 427, "hashes_dropped": 9, "brief": {"known": 427, "share": 0.962, "clusters": 13, "reach": 12, "reading": "spread across clusters"}, "b": {"known": 427, "share": 0.962, "clusters": 341, "reach": 340, "reading": "spread across clusters"}, "b_prime": {"known": 98, "share": 0.221, "clusters": 12, "reach": 11, "reading": "unknown"}}
+W11 post hoc {"npm_packages": 444, "known_maint": 427, "known_both_brief": 427, "hashes_dropped": 9, "brief": {"known": 427, "share": 0.962, "clusters": 13, "reach": 12, "reading": "spread across clusters"}, "simultaneous": {"later": 12, "gap_under_1s": 1, "same_clock_second": 1, "within_60s": 2, "within_60s_of_first": 0}, "b": {"known": 427, "share": 0.962, "clusters": 341, "reach": 340, "reading": "spread across clusters"}, "b_prime": {"known": 98, "share": 0.221, "clusters": 12, "reach": 11, "reading": "unknown"}}
+(read 1 extracts, post hoc view, for comparison)
+W02 {"npm_packages": 788, "known_maint": 728, "known_both_brief": 728, "hashes_dropped": 1, "brief": {"known": 728, "share": 0.924, "clusters": 88, "reach": 87, "reading": "spread across clusters"}, "simultaneous": {"later": 87, "gap_under_1s": 3, "same_clock_second": 2, "within_60s": 14, "within_60s_of_first": 1}, "b": {"known": 728, "share": 0.924, "clusters": 179, "reach": 178, "reading": "spread across clusters"}, "b_prime": {"known": 638, "share": 0.81, "clusters": 89, "reach": 88, "reading": "spread across clusters"}}
+W11 {"npm_packages": 444, "known_maint": 427, "known_both_brief": 427, "hashes_dropped": 10, "brief": {"known": 427, "share": 0.962, "clusters": 13, "reach": 12, "reading": "spread across clusters"}, "simultaneous": {"later": 12, "gap_under_1s": 1, "same_clock_second": 1, "within_60s": 2, "within_60s_of_first": 0}, "b": {"known": 427, "share": 0.962, "clusters": 341, "reach": 340, "reading": "spread across clusters"}, "b_prime": {"known": 98, "share": 0.221, "clusters": 12, "reach": 11, "reading": "unknown"}}
+
+## 7. Hashes dropped under (b), from groupings.csv (read 2)
+rows: 47 columns: ['view', 'wave', 'scope', 'npm_packages', 'npm_known_maintainers', 'npm_known_both', 'known_share', 'brief_clusters', 'brief_reach', 'brief_hours_to_last_new_cluster', 'brief_largest', 'brief_reading', 'a_clusters', 'a_reach', 'a_hours_to_last_new_cluster', 'a_largest', 'a_reading', 'b_clusters', 'b_reach', 'b_hours_to_last_new_cluster', 'b_largest', 'b_reading', 'a_holds', 'b_holds', 'b_hashes_dropped', 'b_packages_all_hashes_dropped']
+   {'view': 'brief', 'wave': 'W01', 'scope': 'indicator+window', 'brief_clusters': '17', 'brief_reading': 'spread across clusters', 'b_clusters': '113', 'b_hashes_dropped': '27'}
+   {'view': 'brief', 'wave': 'W02', 'scope': 'indicator+window', 'brief_clusters': '88', 'brief_reading': 'spread across clusters', 'b_clusters': '179', 'b_hashes_dropped': '1'}
+   {'view': 'brief', 'wave': 'W03', 'scope': 'indicator+window', 'brief_clusters': '0', 'brief_reading': 'unknown', 'b_clusters': '0', 'b_hashes_dropped': '0'}
+   {'view': 'brief', 'wave': 'W06', 'scope': 'indicator+window', 'brief_clusters': '13', 'brief_reading': 'spread across clusters', 'b_clusters': '142', 'b_hashes_dropped': '35'}
+   {'view': 'brief', 'wave': 'W07', 'scope': 'indicator+window', 'brief_clusters': '3', 'brief_reading': 'spread across clusters', 'b_clusters': '341', 'b_hashes_dropped': '20'}
+   {'view': 'brief', 'wave': 'W09', 'scope': 'indicator+window', 'brief_clusters': '0', 'brief_reading': 'unknown', 'b_clusters': '0', 'b_hashes_dropped': '0'}
+   {'view': 'brief', 'wave': 'W10', 'scope': 'indicator+window', 'brief_clusters': '1', 'brief_reading': 'stayed in one cluster', 'b_clusters': '1', 'b_hashes_dropped': '1'}
+   {'view': 'brief', 'wave': 'W11', 'scope': 'indicator+window', 'brief_clusters': '14', 'brief_reading': 'spread across clusters', 'b_clusters': '342', 'b_hashes_dropped': '9'}
+   {'view': 'brief', 'wave': 'W12', 'scope': 'indicator+window', 'brief_clusters': '1', 'brief_reading': 'stayed in one cluster', 'b_clusters': '1', 'b_hashes_dropped': '11'}
+   {'view': 'brief', 'wave': 'W13', 'scope': 'indicator+window', 'brief_clusters': '1', 'brief_reading': 'stayed in one cluster', 'b_clusters': '1', 'b_hashes_dropped': '3'}
+   {'view': 'posthoc', 'wave': 'W08', 'scope': 'indicator', 'brief_clusters': '0', 'brief_reading': 'unknown', 'b_clusters': '0', 'b_hashes_dropped': '0'}
+   {'view': 'posthoc', 'wave': 'W08', 'scope': 'indicator+window', 'brief_clusters': '8', 'brief_reading': 'spread across clusters', 'b_clusters': '93', 'b_hashes_dropped': '5'}
+
+## 8. b' output (groupings_b_unknown-read2-output.txt): reach among packages kept, and comparison counts
+b' rows: 47 | rows with >=1 cluster under (b): 27 | rows whose reading changes: 23
+  brief W01: npm 203, b' known 90 (0.443), b' clusters 15, later clusters 14, reading unknown
+  brief W02: npm 791, b' known 638 (0.807), b' clusters 89, later clusters 88, reading spread across clusters
+  brief W06: npm 183, b' known 32 (0.175), b' clusters 10, later clusters 9, reading unknown
+  brief W07: npm 359, b' known 27 (0.075), b' clusters 9, later clusters 8, reading unknown
+  brief W11: npm 445, b' known 99 (0.222), b' clusters 13, later clusters 12, reading unknown
+  posthoc W01: npm 203, b' known 90 (0.443), b' clusters 15, later clusters 14, reading unknown
+  posthoc W02: npm 791, b' known 638 (0.807), b' clusters 89, later clusters 88, reading spread across clusters
+  posthoc W06: npm 183, b' known 32 (0.175), b' clusters 10, later clusters 9, reading unknown
+  posthoc W07: npm 359, b' known 27 (0.075), b' clusters 9, later clusters 8, reading unknown
+  posthoc W08: npm 106, b' known 19 (0.179), b' clusters 6, later clusters 5, reading unknown
+  posthoc W11: npm 445, b' known 99 (0.222), b' clusters 13, later clusters 12, reading unknown
+waves with >=1 cluster, brief view (clusters): ['W01', 'W02', 'W06', 'W07', 'W10', 'W11', 'W12', 'W13'] 8
+waves with >=1 cluster, posthoc view (clusters): ['W01', 'W02', 'W06', 'W07', 'W08', 'W10', 'W11', 'W12', 'W13'] 9
+analysis 2 comparisons = 2 thresholds x (brief + post hoc waves with clusters)
+analysis 3: rows 47 -> comparisons 94 ; rows with >=1 brief cluster 27 ; a_holds all True ; b_holds all True {'1'}
+vendor_lists.csv columns: ['wave', 'page', 'part', 'comparison', 'vendor_listed', 'in_both_any_mal', 'brief_in_both_joined_this_wave', 'brief_in_both_joined_other_wave_only', 'brief_in_both_joined_none', 'only_vendor', 'brief_osv_wave_packages', 'brief_only_osv', 'posthoc_in_both_joined_this_wave', 'posthoc_in_both_joined_other_wave_only', 'posthoc_in_both_joined_none', 'posthoc_osv_wave_packages', 'posthoc_only_osv']
+   W04,w07,prebrief copy; IOC subsection 'Indicators From April 22, 2026 Activity',compared,1,1,0,0,1,0,0,0,0,0,1,0,0
+   W04,all pages,union of the wave's pages,compared,1,1,0,0,1,0,0,0,0,0,1,0,0
+   W05,w07,prebrief copy; IOC subsection 'Indicators From April 29, 2026 Activity',compared,4,4,0,0,4,0,0,0,0,0,4,0,0
+   W05,all pages,union of the wave's pages,compared,4,4,0,0,4,0,0,0,0,0,4,0,0
+   W10,w07,prebrief copy; IOC subsection 'Indicators From July 14, 2026 Miasma Activity',compared,4,4,0,0,4,0,1,1,0,0,4,1,1
+   W10,all pages,union of the wave's pages,compared,4,4,0,0,4,0,1,1,0,0,4,1,1
+   W11,w19,prebrief copy; article from h1,compared,444,444,444,0,0,0,445,1,444,0,0,445,1
+   W11,w13,prebrief copy; article from h1,unknown (no list printed),,,,,,,,,,,,,
+   W11,w18,prebrief copy; article from h1,unknown (no list printed),,,,,,,,,,,,,
+   W11,w03,prebrief copy; article from h1,unknown (no list printed),,,,,,,,,,,,,
+   W11,all pages,union of the wave's pages,compared,444,444,444,0,0,0,445,1,444,0,0,445,1
+
+## 9. The eight modified records (wave/join in each view; what changed), and vendor_lists_names.csv
+  MAL-2025-191393 npm brief=W02 posthoc=W02 origins+[] versions 4->4 ranges False->False
+  MAL-2025-191394 npm brief=W02 posthoc=W02 origins+[] versions 1->1 ranges False->False
+  MAL-2025-47143 npm brief=W01 posthoc=W01 origins+[] versions 1->1 ranges False->True
+  MAL-2025-47167 npm brief=W01 posthoc=W01 origins+[] versions 1->1 ranges False->False
+  MAL-2026-18358 npm brief=lineage-unassigned posthoc=lineage-unassigned origins+[] versions 7->8 ranges False->False
+  MAL-2026-18432 PyPI brief=lineage-unassigned posthoc=lineage-unassigned origins+['amazon-inspector'] versions 3->3 ranges False->False
+  MAL-2026-3650 npm brief=W06 posthoc=W06 origins+['ghsa-malware'] versions 1->1 ranges True->True
+  MAL-2026-3651 npm brief=W06 posthoc=W06 origins+['ghsa-malware'] versions 1->1 ranges True->True
+vendor_lists_names.csv columns: ['wave', 'page', 'copy', 'package', 'has_npm_mal_record', 'brief_joined_waves', 'posthoc_joined_waves'] rows: 453 distinct (wave, package): 453 distinct packages: 453
