@@ -364,6 +364,14 @@ Agreed and not yet started: the next run takes these after the started lane (sch
 
 ## Backlog
 
+### P-0072 Are GH Archive's missing pushes missing from GitHub's own public feed? A one-off reading of the events endpoint beside GH Archive's files
+
+- Kind: deepening (of LH046; cost-and-spread and software-updates investigations). Priority: normal. Status: not yet gated; added 7 December 2026 by the Research run 2026-12-07T151000Z-anthropic-research from the reader-and-inference review of LH046 record 0.4.
+- Source: [notes/R-0265-lh046-recheck-reader.md](notes/R-0265-lh046-recheck-reader.md) (Next step); LH046 record 0.4: pushes, new branches and deletions absent together from 79 of 116 sampled GH Archive hours, 8 November to 6 December, cause unknown, the issue tracker unread (a wall).
+- Why: every LH046 measure comes from GH Archive, so it cannot say whether the events are lost before or after GH Archive's collector. Issues #65 and #66 test post hoc descriptions on more GH Archive files and cannot separate those explanations. A brief-fixed, one-off reading of GitHub's public events endpoint during preset hours, counting whether it carries push-type events in minutes whose GH Archive file has none, would place the loss (not explain it).
+- Cost: small: a few hours of paced, unauthenticated reads at preset times, counts only, no event bodies kept beyond aggregates. Needs the research safety assessment, the robots gate (a wall is an observation), possibly a network allowance for the API host, and a check that GitHub's terms permit it. Contacts no one.
+- Next step: the gate decides between an amendment to LH046 and a small study; the hours, the comparison and the stop are fixed before any read.
+
 ### P-0071 Whether a wall met from Anthropic's addresses is set for everyone: LH044's probes read over a second route
 
 - Kind: deepening (of LH044, the closing web; cost-and-spread investigation). Priority: normal. Status: not yet gated; added 6 December 2026 by the Research run 2026-12-06T151000Z-anthropic-research for the next sweep's gate.
