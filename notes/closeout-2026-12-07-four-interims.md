@@ -8,4 +8,4 @@
 
 **Next outward question.** The January index read for LH042 under its amendments; gap-piece-LH046 and gap-piece-LH041 are ready for the next Research run, and R-0267 recommends cancelling or shrinking the LH041 piece in favour of a prospective brief (P-0073).
 
-**Spend** (list-rate estimates, incomplete: output tokens estimated by hb from characters): driver about 9.5 USD (hb drivercost 8.96 before the close); subagents about 20.49 USD across 16 Opus 5.5 transcripts priced by hb tokens --agent (four writers, four evidence reviews, four reader reviews, three rechecks; resumed agents priced once).
+**Spend** (list-rate estimates, incomplete: output tokens estimated by hb from characters): driver about 9.5 USD (hb drivercost 8.96 before the close); subagents about 20.49 USD across 16 Opus 5.5 transcripts priced by hb tokens --agent (four writers, four evidence reviews, four reader reviews, four rechecks; resumed agents priced once).
