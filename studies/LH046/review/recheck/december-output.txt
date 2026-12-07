@@ -1,0 +1,113 @@
+== Baseline (first run's September panel, by panel hour; amendment 2 nearest-hour rule)
+September panel files: 120; with no PushEvent 19 (clean-reference test failed in record 0.3)
+  hour  0: events 75098.0, push 39964.5, create 2928.5, delete 1275.0, control 6945.5; types with median >= 100: ['PushEvent', 'CreateEvent', 'DeleteEvent', 'PullRequestEvent', 'PullRequestReviewEvent', 'PullRequestReviewCommentEvent', 'IssuesEvent', 'IssueCommentEvent', 'WatchEvent', 'ForkEvent', 'ReleaseEvent']
+  hour  6: events 90374.5, push 69699.5, create 5799.0, delete 1916.5, control 4380.0; types with median >= 100: ['PushEvent', 'CreateEvent', 'DeleteEvent', 'PullRequestEvent', 'PullRequestReviewEvent', 'PullRequestReviewCommentEvent', 'IssuesEvent', 'IssueCommentEvent', 'WatchEvent', 'ReleaseEvent']
+  hour 12: events 76681.5, push 46205.5, create 4466.0, delete 1422.0, control 3626.5; types with median >= 100: ['PushEvent', 'CreateEvent', 'DeleteEvent', 'PullRequestEvent', 'PullRequestReviewEvent', 'PullRequestReviewCommentEvent', 'IssuesEvent', 'IssueCommentEvent', 'WatchEvent', 'ReleaseEvent']
+  hour 18: events 78417.0, push 33779.0, create 3190.0, delete 1333.5, control 5116.5; types with median >= 100: ['PushEvent', 'CreateEvent', 'DeleteEvent', 'PullRequestEvent', 'PullRequestReviewEvent', 'PullRequestReviewCommentEvent', 'IssuesEvent', 'IssueCommentEvent', 'WatchEvent', 'ReleaseEvent']
+January to August reference: sum of the four control types' medians (16 files, hour 12): 6397.0
+
+== Coverage (116 re-check files)
+rows 116; HTTP 200 116; 404 0; other 0
+gzip ok 116; json errors 0; empty 0; events outside their hour 0
+bytes received, all 122 rows: 585,187,751; reads 2026-12-07T14:14:46Z to 2026-12-07T14:18:55Z
+attempts > 1: []
+partial hours (any type, >= 5-minute hole or < 55 minutes): 0
+short hours (events < 50% of September nearest-hour median): 115 of 116
+events per file: median 4,049, range 2,369 to 44,514
+
+== Comparison 1: type gaps, re-check against the first run's panel (hour of day NOT held fixed)
+  PushEvent   hour all: 79/116 (68%; Wilson 95% 59 to 76%, assumes independent files)
+  PushEvent   hour   3: 21/29 (72%; Wilson 95% 54 to 85%, assumes independent files)
+  PushEvent   hour   9: 22/29 (76%; Wilson 95% 58 to 88%, assumes independent files)
+  PushEvent   hour  15: 19/29 (66%; Wilson 95% 47 to 80%, assumes independent files)
+  PushEvent   hour  21: 17/29 (59%; Wilson 95% 41 to 74%, assumes independent files)
+  CreateEvent hour all: 79/116 (68%; Wilson 95% 59 to 76%, assumes independent files)
+  CreateEvent hour   3: 21/29 (72%; Wilson 95% 54 to 85%, assumes independent files)
+  CreateEvent hour   9: 22/29 (76%; Wilson 95% 58 to 88%, assumes independent files)
+  CreateEvent hour  15: 19/29 (66%; Wilson 95% 47 to 80%, assumes independent files)
+  CreateEvent hour  21: 17/29 (59%; Wilson 95% 41 to 74%, assumes independent files)
+  DeleteEvent hour all: 79/116 (68%; Wilson 95% 59 to 76%, assumes independent files)
+  DeleteEvent hour   3: 21/29 (72%; Wilson 95% 54 to 85%, assumes independent files)
+  DeleteEvent hour   9: 22/29 (76%; Wilson 95% 58 to 88%, assumes independent files)
+  DeleteEvent hour  15: 19/29 (66%; Wilson 95% 47 to 80%, assumes independent files)
+  DeleteEvent hour  21: 17/29 (59%; Wilson 95% 41 to 74%, assumes independent files)
+  Push, Create and Delete zero together in every re-check file: True
+  First run, panel (recomputed from data/hours.csv, zero PushEvent):
+    1 Sep-14 Oct: 26/176 (15%; Wilson 95% 10 to 21%, assumes independent files)
+      by hour: 0: 8/44, 6: 5/44, 12: 5/44, 18: 8/44
+    15 Oct-7 Nov: 64/96 (67%; Wilson 95% 57 to 75%, assumes independent files)
+      by hour: 0: 17/24, 6: 15/24, 12: 16/24, 18: 16/24
+  Re-check by 7-day block from 8 November (description; blocks chosen by the writer after the per-file table was seen):
+    2026-11-08 to 2026-11-14: no PushEvent in 19/28
+    2026-11-15 to 2026-11-21: no PushEvent in 13/28
+    2026-11-22 to 2026-11-28: no PushEvent in 19/28
+    2026-11-29 to 2026-12-05: no PushEvent in 25/28
+    2026-12-06 to 2026-12-06: no PushEvent in 3/4
+  Runs of consecutive re-check files without PushEvents, in time order:
+    2026-11-08-3 to 2026-11-08-9: 2
+    2026-11-09-9 to 2026-11-11-15: 10
+    2026-11-12-9 to 2026-11-13-15: 6
+    2026-11-14-3 to 2026-11-14-3: 1
+    2026-11-15-21 to 2026-11-15-21: 1
+    2026-11-16-21 to 2026-11-17-9: 3
+    2026-11-17-21 to 2026-11-18-15: 4
+    2026-11-19-3 to 2026-11-19-15: 3
+    2026-11-20-3 to 2026-11-20-9: 2
+    2026-11-23-15 to 2026-11-23-15: 1
+    2026-11-24-3 to 2026-11-25-15: 7
+    2026-11-26-9 to 2026-11-30-3: 16
+    2026-11-30-15 to 2026-11-30-15: 1
+    2026-12-01-3 to 2026-12-05-9: 18
+    2026-12-05-21 to 2026-12-06-9: 3
+    2026-12-06-21 to 2026-12-06-21: 1
+  16 runs; longest 18; files with pushes 37
+  Days on which all four sampled files held no PushEvent: 9 of 29
+  Re-check files with pushes: 2026-11-08-15 (3,895), 2026-11-08-21 (1,995), 2026-11-09-3 (2,252), 2026-11-11-21 (6,984), 2026-11-12-3 (9,082), 2026-11-13-21 (3,710), 2026-11-14-9 (9,530), 2026-11-14-15 (10,182), 2026-11-14-21 (1,259), 2026-11-15-3 (8,904), 2026-11-15-9 (11,242), 2026-11-15-15 (4,673), 2026-11-16-3 (5,321), 2026-11-16-9 (7,770), 2026-11-16-15 (12,709), 2026-11-17-15 (2,575), 2026-11-18-21 (5,731), 2026-11-19-21 (514), 2026-11-20-15 (9,018), 2026-11-20-21 (8,453), 2026-11-21-3 (138), 2026-11-21-9 (18,053), 2026-11-21-15 (14,954), 2026-11-21-21 (8,762), 2026-11-22-3 (22,938), 2026-11-22-9 (34,591), 2026-11-22-15 (27,883), 2026-11-22-21 (14,507), 2026-11-23-3 (18,533), 2026-11-23-9 (928), 2026-11-23-21 (4,414), 2026-11-25-21 (10,949), 2026-11-26-3 (252), 2026-11-30-9 (5,445), 2026-11-30-21 (3,433), 2026-12-05-15 (19,969), 2026-12-06-15 (7,750)
+
+== Comparison 2: control types (PR, issues, issue comments, stars) against baseline, push gap vs pushes present
+  push gap: n=79; control median 2,869 (1,890-4,486); events median 3,621 (2,369-5,805)
+     control ratio to September nearest-hour median: median 0.64 (0.32-0.97); to Jan-Aug reference (6,397): median 0.45; all-events ratio (Sept): median 0.04
+  pushes present: n=37; control median 2,883 (2,065-3,609); events median 13,464 (3,325-44,514)
+     control ratio to September nearest-hour median: median 0.53 (0.33-0.95); to Jan-Aug reference (6,397): median 0.45; all-events ratio (Sept): median 0.16
+  first run 1 Sep-14 Oct, push gap: n=26; control ratio to September same-hour median 0.82; to Jan-Aug reference 0.67
+  first run 1 Sep-14 Oct, pushes present: n=150; control ratio to September same-hour median 0.89; to Jan-Aug reference 0.61
+  first run 15 Oct-7 Nov, push gap: n=64; control ratio to September same-hour median 0.67; to Jan-Aug reference 0.49
+  first run 15 Oct-7 Nov, pushes present: n=32; control ratio to September same-hour median 0.52; to Jan-Aug reference 0.41
+  Types present in push-free re-check files (files holding at least one): PushEvent 0, CreateEvent 0, DeleteEvent 0, PullRequestEvent 79, PullRequestReviewEvent 79, PullRequestReviewCommentEvent 57, IssuesEvent 79, IssueCommentEvent 79, WatchEvent 79, ForkEvent 79, ReleaseEvent 79, MemberEvent 79, PublicEvent 79, GollumEvent 76, CommitCommentEvent 78, DiscussionEvent 57
+  Shortfall types (below 25% of September median) in push-free files: {'CommitCommentEvent': 0, 'CreateEvent': 0, 'DeleteEvent': 0, 'DiscussionEvent': 0, 'ForkEvent': 4, 'GollumEvent': 0, 'IssueCommentEvent': 4, 'IssuesEvent': 0, 'MemberEvent': 0, 'PublicEvent': 0, 'PullRequestEvent': 0, 'PullRequestReviewCommentEvent': 22, 'PullRequestReviewEvent': 0, 'PushEvent': 0, 'ReleaseEvent': 0, 'WatchEvent': 2}
+
+== Comparison 3: within-hour shape of files with a partial push hour
+files with pushes 37; partial push hours 33; whole push hours ['2026-11-15-9', '2026-11-22-3', '2026-11-22-9', '2026-11-23-3']
+  fits: 28: 2026-11-08-15 [0-21], 2026-11-08-21 [0-11], 2026-11-09-3 [0-13], 2026-11-12-3 [0-35], 2026-11-13-21 [0-15], 2026-11-14-9 [0-41], 2026-11-14-21 [0-5], 2026-11-15-3 [0-47], 2026-11-15-15 [0-16], 2026-11-16-3 [0-24], 2026-11-16-9 [0-28], 2026-11-16-15 [0-37], 2026-11-17-15 [0-8], 2026-11-18-21 [0-21], 2026-11-19-21 [0-1], 2026-11-20-21 [0-30], 2026-11-21-3 [0-0], 2026-11-21-9 [0-40], 2026-11-21-15 [0-46], 2026-11-21-21 [0-36], 2026-11-22-15 [0-47], 2026-11-22-21 [0-42], 2026-11-23-9 [0-3], 2026-11-23-21 [0-16], 2026-11-25-21 [0-36], 2026-11-26-3 [0-0], 2026-11-30-21 [0-13], 2026-12-05-15 [0-38]
+  holed: 1: 2026-11-14-15 [0-57]
+  mid: 4: 2026-11-11-21 [16-48], 2026-11-20-15 [7-37], 2026-11-30-9 [27-53], 2026-12-06-15 [21-53]
+  whole: 0: 
+  last push minute where pushes start at minute 0: median 24, range 0-57
+  per-minute PushEvents in partial push hours that are not 'fits' (minutes 0-59):
+    2026-11-11-21: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 163 211 199 221 251 226 189 210 229 201 222 226 225 259 214 259 242 206 184 293 211 242 212 206 243 191 253 230 237 268 191 67 0 0 0 0 0 0 0 0 0 0 0
+    2026-11-14-15: 234 302 238 239 284 314 270 244 300 290 298 308 230 280 297 304 292 198 261 221 272 262 305 223 246 222 235 219 266 204 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 84 289 288 249 251 203 280 300 229 151 0 0
+    2026-11-20-15: 0 0 0 0 0 0 0 74 414 314 395 299 266 297 324 292 254 330 324 248 274 309 242 298 304 319 335 322 226 264 318 362 274 317 306 301 335 81 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    2026-11-30-9: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 166 210 311 203 264 228 228 205 220 208 237 217 283 213 206 191 179 0 105 230 246 205 311 177 243 158 0 0 0 0 0 0
+    2026-12-06-15: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 28 267 261 245 240 297 247 253 244 310 244 259 237 241 283 239 180 236 226 237 278 215 272 210 300 255 222 211 173 202 251 248 139 0 0 0 0 0 0
+  PushEvents in minute 0 of files with pushes: 2026-11-08-15: 199, 2026-11-08-21: 230, 2026-11-09-3: 215, 2026-11-11-21: 0, 2026-11-12-3: 301, 2026-11-13-21: 233, 2026-11-14-9: 285, 2026-11-14-15: 234, 2026-11-14-21: 275, 2026-11-15-3: 241, 2026-11-15-9: 253, 2026-11-15-15: 310, 2026-11-16-3: 215, 2026-11-16-9: 292, 2026-11-16-15: 335, 2026-11-17-15: 396, 2026-11-18-21: 297, 2026-11-19-21: 350, 2026-11-20-15: 0, 2026-11-20-21: 600, 2026-11-21-3: 138, 2026-11-21-9: 558, 2026-11-21-15: 670, 2026-11-21-21: 531, 2026-11-22-3: 510, 2026-11-22-9: 567, 2026-11-22-15: 950, 2026-11-22-21: 740, 2026-11-23-3: 535, 2026-11-23-9: 277, 2026-11-23-21: 362, 2026-11-25-21: 344, 2026-11-26-3: 252, 2026-11-30-9: 0, 2026-11-30-21: 284, 2026-12-05-15: 755, 2026-12-06-15: 0
+  PushEvents per file with pushes: median 7,770 (138-34,591); first run 15 Oct-7 Nov median 35,700
+
+== Comparison 4: stability of the six files re-read a second time
+  2026-10-01-12: 8 Nov 2026-11-08T19:47:11Z 18566754 ce2d57e01925c8fd events 92323 push 70908; 8 Nov re-read ce2d57e01925c8fd; 7 Dec 2026-12-07T14:18:44Z 18566754 ce2d57e01925c8fd events 92323 push 70908; same; LM Thu, 01 Oct 2026 13:05:07 GMT (was Thu, 01 Oct 2026 13:05:07 GMT)
+  2026-10-15-12: 8 Nov 2026-11-08T19:49:44Z 3942637 8b862603546a6c6a events 3192 push 0; 8 Nov re-read 8b862603546a6c6a; 7 Dec 2026-12-07T14:18:47Z 3942637 8b862603546a6c6a events 3192 push 0; same; LM Thu, 15 Oct 2026 13:05:03 GMT (was Thu, 15 Oct 2026 13:05:03 GMT)
+  2026-10-26-12: 8 Nov 2026-11-08T19:51:15Z 2843416 4be8c227412e4cf4 events 2598 push 0; 8 Nov re-read 4be8c227412e4cf4; 7 Dec 2026-12-07T14:18:49Z 2843416 4be8c227412e4cf4 events 2598 push 0; same; LM Mon, 26 Oct 2026 13:05:03 GMT (was Mon, 26 Oct 2026 13:05:03 GMT)
+  2026-11-05-3: 8 Nov 2026-11-08T19:58:35Z 5911883 ff42e1fa3cc9ed3c events 12045 push 6861; 8 Nov re-read ff42e1fa3cc9ed3c; 7 Dec 2026-12-07T14:18:51Z 5911883 ff42e1fa3cc9ed3c events 12045 push 6861; same; LM Thu, 05 Nov 2026 04:05:03 GMT (was Thu, 05 Nov 2026 04:05:03 GMT)
+  2026-11-07-12: 8 Nov 2026-11-08T19:52:35Z 5068710 bda4a40ac0cd5030 events 4105 push 0; 8 Nov re-read bda4a40ac0cd5030; 7 Dec 2026-12-07T14:18:53Z 5068710 bda4a40ac0cd5030 events 4105 push 0; same; LM Sat, 07 Nov 2026 13:05:03 GMT (was Sat, 07 Nov 2026 13:05:03 GMT)
+  2026-11-07-18: 8 Nov 2026-11-08T19:52:37Z 4504396 00138fbb9a3bceef events 3741 push 0; 8 Nov re-read 00138fbb9a3bceef; 7 Dec 2026-12-07T14:18:55Z 4504396 00138fbb9a3bceef events 3741 push 0; same; LM Sat, 07 Nov 2026 19:05:03 GMT (was Sat, 07 Nov 2026 19:05:03 GMT)
+
+== Payload shape and Last-Modified (measures kept from protocol 0.1)
+  push payload key sets: {(('before', 'head', 'push_id', 'ref', 'repository_id'), True): 37}; push with commits: 0; CreateEvent ref_type: {'branch': 44765}
+  minutes from end of hour to Last-Modified, all 122 rows: min 5.0, median 5.1, max 5.1
+
+== Type gaps and shortfalls of every type over the 116 re-check files (brief's definitions, September nearest-hour baseline)
+  gaps: {'PushEvent': 79, 'CreateEvent': 79, 'DeleteEvent': 79, 'PullRequestReviewCommentEvent': 26}
+  shortfalls (above zero, under 25% of baseline): {'PushEvent': 25, 'CreateEvent': 17, 'DeleteEvent': 13, 'PullRequestReviewCommentEvent': 32, 'IssueCommentEvent': 6, 'ForkEvent': 6, 'WatchEvent': 2}
+  PullRequestReviewCommentEvent gap: 26 files, 22 of them without pushes; median PRRC per re-check file 102.0
+  first run panel Sep: PRRC zero in 4/120, median 453.0
+  first run panel 1 Sep-14 Oct: PRRC zero in 10/176, median 344.5
+  first run panel 15 Oct-7 Nov: PRRC zero in 4/96, median 198.0
