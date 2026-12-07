@@ -174,3 +174,6 @@ date_utc,run_id,component,amount,currency,basis,note
 2026-12-06,2026-12-06T181100Z-anthropic-editor,subagents_opus,2.06,USD,list_rate_estimate,"3 Opus 5.5 subagents priced by hb tokens --agent: reader 0.88, check R-0256 0.73, recheck R-0257 0.45"
 2026-12-06,2026-12-06T203000Z-anthropic-research,driver,2.88,USD,list_rate_estimate,"hb drivercost from 20:30 UTC, before the close; output tokens estimated by hb from characters"
 2026-12-06,2026-12-06T203000Z-anthropic-research,subagents_opus,1.02,USD,list_rate_estimate,1 Opus 5.5 subagent priced by hb tokens --latest: fresh reading R-0258
+2026-12-07,2026-12-07T141100Z-anthropic-watch,driver,3.50,USD,list_rate_estimate,"hb drivercost from 14:10 UTC (3.15 before the close), plus an allowance for the close; output tokens estimated by hb from characters"
+2026-12-07,2026-12-07T141100Z-anthropic-watch,subagents_opus,5.00,USD,list_rate_estimate,"3 Opus 5.5 subagents priced by hb tokens --agent: LH058 read 3 1.20, LH042 re-search 1.76, LH041 read 2 2.04"
+2026-12-07,2026-12-07T141100Z-anthropic-watch,subagents_sonnet,1.10,USD,list_rate_estimate,"2 Sonnet 5.5 subagents (LH036 and LH054 checkpoints 0.74, LH048 checkpoint 0.36), token counts from hb tokens --agent priced by hand at prices.json's claude-sonnet-5 rates, since prices.json has no Sonnet 5.5 entry"
