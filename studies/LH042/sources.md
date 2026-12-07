@@ -1,6 +1,6 @@
 # LH042 sources
 
-Every page fetched for this study on 8 November 2026 (UTC), with the read log's time and HTTP status. Bodies are in data/<directory>/<n>.body, with IPv4 addresses, one quoted key and email addresses withheld as data/SCREENING.md records; `sha256_as_fetched` in each readlog.csv is the hash of the bytes received. Search results that were not opened are in searchlog.md. The design read of Anthropic's post (WebFetch extract, about 19:08 UTC) is described there; it supplies no count.
+Every page fetched for this study on 8 November 2026 (UTC), and in the bounded re-search of 7 December 2026 (directory research-2026-12-07T1418Z), with the read log's time and HTTP status. Bodies are in data/<directory>/<n>.body, with IPv4 addresses, one quoted key and email addresses withheld as data/SCREENING.md records; `sha256_as_fetched` in each readlog.csv is the hash of the bytes received. Search results that were not opened are in searchlog.md. The design read of Anthropic's post (WebFetch extract, about 19:08 UTC) is described there; it supplies no count.
 
 | file | source | URL | published | observation window | read (UTC) | HTTP | use |
 |---|---|---|---|---|---|---|---|
@@ -62,5 +62,8 @@ Every page fetched for this study on 8 November 2026 (UTC), with the read log's 
 | round4-2026-11-08/001 | OpenA2A Research, Exposure Prevalence Index | https://research.opena2a.org/indices/exposure-prevalence | live; latest sweep 2026-11-01 | 2026-03-14 to 2026-11-01 | 2026-11-08T19:18:34Z | 200 | admitted (series S42 to S45, S57) |
 | round4-2026-11-08/002 | OpenA2A Research, indices page | https://research.opena2a.org/indices |  |  | 2026-11-08T19:18:37Z | 200 | context |
 | round5-2026-11-08/001 | Mysterium VPN, "We exposed AI supply chain" | https://www.mysteriumvpn.com/blog/data-and-research/we-exposed-ai-supply-chain | updated 2026-09-10 | queries of 2026-08-30 and 31 (Netlas) | 2026-11-08T19:19:33Z | 200 | admitted |
+| research-2026-12-07T1418Z/001 | Rapid7, "Open by default. Already occupied." (Christiaan Beek) | https://rapid7.com/blog/post/tr-self-hosted-ai-renting-compute-exposed-servers | 2026-11-18 | snapshot of 2026-11-10 (20,354 pre-selected addresses) | 2026-12-07T14:18:21Z | 200 | admitted (C96, C97); bounded re-search; defanged addresses replaced (SCREENING.md) |
+| research-2026-12-07T1418Z/002 | SANS Institute blog, exposed Ollama hosts (Kenneth G. Hartman) | https://www.sans.org/blog/your-local-ai-server-is-not-local-finding-exposed-ollama-hosts-without-crossing-line | 2026-11-16 |  | 2026-12-07T14:18:25Z | 200 | no count of its own; relays SentinelLABS (R01) |
+| research-2026-12-07T1418Z/003 | Tailscale blog, exposed AI servers | https://tailscale.com/blog/AI-endpoints-on-public-web | 2025-09-03 |  | 2026-12-07T14:18:27Z | 200 | outside the re-search's restriction; relays Cisco (C08); no count |
 
 Pages not fetched by rule: the third-party OpenClaw Exposure Watchboard (it lists individual hosts). Pages not found: Bitsight's own OpenClaw post, Hunt.io's own Hermes report, the Ollama paper's aggregate data release, an internet-wide 2025 or 2026 count of exposed ADB other than Shadowserver's (unread). Scanner query interfaces (Shodan, Censys, FOFA, ZoomEye, Netlas, LeakIX) were not used.
