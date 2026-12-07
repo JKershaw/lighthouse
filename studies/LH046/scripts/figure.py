@@ -58,7 +58,7 @@ if RC:
     ticks = (dt.datetime(2026, 9, 1), dt.datetime(2026, 9, 15), dt.datetime(2026, 10, 1), dt.datetime(2026, 10, 15),
              dt.datetime(2026, 11, 1), dt.datetime(2026, 11, 15), dt.datetime(2026, 12, 1))
     note1 = "Counts are what the files held when read on 8 November and 7 December 2026, not GitHub's own activity."
-    note2 = "Source: data.gharchive.org hourly files; Lighthouse study LH046, version 0.4, unreviewed."
+    note2 = "Source: data.gharchive.org hourly files; Lighthouse study LH046, version 0.4, reviewed 7 December 2026."
 else:
     desc = (f"Line chart of the number of events in each of {len(panel)} GH Archive hourly files read at 00, 06, 12 and 18 UTC "
             f"each day from 1 September to 7 November 2026, with a second line for PushEvents. "
