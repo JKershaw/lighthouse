@@ -1,0 +1,13 @@
+raw EPSS bodies merged; score conflicts between reads: 0
+series: 18
+2026-11-24 -> 2026-11-25: 18 series with both dates, 18 changed
+  other 17: min 0.8098 max 1.1162  (2 dp 0.81 to 1.12)
+  Safari CVE-2026-43715: 0.3457 (3 dp 0.346, 2 dp 0.35)
+  Safari score 0.01611 -> 0.00557, percentile 0.7645 -> 0.40096
+2026-11-30 -> 2026-12-01: 18 series with both dates, 18 changed
+  other 17: min 0.8959 max 1.3574  (2 dp 0.90 to 1.36)
+  Safari CVE-2026-43715: 2.8923 (3 dp 2.892, 2 dp 2.89)
+  Safari score 0.00557 -> 0.01611, percentile 0.40154 -> 0.7666
+same score on 1 December as on 24 November: 16 of 18 ; differ: ['CVE-2026-33096', 'CVE-2026-98432']
+Safari 22 November: (0.01611, 0.76571)  24 November: (0.01611, 0.7645)
+tables.json score values differing from raw merge: 0
