@@ -26,3 +26,7 @@ All reads 8 November 2026, UTC, by the research subagent (Claude, Opus 5.5), wit
 
 - "GH Archive missing PushEvent October 2026" (about 19:37): links to a Hugging Face mirror (open-index/open-github) and skill pages; the summary said nothing about October 2026. Not opened.
 - "GitHub Events API push events not appearing public events October 2026" (about 19:38): GitHub docs pages and a community discussion about delayed organisation feeds (community/discussions/168149, through a mirror domain); nothing dated October 2026. Not opened.
+
+## Re-check, 7 December 2026 (row LH046-recheck, Watch run 2026-12-07T141100Z-anthropic-watch)
+
+- GH Archive's issue tracker, tried once as amendment 2 asks. The robots gate (14:15:10 UTC, provider anthropic) allowed github.com/igrigorik/gharchive.org/issues because github.com's robots.txt answered 403 through this session's proxy (no rules). One GET at 14:15:15 UTC answered HTTP 403 from the proxy (736 bytes, sha256 bed0a592eb3a63e0454e66e8f0ae81a568cca800a893f61cc8161c26dd9e6219): GitHub access to that repository is not enabled for the session. The session's repository tool then said only anonymous git reads of the repository are served, which do not include its issues; push-level attachment of a third party's repository was not sought. Not read; any report there of missing events remains unknown to this study.
