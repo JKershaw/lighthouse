@@ -102,6 +102,58 @@ summary = [f"admitted counts: {len(rows)}", f"series: {len(srows)}", f"series wi
 print("\n".join(summary))
 
 
+# Steps in OpenA2A's index categories, described by the brief's amendment of 17 November 2026, item 3:
+# a step is compared with the range of totals the index states for the month the step ends in.
+idx = list(csv.DictReader(open(ROOT / "data" / "index_reads.csv")))
+reads = []
+for r in idx:
+    if r["read"] not in reads:
+        reads.append(r["read"])
+latest = {r["sweep"]: r for r in idx if r["read"] == reads[-1]}
+restated = []
+for rd in reads[:-1]:
+    same = sum(1 for r in idx if r["read"] == rd and latest.get(r["sweep"]) == {**r, "read": reads[-1], "as_of": latest[r["sweep"]]["as_of"]})
+    total = sum(1 for r in idx if r["read"] == rd)
+    restated.append(f"rows of read {rd} restated identically in read {reads[-1]}: {same} of {total}")
+
+
+def num(x):
+    return int(x.replace(",", "")) if x else None
+
+
+steps = ["# LH042 steps in OpenA2A's index categories (built by scripts/build.py; do not edit by hand)",
+         f"# rule: brief, amendment of 17 November 2026, item 3; month ranges from data/index_reads.csv, read {reads[-1]}",
+         *("# " + x for x in restated), "",
+         "series\tfrom\tto\tstep\tsweeps_in_end_month\trange_of_totals_in_end_month\tdescription"]
+tally = {}
+for s, col in (("S42", "openclaw"), ("S43", "llm"), ("S44", "mcp")):
+    rs = sorted(by[s], key=sort_date)
+    for r in rs:
+        assert num(latest[r["date_end"]][col]) == int(r["count"]), (s, r["id"])
+    for a, b in zip(rs, rs[1:]):
+        m = latest[b["date_end"]]
+        d = int(b["count"]) - int(a["count"])
+        if int(m["sweeps_in_month"]) < 2:
+            rng, desc = "", "not assessable against sweep variation (one sweep that month)"
+        else:
+            rng = num(m["range_high"]) - num(m["range_low"])
+            desc = ("not distinguishable from sweep variation" if abs(d) < rng
+                    else "larger than the month's stated sweep variation")
+        tally[(s, desc.split(" (")[0])] = tally.get((s, desc.split(" (")[0]), 0) + 1
+        steps.append(f"{s}\t{a['date_end']}\t{b['date_end']}\t{d:+,}\t{m['sweeps_in_month']}\t"
+                     f"{'' if rng == '' else format(rng, ',')}\t{desc}")
+steps.append("")
+steps += [f"{s}: {k}: {n}" for (s, k), n in sorted(tally.items())]
+ranged = [r for r in latest.values() if r["range_low"]]
+widest = max(ranged, key=lambda r: num(r["range_high"]) - num(r["range_low"]))
+steps += ["", "post hoc, chosen after the December read was seen (one comparison; not the amendment's rule): "
+          f"widest range of totals the index states for any month: "
+          f"{num(widest['range_high']) - num(widest['range_low']):,} (month of {widest['sweep']}, "
+          f"{widest['sweeps_in_month']} sweeps)"]
+(ROOT / "data" / "steps.txt").write_text("\n".join(steps) + "\n")
+print("\n" + "\n".join(steps))
+
+
 # Figure: small multiples, one per comparable series group, each its own axis from zero
 def d2f(d):
     if len(d) == 7:
@@ -120,17 +172,34 @@ W, H = 720, 650
 pw, ph = 255, 165
 lefts = [78, 428]
 tops = [138, 392]
+s42 = sorted(by["S42"], key=sort_date)
+s43 = sorted(by["S43"], key=sort_date)
+s44 = sorted(by["S44"], key=sort_date)
+s42v = [int(r["count"]) for r in s42]
+s42lo = s42[s42v.index(min(s42v))]
+
+
+def dlong(r):
+    return dt.date.fromisoformat(r["date_end"]).strftime("%-d %B")
+
+
+index_reads_said = "8 November and 3 December 2026"
 svg = [svg_open(W, H, "Published counts of exposed AI services, by method",
-                "Four small charts, each its own series and axis, never joined. OpenA2A's monthly Shodan index, March to "
-                "November 2026: OpenClaw category (OpenA2A's OpenClaw gateways) 242,379 on 14 March, 267,172 on 11 April, lowest 153,638 on "
-                "26 June, 205,872 on 1 November; LLM endpoints between 5,126 and 47,369; MCP servers rising from 889 "
-                "to 2,734. Xu and co-authors' own daily sweep of Ollama's port: 10,473 IPs on 14 February 2025, "
-                "16,821 on 25 April 2025, about 11,500 in July 2025 and 16,059 on 13 February 2026. A Shodan index "
-                "count is what Shodan's crawlers indexed, not a verified host. Source: LH042 data/counts.csv.")]
+                "Four small charts, each its own series and axis, never joined. OpenA2A's monthly Shodan index, "
+                f"{dt.date.fromisoformat(s42[0]['date_end']).strftime('%B')} to "
+                f"{dt.date.fromisoformat(s42[-1]['date_end']).strftime('%B %Y')}: OpenClaw category (OpenA2A's OpenClaw "
+                f"gateways) {int(s42[0]['count']):,} on {dlong(s42[0])}, {int(s42[1]['count']):,} on {dlong(s42[1])}, "
+                f"lowest {int(s42lo['count']):,} on {dlong(s42lo)}, {int(s42[-2]['count']):,} on {dlong(s42[-2])} and "
+                f"{int(s42[-1]['count']):,} on {dlong(s42[-1])}; LLM endpoints between "
+                f"{min(int(r['count']) for r in s43):,} and {max(int(r['count']) for r in s43):,}; MCP servers from "
+                f"{int(s44[0]['count']):,} to {int(s44[-1]['count']):,}. Xu and co-authors' own daily sweep of Ollama's "
+                "port: 10,473 IPs on 14 February 2025, 16,821 on 25 April 2025, about 11,500 in July 2025 and 16,059 on "
+                "13 February 2026. A Shodan index count is what Shodan's crawlers indexed, not a verified host. "
+                "Source: LH042 data/counts.csv.")]
 svg.append('<rect width="100%" height="100%" fill="var(--bg)"/>')
 svg.append('<text class="head" x="24" y="32">Published counts of exposed AI services, by method</text>')
 svg.append('<text class="sub" x="24" y="54">Each chart is one publisher\'s series with its own axis from zero. Series are never joined.</text>')
-svg.append('<text class="sub" x="24" y="72">Working figure, LH042 version 0.3, not released; counts as published, read 8 November 2026.</text>')
+svg.append(f'<text class="sub" x="24" y="72">Working figure, LH042 version 0.4, not released; index read {index_reads_said}.</text>')
 for i, (title, sub, series, mode) in enumerate(panels):
     x0 = lefts[i % 2]
     y0 = tops[i // 2]
