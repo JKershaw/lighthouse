@@ -1,0 +1,46 @@
+# SYNTHETIC DATA ONLY (scripts/synth.py, seed 68). Not a result. Replay:
+#   S=$(mktemp -d) && python3 -I studies/LH068/scripts/synth.py $S/data && python3 -I studies/LH068/scripts/tabulate.py --data $S/data --out $S/tables
+#   python3 -I studies/LH068/scripts/tabulate.py --data $S/data --out $S/t2 --asof 2026-12-22T1410Z
+
+LH068 tabulation as of 2027-02-28T1410Z: 82 polls (81 retained), 156 qualifying records counted, 1 no longer qualifying
+waves: 2 (counting toward the stop: 1; with a structure poll retained: 1); stop on two waves met: False
+V01  anchor 2026-12-14T12:00:00Z  close 2026-12-28T12:00:00Z  members 124 records, 124 npm packages
+  structure poll 2027-01-03T1410Z; maintainers known for 124 of 124 packages
+  brief           spread across clusters   known share 0.992, groups 5, later 4, within 60 s 2, same second 2
+  posthoc         spread across clusters   known share 0.968, groups 5, later 4, within 60 s 2, same second 2
+  brief_bprime    spread across clusters   known share 0.992, groups 19, later 18, within 60 s 2, same second 2
+  posthoc_bprime  spread across clusters   known share 0.968, groups 19, later 18, within 60 s 3, same second 2
+  choice 1: fits | choice 2: holds by construction | choice 4: does not fit
+  choice 3 beside LH041 (post hoc view): Shai-Hulud 2.0 14 of 87 later groups within 60 s of the previous, ChainDrop 2 of 12; W01, W06, W07, W08 none (brief's view: 13 and 1)
+  (b) posthoc         each group under its own publishers; classes 17, spanning 0, groups with a publisher 5 of 5, unlinked 1 (8 versions), trusted apart 2
+  (b) posthoc_bprime  one publisher in two or more groups; classes 17, spanning 1, groups with a publisher 19 of 19, unlinked 1 (8 versions), trusted apart 2
+  in-window versions 120; publisher observed 1.0, current maintainer 0.725, attestation 0.017, trusted publisher 0.017; service-like classes 0
+  coverage: packages read 124 of 124; versions with document at first read 123 of 123; polls missed in span 1
+V02  anchor 2027-02-01T09:00:00Z  close 2027-02-15T09:00:00Z  members 16 records, 16 npm packages  [late-recorded earlier wave]
+  structure poll 2027-02-21T1410Z; maintainers known for 16 of 16 packages
+  brief           spread across clusters   known share 1.0, groups 7, later 6, within 60 s 4, same second 2
+  posthoc         unknown                  known share 0.25, groups 4, later 2, within 60 s 2, same second 2
+  brief_bprime    unknown                  known share 0.25, groups 4, later 2, within 60 s 2, same second 2
+  posthoc_bprime  unknown                  known share 0.25, groups 4, later 2, within 60 s 2, same second 2
+  choice 1: does not fit | choice 2: holds by construction | choice 4: no verdict (fewer than 100 npm packages, or post hoc view does not read spread across clusters)
+  choice 3 beside LH041 (post hoc view): Shai-Hulud 2.0 14 of 87 later groups within 60 s of the previous, ChainDrop 2 of 12; W01, W06, W07, W08 none (brief's view: 13 and 1)
+  (b) posthoc         each group under its own publishers; classes 4, spanning 0, groups with a publisher 4 of 4, unlinked 0 (0 versions), trusted apart 0
+  (b) posthoc_bprime  each group under its own publishers; classes 4, spanning 0, groups with a publisher 4 of 4, unlinked 0 (0 versions), trusted apart 0
+  in-window versions 4; publisher observed 1.0, current maintainer 0.0, attestation 0.0, trusted publisher 0.0; service-like classes 0
+  coverage: packages read 16 of 16; versions with document at first read 4 of 16; polls missed in span 0
+
+## as of 2026-12-22T1410Z (membership still open)
+LH068 tabulation as of 2026-12-22T1410Z: 14 polls (13 retained), 125 qualifying records counted, 0 no longer qualifying
+waves: 1 (counting toward the stop: 1; with a structure poll retained: 0); stop on two waves met: False
+V01  anchor 2026-12-14T12:00:00Z  close 2026-12-28T12:00:00Z  members 123 records, 123 npm packages  [membership still open]
+  structure poll 2026-12-22T1410Z (fallback); maintainers known for 123 of 123 packages
+  brief           spread across clusters   known share 0.992, groups 3, later 2, within 60 s 1, same second 1
+  posthoc         spread across clusters   known share 0.967, groups 3, later 2, within 60 s 1, same second 1
+  brief_bprime    spread across clusters   known share 0.992, groups 17, later 16, within 60 s 1, same second 1
+  posthoc_bprime  spread across clusters   known share 0.967, groups 17, later 16, within 60 s 2, same second 1
+  choice 1: fits | choice 2: holds by construction | choice 4: does not fit
+  choice 3 beside LH041 (post hoc view): Shai-Hulud 2.0 14 of 87 later groups within 60 s of the previous, ChainDrop 2 of 12; W01, W06, W07, W08 none (brief's view: 13 and 1)
+  (b) posthoc         each group under its own publishers; classes 15, spanning 0, groups with a publisher 3 of 3, unlinked 1 (8 versions), trusted apart 2
+  (b) posthoc_bprime  one publisher in two or more groups; classes 15, spanning 1, groups with a publisher 17 of 17, unlinked 1 (8 versions), trusted apart 2
+  in-window versions 119; publisher observed 1.0, current maintainer 0.731, attestation 0.017, trusted publisher 0.017; service-like classes 0
+  coverage: packages read 123 of 123; versions with document at first read 122 of 122; polls missed in span 1
