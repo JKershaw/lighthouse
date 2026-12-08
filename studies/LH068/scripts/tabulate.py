@@ -47,6 +47,8 @@ Implementation readings (where the brief leaves a mechanical detail open; none c
     readability rule and the "weak" base.
  R5b The structure poll is provisional until a later retained poll exists (for a fallback, until a
     poll on or after the close exists); only a final one counts toward the stop.
+    (Residual, from the brief's rule: a new qualifying record for a member's package after a final
+    structure poll could make a later poll qualify again; the record would say so.)
  R7b Latency and "document at first read" use, for each version, the first poll that read its
     package (200, parsed) with that version in its record set. A 200 that failed to parse is not a read.
  R10 Missed polls. One poll is scheduled a day from 2026-12-09 to 2027-03-31. A day in the wave's
@@ -59,7 +61,8 @@ Implementation readings (where the brief leaves a mechanical detail open; none c
  R12 Classes. The (b) outcome uses classes on registry-dated in-window versions (the post hoc
     groups' versions); the class count over all the wave's versions with an observed publisher not
     naming a trusted publisher is reported beside it. The attestation share's base is versions whose
-    document was seen at some poll (unknown is not no). The anchor is the earliest `published` time in
+    document was seen at some poll (unknown is not no). versions_not_enumerated_records counts member
+    records with no enumerated version (ranges only, or none). The anchor is the earliest `published` time in
     the trigger span among all qualifying rows, including any with no package, as the brief words it.
 Changes after the fresh check of 8 December 2026 (notes/LH068-tabulator-check-2026-12-08.md): M1 to
 M5 resolved as R5b, R7b, R9, R11 and R12; suggestions S1, S3 to S6 taken; S2 stated in R12; S7 not taken.
@@ -468,7 +471,7 @@ def main():
             if never_m and all_att:
                 service_like.add(c)
 
-        # latency: record published -> first poll that read the package (200)
+        # latency: record published -> first poll that read the package with the version in its record set (R7b)
         lat, pub_seen = [], 0
         recpub = {}
         for r in mem:
