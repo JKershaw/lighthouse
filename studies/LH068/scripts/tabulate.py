@@ -43,10 +43,26 @@ Implementation readings (where the brief leaves a mechanical detail open; none c
  R9 Groups for (b). A class "published in" a group if it published a registry-dated in-window
     malicious version of a package in that group (post hoc view; the version is in the group's
     timing). Versions whose document names a trusted publisher (at the observing poll) are left
-    out of span detection and of the readability count, and reported apart.
+    out of span detection and reported apart; they still count as observed publishers for the
+    readability rule and the "weak" base.
+ R5b The structure poll is provisional until a later retained poll exists (for a fallback, until a
+    poll on or after the close exists); only a final one counts toward the stop.
+ R7b Latency and "document at first read" use, for each version, the first poll that read its
+    package (200, parsed) with that version in its record set. A 200 that failed to parse is not a read.
  R10 Missed polls. One poll is scheduled a day from 2026-12-09 to 2027-03-31. A day in the wave's
     membership span (and not after the as-of date) with no retained poll whose outcome is "poll
     retained" is a missed poll.
+ R11 Post hoc package list. As LH041's post hoc branch: a member record stays in the post hoc view
+    only if it gives a range or a version with no registry time or an in-window one; the post hoc
+    readings use that view's packages as their denominator (and b''s base). Choice 4's size test
+    uses the wave's full npm package count.
+ R12 Classes. The (b) outcome uses classes on registry-dated in-window versions (the post hoc
+    groups' versions); the class count over all the wave's versions with an observed publisher not
+    naming a trusted publisher is reported beside it. The attestation share's base is versions whose
+    document was seen at some poll (unknown is not no). The anchor is the earliest `published` time in
+    the trigger span among all qualifying rows, including any with no package, as the brief words it.
+Changes after the fresh check of 8 December 2026 (notes/LH068-tabulator-check-2026-12-08.md): M1 to
+M5 resolved as R5b, R7b, R9, R11 and R12; suggestions S1, S3 to S6 taken; S2 stated in R12; S7 not taken.
 """
 import argparse, collections, csv, gzip, json, os, statistics, sys
 from datetime import datetime, timedelta, timezone
@@ -251,18 +267,18 @@ def publishers_across_groups(groups, vers, pubobs, uf, classes_seen_polls, polls
         if not o:
             continue
         observed += 1
-        if o["trusted"]:
+        if key[0] in gof:  # a trusted-publisher version still has an observed publisher (readability)
+            groups_with_pub.add(gof[key[0]])
+        if o["trusted"]:  # left out of span detection only (brief)
             trusted_apart += 1
             continue
         c = uf.f((o["poll"], o["code"]))
         cls_versions[c] += 1
         if key[0] in gof:
             cls_groups[c].add(gof[key[0]])
-            groups_with_pub.add(gof[key[0]])
     spanning = [c for c, g in cls_groups.items() if len(g) >= 2]
     unlinked = [c for c in cls_versions if len(classes_seen_polls[c]) == 1] if polls_spanned >= 2 else []
     unlinked_versions = sum(cls_versions[c] for c in unlinked)
-    counted = observed - trusted_apart
     readable = len(groups_with_pub) >= 3 and len(vers) and observed >= 0.5 * len(vers)
     if not readable:
         outcome = "inconclusive"
@@ -270,7 +286,7 @@ def publishers_across_groups(groups, vers, pubobs, uf, classes_seen_polls, polls
         outcome = "one publisher in two or more groups"
     else:
         outcome = "each group under its own publishers"
-        if counted and unlinked_versions > 0.25 * counted:
+        if observed and unlinked_versions > 0.25 * observed:
             outcome += " (weak: unlinked classes hold more than a quarter of observed versions)"
     return {"outcome": outcome, "classes": len(cls_versions), "classes_spanning": len(spanning),
             "max_groups_one_class": max((len(g) for g in cls_groups.values()), default=0),
@@ -336,7 +352,7 @@ def main():
 
     def first_read(name):
         for i, e in pkg.get(name, []):
-            if e.get("status") == 200:
+            if e.get("status") == 200 and not e.get("parse_error"):
                 return i, e
         return None, None
 
@@ -350,9 +366,10 @@ def main():
                           "mal_npm": (m.get("counts") or {}).get("mal_npm", ""),
                           "qualifying_records": (m.get("counts") or {}).get("qualifying", ""),
                           "active_packages": m.get("active_packages", ""),
-                          "packuments_200": sum(1 for e in ex if e.get("status") == 200),
-                          "packuments_404": sum(1 for e in ex if e.get("status") == 404),
-                          "packuments_unread_or_walled": sum(1 for e in ex if e.get("status") not in (200, 404)),
+                          "packuments_200": sum(1 for e in ex if e.get("status") == 200 and not e.get("parse_error")),
+                          "packuments_200_parse_error": sum(1 for e in ex if e.get("status") == 200 and e.get("parse_error")),
+                          "packuments_no_registry_record_404_410": sum(1 for e in ex if e.get("status") in (404, 410)),
+                          "packuments_unread_or_walled": sum(1 for e in ex if e.get("status") not in (200, 404, 410)),
                           "stopped_at_wall": (m.get("packuments") or {}).get("stopped_at_wall") or ""})
 
     waves = find_waves(records, end)
@@ -362,14 +379,14 @@ def main():
         mem = w["members"]
         npm_pk = sorted({r["package"] for r in mem if r["package"]})
         keys = sorted({(r["package"], v) for r in mem if r["package"] for v in r["versions"]})
-        not_enum = sum(1 for r in mem if r.get("has_ranges") in ("1", 1, True) and not r["versions"])
+        not_enum = sum(1 for r in mem if not r["versions"])  # ranges only, or nothing enumerated
         rt = {k: reg_time(k) for k in keys}
         dated = [k for k in keys if rt[k]]
         lo, hi = w["anchor"] - BEFORE, w["close"]
         inwin = [k for k in dated if lo <= rt[k] <= hi]
         before = [k for k in dated if rt[k] < lo]
         late = len(dated) > 0 and len(before) > 0.5 * len(dated)
-        open_membership = not ok_polls or ok_polls[-1]["started"] < w["close"]
+        open_membership = not any(p["started"] and p["started"] >= w["close"] for p in ok_polls)
 
         # structure poll (R5)
         sp, fallback = None, False
@@ -383,6 +400,14 @@ def main():
             prior = [i for i, p in enumerate(polls) if p["ok"] and p["started"] and p["started"] < w["close"]]
             if prior:
                 sp, fallback = prior[-1], True
+        # M2/R5b: final only once a later retained poll exists (for a fallback: once a poll on or after the close
+        # exists, none of which qualified); otherwise provisional, and it does not count toward the stop
+        if sp is None:
+            sp_final = False
+        elif fallback:
+            sp_final = any(p["started"] and p["started"] >= w["close"] for p in ok_polls)
+        else:
+            sp_final = any(p["started"] and p["started"] > polls[sp]["started"] for p in ok_polls)
         maint = {}
         after_sp = set()
         if sp is not None:
@@ -407,11 +432,16 @@ def main():
                 d[k[0]] = min(d.get(k[0], rt[k]), rt[k])
             return d
 
+        # R11: the post hoc view keeps a record only if it has a range or a version with no registry
+        # time or an in-window one (LH041 tabulate.py, post hoc branch), so its package list can be shorter
+        ph_recs = [r for r in mem if r["package"] and (r.get("has_ranges") in ("1", 1, True) or any(
+            not rt[(r["package"], v)] or lo <= rt[(r["package"], v)] <= hi for v in r["versions"]))]
+        ph_pk = sorted({r["package"] for r in ph_recs})
         views = {}
-        for view, ks in (("brief", dated), ("posthoc", inwin)):
+        for view, ks, pks in (("brief", dated, npm_pk), ("posthoc", inwin, ph_pk)):
             pf = pfirst(ks)
-            views[view] = groups_and_reading(npm_pk, pf, maint, False)
-            views[view + "_bprime"] = groups_and_reading(npm_pk, pf, maint, True)
+            views[view] = groups_and_reading(pks, pf, maint, False)
+            views[view + "_bprime"] = groups_and_reading(pks, pf, maint, True)
 
         # (b): publishers, on post hoc groups and on post hoc b' groups
         pubobs = {k: first_pub(k) for k in keys}
@@ -421,7 +451,10 @@ def main():
             b[g] = publishers_across_groups(views[g]["groups"], inwin, pubobs, uf, class_polls, polls_spanned)
         obs_in = [k for k in inwin if pubobs[k]]
         maint_true = sum(1 for k in obs_in if pubobs[k]["is_maint"] is True)
-        att = sum(1 for k in inwin if any(x.get("attestation") for _, x in ver.get(k, []) if x.get("doc")))
+        inwin_doc = [k for k in inwin if any(x.get("doc") for _, x in ver.get(k, []))]
+        att = sum(1 for k in inwin_doc if any(x.get("attestation") for _, x in ver[k] if x.get("doc")))
+        # R12: classes over all the wave's versions with an observed publisher not naming a trusted publisher
+        classes_all = len({uf.f((o["poll"], o["code"])) for o in (first_pub(k) for k in keys) if o and not o["trusted"]})
         trusted = sum(1 for k in obs_in if pubobs[k]["trusted"])
         # service-like classes: never a current maintainer of any package it published; all versions attested
         cls_keys = collections.defaultdict(list)
@@ -445,16 +478,18 @@ def main():
         doc_at_first = 0
         read_pk = {q for q in npm_pk if first_read(q)[1] is not None}
         for k in keys:
-            i, e = first_read(k[0])
-            if e is not None:
+            if ver.get(k):  # R7b: the first poll that read the package with this version in its record set
+                i, x = ver[k][0]
+                e = polls[i]["extract"].get(k[0]) or {}
                 lat.append(hours(recpub[k], ts(e.get("read_utc"))))
-                if ((e.get("record_versions") or {}).get(k[1]) or {}).get("doc"):
+                if x.get("doc"):
                     doc_at_first += 1
             if pubobs[k]:
                 pub_seen += 1
         days = []
         dday = max(lo.date(), datetime.fromisoformat(FIRST_POLL_DAY).date())
-        lastday = min(hi.date(), datetime.fromisoformat(LAST_POLL_DAY).date(), ok_polls[-1]["started"].date() if ok_polls else hi.date())
+        last_started = max((p["started"] for p in ok_polls if p["started"]), default=None)
+        lastday = min(hi.date(), datetime.fromisoformat(LAST_POLL_DAY).date(), last_started.date() if last_started else hi.date())
         okdays = {p["started"].date() for p in ok_polls if p["started"]}
         while dday <= lastday:
             if dday not in okdays:
@@ -477,6 +512,8 @@ def main():
                "versions_registry_time": len(dated), "versions_registry_before_window": len(before),
                "versions_in_window": len(inwin),
                "structure_poll": polls[sp]["label"] if sp is not None else "", "structure_poll_fallback": fallback,
+               "structure_poll_final": sp_final, "posthoc_npm_packages": len(ph_pk), "posthoc_records": len({r["id"] for r in ph_recs}),
+               "publishers_read_long_after_publication": late,
                "members_after_fallback_poll": len(after_sp), "packages_known_maintainers": len(maint),
                "terms_matched": ";".join("%s=%d" % kv for kv in sorted(terms.items())),
                "packages_read_once": len(read_pk), "versions_doc_at_first_read": doc_at_first,
@@ -485,7 +522,8 @@ def main():
                "polls_missed_in_span": len(days), "polls_missed_days": ";".join(days),
                "share_inwin_publisher_observed": frac(len(obs_in), len(inwin)),
                "share_observed_publisher_is_maintainer": frac(maint_true, len(obs_in)),
-               "share_inwin_attestation": frac(att, len(inwin)),
+               "share_inwin_attestation": frac(att, len(inwin_doc)), "inwin_attested": att,
+               "inwin_with_document_seen": len(inwin_doc), "classes_all_wave_versions": classes_all,
                "share_observed_trusted_publisher": frac(trusted, len(obs_in)),
                "service_like_classes": len(service_like),
                "choice1_posthoc_vs_brief": c1, "choice2": "holds by construction (npm only); reported, not tested",
@@ -520,8 +558,9 @@ def main():
         report.append("%s  anchor %s  close %s  members %d records, %d npm packages%s%s" % (
             wid, row["anchor"], row["membership_close"], row["records"], row["npm_packages"],
             "  [late-recorded earlier wave]" if late else "", "  [membership still open]" if open_membership else ""))
-        report.append("  structure poll %s%s; maintainers known for %d of %d packages" % (
-            row["structure_poll"] or "none", " (fallback)" if fallback else "", len(maint), len(npm_pk)))
+        report.append("  structure poll %s%s%s; maintainers known for %d of %d packages; post hoc view %d packages" % (
+            row["structure_poll"] or "none", " (fallback)" if fallback else "", "" if sp_final else " (provisional)",
+            len(maint), len(npm_pk), len(ph_pk)))
         for v in ("brief", "posthoc", "brief_bprime", "posthoc_bprime"):
             x = views[v]
             report.append("  %-15s %-24s known share %s, groups %d, later %d, within 60 s %d, same second %d" % (
@@ -530,8 +569,8 @@ def main():
         report.append("  choice 3 beside " + LH041_CHOICE3)
         for g in ("posthoc", "posthoc_bprime"):
             x = b[g]
-            report.append("  (b) %-15s %s; classes %d, spanning %d, groups with a publisher %d of %d, unlinked %d (%d versions), trusted apart %d" % (
-                g, x["outcome"], x["classes"], x["classes_spanning"], x["groups_with_observed_publisher"], x["groups"],
+            report.append("  (b) %-15s %s%s; classes %d, spanning %d, groups with a publisher %d of %d, unlinked %d (%d versions), trusted apart %d" % (
+                g, x["outcome"], " [publishers read long after publication]" if late else "", x["classes"], x["classes_spanning"], x["groups_with_observed_publisher"], x["groups"],
                 x["unlinked_classes"], x["unlinked_class_versions"], x["trusted_publisher_versions_apart"]))
         report.append("  in-window versions %d; publisher observed %s, current maintainer %s, attestation %s, trusted publisher %s; service-like classes %d" % (
             len(inwin), row["share_inwin_publisher_observed"], row["share_observed_publisher_is_maintainer"],
@@ -559,8 +598,9 @@ def main():
                "records_no_longer_qualifying_at_asof": len(no_longer),
                "waves": len(wave_rows), "waves_counting_toward_stop": len(triggered),
                "waves_counting_with_structure_poll_retained": sum(
-                   1 for r in triggered if r["structure_poll"] and not r["structure_poll_fallback"]),
-               "stop_two_waves_met": sum(1 for r in triggered if r["structure_poll"] and not r["structure_poll_fallback"]) >= 2}
+                   1 for r in triggered if r["structure_poll"] and r["structure_poll_final"] and not r["structure_poll_fallback"]),
+               "stop_two_waves_met": sum(1 for r in triggered if r["structure_poll"] and r["structure_poll_final"]
+                                         and not r["structure_poll_fallback"]) >= 2}
     json.dump(summary, open(os.path.join(out, "summary.json"), "w"), indent=1, default=str)
     print("LH068 tabulation as of %s: %d polls (%d retained), %d qualifying records counted, %d no longer qualifying" % (
         asof, len(polls), len(ok_polls), summary["qualifying_records_counted"], len(no_longer)))
