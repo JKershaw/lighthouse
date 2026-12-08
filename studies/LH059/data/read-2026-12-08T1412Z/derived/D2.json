@@ -1,0 +1,18 @@
+{
+ "url": "https://api.github.com/advisories?cve_id=CVE-2026-133968",
+ "read_utc": "2026-12-08T14:12:56Z",
+ "finish_utc": "2026-12-08T14:12:56Z",
+ "http_status": 403,
+ "content_type": "application/json; charset=utf-8",
+ "bytes": 249,
+ "sha256": "7616419b9bf270d69874e3b82e043e4cb72f84772d301076751aa65fa9132be6",
+ "used_for": "LH059 D2 reread, brief protocol 0.1",
+ "body_kept": "no: derived only under the brief (D2 keeps no body)",
+ "body_removed": "Body not kept under the keeper's decision of 21 November 2026 (notes/keeper/2026-11-21-robots-intent.md): the site's robots.txt refuses AI-training or archiving crawlers, or all bots, or the page reserves itself from AI use, so Lighthouse keeps the URL, read time, status, SHA-256 of the bytes received and the facts its records use, not the page.",
+ "extracted": {
+  "outcome": "unavailable at this read",
+  "route": "api.github.com global advisories by CVE id (the brief's first route; one GET at a reread)",
+  "detail": "HTTP 403 from the session's GitHub proxy; the 249 bytes received have the same sha256 as read 1's 403 (7616419b...), so the same proxy message. A wall; not retried, no other route tried at this reread.",
+  "E3": "unavailable (published and modified dates not read)"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133968",
+ "read_utc": "2026-12-08T14:12:57Z",
+ "finish_utc": "2026-12-08T14:12:57Z",
+ "http_status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "bytes": 3037,
+ "sha256": "6e449c35d6197f92f32ad1582ba45fe743c93a1c8fb81948ce718ad40612e8fa",
+ "used_for": "LH059 D3, brief protocol 0.1",
+ "body_kept": "no: derived only under the brief (D2 to D8 keep no body)",
+ "body_removed": "Body not kept under the keeper's decision of 21 November 2026 (notes/keeper/2026-11-21-robots-intent.md): the site's robots.txt refuses AI-training or archiving crawlers, or all bots, or the page reserves itself from AI use, so Lighthouse keeps the URL, read time, status, SHA-256 of the bytes received and the facts its records use, not the page.",
+ "extracted": {
+  "cveId": "CVE-2026-133968",
+  "state": "PUBLISHED",
+  "assignerShortName": "mitre",
+  "datePublished": "2026-11-20T18:31:38.363Z",
+  "dateUpdated": "2026-11-24T14:43:54.642Z",
+  "dateReserved_not_a_public_date": "2026-11-20T18:31:37.434Z",
+  "cna_title": null,
+  "problemTypes": [
+   {
+    "cweId": "CWE-24",
+    "description": "CWE-24 Path Traversal: '../filedir'"
+   }
+  ],
+  "cna_metrics": [
+   {
+    "kind": "cvssV3_1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL"
+   }
+  ],
+  "cna_datePublic": null,
+  "credits_count": 0,
+  "credit_types": [],
+  "references_count": 4,
+  "adp_containers": [
+   "CISA-ADP",
+   "CVE"
+  ]
+ }
+}
