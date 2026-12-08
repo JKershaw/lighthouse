@@ -88,6 +88,7 @@ summaries:
 - studies/LH065 | How AI assistants explain an AI security scare
 - studies/LH066 | PyPI packages reported as malicious
 - studies/LH067 | Whether W3Techs lifts every recent PHP release
+- studies/LH068 | New npm worm waves, as they come
 - studies/LH043 | Evaluation agents on the open internet
 - studies/LH042 | Published counts of exposed AI services
 - studies/LH035 | Who watches each layer of the internet
