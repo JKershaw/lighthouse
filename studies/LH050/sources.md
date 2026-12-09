@@ -92,3 +92,12 @@ Row LH050-policy-final. One reference step from PA-S16, listed there under Docum
 | ID | URL | Discovery route | Publication date | Source family | Access at this read |
 | --- | --- | --- | --- | --- | --- |
 | PA-S44 | https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-CRP.1-Rev.3.pdf | PA-S16 | 20 November 2026 on its face; PDF created 23 November 2026 08:25 UTC; first listed on PA-S16 between the reads of 21 November 14:14Z and 26 November 14:14Z | UN (UNODA; conference final document as posted, labelled "as adopted") | readable |
+
+## Added at the December notice read, 9 December 2026 (read label 2026-12-09T1413Z)
+
+Admitted by Amendment 1, item 3: the next monthly notice, with the November 2026 figure, in English and Ukrainian, counted as one notice. Found by two mod.gov.ua-restricted web searches at 14:13 UTC on 9 December 2026, one in English and one in Ukrainian (Watch run 2026-12-09T141000Z-anthropic-watch); the search tool's own summaries were not used (one gave a figure that is not in either notice). Read by Claude Opus (Anthropic) under Claude Code with `LIGHTHOUSE_PROVIDER=anthropic`; robots gate allowed both. Reads 4 and 5 of the amendment's 5; its bound is now spent.
+
+| ID | URL | Discovery route | Publication date | Source family | Access at this read |
+| --- | --- | --- | --- | --- | --- |
+| PA-S45 | https://mod.gov.ua/en/news/ukraine-ugv-missions-200000-2026 | Web search restricted to mod.gov.ua, English, 9 December 2026 14:13 UTC | 8 December 2026, 4:33 PM EET per page | Ukrainian government (Ministry of Defence), English edition | readable |
+| PA-S46 | https://mod.gov.ua/news/ponad-200-000-misii-z-pochatku-roku-syly-oborony-vchetvero-zbilshyly-vykorystannia-nrk | Web search restricted to mod.gov.ua, Ukrainian, 9 December 2026 14:13 UTC | 8 грудня 2026, 16:33 per page | Ukrainian government (Ministry of Defence), Ukrainian edition | readable |
