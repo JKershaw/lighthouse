@@ -49,7 +49,7 @@ the gate's decision on proposals.md P-0018.
 title: This week
 week: 2026-12-04 to 2026-12-10
 updated: 2026-12-10
-today: 2026-12-10 | Unreviewed: the Linux flaw a model exploited is still not on CISA's exploited list, and Siemens added a note about one of its products to the flaw's official record; SUSE and Ubuntu shipped fixes for a second kernel flaw; no new npm worm wave.
+today: 2026-12-10 | Unreviewed: the Linux flaw Anthropic says its model wrote an exploit for is not on CISA's exploited list, and Siemens listed one of its products as affected; SUSE released more fixes for a second kernel flaw, Ubuntu its first notices; no new npm worm wave.
 items:
 - 2026-12-08 | reported | Ukraine's Ministry of Defence said on 8 December that its ground robots carried out 31,769 logistics and evacuation missions in November and 203,019 from January to November, and now gives October three fewer than its notice of 6 November did, without saying why. These are the ministry's own counts; like its earlier notices, it doesn't say whether any mission was armed or how the robots were controlled. [The ministry's notice](https://mod.gov.ua/en/news/ukraine-ugv-missions-200000-2026) and [our study of armed robots and human control](studies/LH050/LH050.md)
 - 2026-12-08 | lighthouse | We've started a study that waits for the next npm worm wave. From 8 December to 31 March 2027 we'll check the public malware records once a day, and if a new wave appears, we'll apply the choices our earlier study of past waves made only after seeing its counts, fixed now in advance, and count how many publishing accounts put out its poisoned versions; if no wave comes, those earlier readings stay untested. [Our study](studies/LH068/brief.md)
