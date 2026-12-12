@@ -1,7 +1,7 @@
 // The mechanical checks of site/this-week.md and site/learned.md.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkThisWeek, checkLearned } from '../lib/content-check.js';
+import { checkThisWeek, checkLearned, checkRecords } from '../lib/content-check.js';
 
 test('this week: format, internal codes, dashes and the front-page three are checked', () => {
   const now = new Date('2026-11-18T12:00:00Z');
@@ -35,4 +35,17 @@ test('learned: items name released pieces, reviews exist, and a later notice ask
     'site/learned.md item 3: articles/c.md is not in the repository',
     'site/learned.md item 4: not "path | headline | sentence"',
   ]);
+});
+
+test('records: model warnings and notice lines that do not parse are reported', () => {
+  const files = {
+    'articles/a.md': '# A\n\n> **Correction, 4 December 2026.** Fixed.\n',
+    'articles/b.md': '# B\n\n> **Correction 4 December.** No comma, no year.\n',
+  };
+  const repo = { warnings: ['investigations/x.md: lists articles/c.md, whose header does not name investigation x; not shown as a member'],
+    pieces: [{ path: 'articles/a.md' }, { path: 'articles/b.md' }], essays: [] };
+  const problems = checkRecords(repo, (rel) => files[rel]);
+  assert.equal(problems.length, 2);
+  assert.ok(problems[0].includes('not shown as a member'));
+  assert.ok(problems[1].startsWith('articles/b.md: 1 notice lines, 0 parsed'));
 });

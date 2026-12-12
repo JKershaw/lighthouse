@@ -70,11 +70,19 @@ jobs:
         working-directory: site
         continue-on-error: true
         run: node --test test/budgets.test.js
-      # Format of site/this-week.md and site/learned.md (lib/content-check.js).
+      # Format of site/this-week.md and site/learned.md, and notices or
+      # investigation headers the site would misread (lib/content-check.js).
       # Reported, never blocking; the editor reads it in the run log.
       - name: Editorial file checks (reported, not blocking)
         continue-on-error: true
         run: node site/content-check.mjs
+      # The knowledge map's catalogue and the built site's local links
+      # (also run on pull requests by knowledge-lineage.yml). Reported only.
+      - name: Knowledge map and link checks (reported, not blocking)
+        continue-on-error: true
+        run: |
+          node scripts/lineage/overview.mjs --check
+          python3 -I scripts/lineage/check.py --prefix '${{ steps.pages.outputs.base_path }}'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/_site

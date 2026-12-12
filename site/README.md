@@ -12,7 +12,7 @@ npm ci
 npm test                    # unit and template tests, against test/fixtures/repo
 npm run build               # writes site/_site; prebuild refreshes the knowledge map
 npm run serve               # rebuilds on change, at http://localhost:8080
-npm run check:content       # site/this-week.md and site/learned.md: reported, never blocking
+npm run check:content       # this-week.md, learned.md, notices and investigation headers: reported, never blocking
 ```
 
 `LIGHTHOUSE_NOW=2026-11-19T00:07:00Z npm run build` builds the site as it would look at that instant; a build at a fixed clock is byte-for-byte repeatable. `node test/compare-builds.mjs <before> <after> [--show <file>]` lists the files two builds add, remove and change, ignoring commit hashes and fingerprints. The browser tests (`test/*-browser.mjs`, and `test/measure.mjs` for the front page's size) run after a build; set PLAYWRIGHT_MODULE to a Playwright module and CHROMIUM_PATH to a browser when using preinstalled ones. They write screenshots to the ignored test/screenshots/latest/; the other folders there are retained evidence from earlier acceptance rounds.
@@ -70,7 +70,7 @@ The knowledge map (/map/knowledge-lineage/) is a catalogue refreshed at each bui
 
 ## Publishing
 
-.github/workflows/site.yml runs the schedule tests, the collectors' offline self-tests and the site's tests, then builds and deploys to GitHub Pages on every push to main; a failure keeps the last good site live. The page budget and the editorial file check are reported, not blocking. .github/workflows/knowledge-lineage.yml runs on pull requests, at the root and under /lighthouse/, with the link check and the knowledge-map and readiness browser tests. Any static host can serve site/_site; below a domain's root, build with PATH_PREFIX set to that path.
+.github/workflows/site.yml runs the schedule tests, the collectors' offline self-tests and the site's tests, then builds and deploys to GitHub Pages on every push to main; a failure keeps the last good site live. The page budget, the editorial file check and the knowledge map and link checks are reported, not blocking. .github/workflows/knowledge-lineage.yml runs on pull requests, at the root and under /lighthouse/, with the link check and the knowledge-map and readiness browser tests. Any static host can serve site/_site; below a domain's root, build with PATH_PREFIX set to that path.
 
 Pages give absolute dates ("next read 19 November"), never "today", so a page stays true on a day nothing is pushed.
 
