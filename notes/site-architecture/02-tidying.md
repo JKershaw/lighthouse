@@ -1,6 +1,6 @@
 # Site architecture, phase 2: tidying
 
-Written 12 December 2026, at the end of the tidying phase that followed [the assessment](01-assessment.md) (accepted by the keeper with fourteen decisions on 12 December). The work is on branch `claude/eager-gates-7bxgj2`. None of it is on main. The site at lighthouse.harbour.cat is unchanged until the keeper merges.
+Written 12 December 2026, at the end of the tidying phase that followed [the assessment](01-assessment.md) (accepted by the keeper with fourteen decisions on 12 December). The work was done on branch `claude/eager-gates-7bxgj2` and merged to main through pull request JKershaw/lighthouse#68 after the keeper accepted it; §7 records the closing adjustment and the merge.
 
 Commits, in order:
 - `4eaf030f` T0–T1
@@ -9,7 +9,8 @@ Commits, in order:
 - `9e6c9b03` T8
 - `976cb675` CI and docs
 - `13674845` record contracts
-- the commit that adds this note
+- `def19987` this note
+- `0ce1615e` noindex for study and map record pages (§7)
 
 The how-it-works description is now [site/README.md](../../site/README.md). This note records the change.
 
@@ -185,8 +186,8 @@ All runs were at `LIGHTHOUSE_NOW=2026-12-11T20:31:38Z`, compared with the phase-
     - the notes index order.
   - The comparison scripts and lists are in the session's scratchpad. `compare-builds.mjs` reproduces the raw diff.
 - **Indexing.**
-  - 1,587 of 1,826 HTML pages carry noindex (baseline 0).
-  - The 239 left indexable are:
+  - At the end of the tidying, 1,587 of 1,826 HTML pages carried noindex (baseline 0). §7 narrows the indexable set further, to 75.
+  - The 239 then left indexable were:
     - 47 articles pages (released pieces, short forms, their indexes);
     - 5 essays pages;
     - 5 investigations pages;
@@ -199,7 +200,7 @@ All runs were at `LIGHTHOUSE_NOW=2026-12-11T20:31:38Z`, compared with the phase-
 
 ## 5. Unresolved problems and decisions for the keeper
 
-1. **Are derived study pages and map record pages published or working?**
+1. **Are derived study pages and map record pages published or working?** *Settled for now in §7: both are noindexed until records carry a release state.*
    - Study record files are noindexed as working material.
    - The derived `/studies/LHnnn/` pages, which show the record's "In short" and newest checkpoint, and the knowledge map's record pages are still indexable.
    - Records carry free-text statuses ("reviewed interim record", "released as a reviewed record, no article"), so the site cannot tell which are cleared.
@@ -223,3 +224,28 @@ All runs were at `LIGHTHOUSE_NOW=2026-12-11T20:31:38Z`, compared with the phase-
 - **Design against the advisory budget and the 18 November rules.** The cards' new links show how quickly the front page grows. Choose what each card carries before styling it.
 - **Use `compare-builds.mjs` and the fixed clock for every redesign step**, and keep the browser tests as acceptance checks in both themes at 390 and 1280 px.
 - **Promote checks to blocking only when they have been quiet.** After a few weeks of clean runs, the content check and the lineage link check could block, at the keeper's decision.
+
+## 7. Closing adjustment and merge (12 December 2026)
+
+**The keeper's decisions.**
+- Derived study pages and knowledge-map record pages are noindexed until their publication eligibility can be established. The keeper did this conservatively.
+- Machine-readable study status, the membership, schedule and content-model questions in §5 (items 2–12), and any further general tidying are deferred to the content-architecture phase.
+
+**The change, `0ce1615e`.**
+- `noindex` is set on `/studies/`, every `/studies/LHnnn/` page, and every `/map/knowledge-lineage/records/*/` page.
+- Their URLs and content are unchanged.
+- The map's overview, trails and evidence pages and the `/map/` front stay indexable.
+- 75 of 1,827 HTML pages are now indexable:
+  - released pieces, short forms and essays, and their section fronts;
+  - investigations and the watch story;
+  - the front page, this-week and follow;
+  - the 9 reference documents;
+  - the map's overview pages.
+
+**Verification before merge,** at the same fixed clock:
+- Against the previous build, the only difference other than the robots meta is the notes index listing this note.
+- Build warnings: 176, unchanged.
+- `npm test`: 95 pass.
+- All six browser tests pass.
+- main had not moved since the assessment's base, `ab3514a`, so no reconciliation was needed.
+- The pull request's own CI ran before merging.
