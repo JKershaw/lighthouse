@@ -1,5 +1,6 @@
 published: 2026-09-26
 investigation: fixture-inv
+status: released
 
 # The current account
 

@@ -232,15 +232,8 @@ export function parseRevision(item) {
 
 // Dated notices in a piece's text, `> **Later evidence, 27 September 2026.**`
 // or `> **Correction, ...**`: substantive updates, shown in listings as such.
-const NOTICE_LINE = /^>\s*\*\*(Correction|Later evidence)\b([^*\n]*)\*\*/gm;
-
 export function noticeDates(body) {
-  const out = [];
-  for (const m of String(body || "").matchAll(NOTICE_LINE)) {
-    const date = longDate(m[2]);
-    if (date) out.push({ kind: m[1] === "Correction" ? "correction" : "later-evidence", time: date.getTime() });
-  }
-  return out;
+  return datedNotices(body).map((n) => ({ kind: n.kind, time: n.time }));
 }
 
 const UPDATE_LABELS = { revised: "Revised", correction: "Corrected", "later-evidence": "Later evidence" };
@@ -258,7 +251,9 @@ export function pieceInfo(header, body, time, added = time) {
   // The latest substantive update: a `revised` item or a dated notice.
   const updates = [...revisions.filter((r) => r.time).map((r) => ({ kind: "revised", time: r.time })), ...noticeDates(body)];
   const latestRevision = updates.sort((a, b) => b.time - a.time)[0] || null;
-  const status = value("status").toLowerCase() || "released";
+  // Fail closed: only an explicit `status: released` publishes a piece.
+  const status = value("status").toLowerCase();
+  const released = status === "released";
   return {
     pubTime: published.getTime(),
     published: formatDate(published),
@@ -266,13 +261,14 @@ export function pieceInfo(header, body, time, added = time) {
     publishedFrom: fromHeader ? "header" : fromByline ? "byline" : "git",
     summary: plainText(value("summary")) || firstParagraph(body),
     status,
-    draft: status === "draft",
+    released,
+    draft: !released,
     investigationId: value("investigation"),
     revisions,
     revised: latestRevision ? formatDate(latestRevision.time) : "",
     revisedTime: latestRevision ? latestRevision.time : 0,
     revisedLabel: latestRevision ? UPDATE_LABELS[latestRevision.kind] : "",
-    ...revisionInfo(header, body, revisions, status === "draft"),
+    ...revisionInfo(header, body, revisions, !released),
   };
 }
 
@@ -311,22 +307,6 @@ function namedPath(text, from) {
 }
 
 const link = (p) => (p ? { title: p.title, url: p.url, path: p.path } : null);
-
-// The watches read in the last week, newest first: each study whose latest
-// checkpoint is at most seven days before the build, under the short label
-// site/sections.md gives its directory (summaries: "studies/LH030 | label"),
-// else its id.
-export function onWatch(studies, labels, now = new Date(), days = 7) {
-  const since = new Date(now.getTime() - days * 86400000).toISOString().slice(0, 10);
-  const short = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-  return studies
-    .filter((s) => s.checkpoints && s.checkpoints.length && s.checkpoints[0].key.slice(0, 10) >= since)
-    .map((s) => {
-      const c = s.checkpoints[0];
-      return { id: s.id, label: labels[s.dir] || labels[`${s.dir}/`] || s.id, url: s.url, checkpointUrl: c.url, key: c.key, day: short.format(new Date(`${c.key.slice(0, 10)}T00:00:00Z`)) };
-    })
-    .sort((a, b) => b.key.localeCompare(a.key) || a.id.localeCompare(b.id, "en", { numeric: true }));
-}
 
 // A working document's opening for people (AGENTS.md, Writing): a paragraph
 // beginning "In short" among its first few, else the first paragraph of its
@@ -376,6 +356,18 @@ export function reviewNotes(body, from, byPath) {
     out.push({ ...link(byPath[rel]), id: path.posix.basename(rel, ".md").match(/^R-\d+/)[0] });
   }
   return out;
+}
+
+// Whether a review note's text names a piece: by its path, or by the path it
+// had as a draft (articles/drafts/<name>, articles/drafts/short/<name> or
+// articles/drafts/short-<name> for a short form, essays/drafts/<name>).
+export function reviewNames(text, rel) {
+  const name = path.posix.basename(rel);
+  const dir = path.posix.dirname(rel);
+  const forms = dir === "articles/short" ? [rel, `articles/drafts/short/${name}`, `articles/drafts/short-${name}`]
+    : dir === "articles" ? [rel, `articles/drafts/${name}`]
+    : dir === "essays" ? [rel, `essays/drafts/${name}`] : [rel];
+  return forms.some((f) => new RegExp(`(?<![\\w./-])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w/-])`).test(String(text || "")));
 }
 
 // The daily log of the time-sensitive watch, read for the front page.
@@ -463,13 +455,23 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   }
   for (const page of pages) {
     page.register = registerOf(page);
-    page.notices = (page.section === "articles" && !page.draft) ? datedNotices(bodies.get(page.path)) : [];
+    page.notices = ((page.section === "articles" || page.essay) && page.released) ? datedNotices(bodies.get(page.path)) : [];
   }
 
   // A released finding links its review notes; a draft shows none.
   for (const page of pages.filter((p) => p.section === "articles")) {
     page.reviews = page.draft ? [] : reviewNotes(bodies.get(page.path), page.path, byPath);
     page.hasColophon = /^\*\*Colophon\.\*\*/m.test(bodies.get(page.path));
+  }
+  // The evidence behind a Reviewed label: the review notes (notes/R-*) a piece
+  // or essay links, and those that name it by path, as it stands or as the
+  // draft it was reviewed as. Without any, a released piece shows no review badge.
+  const reviewTexts = pages.filter((p) => /^notes\/R-\d+/.test(p.path)).map((p) => [p.path, bodies.get(p.path)]);
+  for (const page of pages.filter((p) => p.section === "articles" || p.essay)) {
+    if (page.draft) { page.reviewEvidence = []; continue; }
+    const linked = reviewNotes(bodies.get(page.path), page.path, byPath).map((n) => n.path);
+    const named = reviewTexts.filter(([, text]) => reviewNames(text, page.path)).map(([p]) => p);
+    page.reviewEvidence = [...new Set([...linked, ...named])].sort();
   }
 
   const images = files.filter((f) => IMAGE_EXT.includes(path.posix.extname(f).toLowerCase()));
@@ -499,6 +501,16 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   // current account, pieces in reading order and studies.
   const investigations = [];
   const investigationsById = {};
+  // Membership is the piece's own `investigation:` header (a short form follows
+  // its full form). The investigation's `pieces:` list only orders its members;
+  // members it does not list follow, oldest first, and a listed page that does
+  // not name the investigation is left out with a warning.
+  const membersOf = (id, from, listed) => {
+    const members = pages.filter((p) => (p.essay || (p.section === "articles" && !p.short)) && p.investigationId === id);
+    for (const p of listed) if (!members.includes(p)) warnings.push(`${from}: lists ${p.path}, whose header does not name investigation ${id}; not shown as a member`);
+    const unlisted = members.filter((p) => !listed.includes(p)).sort((a, b) => a.pubTime - b.pubTime || a.path.localeCompare(b.path));
+    return [...listed.filter((p) => members.includes(p)), ...unlisted];
+  };
   for (const page of pages.filter((p) => p.section === "investigations" && p.fields)) {
     const field = (name) => headerField(page.fields, name);
     const value = (name) => (field(name) ? field(name).value.trim() : "");
@@ -519,9 +531,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
       attention: value("attention").toLowerCase(),
       started: formatDate(headerDate(value("started"))),
       current: link(current),
-      pieces: (field("pieces") ? field("pieces").items : [])
-        .map((item) => resolve(item, "piece"))
-        .filter(Boolean)
+      pieces: membersOf(id, page.path, (field("pieces") ? field("pieces").items : []).map((item) => resolve(item, "piece")).filter(Boolean))
         .map((p) => ({ ...link(p), short: p.short, draft: p.draft, published: p.published, twin: link(twinOf.get(p.path)) })),
       studies: (field("studies") ? field("studies").items : [])
         .map((item) => resolve(item, "study"))
@@ -547,7 +557,8 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   for (const p of pieces) {
     const twin = twinOf.get(p.path) || null;
     const full = p.short ? twin : p;
-    const id = p.investigationId || (twin && twin.investigationId) || "";
+    const id = (full && full.investigationId) || p.investigationId || "";
+    if (p.short && full && p.investigationId && p.investigationId !== full.investigationId) warnings.push(`${p.path}: names investigation ${p.investigationId} but its full form ${full.path} names ${full.investigationId || "none"}; following the full form`);
     const context = { twin: twin ? { ...link(twin), short: twin.short } : null, investigation: null };
     if (id && !investigationsById[id]) {
       if (p.investigationId) warnings.push(`${p.path}: investigation ${id} has no investigations/${id}.md with a header`);
@@ -660,7 +671,6 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     root,
     front,
     stories,
-    sourceBodies: Object.fromEntries(bodies),
     pages,
     byPath,
     images,
@@ -690,7 +700,6 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     repoUrl: REPO_URL,
     buildDate: formatDate(buildDate),
     buildIso: buildDate.toISOString(),
-    onWatch: onWatch(studies, front.labels || {}, buildDate),
     // The front page's dated "This week" block, kept in one file the scheduled run updates.
     thisWeek: linkWeekItems(thisWeek(fs.existsSync(path.join(root, THIS_WEEK)) ? fs.readFileSync(path.join(root, THIS_WEEK), "utf8") : "", buildDate), { studyHome, siteDirs }),
     // The day's line (Live) and what we've learned (shown once reviewed), both from site/ files.
@@ -722,7 +731,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
   repo.explore = [
     has("studies") && { url: "/studies/", title: "Studies", note: `${n(studies.length, "study", "studies")}, each with its question, its data and its record` },
-    has("articles") && { url: "/articles/", title: "Findings", note: `${n(fulls.filter((p) => !p.draft && (!p.status || p.status === "released")).length, "finding", "findings")}, each reviewed against its sources` },
+    has("articles") && { url: "/articles/", title: "Findings", note: `${n(fulls.filter((p) => p.released).length, "finding", "findings")}, each reviewed against its sources` },
     releasedEssays.length && { url: "/essays/", title: "Essays", note: `${n(releasedEssays.length, "essay", "essays")}: readings of the evidence, marked as readings` },
     byPath["observations.md"] && { url: byPath["observations.md"].url, title: "What we've observed", note: "every reading so far, and whose instruments it relied on" },
     files.includes("notes/knowledge-lineage/graph.json") && { url: "/map/knowledge-lineage/", title: "A map of what we know", note: "how each finding rests on its studies and sources" },

@@ -1,3 +1,4 @@
+import { isReleased, statusOf } from './model.js';
 // Where an investigation stands, for its card on the front page and the top
 // of its own page (notes/reader-experience-plan-2026-11-13.md): its current
 // answer and that answer's status, what is running, the latest activity and
@@ -7,6 +8,33 @@ const long = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', t
 const dayLabel = (iso) => (iso ? long.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`)) : '');
 const FINISHED = ['done', 'missed', 'cancelled'];
 const WAITING = ['dependency_wait', 'blocked', 'keeper', 'recovery'];
+
+// The one unit of a read, wherever the site says when something was read:
+// completed observation work in the schedule (kind observe, done, dated). A
+// checkpoint file can be analysis or maintenance, and an untyped historical
+// row remains unknown. Newest first; `ids` limits it to some studies.
+export function readsOf(rows, repo, ids = null) {
+  return (rows || []).filter((r) => (!ids || ids.has(r.study)) && r.kind === 'observe' && r.state === 'done' && /^\d{4}-\d{2}-\d{2}/.test(r.updated || ''))
+    .map((r) => {
+      const study = (repo.studies || []).find((s) => s.id === r.study);
+      const checkpoint = study?.checkpoints?.find((c) => (r.ref || '').includes(c.path || c.key));
+      return {
+        iso: r.updated.slice(0, 10), id: r.id, study: r.study,
+        title: repo.studyLabels?.[r.study] || study?.lead?.title || r.task,
+        url: r.href || checkpoint?.url || study?.url || '',
+      };
+    }).sort((a, b) => b.iso.localeCompare(a.iso) || b.id.localeCompare(a.id));
+}
+
+// Studies read in the last `days` days before the build's day, each once, at its newest read.
+export function onWatch(repo, schedule, days = 7) {
+  const today = (schedule && schedule.today) || new Date().toISOString().slice(0, 10);
+  const since = new Date(Date.parse(`${today}T00:00:00Z`) - days * 86400000).toISOString().slice(0, 10);
+  const seen = new Set();
+  return readsOf(schedule && schedule.rows, repo).filter((r) => r.iso >= since && r.study && !seen.has(r.study) && seen.add(r.study))
+    .map((r) => ({ ...r, day: short.format(new Date(`${r.iso}T00:00:00Z`)) }));
+}
+const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 export function investigationNow(inv, repo, schedule) {
   if (!inv) return null;
@@ -19,27 +47,18 @@ export function investigationNow(inv, repo, schedule) {
   const pieces = (inv.pieces || []).filter((p) => !p.draft && !p.short).map((p) => repo.byPath[p.path]).filter(Boolean);
   const newestPiece = [...pieces].sort((a, b) => (b.pubTime || 0) - (a.pubTime || 0))[0] || null;
 
-  // Where it stands: the current account if there is one (Reviewed); otherwise
-  // no reviewed finding yet (Provisional). The newest released piece or essay is
-  // shown beside it as reading, never as the investigation's answer.
-  const current = inv.current ? repo.byPath[inv.current.path] : null;
+  // Where it stands: the current account if there is a released one, with its
+  // own status (Reviewed only on a review note's evidence, lib/model.js);
+  // otherwise no reviewed finding yet (Provisional). The newest released piece
+  // or essay is shown beside it as reading, never as the investigation's answer.
+  const named = inv.current ? repo.byPath[inv.current.path] : null;
+  const current = isReleased(named) ? named : null;
   const answer = current
-    ? { title: current.title, url: current.url, status: 'reviewed', kind: 'Current account' }
-    : { title: newestPiece ? 'No reviewed current account yet; see the latest piece' : 'No reviewed finding yet; working records only', url: '', status: 'provisional', kind: '' };
+    ? { title: current.title, url: current.url, status: statusOf(current), kind: 'Current account' }
+    : { title: newestPiece ? 'No reviewed current account yet' : 'No reviewed finding yet; working records only', url: '', status: 'provisional', kind: '' };
   const reading = !current && newestPiece ? { title: newestPiece.title, url: newestPiece.url, kind: newestPiece.essay ? 'Latest essay' : 'Latest piece' } : null;
 
-  // Only completed observation work establishes a read. A checkpoint can be
-  // analysis or maintenance, and an untyped historical row remains unknown.
-  const reads = rows.filter((r) => ids.has(r.study) && r.kind === 'observe' && r.state === 'done' && /^\d{4}-\d{2}-\d{2}/.test(r.updated || ''))
-    .map((r) => {
-      const study = studies.find((s) => s.id === r.study);
-      const checkpoint = study?.checkpoints?.find((c) => (r.ref || '').includes(c.path || c.key));
-      return {
-        iso: r.updated.slice(0, 10), id: r.id, study: r.study,
-        title: repo.studyLabels?.[r.study] || study?.lead?.title || r.task,
-        url: r.href || checkpoint?.url || study?.url || '',
-      };
-    }).sort((a, b) => b.iso.localeCompare(a.iso) || b.id.localeCompare(a.id));
+  const reads = readsOf(rows, repo, ids);
   const latestRead = reads[0] || null;
   const next = open.filter((r) => r.kind === 'observe')
     .sort((a, b) => (a.earliest || '').localeCompare(b.earliest || '') || a.id.localeCompare(b.id))[0] || null;

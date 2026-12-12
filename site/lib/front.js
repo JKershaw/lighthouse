@@ -54,7 +54,7 @@ export function frontInfo({ source = '', config = '', byPath, bodies, images, pi
     entryKind: kindOf(p),
     entryDate: p.published || p.changed,
   } : null;
-  const eligible = (p) => p && !p.draft && (!p.status || p.status === 'released');
+  const eligible = (p) => Boolean(p && p.released);
   const chosen = (name, accepts = () => true) => {
     const page = byPath[value(`${name} lead`)];
     return eligible(page) && accepts(page) ? entry(page) : null;

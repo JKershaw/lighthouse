@@ -1,4 +1,5 @@
 investigation: no-such-investigation
+status: released
 
 # A piece naming an unknown investigation
 

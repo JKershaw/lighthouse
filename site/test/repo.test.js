@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { scanRepo, bylineDate, longDate, parseRevision, noticeDates, pieceInfo, watchLog, onWatch, inShortOf } from "../lib/repo.js";
+import { scanRepo, bylineDate, longDate, parseRevision, noticeDates, pieceInfo, watchLog, inShortOf } from "../lib/repo.js";
 import { atomFeed, feedEntries, escapeXml } from "../lib/feed.js";
 import { parseHeader } from "../lib/header.js";
 import { markNotices, arrangeOpening, arrangePiece, noticeKind } from "../lib/html.js";
@@ -186,40 +186,66 @@ test("without a header or byline, the publication date is the day the file was a
   }
 });
 
-test("investigations: order, current account, neighbours and warnings", () => {
+test("investigations: membership from piece headers, order from the list, current account, neighbours and warnings", () => {
   const repo = scanCopy();
   const inv = repo.investigationsById["fixture-inv"];
   assert.equal(inv.title, "Where does a fixture go?");
   assert.equal(inv.attention, "resting");
   assert.equal(inv.current.url, "/articles/current/");
-  assert.deepEqual(inv.pieces.map((p) => p.path), ["articles/legacy.md", "articles/updated.md", "articles/current.md"]);
-  assert.equal(inv.pieces[0].twin.url, "/articles/short/legacy/");
+  // The list orders its members; legacy.md is listed but names no investigation,
+  // so it is left out with a warning; the essay names the investigation without
+  // being listed, so it follows, oldest unlisted member first.
+  assert.deepEqual(inv.pieces.map((p) => p.path), ["articles/updated.md", "articles/current.md", "essays/reading.md"]);
+  assert.ok(repo.warnings.some((w) => w.includes("lists articles/legacy.md, whose header does not name investigation fixture-inv")));
+  assert.equal(inv.pieces[0].twin.url, "/articles/short/updated/");
   assert.equal(inv.studies[0].study, "LH001");
 
   const updated = repo.byPath["articles/updated.md"].context;
   assert.equal(updated.investigation.url, "/investigations/fixture-inv/");
   assert.equal(updated.current.url, "/articles/current/");
-  assert.equal(updated.prev.url, "/articles/legacy/");
+  assert.equal(updated.prev, null);
   assert.equal(updated.next.url, "/articles/current/");
 
-  // The current account does not point at itself; the last piece has no next.
+  // The current account does not point at itself.
   const current = repo.byPath["articles/current.md"].context;
   assert.equal(current.current, null);
-  assert.equal(current.next, null);
+  assert.equal(current.prev.url, "/articles/updated/");
 
-  // A short form follows its full piece's investigation, among short forms.
+  // A short form follows its full piece's investigation.
   const short = repo.byPath["articles/short/updated.md"].context;
   assert.equal(short.investigation.url, "/investigations/fixture-inv/");
-  assert.equal(short.prev.url, "/articles/short/legacy/");
   assert.equal(short.twin.url, "/articles/updated/");
 
-  // A piece without a header gets only its twin link.
+  // A piece that names no investigation gets only its twin link, listed or not.
   assert.equal(repo.byPath["articles/legacy.md"].context.investigation, null);
+  assert.equal(repo.byPath["articles/legacy.md"].context.twin.url, "/articles/short/legacy/");
+
+  // The essay's home is the investigation that its header names.
+  assert.equal(repo.byPath["essays/reading.md"].reader.home.url, "/investigations/fixture-inv/");
 
   assert.ok(repo.warnings.some((w) => w.includes("no-such-investigation")));
   assert.equal(repo.byPath["articles/stray.md"].context.investigation, null);
   assert.equal(repo.byPath["investigations/fixture-inv.md"].section, "investigations");
   assert.equal(repo.hasInvestigations, true);
+});
+
+test("publication fails closed, and Reviewed rests on a review note", () => {
+  const repo = scanCopy();
+  const p = (rel) => repo.byPath[rel];
+  // No status line: not released, whatever else the page has.
+  assert.equal(p("articles/undated.md").released, false);
+  assert.equal(p("articles/undated.md").draft, true);
+  assert.ok(!repo.pieces.filter((x) => x.released).some((x) => x.path === "articles/undated.md"));
+  // Linked review notes, and a note that names the short form by its draft path.
+  assert.deepEqual(p("articles/updated.md").reviewEvidence, ["notes/R-0001-fixture.md", "notes/R-0002.md"]);
+  assert.deepEqual(p("articles/short/updated.md").reviewEvidence, ["notes/R-0002.md"]);
+  assert.equal(p("articles/updated.md").reader.status, "reviewed");
+  assert.equal(p("articles/short/updated.md").reader.status, "reviewed");
+  // Released with no review note linking or naming it: no review badge.
+  assert.deepEqual(p("articles/current.md").reviewEvidence, []);
+  assert.equal(p("articles/current.md").reader.status, "released");
+  // A draft's links to review notes are not evidence of release.
+  assert.deepEqual(p("articles/draft.md").reviewEvidence, []);
 });
 
 test("about.md makes AGENTS.md the operating manual; the description falls back to AGENTS.md", () => {
@@ -410,17 +436,6 @@ test("a study lists its checkpoints newest first, and a checkpoint moves its las
   assert.equal(study.checkpoints[0].url, "/studies/LH001/checkpoints/2026-09-24T1530Z/");
   assert.equal(study.changed, "24 September 2026");
   assert.equal(scanCopy().studies.find((s) => s.id === "LH001").checkpoints.length, 0);
-});
-
-test("on watch: studies read in the last week, newest first, under their short labels", () => {
-  const studies = [
-    { id: "LH030", dir: "studies/LH030", checkpoints: [{ key: "2026-11-05T", url: "/a/" }] },
-    { id: "LH037", dir: "studies/LH037", checkpoints: [{ key: "2026-11-05T14:14", url: "/b/" }] },
-    { id: "LH019", dir: "studies/LH019", checkpoints: [{ key: "2026-10-28T", url: "/c/" }] },
-    { id: "LH001", dir: "studies/LH001", checkpoints: [] },
-  ];
-  const w = onWatch(studies, { "studies/LH030": "PHP's mitigation advice" }, new Date("2026-11-07T09:00:00Z"));
-  assert.deepEqual(w.map((x) => [x.id, x.label, x.day]), [["LH037", "LH037", "5 Nov"], ["LH030", "PHP's mitigation advice", "5 Nov"]]);
 });
 
 test("in short: a document's plain opening, else its answer or question", () => {

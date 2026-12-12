@@ -10,9 +10,13 @@ export function datedDay(value) {
   return {time:date.getTime(),iso:date.toISOString().slice(0,10),label:`${day} ${match[2]} ${year}`};
 }
 export const noticeId=(kind,iso,index=0)=>`notice-${iso}-${kind}${index ? '-'+index : ''}`;
+// The one notice parser (the page's anchors in html.js markNotices follow the
+// same rule): a quoted line opening with bold "Correction" or "Later evidence"
+// starts a notice, which runs on through the quote until the next such line.
+const NOTICE=/^>\s*\*\*(Correction|Later evidence)\b([^*\n]*)\*\*[^\n]*(?:\n>(?!\s*\*\*(?:Correction|Later evidence)\b)[^\n]*)*/gm;
 export function datedNotices(body) {
   const out=[],counts=new Map();
-  for(const match of String(body||'').matchAll(/^>\s*\*\*(Correction|Later evidence)\b([^*\n]*)\*\*[^\n]*(?:\n>[^\n]*)*/gm)) {
+  for(const match of String(body||'').matchAll(NOTICE)) {
     const day=datedDay(match[2]);if(!day)continue;
     const kind=match[1]==='Correction'?'correction':'later-evidence';
     const key=`${day.iso}-${kind}`,index=counts.get(key)||0;counts.set(key,index+1);

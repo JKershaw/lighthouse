@@ -32,7 +32,8 @@ const normalise = (text) => text
   .replace(/\/(blob|tree|commit)\/[0-9a-f]{7,40}\b/g, "/$1/<rev>")
   .replace(/<time datetime="[^"]*">[^<]*<\/time>, at commit <a href="[^"]*">[0-9a-f]+<\/a>/g, "<built>")
   .replace(/(sw\.js|lighthouse-[a-z]+-)[0-9a-f]{8,}/g, "$1<hash>")
-  .replace(/\?v=[0-9a-f]{10}/g, "?v=<hash>");
+  .replace(/\?v=[0-9a-f]{10}/g, "?v=<hash>")
+  .replace(/\b[0-9a-f]{40}\b/g, "<rev>");
 
 const a = files(before);
 const b = files(after);

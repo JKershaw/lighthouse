@@ -1,4 +1,3 @@
-import path from "node:path";
 
 // The Atom feed: released pieces, short forms and essays, newest first by
 // publication date. Drafts, records and notes are left out.
@@ -29,7 +28,7 @@ const kindOf = (p) => (p.essay ? "essay" : p.short ? "short-form" : "piece");
 // The entries, newest first: on the same day, the one added last.
 export function feedEntries(repo) {
   return [...repo.pieces, ...repo.releasedEssays]
-    .filter((p) => !p.draft)
+    .filter((p) => p.released)
     .sort((a, b) => b.pubTime - a.pubTime || b.added - a.added || a.path.localeCompare(b.path))
     .map((p) => ({
       title: p.title,
@@ -76,18 +75,10 @@ export function atomFeed(repo, { title = "Lighthouse", entries = feedEntries(rep
   return lines.filter(Boolean).join("\n") + "\n";
 }
 
-function citesInvestigation(body, from, investigation) {
-  for (const match of String(body || '').matchAll(/\]\(([^)\s]+)\)/g)) {
-    const target = match[1].replace(/[#?].*$/, '');
-    const relative = path.posix.normalize(target.startsWith('/') ? target.slice(1) : path.posix.join(path.posix.dirname(from), target));
-    if (relative === investigation.path || relative === investigation.url.replace(/^\//, '').replace(/\/$/, '')) return true;
-  }
-  return false;
-}
 const plain = (markdown) => String(markdown || '').replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>#]/g, '').replace(/\s+/g, ' ').trim();
 export function feedCatalog(repo) {
   const base = repo.siteUrl || '', all = feedEntries(repo);
-  const notices = repo.pieces.filter(p => !p.draft).flatMap(p => (p.notices || []).map(n => ({
+  const notices = [...repo.pieces, ...repo.releasedEssays].filter(p => p.released).flatMap(p => (p.notices || []).map(n => ({
     title: `${n.label}: ${p.title}`, summary: plain(n.markdown), url: base + p.url + '#' + n.id,
     published: rfc3339(n.time), updated: rfc3339(n.time), kind: n.kind,
   }))).sort((a,b) => b.published.localeCompare(a.published) || a.url.localeCompare(b.url));
@@ -98,8 +89,9 @@ export function feedCatalog(repo) {
     { id:'watch', title:'Lighthouse: reviewed watch notices', feedPath:'/feeds/watch.xml', homePath:'/watch/', entries:notices },
   ];
   for (const inv of repo.investigations) {
-    const members = new Set(inv.pieces.map(p => p.path));
-    const selected = [...repo.pieces, ...repo.releasedEssays].filter(p => !p.draft && (members.has(p.path) || p.investigationId === inv.id || p.context?.investigation?.url === inv.url || (p.essay && citesInvestigation(repo.sourceBodies?.[p.path],p.path,inv))));
+    // Its members (repo.js membersOf) and their short forms.
+    const members = new Set(inv.pieces.flatMap(p => [p.path, p.twin?.path].filter(Boolean)));
+    const selected = [...repo.pieces, ...repo.releasedEssays].filter(p => p.released && members.has(p.path));
     feeds.push({ id:`investigation-${inv.id}`, title:`Lighthouse: ${inv.title}`, feedPath:`/feeds/investigations/${inv.id}.xml`, homePath:inv.url,
       entries:feedEntries({...repo,pieces:selected.filter(p => !p.essay),releasedEssays:selected.filter(p => p.essay)}) });
   }

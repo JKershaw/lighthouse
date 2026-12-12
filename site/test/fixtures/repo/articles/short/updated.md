@@ -1,3 +1,6 @@
+status: released
+investigation: fixture-inv
+
 # A piece with a header and a revision, cut
 
 The short opening.
