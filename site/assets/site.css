@@ -211,6 +211,18 @@ pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: norm
 .notice p { margin: 0; }
 .notice p + p { margin-top: 0.6em; }
 .notice strong { font-weight: 600; }
+/* A retained copy of evidence (studies/*/data/), labelled as not a publication. */
+.retained-evidence {
+  margin: 0 0 1.2em;
+  padding: 0.75rem 1rem;
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--muted);
+  border-radius: 3px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.retained-evidence strong { font-weight: 600; }
 
 /* Where a piece belongs, set small under its date line. */
 .piece-context {

@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { scanRepo, bylineDate, longDate, parseRevision, noticeDates, pieceInfo, watchLog, onWatch, inShortOf } from "../lib/repo.js";
+import { scanRepo, bylineDate, longDate, parseRevision, noticeDates, pieceInfo, inShortOf, indexable, sourceUrl } from "../lib/repo.js";
 import { atomFeed, feedEntries, escapeXml } from "../lib/feed.js";
 import { parseHeader } from "../lib/header.js";
 import { markNotices, arrangeOpening, arrangePiece, noticeKind } from "../lib/html.js";
@@ -103,12 +103,12 @@ test("summary: editorial when given, else the opening", () => {
   assert.equal(repo.byPath["articles/updated.md"].ownH1, true);
 });
 
-test("drafts are labelled and left out of the front page's latest list", () => {
+test("drafts are labelled and left out of the front page and the findings list", () => {
   const repo = scanCopy();
   assert.equal(repo.byPath["articles/draft.md"].draft, true);
   assert.equal(repo.byPath["articles/updated.md"].draft, false);
-  assert.ok(!repo.front.latest.some((p) => p.path === "articles/draft.md"));
-  assert.ok(repo.front.latest.every((p) => p.section === "articles" ? !p.short : p.essay));
+  assert.notEqual(repo.front.lead?.path, "articles/draft.md");
+  assert.ok(!repo.front.sections.find((s) => s.id === "findings").entries.some((p) => p.path === "articles/draft.md"));
 });
 
 test("essays: read like pieces, not pieces themselves, drafts not released", () => {
@@ -126,9 +126,11 @@ test("essays: read like pieces, not pieces themselves, drafts not released", () 
   assert.deepEqual(repo.essays.map((p) => p.path), ["essays/unfinished.md", "essays/reading.md"]);
   assert.equal(repo.byPath["essays/unfinished.md"].draft, true);
   assert.deepEqual(repo.releasedEssays.map((p) => p.path), ["essays/reading.md"]);
-  // A released essay is shown: as the lead when it is the newest, else in Latest.
-  assert.ok(repo.front.lead?.path === "essays/reading.md" || repo.front.latest.some((p) => p.path === "essays/reading.md"));
-  assert.ok(!repo.front.latest.some((p) => p.path === "essays/unfinished.md"));
+  // A released essay is listed on the essays front; a draft is not.
+  const essaysFront = repo.front.sections.find((s) => s.id === "essays");
+  const listed = [essaysFront.lead, ...essaysFront.entries].filter(Boolean).map((p) => p.path);
+  assert.ok(listed.includes("essays/reading.md"));
+  assert.ok(!listed.includes("essays/unfinished.md"));
   assert.equal(repo.hasEssays, true);
   assert.ok(repo.siteDirs.has("essays"));
 });
@@ -184,40 +186,66 @@ test("without a header or byline, the publication date is the day the file was a
   }
 });
 
-test("investigations: order, current account, neighbours and warnings", () => {
+test("investigations: membership from piece headers, order from the list, current account, neighbours and warnings", () => {
   const repo = scanCopy();
   const inv = repo.investigationsById["fixture-inv"];
   assert.equal(inv.title, "Where does a fixture go?");
   assert.equal(inv.attention, "resting");
   assert.equal(inv.current.url, "/articles/current/");
-  assert.deepEqual(inv.pieces.map((p) => p.path), ["articles/legacy.md", "articles/updated.md", "articles/current.md"]);
-  assert.equal(inv.pieces[0].twin.url, "/articles/short/legacy/");
+  // The list orders its members; legacy.md is listed but names no investigation,
+  // so it is left out with a warning; the essay names the investigation without
+  // being listed, so it follows, oldest unlisted member first.
+  assert.deepEqual(inv.pieces.map((p) => p.path), ["articles/updated.md", "articles/current.md", "essays/reading.md"]);
+  assert.ok(repo.warnings.some((w) => w.includes("lists articles/legacy.md, whose header does not name investigation fixture-inv")));
+  assert.equal(inv.pieces[0].twin.url, "/articles/short/updated/");
   assert.equal(inv.studies[0].study, "LH001");
 
   const updated = repo.byPath["articles/updated.md"].context;
   assert.equal(updated.investigation.url, "/investigations/fixture-inv/");
   assert.equal(updated.current.url, "/articles/current/");
-  assert.equal(updated.prev.url, "/articles/legacy/");
+  assert.equal(updated.prev, null);
   assert.equal(updated.next.url, "/articles/current/");
 
-  // The current account does not point at itself; the last piece has no next.
+  // The current account does not point at itself.
   const current = repo.byPath["articles/current.md"].context;
   assert.equal(current.current, null);
-  assert.equal(current.next, null);
+  assert.equal(current.prev.url, "/articles/updated/");
 
-  // A short form follows its full piece's investigation, among short forms.
+  // A short form follows its full piece's investigation.
   const short = repo.byPath["articles/short/updated.md"].context;
   assert.equal(short.investigation.url, "/investigations/fixture-inv/");
-  assert.equal(short.prev.url, "/articles/short/legacy/");
   assert.equal(short.twin.url, "/articles/updated/");
 
-  // A piece without a header gets only its twin link.
+  // A piece that names no investigation gets only its twin link, listed or not.
   assert.equal(repo.byPath["articles/legacy.md"].context.investigation, null);
+  assert.equal(repo.byPath["articles/legacy.md"].context.twin.url, "/articles/short/legacy/");
+
+  // The essay's home is the investigation that its header names.
+  assert.equal(repo.byPath["essays/reading.md"].reader.home.url, "/investigations/fixture-inv/");
 
   assert.ok(repo.warnings.some((w) => w.includes("no-such-investigation")));
   assert.equal(repo.byPath["articles/stray.md"].context.investigation, null);
   assert.equal(repo.byPath["investigations/fixture-inv.md"].section, "investigations");
   assert.equal(repo.hasInvestigations, true);
+});
+
+test("publication fails closed, and Reviewed rests on a review note", () => {
+  const repo = scanCopy();
+  const p = (rel) => repo.byPath[rel];
+  // No status line: not released, whatever else the page has.
+  assert.equal(p("articles/undated.md").released, false);
+  assert.equal(p("articles/undated.md").draft, true);
+  assert.ok(!repo.pieces.filter((x) => x.released).some((x) => x.path === "articles/undated.md"));
+  // Linked review notes, and a note that names the short form by its draft path.
+  assert.deepEqual(p("articles/updated.md").reviewEvidence, ["notes/R-0001-fixture.md", "notes/R-0002.md"]);
+  assert.deepEqual(p("articles/short/updated.md").reviewEvidence, ["notes/R-0002.md"]);
+  assert.equal(p("articles/updated.md").reader.status, "reviewed");
+  assert.equal(p("articles/short/updated.md").reader.status, "reviewed");
+  // Released with no review note linking or naming it: no review badge.
+  assert.deepEqual(p("articles/current.md").reviewEvidence, []);
+  assert.equal(p("articles/current.md").reader.status, "released");
+  // A draft's links to review notes are not evidence of release.
+  assert.deepEqual(p("articles/draft.md").reviewEvidence, []);
 });
 
 test("about.md makes AGENTS.md the operating manual; the description falls back to AGENTS.md", () => {
@@ -298,45 +326,6 @@ test("the colophon gets an anchor for the review badge", () => {
   assert.match(arrangePiece(html), /<p id="colophon"><strong>Colophon\.<\/strong>/);
 });
 
-const LOG = `title: Watch log
-kind: working log
-
-# Watch log
-
-Plain lines a day.
-
-## 27 October 2026
-
-- **Flagged for review: A catalogue lists the flaw.** Details, released 22:24 UTC.
-- **Trackers:** no change.
-- **Media sweep, 06:34 UTC:** nothing new.
-- **Images, 12:38 UTC:** a partial read, pushed at 18:17 UTC.
-
-## 26 October 2026
-
-- **Flagged for review:** nothing.
-- **PHP, 18:34 UTC:** a new item.
-`;
-
-test("the watch log's newest day: its date, latest logged read and flag", () => {
-  const day = watchLog(LOG);
-  assert.equal(day.day, "27 October 2026");
-  assert.equal(day.dayIso, "2026-10-27");
-  // Only times in an item's label count as reads, not times in its text.
-  assert.equal(day.lastRead, "12:38 UTC");
-  assert.equal(day.flag, "flagged");
-  assert.equal(day.flagged, "A catalogue lists the flaw");
-  const quiet = watchLog(LOG.replace(/## 27 October 2026[\s\S]*?(?=## 26)/, ""));
-  assert.equal(quiet.day, "26 October 2026");
-  assert.equal(quiet.flag, "nothing");
-  assert.equal(quiet.lastRead, "18:34 UTC");
-  // A day with no flag item says nothing either way; no day at all is null.
-  assert.equal(watchLog("## 1 May 2026\n\n- **Trackers:** no change.\n").flag, "");
-  assert.equal(watchLog("# Log\n\nNo days yet.\n"), null);
-  assert.equal(watchLog(""), null);
-  // The fixture has no watch log, so the front page shows no strip.
-  assert.equal(scanCopy().watch, null);
-});
 
 // Well-formed: every tag closed in order, every ampersand an entity.
 function wellFormed(xml) {
@@ -410,17 +399,6 @@ test("a study lists its checkpoints newest first, and a checkpoint moves its las
   assert.equal(scanCopy().studies.find((s) => s.id === "LH001").checkpoints.length, 0);
 });
 
-test("on watch: studies read in the last week, newest first, under their short labels", () => {
-  const studies = [
-    { id: "LH030", dir: "studies/LH030", checkpoints: [{ key: "2026-11-05T", url: "/a/" }] },
-    { id: "LH037", dir: "studies/LH037", checkpoints: [{ key: "2026-11-05T14:14", url: "/b/" }] },
-    { id: "LH019", dir: "studies/LH019", checkpoints: [{ key: "2026-10-28T", url: "/c/" }] },
-    { id: "LH001", dir: "studies/LH001", checkpoints: [] },
-  ];
-  const w = onWatch(studies, { "studies/LH030": "PHP's mitigation advice" }, new Date("2026-11-07T09:00:00Z"));
-  assert.deepEqual(w.map((x) => [x.id, x.label, x.day]), [["LH037", "LH037", "5 Nov"], ["LH030", "PHP's mitigation advice", "5 Nov"]]);
-});
-
 test("in short: a document's plain opening, else its answer or question", () => {
   assert.deepEqual(inShortOf("# T\n\n**Study:** x.\n\n**In short.** A plain *summary* with a [link](a.md).\n\n## Answer\n\nDense."), { inShort: "A plain summary with a link.", inShortFrom: "in short" });
   assert.equal(inShortOf("# T\n\nIntro.\n\nIn short: no KEV listing.\n\nMore.").inShort, "no KEV listing.");
@@ -437,4 +415,26 @@ test("the front page's Explore list counts what the build can count", () => {
   const essays = repo.explore.find((e) => e.url === "/essays/");
   assert.ok(essays && essays.note.startsWith(`${repo.releasedEssays.length} essay`));
   assert.ok(repo.explore.every((e) => e.url && e.title && e.note));
+});
+
+test("indexing: publications and reference documents only; working material and retained evidence stay public with noindex", () => {
+  assert.equal(indexable("articles/a.md", { released: true }), true);
+  assert.equal(indexable("articles/short/a.md", { released: true }), true);
+  assert.equal(indexable("articles/a.md", { released: false }), false);
+  assert.equal(indexable("articles/drafts/a.md", { released: true }), false);
+  assert.equal(indexable("essays/e.md", { released: true }), true);
+  for (const rel of ["investigations/x.md", "charter.md", "corrections.md", "README.md"]) assert.equal(indexable(rel), true, rel);
+  for (const rel of ["notes/R-0001.md", "studies/LH001/LH001.md", "studies/LH001/data/copy.md", "programme.md", "proposals.md", "AGENTS.md", "schedule/runner.md"]) assert.equal(indexable(rel), false, rel);
+  const repo = scanCopy({ extra: { "studies/LH001/data/source-copy.md": "# Someone else's page\n\nTheir words.\n" } });
+  assert.equal(repo.byPath["studies/LH001/data/source-copy.md"].retainedFor, "LH001");
+  assert.equal(repo.byPath["studies/LH001/data/source-copy.md"].indexable, false);
+  assert.equal(repo.byPath["articles/updated.md"].indexable, true);
+  assert.equal(repo.byPath["articles/undated.md"].indexable, false);
+});
+
+test("source links pin to a commit when there is one, else the main branch", () => {
+  assert.equal(sourceUrl("notes/a.md", false, "abc123"), "https://github.com/JKershaw/lighthouse/blob/abc123/notes/a.md");
+  assert.equal(sourceUrl("studies/LH001", true), "https://github.com/JKershaw/lighthouse/tree/main/studies/LH001/");
+  // The fixture is not a git checkout, so its links fall back to main.
+  assert.match(scanCopy().byPath["articles/updated.md"].source, /\/blob\/main\/articles\/updated\.md$/);
 });

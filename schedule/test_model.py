@@ -70,7 +70,12 @@ class ModelTests(unittest.TestCase):
     def test_unresolvable_root_is_structured(self):
         loop = self.root / 'root-loop'
         loop.symlink_to(loop)
-        self.assert_invalid(model.evaluate(loop, NOW), 'root cannot be resolved')
+        # Python 3.13's Path.resolve() no longer raises on a loop; the read then
+        # fails instead. Either way the report is structured and invalid.
+        report = model.evaluate(loop, NOW)
+        self.assertFalse(report['valid'])
+        self.assertTrue(any('root cannot be resolved' in m or 'symbolic links' in m for m in report['diagnostics']), report['diagnostics'])
+        self.assertEqual(report['ready'], [])
         self.assert_invalid(model.evaluate(self.root / 'evidence.md', NOW), 'cannot read')
 
     def test_short_and_long_rows_fail_closed(self):

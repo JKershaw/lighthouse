@@ -13,11 +13,18 @@ export const STATUS = {
   live: { label: 'Live', title: 'Unreviewed, read today or recently, and dated' },
 };
 
-// A released piece or essay is reviewed (AGENTS.md: nothing is released
-// without its reviews); a draft, record or checkpoint is provisional.
+// The one publication predicate: a piece or essay is released only when its
+// header says `status: released` (repo.js pieceInfo); a missing status is not.
+export const isReleased = (p) => Boolean(p && p.released);
+
+// Reviewed needs evidence as well as release: a review note that links or
+// names the piece (repo.js reviewEvidence). A released piece without one shows
+// no review badge rather than an inferred one; a draft, record or checkpoint is
+// provisional.
 export function statusOf(p) {
   if (!p) return 'provisional';
-  if ((p.section === 'articles' || p.essay) && !p.draft && (!p.status || p.status === 'released')) return 'reviewed';
+  if ((p.section === 'articles' || p.essay) && isReleased(p) && (p.reviewEvidence || []).length) return 'reviewed';
+  if ((p.section === 'articles' || p.essay) && isReleased(p)) return 'released';
   return 'provisional';
 }
 
@@ -26,8 +33,7 @@ const homeFronts = { articles: { title: 'Findings', url: '/articles/' }, essays:
 // Apply the model to the released pieces and essays. `labels` and `summaries`
 // are Maps from path to text; `essays` is newest first.
 export function applyModel({ pieces = [], essays = [], investigations = [], labels = new Map(), summaries = new Map(), twinOf = new Map(), warnings = null }) {
-  const released = (p) => p && !p.draft && (!p.status || p.status === 'released');
-  const all = [...pieces, ...essays].filter(released);
+  const all = [...pieces, ...essays].filter(isReleased);
   for (const p of all) {
     const full = p.short ? twinOf.get(p.path) : p;
     const key = full ? full.path : p.path;
@@ -46,7 +52,7 @@ export function applyModel({ pieces = [], essays = [], investigations = [], labe
     const home = ctx.investigation || ctx.section || (p.essay ? homeFronts.essays : homeFronts.articles);
     let next = ctx.next || null;
     if (!next && p.essay && !ctx.investigation) {
-      const list = essays.filter(released);
+      const list = essays.filter(isReleased);
       const at = list.findIndex((e) => e.path === p.path);
       const older = at >= 0 ? list[at + 1] : null;
       if (older) next = { title: older.title, url: older.url };

@@ -1,3 +1,5 @@
+status: released
+
 # A legacy piece with no header
 
 The short opening.

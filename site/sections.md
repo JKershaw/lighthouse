@@ -1,6 +1,6 @@
 title: Lighthouse section fronts
 watch lead: articles/php-emergency-first-reading.md
-watch lede: The watch follows developing stories through dated public records. The account is reviewed against its sources; the watch log (daily to 30 October, Mondays and Thursdays since) is unreviewed working material, and its entries are not findings.
+watch lede: The watch follows developing stories through dated public records. Its one story so far, the PHP emergency, was read until 30 November 2026: the account is reviewed against its sources; the watch log (daily to 30 October, then Mondays and Thursdays) is unreviewed working material, and its entries are not findings.
 findings lead: articles/where-software-updates-go.md
 findings lede: Findings are written for a curious reader and checked against their sources by a second agent before release. Each links to the study behind it; a public record's boundary remains part of the finding.
 essays lead: essays/what-the-watch-would-see.md

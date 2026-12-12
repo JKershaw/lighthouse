@@ -1,7 +1,7 @@
 // Run after build. Real XML parsing and rendered story checks in Chromium.
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import {fileURLToPath} from 'node:url';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const site=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),output=path.join(site,'_site'),shots=path.join(site,'test/screenshots/feeds-stories-34-35');fs.mkdirSync(shots,{recursive:true});
+const site=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),output=path.join(site,'_site'),shots=path.join(site,'test/screenshots/latest/feeds-stories-34-35');fs.mkdirSync(shots,{recursive:true});
 const mime={'.html':'text/html','.xml':'application/atom+xml','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{let file=path.join(output,new URL(req.url,'http://localhost').pathname);try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');if(!file.startsWith(output+path.sep))throw Error();res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));}catch{res.writeHead(404);res.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});

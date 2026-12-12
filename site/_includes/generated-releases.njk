@@ -1,0 +1,11 @@
+{#- Generated from the released pieces' headers and notices (lib/indexes.js); releases.md keeps its introduction and its release notes. -#}
+{%- set days = repo | releaseIndex -%}
+<section class="generated" aria-labelledby="publication-record">
+<h2 id="publication-record">Publication record</h2>
+<p>Each day's releases, notices and revisions, generated from the pieces themselves.</p>
+<ul>
+{%- for d in days %}
+<li><strong><time datetime="{{ d.iso }}">{{ d.date }}</time>.</strong> {% for e in d.events %}{{ e.what }}: <a href="{{ e.url }}">{{ e.title }}</a>{% if e.note %}, {{ e.note }}{% endif %}{% if not loop.last %}; {% else %}.{% endif %}{% endfor %}</li>
+{%- endfor %}
+</ul>
+</section>

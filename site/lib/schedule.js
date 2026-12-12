@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { REPO_URL, formatDate, isIgnored, pageUrl, plainText, sourceUrl } from "./repo.js";
+import { REPO_URL, formatDate, headRevision, isIgnored, pageUrl, plainText, sourceUrl } from "./repo.js";
 import { slugify } from "./markdown.js";
 import { parseHeader, headerField } from "./header.js";
 
@@ -74,7 +74,7 @@ export function hrefFor(study) {
 // A row's ref split into text and links, for what the work produced: a
 // Markdown file in the repository links to its page, any other file or a
 // directory to its source on GitHub. Text that names nothing present stays text.
-export function refParts(ref, root) {
+export function refParts(ref, root, rev = "") {
   const text = String(ref || "");
   const parts = [];
   let last = 0;
@@ -87,7 +87,7 @@ export function refParts(ref, root) {
     const isDir = fs.statSync(full).isDirectory();
     const page = !isDir && /\.md$/i.test(rel);
     if (m.index > last) parts.push({ text: text.slice(last, m.index) });
-    parts.push({ text: token, href: page ? pageUrl(rel) : sourceUrl(rel, isDir), page });
+    parts.push({ text: token, href: page ? pageUrl(rel) : sourceUrl(rel, isDir, rev), page });
     last = m.index + token.length;
   }
   if (last < text.length) parts.push({ text: text.slice(last) });
@@ -216,10 +216,10 @@ export function latestRun(run, rows, root, shown = 4) {
   const moreWaiting = Math.max(0, waiting.length - shown);
   // Each sentence's full stop, unless its last title already ends one.
   const stopAfter = (items, extra) => (!extra && items.length && /[.?!]["”’)]?$/.test(items[Math.min(items.length, shown) - 1].text) ? "" : ".");
-  const stop = done.length ? stopAfter(done, more) : /[.?!]$/.test(run.plain || run.did || "") ? "" : ".";
+  const stop = done.length ? stopAfter(done, more) : /[.?!]$/.test(run.did || "") ? "" : ".";
   const waitStop = stopAfter(waiting, moreWaiting);
   return {
-    started: run.started, iso: t.iso, when: t.words, by: run.by, did: run.did, plain: run.plain || "",
+    started: run.started, iso: t.iso, when: t.words, by: run.by, did: run.did || "",
     done: done.slice(0, shown), more, count: done.length,
     waiting: waiting.slice(0, shown), moreWaiting, waitingCount: waiting.length, stop, waitStop,
   };
@@ -272,9 +272,10 @@ export function buildSchedule(root, now = new Date()) {
   if (!fs.existsSync(file)) return null;
   const report = readinessReport(root, now);
   const today = report.today;
+  const rev = headRevision(root);
   const rows = report.rows.map((r) => {
     const state = r.state;
-    const refs = refParts(r.ref, root);
+    const refs = refParts(r.ref, root, rev);
     // A finished row leads to what it produced; any other to its study.
     const made = ["done", "missed"].includes(state) && refs.find((p) => p.page);
     return { ...r, state, stateLabel: LABELS[r.readiness] || r.status, refs, href: made ? made.href : hrefFor(r.study), day: dayOf(r) };

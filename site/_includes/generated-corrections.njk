@@ -1,0 +1,24 @@
+{#- Generated from the released pieces' own notices and revised: headers (lib/indexes.js); corrections.md keeps its introduction and incidents. -#}
+{%- set ix = repo | noticeIndex %}{% set revs = repo | revisionIndex -%}
+<section class="generated" aria-labelledby="notices-on-full-pieces-and-essays">
+<h2 id="notices-on-full-pieces-and-essays">Notices on full pieces and essays</h2>
+<p>{{ ix.counts.all }} notices: {{ ix.counts.corrections }} {{ "Correction" if ix.counts.corrections == 1 else "Corrections" }} and {{ ix.counts.later }} Later evidence, on {{ ix.counts.pieces }} {{ "piece" if ix.counts.pieces == 1 else "pieces" }} and {{ ix.counts.essays }} {{ "essay" if ix.counts.essays == 1 else "essays" }}. Each line opens the notice in its piece; the list is generated from the pieces themselves.</p>
+<ul>
+{%- for n in ix.main %}
+<li><strong><time datetime="{{ n.iso }}">{{ n.date }}</time>. {{ n.label }}</strong> {{ "to" if n.kind == "correction" else "on" }} <a href="{{ n.url }}">{{ n.title }}</a>{% if n.essay %} (essay).{% else %}{{ n.stop }}{% endif %} {{ n.lead }}</li>
+{%- endfor %}
+</ul>
+{% if ix.shorts.length %}<h2 id="notices-on-short-forms">Notices on short forms</h2>
+<ul>
+{%- for n in ix.shorts %}
+<li><strong><time datetime="{{ n.iso }}">{{ n.date }}</time>. {{ n.label }}</strong> {{ "to" if n.kind == "correction" else "on" }} <a href="{{ n.url }}">{{ n.title }}</a>, short form. {{ n.lead }}</li>
+{%- endfor %}
+</ul>{% endif %}
+{% if revs.length %}<h2 id="revisions-shown-without-a-notice">Revisions shown without a notice</h2>
+<p>Dated revisions in a piece's header rather than a notice block. The site shows them beside the piece.</p>
+<ul>
+{%- for r in revs %}
+<li><strong><time datetime="{{ r.iso }}">{{ r.date }}</time>.</strong> <a href="{{ r.url }}">{{ r.title }}</a>{% if r.withShort %} and its short form{% endif %}: {{ r.text }}</li>
+{%- endfor %}
+</ul>{% endif %}
+</section>

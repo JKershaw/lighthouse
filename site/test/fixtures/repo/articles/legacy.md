@@ -1,3 +1,5 @@
+status: released
+
 # A legacy piece with no header
 
 The opening paragraph of the legacy piece. It has two sentences.

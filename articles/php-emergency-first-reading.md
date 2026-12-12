@@ -1,8 +1,6 @@
 published: 2026-10-22
 summary: A first-party honeypot account dates a PHP exploit attempt to 17 October, before public disclosure on 21 October. AI helped find a flaw; people and organisations coordinated the response. By 22 October, public attack reports did not identify AI in the requests. The fix has reached selected published images, but their users and running sites remain outside this watch. On 23 October PHP described a further, separately numbered flaw, a route to running code that it calls unlikely, open by its account only in some unusually configured applications, which it is handling in its regular release cycle. On 26 October CISA, the US cybersecurity agency, listed both emergency flaws in its catalogue of known exploited vulnerabilities, a classification whose published criteria, as a web reader summarised them, count attempts as well as successes, not a count of attacks or proof that any succeeded. In pages updated on 29 October, Palo Alto Networks reported attacks exploiting the flaws in its firewalls' management software, and said it had confirmed the results reported by a security firm, which counts 25 servers taken over by 24 October and reports AI tools on the attacker's machines, without direct evidence that they wrote the exploit, though it says the scripts' style suggests AI-assisted development. The firewalls run their own copy of PHP, by the firm's account on a branch PHP's 21 October releases do not fix. Their evidence is not public and we have not checked it.
 status: released
-developing: true
-next-revision: As reviewed fixed-source evidence changes.
 investigation: software-updates
 
 # A PHP emergency, from an early attack trace to published fixes

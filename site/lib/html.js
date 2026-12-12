@@ -12,16 +12,25 @@ export function noticeKind(html) {
   return m ? (m[1] === "Correction" ? "correction" : "later-evidence") : "";
 }
 
+// Each notice paragraph is its own notice, with its own anchor, even when two
+// share one quote (updates.js datedNotices reads the Markdown the same way).
 export function markNotices(html) {
   const counts = new Map();
-  return html.replace(NOTICE, (all, lead, rest) => {
+  const aside = (lead, rest) => {
     const label = lead.startsWith("Correction") ? "Correction" : "Later evidence";
     const kind = label === "Correction" ? "correction" : "later-evidence";
     const day = datedDay(lead);
     const key = `${day?.iso}-${kind}`, index = counts.get(key) || 0;
     counts.set(key, index + 1);
     const id = day ? ` id="${noticeId(kind, day.iso, index)}"` : "";
-    return `<aside class="notice notice-${kind}" aria-label="${label}"${id}>\n<p><strong>${lead}</strong>${rest}</aside>`;
+    return `<aside class="notice notice-${kind}" aria-label="${label}"${id}>\n<p><strong>${lead}</strong>${rest.replace(/\s+$/, "")}\n</aside>`;
+  };
+  return html.replace(NOTICE, (all, lead, rest) => {
+    const parts = rest.split(/<p><strong>(?=(?:Correction|Later evidence)\b[^<]*<\/strong>)/);
+    return [aside(lead, parts[0]), ...parts.slice(1).map((part) => {
+      const at = part.indexOf("</strong>");
+      return aside(part.slice(0, at), part.slice(at + "</strong>".length));
+    })].join("\n");
   });
 }
 

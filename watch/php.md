@@ -2,6 +2,7 @@ title: The PHP emergency: a developing story
 kind: developing story
 account: articles/php-emergency-first-reading.md
 log: notes/php-watch-log.md
+ended: 2026-11-30
 investigation: software-updates
 
 # The PHP emergency: a developing story

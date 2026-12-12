@@ -55,7 +55,11 @@ def main():
     scores=json.loads((ROOT/'notes/knowledge-lineage/adjudication.json').read_text())
     overview=json.loads((SITE/'map/knowledge-lineage/overview.json').read_text())
     result=dict(comparison_applies_to='Original pilot 0.1, not a new test of overview 0.2',path_prefix=prefix or '/',local_links_checked=count,failures=failures,baseline_score=sum(q['baseline'] for q in scores['items']),assisted_score=sum(q['assisted'] for q in scores['items']),score_denominator=len(scores['items']),pilot_graph=dict(nodes=len(ids),edges=len(graph['edges']),candidates=len(graph['candidates'])),overview_catalogue=dict(nodes=len(overview['nodes']),**overview['counts'],unassigned=len(overview['unassigned'])),browser_test='not completed: browser launch/socket and cloud-localhost access unavailable')
-    (ROOT/('notes/knowledge-lineage/check-results-prefix.json' if prefix else 'notes/knowledge-lineage/check-results.json')).write_text(json.dumps(result,indent=2)+'\n')
+    # Results go to the build's ignored folder; the tracked check-results*.json
+    # in notes/knowledge-lineage/ are the pilot's retained results and stay as written.
+    out=ROOT/'site/.generated'/('lineage-check-prefix.json' if prefix else 'lineage-check.json')
+    out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result))
     if failures:raise SystemExit(1)
 if __name__=='__main__':main()

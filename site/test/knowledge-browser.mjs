@@ -3,8 +3,11 @@ import { createServer } from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
-const root=path.resolve('site/_site');
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+import { fileURLToPath } from 'node:url';
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const root=path.join(repoRoot,'site/_site');
+const shots=path.join(repoRoot,'site/test/screenshots/latest');fs.mkdirSync(shots,{recursive:true});
 const prefix=(process.env.PATH_PREFIX||'').replace(/\/$/,'');
 const server=createServer((req,res)=>{
  let p=decodeURIComponent(new URL(req.url,'http://local').pathname);
@@ -34,14 +37,14 @@ try{
   await mapEntry.click();
   assert.equal(await page.locator('h1').innerText(),'A map of what we know.');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow ${width} ${theme}`);
-  const current=JSON.parse(fs.readFileSync('site/.generated/knowledge-map.json'));
+  const current=JSON.parse(fs.readFileSync(path.join(repoRoot,'site/.generated/knowledge-map.json')));
   const drawing=page.locator(width<1072?'.knowledge-phone-drawing':'.knowledge-wide-drawing');
   if(!current.history.stale){assert.equal(await drawing.locator('svg a').count(),8);assert.ok(await drawing.isVisible());}else{assert.ok((await page.locator('main').innerText()).includes('awaits checking'));}
   if(!current.history.stale)assert.ok(await page.evaluate(()=>document.querySelector('.knowledge-history').compareDocumentPosition(document.querySelector('.knowledge-questions'))&Node.DOCUMENT_POSITION_FOLLOWING),'The visual history must come before the question cards');
   const disclosure=page.locator('#catalogue-software-updates summary');await disclosure.focus();await page.keyboard.press('Enter');
   assert.equal(await page.locator('#catalogue-software-updates').getAttribute('open'),'');
-  await page.screenshot({path:`site/test/screenshots/knowledge-${width}-${theme}.png`,fullPage:true});
-  const map=JSON.parse(fs.readFileSync('site/.generated/knowledge-map.json'));
+  await page.screenshot({path:`${shots}/knowledge-${width}-${theme}.png`,fullPage:true});
+  const map=JSON.parse(fs.readFileSync(path.join(repoRoot,'site/.generated/knowledge-map.json')));
   const studies=map.nodes.filter(n=>n.kind==='study');assert.ok(studies.length>=49);
   for(const n of studies){
    const response=await page.goto(base+'/map/knowledge-lineage/records/'+n.path.split('/')[1]+'/');
@@ -54,5 +57,5 @@ try{
   assert.ok(page.url().includes('/map/knowledge-lineage/records/finding-old-versions-new-pythons/'));
   assert.equal(errors.length,0);report.push({width,theme,studies:studies.length,homepageEntry:true,articleEntry:true,keyboardDisclosure:true,noJavaScript:true});await page.close();
  }
- fs.writeFileSync('site/test/screenshots/knowledge-browser-results.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+ fs.writeFileSync(path.join(shots,'knowledge-browser-results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
 }finally{await browser?.close();server.close();}

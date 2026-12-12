@@ -39,6 +39,14 @@ jobs:
       - name: Summarise recorded costs
         continue-on-error: true
         run: python3 schedule/cost_summary.py
+      # The collectors' offline self-tests: the robots.txt rules, the
+      # Content-Signal reading and the keep decision every collector uses.
+      # No network; a failure stops the deploy.
+      - name: Collector self-tests (offline)
+        run: |
+          python3 -I scripts/robots_rules.py
+          python3 -I scripts/content_signal.py
+          python3 -I scripts/lh_fetch.py --selftest
       - id: pages
         uses: actions/configure-pages@v6
       - name: Install
@@ -62,6 +70,19 @@ jobs:
         working-directory: site
         continue-on-error: true
         run: node --test test/budgets.test.js
+      # Format of site/this-week.md and site/learned.md, and notices or
+      # investigation headers the site would misread (lib/content-check.js).
+      # Reported, never blocking; the editor reads it in the run log.
+      - name: Editorial file checks (reported, not blocking)
+        continue-on-error: true
+        run: node site/content-check.mjs
+      # The knowledge map's catalogue and the built site's local links
+      # (also run on pull requests by knowledge-lineage.yml). Reported only.
+      - name: Knowledge map and link checks (reported, not blocking)
+        continue-on-error: true
+        run: |
+          node scripts/lineage/overview.mjs --check
+          python3 -I scripts/lineage/check.py --prefix '${{ steps.pages.outputs.base_path }}'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/_site

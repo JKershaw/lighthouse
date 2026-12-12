@@ -59,7 +59,7 @@
     {% for inv in repo.front.investigations %}{% set now = inv | investigationNow(repo, schedule) %}<li class="investigation-card">
       <h3><a href="{{ inv.url }}">{{ inv.title }}</a></h3>
       {% if inv.question %}<p class="card-question">{{ inv.question }}</p>{% endif %}
-      <p class="card-stands">{% set status = now.answer.status %}{% include "status.njk" %} {% if now.answer.url %}<span class="card-kind">{{ now.answer.kind }}:</span> <a href="{{ now.answer.url }}">{{ now.answer.title }}</a>{% else %}{{ now.answer.title }}{% endif %}</p>
+      <p class="card-stands">{% set status = now.answer.status %}{% include "status.njk" %} {% if now.answer.url %}<span class="card-kind">{{ now.answer.kind }}:</span> <a href="{{ now.answer.url }}">{{ now.answer.title }}</a>{% else %}{{ now.answer.title }}{% if now.reading %}. {{ now.reading.kind }}: <a href="{{ now.reading.url }}">{{ now.reading.title }}</a>{% endif %}{% endif %}</p>
       {% if inv.latest %}<p class="card-latest"><span class="card-latest-label">Latest, <time datetime="{{ inv.latest.iso }}">{{ inv.latest.day }}</time>:</span> {{ inv.latest.sentence | mdInline({ inputPath: "./README.md" }) | safe }}</p>{% endif %}
       <p class="when">{% if now.underway %}{{ now.underway }} {{ "study" if now.underway == 1 else "studies" }} under way{% else %}No study under way{% endif %}{% if now.latestRead %} · latest read {{ now.latestRead.day }}{% endif %}</p>
     </li>{% endfor %}

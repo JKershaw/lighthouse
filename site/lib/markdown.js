@@ -60,7 +60,7 @@ export function resolveTarget(repo, from, target, { image = false } = {}) {
   // A file or folder that exists but is not part of the site goes to GitHub.
   const abs = path.join(repo.root, rel);
   if (fs.existsSync(abs)) {
-    return { href: sourceUrl(rel, fs.statSync(abs).isDirectory()) + suffix };
+    return { href: sourceUrl(rel, fs.statSync(abs).isDirectory(), repo.revision) + suffix };
   }
   return { missing: true };
 }

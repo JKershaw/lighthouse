@@ -3,7 +3,7 @@
 // how a waiting one is labelled, and what counts as under way.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { investigationNow } from '../lib/investigation-now.js';
+import { investigationNow, onWatch } from '../lib/investigation-now.js';
 
 const r = (id, study, state, extra = {}) => ({ id, study, state, kind: 'observe', readiness: 'ok', earliest: '', updated: '', ref: '', reasons: [], task: id, ...extra });
 const studies = [{ id: 'LH001', url: '/studies/LH001/', lead: { title: 'One' }, checkpoints: [] }, { id: 'LH002', url: '/studies/LH002/', lead: { title: 'Two' }, checkpoints: [] }];
@@ -13,16 +13,22 @@ test('no investigation, no account', () => {
   assert.equal(investigationNow(null, {}, {}), null);
 });
 
-test('a current account is the answer, reviewed; otherwise the newest piece is shown as reading', () => {
+test('a released current account is the answer with its own status; otherwise the newest piece is shown as reading', () => {
+  const released = { section: 'articles', released: true };
   const repo = { studies, byPath: {
-    'articles/a.md': { title: 'The account', url: '/articles/a/', pubTime: 1 },
-    'articles/b.md': { title: 'Newer piece', url: '/articles/b/', pubTime: 2 },
-    'essays/c.md': { title: 'An essay', url: '/essays/c/', pubTime: 3, essay: true },
+    'articles/a.md': { ...released, title: 'The account', url: '/articles/a/', pubTime: 1, reviewEvidence: ['notes/R-0001.md'] },
+    'articles/b.md': { ...released, title: 'Newer piece', url: '/articles/b/', pubTime: 2, reviewEvidence: [] },
+    'articles/d.md': { section: 'articles', released: false, draft: true, title: 'Unmarked', url: '/articles/d/', pubTime: 4 },
+    'essays/c.md': { released: true, title: 'An essay', url: '/essays/c/', pubTime: 3, essay: true },
   } };
   const schedule = { rows: [], today: '2026-11-18' };
   const withCurrent = investigationNow(inv({ current: { path: 'articles/a.md' }, pieces: [{ path: 'articles/b.md' }] }), repo, schedule);
   assert.deepEqual(withCurrent.answer, { title: 'The account', url: '/articles/a/', status: 'reviewed', kind: 'Current account' });
   assert.equal(withCurrent.reading, null);
+  // A released account without a review note carries no Reviewed label.
+  assert.equal(investigationNow(inv({ current: { path: 'articles/b.md' } }), repo, schedule).answer.status, 'released');
+  // A current account that is not released is not shown as the answer.
+  assert.equal(investigationNow(inv({ current: { path: 'articles/d.md' } }), repo, schedule).answer.status, 'provisional');
   const without = investigationNow(inv({ pieces: [{ path: 'articles/b.md' }, { path: 'essays/c.md' }, { path: 'articles/a.md', draft: true }] }), repo, schedule);
   assert.equal(without.answer.status, 'provisional');
   assert.deepEqual(without.reading, { title: 'An essay', url: '/essays/c/', kind: 'Latest essay' });
@@ -50,4 +56,18 @@ test('finished, cancelled and invalid rows do not make a study under way', () =>
   assert.equal(now.underway, 0);
   assert.equal(now.latestRead.day, '17 November');
   assert.deepEqual(now.studyList.map((s) => [s.id, s.active]), [['LH001', false], ['LH002', false]]);
+});
+
+test('on watch: studies with completed observation work in the last week, each once at its newest read', () => {
+  const repo = { studies, studyLabels: { LH001: 'One, labelled' } };
+  const rows = [
+    r('a', 'LH001', 'done', { updated: '2026-11-05T10:00Z' }),
+    r('b', 'LH001', 'done', { updated: '2026-11-06' }),
+    r('c', 'LH002', 'done', { updated: '2026-10-28' }),
+    // A checkpoint or other non-observation work is not a read.
+    r('d', 'LH002', 'done', { kind: 'analyse', updated: '2026-11-06' }),
+    r('e', 'LH002', 'open', { updated: '2026-11-06' }),
+  ];
+  const w = onWatch(repo, { rows, today: '2026-11-07' });
+  assert.deepEqual(w.map((x) => [x.study, x.title, x.day, x.id]), [['LH001', 'One, labelled', '6 Nov', 'b']]);
 });

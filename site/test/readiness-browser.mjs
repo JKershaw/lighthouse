@@ -4,11 +4,14 @@ import { createServer } from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { chromium } from 'playwright';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+import { fileURLToPath } from 'node:url';
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-const root = path.resolve('site/_site');
+const root = path.join(repoRoot, 'site/_site');
 const prefix = (process.env.PATH_PREFIX || '').replace(/\/$/, '');
-const model = JSON.parse(execFileSync('python3', ['schedule/check.py', '--json'], { encoding: 'utf8' }));
+// The queue as the build saw it: the same clock when the build was given one.
+const model = JSON.parse(execFileSync('python3', [path.join(repoRoot, 'schedule/check.py'), '--root', repoRoot, '--json', ...(process.env.LIGHTHOUSE_NOW ? ['--now', process.env.LIGHTHOUSE_NOW] : [])], { encoding: 'utf8' }));
 assert.equal(model.valid, true);
 const server = createServer((request, response) => {
   let pathname = decodeURIComponent(new URL(request.url, 'http://local').pathname);

@@ -21,7 +21,8 @@ import { buildSchedule, withoutCode } from "./lib/schedule.js";
 import { buildNow } from "./lib/clock.js";
 import { homeContent, withoutTitle, takeInShort } from "./lib/front.js";
 import { STATUS } from "./lib/model.js";
-import { investigationNow } from "./lib/investigation-now.js";
+import { investigationNow, onWatch } from "./lib/investigation-now.js";
+import { GENERATED, beforeFirstH2, noticeIndex, observationIndex, releaseIndex, revisionIndex } from "./lib/indexes.js";
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(siteDir, "..");
@@ -72,7 +73,7 @@ export default function (eleventyConfig) {
 
   // Working files: one footer link to everything a reader does not need.
   eleventyConfig.addTemplate("_lighthouse/this-week.njk", "", { layout: "index-this-week.njk", permalink: "/this-week/", title: "This week", section: "this-week" });
-  eleventyConfig.addTemplate("_lighthouse/working.njk", "", { layout: "index-working.njk", permalink: "/working/", title: "Working files", section: "working" });
+  eleventyConfig.addTemplate("_lighthouse/working.njk", "", { layout: "index-working.njk", permalink: "/working/", title: "Working files", section: "working", noindex: true });
 
   // A bounded, explicitly unreviewed view of retained evidence. No release/feed entry.
   eleventyConfig.addGlobalData("lineage", () => loadLineage(root));
@@ -83,7 +84,9 @@ export default function (eleventyConfig) {
       title: "A map of what we know", section: "map",
     });
     eleventyConfig.addTemplate("_lighthouse/knowledge-record.njk", "", {
-      layout: "knowledge-record.njk", section: "map", pagination: {data:"knowledgeMap.recordPages",size:1,alias:"record"},
+      // Record pages and study pages stay public but unindexed until records
+      // carry a release state the site can read (the keeper, 12 December 2026).
+      layout: "knowledge-record.njk", section: "map", noindex: true, pagination: {data:"knowledgeMap.recordPages",size:1,alias:"record"},
       permalink: data => data.record.mapUrl,
       eleventyComputed: {title:data=>data.record.title},
     });
@@ -120,6 +123,7 @@ export default function (eleventyConfig) {
     doc: (data) => docFor(data),
     pageTitle: (data) => {
       const doc = docFor(data);
+      if (doc && doc.retainedFor) return `Retained evidence (${doc.retainedFor}): ${doc.listTitle}`;
       return (doc ? doc.listTitle : data.title) || "Lighthouse";
     },
     navSection: (data) => {
@@ -142,6 +146,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("takeInShort", takeInShort);
   eleventyConfig.addFilter("versioned", (url) => versionedAsset(url, path.join(siteDir, "assets")));
   eleventyConfig.addFilter("investigationNow", investigationNow);
+  eleventyConfig.addFilter("onWatch", onWatch);
+  eleventyConfig.addFilter("noticeIndex", noticeIndex);
+  eleventyConfig.addFilter("revisionIndex", revisionIndex);
+  eleventyConfig.addFilter("releaseIndex", releaseIndex);
+  eleventyConfig.addFilter("observationIndex", observationIndex);
+  eleventyConfig.addFilter("generatedPart", (rel) => GENERATED[rel] || "");
+  eleventyConfig.addFilter("beforeFirstH2", beforeFirstH2);
   // A reader meets a study's plain title; its code stays in the kicker, the URL and a title attribute.
   eleventyConfig.addFilter("withoutCode", withoutCode);
   // "working note (study LH039)" reads "Working note (study LH039)": the first letter only.
@@ -178,19 +189,9 @@ export default function (eleventyConfig) {
 
   // Section indexes and study pages, built from the scan rather than listed.
   const indexes = [
-    ["articles", { permalink: false, title: "Pieces", section: "articles" }],
     ["short", { permalink: "/articles/short/", title: "Short forms", section: "articles" }],
-    // Only when essays/ exists and has no index.md of its own.
-    [
-      "essays",
-      {
-        title: "Essays",
-        section: "essays",
-        permalink: false,
-      },
-    ],
-    ["studies", { permalink: "/studies/", title: "Studies", section: "studies" }],
-    ["notes", { permalink: "/notes/", title: "Notes", section: "notes" }],
+    ["studies", { permalink: "/studies/", title: "Studies", section: "studies", noindex: true }],
+    ["notes", { permalink: "/notes/", title: "Notes", section: "notes", noindex: true }],
     // Only when investigations/ exists and has no index.md of its own.
     [
       "investigations",
@@ -201,9 +202,9 @@ export default function (eleventyConfig) {
           data.repo.hasInvestigations && !data.repo.byPath["investigations/index.md"] ? "/investigations/" : false,
       },
     ],
-    ["schedule", { permalink: "/schedule/", title: "Schedule", section: "schedule" }],
-    ["notfound", { permalink: "/404.html", title: "Not found", section: "" }],
-    ["offline", { permalink: "/offline/", title: "Offline reading", section: "" }],
+    ["schedule", { permalink: "/schedule/", title: "Schedule", section: "schedule", noindex: true }],
+    ["notfound", { permalink: "/404.html", title: "Not found", section: "", noindex: true }],
+    ["offline", { permalink: "/offline/", title: "Offline reading", section: "", noindex: true }],
   ];
   for (const [name, data] of indexes) {
     eleventyConfig.addTemplate(`_lighthouse/${name}.njk`, "", { ...data, layout: `index-${name}.njk` });
@@ -231,6 +232,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addTemplate("_lighthouse/study.njk", "", {
     layout: "index-study.njk",
     section: "studies",
+    noindex: true,
     pagination: { data: "repo.studies", size: 1, alias: "study" },
     eleventyComputed: { title: (data) => (data.study ? `${data.study.id}: ${withoutCode(data.study.lead.title)}` : "Study") },
     permalink: (data) => `/studies/${data.study.id}/`,
