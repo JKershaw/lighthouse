@@ -73,7 +73,7 @@ export default function (eleventyConfig) {
 
   // Working files: one footer link to everything a reader does not need.
   eleventyConfig.addTemplate("_lighthouse/this-week.njk", "", { layout: "index-this-week.njk", permalink: "/this-week/", title: "This week", section: "this-week" });
-  eleventyConfig.addTemplate("_lighthouse/working.njk", "", { layout: "index-working.njk", permalink: "/working/", title: "Working files", section: "working" });
+  eleventyConfig.addTemplate("_lighthouse/working.njk", "", { layout: "index-working.njk", permalink: "/working/", title: "Working files", section: "working", noindex: true });
 
   // A bounded, explicitly unreviewed view of retained evidence. No release/feed entry.
   eleventyConfig.addGlobalData("lineage", () => loadLineage(root));
@@ -121,6 +121,7 @@ export default function (eleventyConfig) {
     doc: (data) => docFor(data),
     pageTitle: (data) => {
       const doc = docFor(data);
+      if (doc && doc.retainedFor) return `Retained evidence (${doc.retainedFor}): ${doc.listTitle}`;
       return (doc ? doc.listTitle : data.title) || "Lighthouse";
     },
     navSection: (data) => {
@@ -188,7 +189,7 @@ export default function (eleventyConfig) {
   const indexes = [
     ["short", { permalink: "/articles/short/", title: "Short forms", section: "articles" }],
     ["studies", { permalink: "/studies/", title: "Studies", section: "studies" }],
-    ["notes", { permalink: "/notes/", title: "Notes", section: "notes" }],
+    ["notes", { permalink: "/notes/", title: "Notes", section: "notes", noindex: true }],
     // Only when investigations/ exists and has no index.md of its own.
     [
       "investigations",
@@ -199,9 +200,9 @@ export default function (eleventyConfig) {
           data.repo.hasInvestigations && !data.repo.byPath["investigations/index.md"] ? "/investigations/" : false,
       },
     ],
-    ["schedule", { permalink: "/schedule/", title: "Schedule", section: "schedule" }],
-    ["notfound", { permalink: "/404.html", title: "Not found", section: "" }],
-    ["offline", { permalink: "/offline/", title: "Offline reading", section: "" }],
+    ["schedule", { permalink: "/schedule/", title: "Schedule", section: "schedule", noindex: true }],
+    ["notfound", { permalink: "/404.html", title: "Not found", section: "", noindex: true }],
+    ["offline", { permalink: "/offline/", title: "Offline reading", section: "", noindex: true }],
   ];
   for (const [name, data] of indexes) {
     eleventyConfig.addTemplate(`_lighthouse/${name}.njk`, "", { ...data, layout: `index-${name}.njk` });

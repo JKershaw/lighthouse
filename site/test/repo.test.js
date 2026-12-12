@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { scanRepo, bylineDate, longDate, parseRevision, noticeDates, pieceInfo, inShortOf } from "../lib/repo.js";
+import { scanRepo, bylineDate, longDate, parseRevision, noticeDates, pieceInfo, inShortOf, indexable, sourceUrl } from "../lib/repo.js";
 import { atomFeed, feedEntries, escapeXml } from "../lib/feed.js";
 import { parseHeader } from "../lib/header.js";
 import { markNotices, arrangeOpening, arrangePiece, noticeKind } from "../lib/html.js";
@@ -415,4 +415,26 @@ test("the front page's Explore list counts what the build can count", () => {
   const essays = repo.explore.find((e) => e.url === "/essays/");
   assert.ok(essays && essays.note.startsWith(`${repo.releasedEssays.length} essay`));
   assert.ok(repo.explore.every((e) => e.url && e.title && e.note));
+});
+
+test("indexing: publications and reference documents only; working material and retained evidence stay public with noindex", () => {
+  assert.equal(indexable("articles/a.md", { released: true }), true);
+  assert.equal(indexable("articles/short/a.md", { released: true }), true);
+  assert.equal(indexable("articles/a.md", { released: false }), false);
+  assert.equal(indexable("articles/drafts/a.md", { released: true }), false);
+  assert.equal(indexable("essays/e.md", { released: true }), true);
+  for (const rel of ["investigations/x.md", "charter.md", "corrections.md", "README.md"]) assert.equal(indexable(rel), true, rel);
+  for (const rel of ["notes/R-0001.md", "studies/LH001/LH001.md", "studies/LH001/data/copy.md", "programme.md", "proposals.md", "AGENTS.md", "schedule/runner.md"]) assert.equal(indexable(rel), false, rel);
+  const repo = scanCopy({ extra: { "studies/LH001/data/source-copy.md": "# Someone else's page\n\nTheir words.\n" } });
+  assert.equal(repo.byPath["studies/LH001/data/source-copy.md"].retainedFor, "LH001");
+  assert.equal(repo.byPath["studies/LH001/data/source-copy.md"].indexable, false);
+  assert.equal(repo.byPath["articles/updated.md"].indexable, true);
+  assert.equal(repo.byPath["articles/undated.md"].indexable, false);
+});
+
+test("source links pin to a commit when there is one, else the main branch", () => {
+  assert.equal(sourceUrl("notes/a.md", false, "abc123"), "https://github.com/JKershaw/lighthouse/blob/abc123/notes/a.md");
+  assert.equal(sourceUrl("studies/LH001", true), "https://github.com/JKershaw/lighthouse/tree/main/studies/LH001/");
+  // The fixture is not a git checkout, so its links fall back to main.
+  assert.match(scanCopy().byPath["articles/updated.md"].source, /\/blob\/main\/articles\/updated\.md$/);
 });

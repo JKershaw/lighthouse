@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { REPO_URL, formatDate, isIgnored, pageUrl, plainText, sourceUrl } from "./repo.js";
+import { REPO_URL, formatDate, headRevision, isIgnored, pageUrl, plainText, sourceUrl } from "./repo.js";
 import { slugify } from "./markdown.js";
 import { parseHeader, headerField } from "./header.js";
 
@@ -74,7 +74,7 @@ export function hrefFor(study) {
 // A row's ref split into text and links, for what the work produced: a
 // Markdown file in the repository links to its page, any other file or a
 // directory to its source on GitHub. Text that names nothing present stays text.
-export function refParts(ref, root) {
+export function refParts(ref, root, rev = "") {
   const text = String(ref || "");
   const parts = [];
   let last = 0;
@@ -87,7 +87,7 @@ export function refParts(ref, root) {
     const isDir = fs.statSync(full).isDirectory();
     const page = !isDir && /\.md$/i.test(rel);
     if (m.index > last) parts.push({ text: text.slice(last, m.index) });
-    parts.push({ text: token, href: page ? pageUrl(rel) : sourceUrl(rel, isDir), page });
+    parts.push({ text: token, href: page ? pageUrl(rel) : sourceUrl(rel, isDir, rev), page });
     last = m.index + token.length;
   }
   if (last < text.length) parts.push({ text: text.slice(last) });
@@ -272,9 +272,10 @@ export function buildSchedule(root, now = new Date()) {
   if (!fs.existsSync(file)) return null;
   const report = readinessReport(root, now);
   const today = report.today;
+  const rev = headRevision(root);
   const rows = report.rows.map((r) => {
     const state = r.state;
-    const refs = refParts(r.ref, root);
+    const refs = refParts(r.ref, root, rev);
     // A finished row leads to what it produced; any other to its study.
     const made = ["done", "missed"].includes(state) && refs.find((p) => p.page);
     return { ...r, state, stateLabel: LABELS[r.readiness] || r.status, refs, href: made ? made.href : hrefFor(r.study), day: dayOf(r) };

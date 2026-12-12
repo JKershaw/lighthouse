@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.url == "/" %}Lighthouse{% else %}{{ pageTitle }} · Lighthouse{% endif %}</title>
 <meta name="description" content="{{ (doc.summary if doc and doc.summary else repo.strap) }}">
-<meta name="color-scheme" content="light dark">
+{% if (doc and not doc.indexable) or noindex %}<meta name="robots" content="noindex">
+{% endif %}<meta name="color-scheme" content="light dark">
 <meta name="generator" content="Eleventy">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">

@@ -81,9 +81,11 @@ export function pageUrl(rel) {
   return `/${noExt}/`;
 }
 
-export function sourceUrl(rel, isDir = false) {
+// A file or folder on GitHub, at a commit when one is given (provenance that
+// does not move), else on the main branch.
+export function sourceUrl(rel, isDir = false, rev = "") {
   const clean = rel.replace(/\/$/, "");
-  return `${REPO_URL}/${isDir ? "tree" : "blob"}/${REPO_BRANCH}/${clean}${isDir && clean ? "/" : ""}`;
+  return `${REPO_URL}/${isDir ? "tree" : "blob"}/${rev || REPO_BRANCH}/${clean}${isDir && clean ? "/" : ""}`;
 }
 
 function walk(root) {
@@ -121,13 +123,14 @@ function isGitRoot(root) {
 }
 
 // One `git log` for the whole repository: the newest commit that touched each
-// path, and the oldest, when it was added.
+// path (its time and hash), and the oldest, when it was added.
 function gitDates(root) {
   const dates = new Map();
   const added = new Map();
-  if (!isGitRoot(root)) return { dates, added };
+  const commits = new Map();
+  if (!isGitRoot(root)) return { dates, added, commits };
   try {
-    const out = execFileSync("git", ["log", "--format=%x1e%ct", "--name-only", "--no-renames"], {
+    const out = execFileSync("git", ["log", "--format=%x1e%ct %H", "--name-only", "--no-renames"], {
       cwd: root,
       encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024,
@@ -136,16 +139,27 @@ function gitDates(root) {
     for (const chunk of out.split("\x1e")) {
       const lines = chunk.split("\n").filter(Boolean);
       if (!lines.length) continue;
-      const time = Number(lines[0]) * 1000;
+      const [seconds, hash] = lines[0].split(" ");
+      const time = Number(seconds) * 1000;
       for (const file of lines.slice(1)) {
-        if (!dates.has(file)) dates.set(file, time);
+        if (!dates.has(file)) { dates.set(file, time); commits.set(file, hash); }
         added.set(file, time);
       }
     }
   } catch {
     // Not a git checkout: fall back to file times below.
   }
-  return { dates, added };
+  return { dates, added, commits };
+}
+
+// The full hash of HEAD, for links that pin to what was built; "" outside git.
+export function headRevision(root) {
+  if (!isGitRoot(root)) return "";
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return "";
+  }
 }
 
 function gitCommit(root) {
@@ -358,6 +372,19 @@ export function reviewNotes(body, from, byPath) {
   return out;
 }
 
+// Which repository pages search engines may index (the keeper, 12 December
+// 2026): Lighthouse's publications and reference documents. Working material,
+// retained evidence and copies of others' documents stay public at their URLs
+// but carry noindex; being public is not the same as being published.
+export const INDEXED_DOCUMENTS = new Set(["README.md", "about.md", "charter.md", "design.md", "glossary.md", "corrections.md", "releases.md", "observations.md", "data-and-replay.md", "sources.md"]);
+export function indexable(rel, page = {}) {
+  if (INDEXED_DOCUMENTS.has(rel)) return true;
+  if (/^investigations\/[^/]+\.md$/.test(rel)) return true;
+  if ((/^articles\/(short\/)?[^/]+\.md$/.test(rel) || /^essays\/[^/]+\.md$/.test(rel))) return Boolean(page.released);
+  if (/^watch\/[^/]+\.md$/.test(rel)) return !page.draft;
+  return false;
+}
+
 // Whether a review note's text names a piece: by its path, or by the path it
 // had as a draft (articles/drafts/<name>, articles/drafts/short/<name> or
 // articles/drafts/short-<name> for a short form, essays/drafts/<name>).
@@ -374,8 +401,9 @@ export function reviewNames(text, rel) {
 // (site/site.json by default).
 export function scanRepo(root, { siteFile = path.join(root, "site", "site.json") } = {}) {
   const { files, dirs } = walk(root);
-  const { dates, added } = gitDates(root);
+  const { dates, added, commits } = gitDates(root);
   const commit = gitCommit(root);
+  const revision = headRevision(root);
   const buildDate = buildNow();
   const hasAbout = files.includes("about.md");
   const warnings = [];
@@ -398,7 +426,8 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     const page = {
       path: rel,
       url: pageUrl(rel),
-      source: sourceUrl(rel),
+      // The commit that last changed the file, so the link shows what the page shows.
+      source: sourceUrl(rel, false, commits.get(rel) || revision),
       title,
       // A piece's header is read by the site, not shown as a record's facts.
       header: header && !isPiece ? header.fields.filter((f) => f.key.toLowerCase() !== "title") : null,
@@ -414,6 +443,8 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
       ...info,
       ...(isPiece ? pieceInfo(header, body, time, added.get(rel) || time) : {}),
     };
+    page.indexable = indexable(rel, page);
+    page.retainedFor = (rel.match(/^studies\/([^/]+)\/data\//) || [])[1] || "";
     // In lists, AGENTS.md (titled "Lighthouse") reads as its label.
     page.listTitle = title === "Lighthouse" && page.label ? page.label : title;
     page.showLabel = Boolean(page.label) && page.listTitle.toLowerCase().replace(/^the /, "") !== page.label.toLowerCase();
@@ -569,7 +600,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
         .map((p) => ({ ...link(p), ...checkpointWhen(p), inShort: p.inShortFrom === "in short" ? p.inShort : "" }))
         .sort((a, b) => b.key.localeCompare(a.key) || b.path.localeCompare(a.path));
       const time = Math.max(0, ...below.map((p) => p.time));
-      return { id, dir: d, url: `/${d}/`, source: sourceUrl(d, true), writeup, lead, others, checkpoints, time, changed: formatDate(time), inShort: lead ? lead.inShort : "", inShortFrom: lead ? lead.inShortFrom : "" };
+      return { id, dir: d, url: `/${d}/`, source: sourceUrl(d, true, revision), writeup, lead, others, checkpoints, time, changed: formatDate(time), inShort: lead ? lead.inShort : "", inShortFrom: lead ? lead.inShortFrom : "" };
     })
     .filter((s) => s.lead)
     .sort((a, b) => b.id.localeCompare(a.id, "en", { numeric: true }));
@@ -662,6 +693,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     siteUrl,
     warnings,
     commit,
+    revision,
     commitUrl: commit ? `${REPO_URL}/commit/${commit}` : "",
     repoUrl: REPO_URL,
     buildDate: formatDate(buildDate),
