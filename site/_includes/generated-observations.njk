@@ -1,0 +1,14 @@
+{#- Generated from the studies and the schedule (lib/indexes.js); observations.md keeps its introduction and its earlier hand-kept table. -#}
+{%- set rows = repo | observationIndex(schedule) -%}
+<section class="generated" aria-labelledby="study-index">
+<h2 id="study-index">Every study, with its reads</h2>
+<p>{{ rows.length }} studies, newest first. Reads are the completed observation work the schedule records; a study with none recorded may still have read things before the schedule kept them, so a blank is unknown, not none. The newest checkpoint is the study's latest working note.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Study</th><th>Investigation</th><th>Reads recorded</th><th>Newest checkpoint</th></tr></thead>
+<tbody>
+{%- for r in rows %}
+<tr><td><a href="{{ r.url }}">{{ r.title }}</a></td><td>{% if r.home %}<a href="{{ r.home.url }}">{{ r.home.title }}</a>{% endif %}</td><td>{% if r.reads %}{{ r.reads }}{% if r.reads == 1 %}, {{ r.last }}{% else %}, {{ r.first }} to {{ r.last }}{% endif %}{% endif %}</td><td>{% if r.checkpoint %}<a href="{{ r.checkpoint.url }}"><time datetime="{{ r.checkpoint.key }}">{{ r.checkpoint.key }}</time></a>{% endif %}</td></tr>
+{%- endfor %}
+</tbody>
+</table></div>
+</section>

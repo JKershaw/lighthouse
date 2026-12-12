@@ -1,6 +1,6 @@
 # What Lighthouse has observed
 
-Every reading Lighthouse has made so far, what it looked at and whose instruments it relied on, from the first survey to the latest study.
+Every study Lighthouse has run, with the reads the schedule records for it, then the account written by hand of what was observed and through whose instruments. The study index is generated from the studies and the schedule; the hand-kept table below it was last updated on 24 November 2026 and is kept as it was written.
 
 ## What we observe, and through whose instruments
 

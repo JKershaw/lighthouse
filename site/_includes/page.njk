@@ -19,8 +19,9 @@ layout: base.njk
   </dl>
   {% endif %}
   {% if doc.section == "articles" or doc.essay %}{% include "piece-top.njk" %}{% endif %}
+  {%- set generatedPart = doc.path | generatedPart %}{% if generatedPart %}{% set generated %}{% include generatedPart %}{% endset %}{% endif %}
   <div class="prose">
-{{ (split.rest if doc.investigation else content) | safe }}
+{{ (split.rest if doc.investigation else (content | beforeFirstH2(generated) if generatedPart else content)) | safe }}
   </div>
   {% if doc.section == "articles" or doc.essay %}{% include "piece-end.njk" -%}
   <p class="provenance">From <a href="{{ doc.source }}">{{ doc.path }}</a> in the repository. Published {{ doc.published }}{% if doc.revised %}; {{ doc.revisedLabel | lower }} {{ doc.revised }}{% endif %}.</p>

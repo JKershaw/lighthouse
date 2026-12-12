@@ -5,7 +5,7 @@ const finding = {path:'articles/finding.md',url:'/articles/finding/',title:'A fi
 const draft = {...finding,path:'articles/draft.md',draft:true,released:false,status:'draft'};
 const essay = {...finding,path:'essays/reading.md',section:'essays',essay:true};
 const log = {path:'notes/log.md',url:'/notes/log/',title:'Daily log',section:'notes',changed:'2 October 2026'};
-const data = () => ({byPath:{[finding.path]:finding,[draft.path]:draft,[essay.path]:essay,[log.path]:log},bodies:new Map([[finding.path,'# A finding\n\n![The measured boundary](figure.svg)\n\n*The caption preserves the limit.*']]),images:['articles/figure.svg'],pieces:[draft,finding],essays:[essay],investigations:[],watch:{path:log.path}});
+const data = () => ({byPath:{[finding.path]:finding,[draft.path]:draft,[essay.path]:essay,[log.path]:log},bodies:new Map([[finding.path,'# A finding\n\n![The measured boundary](figure.svg)\n\n*The caption preserves the limit.*']]),images:['articles/figure.svg'],pieces:[draft,finding],essays:[essay],investigations:[],logs:[log.path]});
 test('the lead: the newest released finding or essay, unless README pins one until a date',()=>{
   const now=new Date('2026-11-18T12:00:00Z');
   const newer={...essay,path:'essays/newer.md',pubTime:5};
@@ -52,18 +52,20 @@ test('the lead is the newest released finding or essay by publication or correct
   assert.equal(frontInfo({...data(),byPath,pieces:[newer,older,draft],essays:[read]}).lead.path,'articles/newer.md');
 });
 
-test('this week: dated items labelled reported or Lighthouse, items before the week left out, nothing when stale',()=>{
-  const file=['<!--','How to keep this file.','-->','title: This week','week: 2026-11-02 to 2026-11-08','updated: 2026-11-08','items:',
+test('this week: the seven days to the build, dated items labelled reported or Lighthouse, nothing when none fall inside',()=>{
+  const file=['<!--','How to keep this file.','-->','title: This week','items:',
     '- 2026-11-08 | lighthouse | We published [an essay](essays/x.md) | with a pipe.','- 2026-11-03 | Reported | CISA listed a flaw.',
-    '- 2026-10-30 | lighthouse | Before the week.','- 2026-11-04 | rumour | Not a label.','- someday | reported | No date.'].join('\n');
+    '- 2026-10-30 | lighthouse | Before the week.','- 2026-11-09 | lighthouse | After the build.','- 2026-11-04 | rumour | Not a label.','- someday | reported | No date.'].join('\n');
   const week=thisWeek(file,new Date('2026-11-08T18:00:00Z'));
   assert.equal(week.span,'2 to 8 November 2026');
-  assert.equal(week.updated,'8 November 2026');
+  assert.deepEqual([week.fromIso,week.toIso],['2026-11-02','2026-11-08']);
   assert.deepEqual(week.items.map(i=>[i.day,i.label,i.sentence]),[['8 Nov','Lighthouse','We published [an essay](essays/x.md) | with a pipe.'],['3 Nov','Reported','CISA listed a flaw.']]);
+  // A file nobody updated shows nothing rather than an old week.
   assert.equal(thisWeek(file,new Date('2026-11-17T00:00:00Z')),null);
-  assert.equal(thisWeek(file.replace('2026-10-30','2026-10-29').replace(/- 2026-11-0[38][^\n]*\n?/g,''),new Date('2026-11-08T18:00:00Z')),null);
   assert.equal(thisWeek('',new Date()),null);
-  assert.equal(thisWeek(file.replace('week: 2026-11-02 to 2026-11-08','week: 2026-10-28 to 2026-11-03'),new Date('2026-11-08T18:00:00Z')).span,'28 October to 3 November 2026');
+  // Old `week` and `updated` lines are ignored: the build's day decides.
+  assert.equal(thisWeek(file.replace('items:','week: 2026-10-28 to 2026-11-03\nupdated: 2026-11-03\nitems:'),new Date('2026-11-08T18:00:00Z')).span,'2 to 8 November 2026');
+  assert.equal(thisWeek(file,new Date('2026-11-04T12:00:00Z')).span,'29 October to 4 November 2026');
 });
 
 test('investigations put active ones first, keeping their title order',()=>{
@@ -88,7 +90,7 @@ test('the day\'s line is a dateline with its weekday, never "today", and hides t
 });
 
 test('this week: the editor picks the front page few, the rest fill by date, the full page goes a day at a time',()=>{
-  const head=['title: This week','week: 2026-11-12 to 2026-11-18','updated: 2026-11-18','items:'];
+  const head=['title: This week','items:'];
   const items=['- 2026-11-18 | reported | A.','- 2026-11-18 | lighthouse | B.','- 2026-11-17 | lighthouse | C.','- 2026-11-16 | reported | front | D | with a pipe.','- 2026-11-12 | lighthouse | FRONT | E.'];
   const now=new Date('2026-11-18T20:00:00Z');
   const week=thisWeek([...head,...items].join('\n'),now);
@@ -102,7 +104,7 @@ test('this week: the editor picks the front page few, the rest fill by date, the
 });
 
 test('this week links: a study brief or record goes to the study page, with its investigation beside it',()=>{
-  const week=thisWeek(['title: This week','week: 2026-11-12 to 2026-11-18','updated: 2026-11-18','items:',
+  const week=thisWeek(['title: This week','items:',
     '- 2026-11-18 | reported | Firms report it; we\'ll [count](studies/LH056/brief.md).',
     '- 2026-11-17 | lighthouse | [Our record](studies/LH055/LH055.md) and [the day\'s read](studies/LH055/checkpoints/2026-11-17.md).',
     '- 2026-11-13 | lighthouse | [A study](studies/LH050/brief.md) for [the investigation](investigations/physical-authority.md).',

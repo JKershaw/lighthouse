@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { scanRepo, bylineDate, longDate, parseRevision, noticeDates, pieceInfo, watchLog, inShortOf } from "../lib/repo.js";
+import { scanRepo, bylineDate, longDate, parseRevision, noticeDates, pieceInfo, inShortOf } from "../lib/repo.js";
 import { atomFeed, feedEntries, escapeXml } from "../lib/feed.js";
 import { parseHeader } from "../lib/header.js";
 import { markNotices, arrangeOpening, arrangePiece, noticeKind } from "../lib/html.js";
@@ -326,45 +326,6 @@ test("the colophon gets an anchor for the review badge", () => {
   assert.match(arrangePiece(html), /<p id="colophon"><strong>Colophon\.<\/strong>/);
 });
 
-const LOG = `title: Watch log
-kind: working log
-
-# Watch log
-
-Plain lines a day.
-
-## 27 October 2026
-
-- **Flagged for review: A catalogue lists the flaw.** Details, released 22:24 UTC.
-- **Trackers:** no change.
-- **Media sweep, 06:34 UTC:** nothing new.
-- **Images, 12:38 UTC:** a partial read, pushed at 18:17 UTC.
-
-## 26 October 2026
-
-- **Flagged for review:** nothing.
-- **PHP, 18:34 UTC:** a new item.
-`;
-
-test("the watch log's newest day: its date, latest logged read and flag", () => {
-  const day = watchLog(LOG);
-  assert.equal(day.day, "27 October 2026");
-  assert.equal(day.dayIso, "2026-10-27");
-  // Only times in an item's label count as reads, not times in its text.
-  assert.equal(day.lastRead, "12:38 UTC");
-  assert.equal(day.flag, "flagged");
-  assert.equal(day.flagged, "A catalogue lists the flaw");
-  const quiet = watchLog(LOG.replace(/## 27 October 2026[\s\S]*?(?=## 26)/, ""));
-  assert.equal(quiet.day, "26 October 2026");
-  assert.equal(quiet.flag, "nothing");
-  assert.equal(quiet.lastRead, "18:34 UTC");
-  // A day with no flag item says nothing either way; no day at all is null.
-  assert.equal(watchLog("## 1 May 2026\n\n- **Trackers:** no change.\n").flag, "");
-  assert.equal(watchLog("# Log\n\nNo days yet.\n"), null);
-  assert.equal(watchLog(""), null);
-  // The fixture has no watch log, so the front page shows no strip.
-  assert.equal(scanCopy().watch, null);
-});
 
 // Well-formed: every tag closed in order, every ampersand an entity.
 function wellFormed(xml) {

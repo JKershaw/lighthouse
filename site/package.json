@@ -8,6 +8,7 @@
     "serve": "cd .. && eleventy --config=site/eleventy.config.js --serve",
     "test": "node --test test/*.test.js",
     "test:offline": "node test/offline-browser.mjs",
+    "check:content": "node content-check.mjs",
     "prebuild": "cd .. && node scripts/lineage/overview.mjs --live"
   },
   "engines": {

@@ -34,7 +34,7 @@ export function leadFigure(leadPath, body, images, preferred = '') {
   return { url: `/${imagePath}`, alt: image[1], caption };
 }
 
-export function frontInfo({ source = '', config = '', byPath, bodies, images, pieces, essays, investigations, watch, now = new Date() }) {
+export function frontInfo({ source = '', config = '', byPath, bodies, images, pieces, essays, investigations, logs = [], now = new Date() }) {
   const header = parseHeader(source);
   const settings = parseHeader(config);
   const value = (name) => headerField(settings?.fields, name)?.value || '';
@@ -43,7 +43,7 @@ export function frontInfo({ source = '', config = '', byPath, bodies, images, pi
   const topicLabels = parseSummaries(headerField(settings?.fields, 'labels')?.items);
 
   const kindOf = (p) => {
-    if (p.path === watch?.path) return 'Unreviewed log';
+    if (logs.includes(p.path)) return 'Unreviewed log';
     if (p.essay) return 'Essay · interpretation';
     if (p.section === 'articles') return 'Finding';
     return p.label || 'Record';
@@ -85,7 +85,7 @@ export function frontInfo({ source = '', config = '', byPath, bodies, images, pi
   // The section fronts (/watch/, /articles/, /essays/, /map/).
   const sections = [
     { id: 'watch', title: 'The watch', url: '/watch/', lede: value('watch lede'), lead: chosen('watch'),
-      entries: [entry(watch && byPath[watch.path]), ...investigations.filter(isActive).map((i) => entry(byPath[i.path]))].filter(Boolean) },
+      entries: [...logs.map((l) => entry(byPath[l])), ...investigations.filter(isActive).map((i) => entry(byPath[i.path]))].filter(Boolean) },
     { id: 'findings', title: 'Findings', url: '/articles/', lede: value('findings lede'),
       lead: chosen('findings', (p) => p.section === 'articles' && !p.short), entries: pieces.filter(eligible).map(entry) },
     { id: 'essays', title: 'Essays', url: '/essays/', lede: value('essays lede'),
@@ -119,7 +119,10 @@ export function homeContent(html = '') {
 // file is missing, has no items in the week, or was last updated more than `staleDays`
 // before the build, so a missed update shows nothing rather than an old week.
 const ITEM_LABELS = { reported: 'Reported', lighthouse: 'Lighthouse' };
-export function thisWeek(source = '', now = new Date(), staleDays = 8, leadCount = 3) {
+// The week is the seven days ending on the build's day (UTC), derived rather
+// than kept by hand: items outside it are left out, and with none inside it the
+// block is hidden, so a missed update shows nothing rather than an old week.
+export function thisWeek(source = '', now = new Date(), leadCount = 3) {
   const text = String(source || '').replace(/^\uFEFF/, '').replace(/^\s*<!--[\s\S]*?-->\s*/, '');
   const header = parseHeader(text);
   if (!header) return null;
@@ -128,8 +131,9 @@ export function thisWeek(source = '', now = new Date(), staleDays = 8, leadCount
     const d = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T00:00:00Z`) : null;
     return d && !Number.isNaN(d.getTime()) ? d : null;
   };
-  const updated = day(value('updated'));
-  if (!updated || now.getTime() - updated.getTime() > staleDays * 86400000) return null;
+  const to = day(now.toISOString().slice(0, 10));
+  const from = new Date(to.getTime() - 6 * 86400000);
+  const [fromIso, toIso] = [from, to].map((d) => d.toISOString().slice(0, 10));
   const long = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   // `date | kind | sentence`, or `date | kind | front | sentence` for an item
@@ -141,14 +145,11 @@ export function thisWeek(source = '', now = new Date(), staleDays = 8, leadCount
     const label = ITEM_LABELS[kind.toLowerCase()];
     return date && label && sentence ? { iso: when, day: short.format(date), kind: kind.toLowerCase(), label, sentence, front: Boolean(m[3]) } : null;
   }).filter(Boolean);
-  const [from, to] = value('week').split(/\s+to\s+/).map(day);
-  // Items from before the week are left out, whatever the file still holds.
-  const current = from ? items.filter((item) => item.iso >= value('week').slice(0, 10)) : items;
+  // Items from outside the week are left out, whatever the file still holds.
+  const current = items.filter((item) => item.iso >= fromIso && item.iso <= toIso);
   if (!current.length) return null;
-  const span = from && to
-    ? (from.getUTCMonth() === to.getUTCMonth() && from.getUTCFullYear() === to.getUTCFullYear()
-      ? `${from.getUTCDate()} to ${long.format(to)}` : `${long.format(from).replace(/ \d{4}$/, from.getUTCFullYear() === to.getUTCFullYear() ? '' : '$&')} to ${long.format(to)}`)
-    : '';
+  const span = from.getUTCMonth() === to.getUTCMonth() && from.getUTCFullYear() === to.getUTCFullYear()
+    ? `${from.getUTCDate()} to ${long.format(to)}` : `${long.format(from).replace(/ \d{4}$/, from.getUTCFullYear() === to.getUTCFullYear() ? '' : '$&')} to ${long.format(to)}`;
   // The front page's few: the editor's picks first (at most `leadCount`), the
   // newest others filling any places left, shown newest first.
   const picked = current.filter((item) => item.front).slice(0, leadCount);
@@ -162,7 +163,7 @@ export function thisWeek(source = '', now = new Date(), staleDays = 8, leadCount
     days.at(-1).items.push(item);
   }
   const earliest = days.at(-1).iso;
-  return { span, fromIso: from ? value('week').slice(0, 10) : '', toIso: to ? value('week').slice(-10) : '', updated: long.format(updated), updatedIso: value('updated'), items: current, lead, days,
+  return { span, fromIso, toIso, items: current, lead, days,
     earliest: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(day(earliest)) };
 }
 

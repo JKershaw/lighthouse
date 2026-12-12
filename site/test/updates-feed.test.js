@@ -53,3 +53,13 @@ test('two notices in one quote are two notices, each with its own anchor, in the
   assert.deepEqual([...html.matchAll(/<aside[^>]* id="([^"]+)"/g)].map(m => m[1]), notices.map(n => n.id));
   assert.equal((html.match(/<\/aside>/g) || []).length, 2);
 });
+
+test('a story that has ended says so, and keeps its thread', () => {
+  const declaration={path:'watch/test.md',url:'/watch/test/',title:'Story',story:true,header:[{key:'account',value:'articles/a.md'},{key:'log',value:'notes/l.md'},{key:'ended',value:'2026-11-30'}]};
+  const account={path:'articles/a.md',url:'/articles/a/',section:'articles',status:'released',released:true};
+  const workingLog={path:'notes/l.md',url:'/notes/l/'};
+  const bodies=new Map([[account.path,'> **Correction, 27 October 2026.** Fixed.'],[workingLog.path,'## 30 November 2026\n\n- A read.']]);
+  const [story]=buildStories([declaration],{[account.path]:account,[workingLog.path]:workingLog},bodies);
+  assert.deepEqual(story.ended,{iso:'2026-11-30',label:'30 November 2026'});
+  assert.equal(story.entries.length,2);
+});

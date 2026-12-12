@@ -370,34 +370,6 @@ export function reviewNames(text, rel) {
   return forms.some((f) => new RegExp(`(?<![\\w./-])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w/-])`).test(String(text || "")));
 }
 
-// The daily log of the time-sensitive watch, read for the front page.
-export const WATCH_LOG = "notes/php-watch-log.md";
-
-// A log's newest day: its `## 27 October 2026` heading, the latest time a
-// read is logged under it (items such as `**Media sweep, 06:34 UTC:**`), and
-// what its `**Flagged for review...**` item says. Null when no day is found.
-export function watchLog(source) {
-  const text = String(source || "").replace(/\r\n?/g, "\n");
-  const m = text.match(/^## (\d{1,2} [A-Za-z]+ \d{4})[ \t]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
-  if (!m || !longDate(m[1])) return null;
-  const items = m[2].split("\n").filter((l) => /^- \*\*/.test(l));
-  const times = items
-    .map((l) => (l.match(/^- \*\*[^*]*?,\s*(\d{2}:\d{2}) UTC:?\*\*/) || [])[1])
-    .filter(Boolean)
-    .sort();
-  // "**Flagged for review:** nothing." or "**Flagged for review: what.**"
-  const flagItem = items.find((l) => /^- \*\*Flagged for review\b/.test(l)) || "";
-  const nothing = /^- \*\*Flagged for review:?\*\*:?\s*nothing\b/i.test(flagItem);
-  const what = (flagItem.match(/^- \*\*Flagged for review:\s*([^*]+?)\*\*/) || [])[1] || "";
-  return {
-    day: formatDate(longDate(m[1])),
-    dayIso: longDate(m[1]).toISOString().slice(0, 10),
-    lastRead: times.length ? `${times[times.length - 1]} UTC` : "",
-    flag: !flagItem ? "" : nothing ? "nothing" : what ? "flagged" : "",
-    flagged: nothing ? "" : plainText(what).replace(/\.$/, ""),
-  };
-}
-
 // Options: `siteFile`, the JSON file holding the site's description
 // (site/site.json by default).
 export function scanRepo(root, { siteFile = path.join(root, "site", "site.json") } = {}) {
@@ -639,11 +611,6 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     strap = m ? m[1] : plainText(para);
   }
 
-  // The watch log's newest day, if the log is there and reads as expected.
-  const watchPage = byPath[WATCH_LOG];
-  const watchDay = watchPage ? watchLog(fs.readFileSync(path.join(root, WATCH_LOG), "utf8")) : null;
-  const watch = watchDay ? { ...watchDay, path: watchPage.path, url: watchPage.url, title: watchPage.title } : null;
-
   const stories = buildStories(pages, byPath, bodies);
   for (const story of stories) siteDirs.add(story.url.replace(/^\/|\/$/g, ""));
   siteDirs.add("follow");
@@ -651,7 +618,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   siteDirs.add("this-week");
   const front = frontInfo({ source: files.includes("README.md") ? fs.readFileSync(path.join(root, "README.md"), "utf8") : "",
     config: fs.existsSync(path.join(root, "site/sections.md")) ? fs.readFileSync(path.join(root, "site/sections.md"), "utf8") : "",
-    byPath, bodies, images, pieces: fulls, essays: releasedEssays, investigations, watch, now: buildDate });
+    byPath, bodies, images, pieces: fulls, essays: releasedEssays, investigations, logs: stories.map((s) => s.log.path), now: buildDate });
   for (const section of front.sections) siteDirs.add(section.url.replace(/^\/|\/$/g, ""));
   // A piece in no investigation that leads a section front says it belongs
   // there, so a reader can tell where the map piece, for one, sits.
@@ -693,7 +660,6 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     notes,
     strap,
     siteUrl,
-    watch,
     warnings,
     commit,
     commitUrl: commit ? `${REPO_URL}/commit/${commit}` : "",

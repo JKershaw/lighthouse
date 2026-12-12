@@ -103,7 +103,9 @@ for(const n of nodes)if(n.kind==='study')n.label=labels.get(path.posix.dirname(n
 const backfillFiles=['backfill-a.json','backfill-b.json','backfill-c.json'];
 const backfill=backfillFiles.flatMap(name=>fs.existsSync(path.join(dir,name))?JSON.parse(fs.readFileSync(path.join(dir,name),'utf8')):[]);
 for(const node of nodes){
- const curated=backfill.find(c=>c.path===node.path);
+ // The curated summaries are a November pilot kept with the retained snapshot;
+ // the live catalogue shows each record's own summary instead.
+ const curated=live?null:backfill.find(c=>c.path===node.path);
  if(curated){
   if((!live||createHash('sha256').update(node.raw).digest('hex')===JSON.parse(fs.readFileSync(path.join(dir,'overview.json'))).inputs[node.path])&&curated.evidence.every(e=>node.raw.includes(e.passage)))node.explanation={...curated,evidence:curated.evidence.map(e=>({label:e.label,...evidence(node.path,e.passage)}))};
   else {node.needs_review=true;stale.push(node.path);}

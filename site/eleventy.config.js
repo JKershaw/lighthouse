@@ -22,6 +22,7 @@ import { buildNow } from "./lib/clock.js";
 import { homeContent, withoutTitle, takeInShort } from "./lib/front.js";
 import { STATUS } from "./lib/model.js";
 import { investigationNow, onWatch } from "./lib/investigation-now.js";
+import { GENERATED, beforeFirstH2, noticeIndex, observationIndex, releaseIndex, revisionIndex } from "./lib/indexes.js";
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(siteDir, "..");
@@ -143,6 +144,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("versioned", (url) => versionedAsset(url, path.join(siteDir, "assets")));
   eleventyConfig.addFilter("investigationNow", investigationNow);
   eleventyConfig.addFilter("onWatch", onWatch);
+  eleventyConfig.addFilter("noticeIndex", noticeIndex);
+  eleventyConfig.addFilter("revisionIndex", revisionIndex);
+  eleventyConfig.addFilter("releaseIndex", releaseIndex);
+  eleventyConfig.addFilter("observationIndex", observationIndex);
+  eleventyConfig.addFilter("generatedPart", (rel) => GENERATED[rel] || "");
+  eleventyConfig.addFilter("beforeFirstH2", beforeFirstH2);
   // A reader meets a study's plain title; its code stays in the kicker, the URL and a title attribute.
   eleventyConfig.addFilter("withoutCode", withoutCode);
   // "working note (study LH039)" reads "Working note (study LH039)": the first letter only.

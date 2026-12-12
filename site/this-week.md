@@ -6,11 +6,11 @@ and by any session that releases, opens or decides something a returning
 reader should hear about.
 
 Each time you update it:
-1. Set `updated` to today (UTC, YYYY-MM-DD) and `week` to the seven days
-   ending today: "<today minus 6 days> to <today>".
-2. Drop items dated before the week's first day. The site hides them anyway,
-   and hides the whole block when `updated` is more than 8 days before the
-   build, so a missed update shows nothing rather than an old week.
+1. The week is worked out by the build: the seven days ending on the day it
+   builds. Items dated outside it are not shown, and with none inside it the
+   block is hidden, so there are no dates to set. Old items may be dropped.
+2. `node site/content-check.mjs` checks the file's format (and
+   site/learned.md); it reports and never blocks a deploy.
 3. Add one item for each thing since the last update that a returning reader
    would want: a piece or essay released or corrected; an investigation
    opened or closed; a study begun (its brief fixed) or answered; a keeper
@@ -47,8 +47,6 @@ The block shows no finding. Whether the editor may change it without review is
 the gate's decision on proposals.md P-0018.
 -->
 title: This week
-week: 2026-12-05 to 2026-12-11
-updated: 2026-12-11
 today: 2026-12-11 | Unreviewed: Hugging Face still gave download counts, unchanged since 1 December, for the five AI model repositories reported as malicious, which may not mean they're public; PyPI's robot check again kept us from all eight reported packages; no new npm worm wave.
 items:
 - 2026-12-08 | reported | Ukraine's Ministry of Defence said on 8 December that its ground robots carried out 31,769 logistics and evacuation missions in November and 203,019 from January to November, and now gives October three fewer than its notice of 6 November did, without saying why. These are the ministry's own counts; like its earlier notices, it doesn't say whether any mission was armed or how the robots were controlled. [The ministry's notice](https://mod.gov.ua/en/news/ukraine-ugv-missions-200000-2026) and [our study of armed robots and human control](studies/LH050/LH050.md)
