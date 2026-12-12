@@ -84,7 +84,9 @@ export default function (eleventyConfig) {
       title: "A map of what we know", section: "map",
     });
     eleventyConfig.addTemplate("_lighthouse/knowledge-record.njk", "", {
-      layout: "knowledge-record.njk", section: "map", pagination: {data:"knowledgeMap.recordPages",size:1,alias:"record"},
+      // Record pages and study pages stay public but unindexed until records
+      // carry a release state the site can read (the keeper, 12 December 2026).
+      layout: "knowledge-record.njk", section: "map", noindex: true, pagination: {data:"knowledgeMap.recordPages",size:1,alias:"record"},
       permalink: data => data.record.mapUrl,
       eleventyComputed: {title:data=>data.record.title},
     });
@@ -188,7 +190,7 @@ export default function (eleventyConfig) {
   // Section indexes and study pages, built from the scan rather than listed.
   const indexes = [
     ["short", { permalink: "/articles/short/", title: "Short forms", section: "articles" }],
-    ["studies", { permalink: "/studies/", title: "Studies", section: "studies" }],
+    ["studies", { permalink: "/studies/", title: "Studies", section: "studies", noindex: true }],
     ["notes", { permalink: "/notes/", title: "Notes", section: "notes", noindex: true }],
     // Only when investigations/ exists and has no index.md of its own.
     [
@@ -230,6 +232,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addTemplate("_lighthouse/study.njk", "", {
     layout: "index-study.njk",
     section: "studies",
+    noindex: true,
     pagination: { data: "repo.studies", size: 1, alias: "study" },
     eleventyComputed: { title: (data) => (data.study ? `${data.study.id}: ${withoutCode(data.study.lead.title)}` : "Study") },
     permalink: (data) => `/studies/${data.study.id}/`,
