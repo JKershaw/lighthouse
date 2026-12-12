@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { frontInfo, homeContent, withoutTitle, thisWeek, linkWeekItems, firstSentence, cardKicker, LATEST_COUNT, LATEST_ORDER, todayLine } from '../lib/front.js';
+import { frontInfo, homeContent, withoutTitle, thisWeek, linkWeekItems, firstSentence, cardKicker, todayLine } from '../lib/front.js';
 const finding = {path:'articles/finding.md',url:'/articles/finding/',title:'A finding',section:'articles',status:'released',published:'1 October 2026',summary:'A complete summary with a limit.'};
 const draft = {...finding,path:'articles/draft.md',draft:true,status:'draft'};
 const essay = {...finding,path:'essays/reading.md',section:'essays',essay:true};
@@ -41,20 +41,15 @@ test('configured findings and essay leads cannot mislabel a record or the other 
   }
 });
 
-test('latest lists released findings and essays newest first by publication or correction, without the lead, up to its limit',()=>{
-  // A revision or later-evidence notice is shown beside a piece but does not lift it; a correction does.
+test('the lead is the newest released finding or essay by publication or correction',()=>{
+  // A later-evidence notice does not lift a piece; a correction does.
   const older={...finding,path:'articles/older.md',pubTime:1,revisedTime:5,revisionHistory:[{kind:'later-evidence',time:5}]};
   const corrected={...finding,path:'articles/corrected.md',pubTime:0,revisedTime:6,revisionHistory:[{kind:'correction',time:6}]};
   const newer={...finding,path:'articles/newer.md',pubTime:4};
-  const lead={...finding,path:'articles/lead.md',pubTime:9};
   const read={...essay,pubTime:3};
-  const byPath={...data().byPath,[older.path]:older,[newer.path]:newer,[lead.path]:lead,[read.path]:read,[corrected.path]:corrected};
-  const front=frontInfo({...data(),byPath,pieces:[lead,newer,older,corrected,draft],essays:[read],source:'lead: articles/lead.md\ndeck: D\n\n# Home'});
-  assert.deepEqual(front.latest.map(p=>p.path),['articles/corrected.md','articles/newer.md','essays/reading.md','articles/older.md']);
-  assert.equal(front.latest[2].entryKind,'Essay · interpretation');
-  assert.equal(front.latestOrder,LATEST_ORDER);
-  const many=Array.from({length:LATEST_COUNT+3},(_,i)=>({...finding,path:`articles/p${i}.md`,pubTime:i}));
-  assert.equal(frontInfo({...data(),pieces:many,essays:[]}).latest.length,LATEST_COUNT);
+  const byPath={...data().byPath,[older.path]:older,[newer.path]:newer,[read.path]:read,[corrected.path]:corrected};
+  assert.equal(frontInfo({...data(),byPath,pieces:[newer,older,corrected,draft],essays:[read]}).lead.path,'articles/corrected.md');
+  assert.equal(frontInfo({...data(),byPath,pieces:[newer,older,draft],essays:[read]}).lead.path,'articles/newer.md');
 });
 
 test('this week: dated items labelled reported or Lighthouse, items before the week left out, nothing when stale',()=>{
@@ -71,14 +66,10 @@ test('this week: dated items labelled reported or Lighthouse, items before the w
   assert.equal(thisWeek(file.replace('week: 2026-11-02 to 2026-11-08','week: 2026-10-28 to 2026-11-03'),new Date('2026-11-08T18:00:00Z')).span,'28 October to 3 November 2026');
 });
 
-test('investigations put active ones first, keeping their title order, each with a line of facts',()=>{
+test('investigations put active ones first, keeping their title order',()=>{
   const inv=(title,attention,more={})=>({title,attention,started:'',studies:[],pieces:[],...more});
-  const investigations=[inv('A active','active',{started:'1 November 2026',studies:[{}]}),inv('B resting','resting'),inv('C active','active',{pieces:[{},{draft:true},{short:true}]}),inv('D unlabelled','')];
-  const cards=frontInfo({...data(),investigations}).investigations;
-  assert.deepEqual(cards.map(i=>i.title),['A active','C active','B resting','D unlabelled']);
-  assert.deepEqual(cards[0].facts,['Attention: active','since 1 November 2026','1 study']);
-  assert.deepEqual(cards[1].facts,['Attention: active','1 piece']);
-  assert.deepEqual(cards[3].facts,[]);
+  const investigations=[inv('A active','active'),inv('B resting','resting'),inv('C active','active'),inv('D unlabelled','')];
+  assert.deepEqual(frontInfo({...data(),investigations}).investigations.map(i=>i.title),['A active','C active','B resting','D unlabelled']);
 });
 
 test('README splits into a visible introduction and the background behind the disclosure',()=>{

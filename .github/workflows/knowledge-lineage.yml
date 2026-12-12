@@ -35,7 +35,7 @@ jobs:
       - run: python3 scripts/lineage/check.py --prefix '${{ matrix.prefix }}'
       - run: npm install --no-save --package-lock=false playwright
       - run: |
-          mkdir -p site/test/screenshots
+          mkdir -p site/test/screenshots/latest
           lineage_browser_path="$(command -v google-chrome)"
           CHROMIUM_PATH="$lineage_browser_path" node site/test/knowledge-browser.mjs
           CHROMIUM_PATH="$lineage_browser_path" node site/test/readiness-browser.mjs
@@ -45,5 +45,5 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: knowledge-map-${{ strategy.job-index }}
-          path: site/test/screenshots/
+          path: site/test/screenshots/latest/
           retention-days: 7

@@ -6,7 +6,7 @@ import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const site=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const output=path.join(site,'_site'), shots=path.join(site,'test/screenshots/front-32-33');fs.mkdirSync(shots,{recursive:true});
+const output=path.join(site,'_site'), shots=path.join(site,'test/screenshots/latest/front-32-33');fs.mkdirSync(shots,{recursive:true});
 const types={'.html':'text/html','.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{let file=path.join(output,decodeURIComponent(new URL(req.url,'http://localhost').pathname));try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');if(!file.startsWith(output+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));}catch{res.writeHead(404);res.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
@@ -19,8 +19,8 @@ try{
     const page=await context.newPage();await page.goto(origin,{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('main h1').count(),1);
     assert.ok((await page.locator('.front-intro p').textContent()).trim().length>0);
-    // The front page's fixed slots (notes/reader-experience-plan-2026-11-13.md).
-    assert.deepEqual(await page.locator('.front-section h2').allTextContents(),['Investigations','Recently published']);
+    // The front page's fixed sections: the investigations and the way into everything else.
+    assert.deepEqual((await page.locator('.front-section h2').allTextContents()).map(t=>t.trim()),['Investigations','Explore']);
     assert.ok(await page.locator('.investigation-card').count()>=1);
     for(const card of await page.locator('.investigation-card').all())assert.equal(await card.locator('.status').count(),1,'every investigation card says where it stands, with a status');
     assert.ok(await page.locator('.compact-entry').count()<=3);

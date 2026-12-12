@@ -216,10 +216,10 @@ export function latestRun(run, rows, root, shown = 4) {
   const moreWaiting = Math.max(0, waiting.length - shown);
   // Each sentence's full stop, unless its last title already ends one.
   const stopAfter = (items, extra) => (!extra && items.length && /[.?!]["”’)]?$/.test(items[Math.min(items.length, shown) - 1].text) ? "" : ".");
-  const stop = done.length ? stopAfter(done, more) : /[.?!]$/.test(run.plain || run.did || "") ? "" : ".";
+  const stop = done.length ? stopAfter(done, more) : /[.?!]$/.test(run.did || "") ? "" : ".";
   const waitStop = stopAfter(waiting, moreWaiting);
   return {
-    started: run.started, iso: t.iso, when: t.words, by: run.by, did: run.did, plain: run.plain || "",
+    started: run.started, iso: t.iso, when: t.words, by: run.by, did: run.did || "",
     done: done.slice(0, shown), more, count: done.length,
     waiting: waiting.slice(0, shown), moreWaiting, waitingCount: waiting.length, stop, waitStop,
   };

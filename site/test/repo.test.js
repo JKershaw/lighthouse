@@ -103,12 +103,12 @@ test("summary: editorial when given, else the opening", () => {
   assert.equal(repo.byPath["articles/updated.md"].ownH1, true);
 });
 
-test("drafts are labelled and left out of the front page's latest list", () => {
+test("drafts are labelled and left out of the front page and the findings list", () => {
   const repo = scanCopy();
   assert.equal(repo.byPath["articles/draft.md"].draft, true);
   assert.equal(repo.byPath["articles/updated.md"].draft, false);
-  assert.ok(!repo.front.latest.some((p) => p.path === "articles/draft.md"));
-  assert.ok(repo.front.latest.every((p) => p.section === "articles" ? !p.short : p.essay));
+  assert.notEqual(repo.front.lead?.path, "articles/draft.md");
+  assert.ok(!repo.front.sections.find((s) => s.id === "findings").entries.some((p) => p.path === "articles/draft.md"));
 });
 
 test("essays: read like pieces, not pieces themselves, drafts not released", () => {
@@ -126,9 +126,11 @@ test("essays: read like pieces, not pieces themselves, drafts not released", () 
   assert.deepEqual(repo.essays.map((p) => p.path), ["essays/unfinished.md", "essays/reading.md"]);
   assert.equal(repo.byPath["essays/unfinished.md"].draft, true);
   assert.deepEqual(repo.releasedEssays.map((p) => p.path), ["essays/reading.md"]);
-  // A released essay is shown: as the lead when it is the newest, else in Latest.
-  assert.ok(repo.front.lead?.path === "essays/reading.md" || repo.front.latest.some((p) => p.path === "essays/reading.md"));
-  assert.ok(!repo.front.latest.some((p) => p.path === "essays/unfinished.md"));
+  // A released essay is listed on the essays front; a draft is not.
+  const essaysFront = repo.front.sections.find((s) => s.id === "essays");
+  const listed = [essaysFront.lead, ...essaysFront.entries].filter(Boolean).map((p) => p.path);
+  assert.ok(listed.includes("essays/reading.md"));
+  assert.ok(!listed.includes("essays/unfinished.md"));
   assert.equal(repo.hasEssays, true);
   assert.ok(repo.siteDirs.has("essays"));
 });

@@ -4,9 +4,6 @@
 import path from 'node:path';
 import { headerField, parseHeader } from './header.js';
 
-// How many items the front page's Latest list shows.
-export const LATEST_COUNT = 6;
-
 // A summaries item reads "path | short summary".
 function parseSummaries(items = []) {
   return new Map(items.map((item) => {
@@ -15,11 +12,10 @@ function parseSummaries(items = []) {
   }));
 }
 
-// How current a piece is, for the Latest list: the later of its publication
-// and its latest dated Correction, which changes what the piece said. A Later
-// evidence notice or a `revised` item is shown beside the piece but does not
-// lift it, so a confirming notice on an old piece does not sit above new work.
-export const LATEST_ORDER = 'Newest first, by the date each was published or last corrected; other later notices are shown beside each.';
+// How current a piece is, for choosing the lead: the later of its
+// publication and its latest dated Correction, which changes what the piece
+// said. A Later evidence notice or a `revised` item does not lift it, so a
+// confirming notice on an old piece does not displace new work.
 export const currentAt = (p) => Math.max(p.pubTime || 0, ...(p.revisionHistory || []).filter((r) => r.kind === 'correction').map((r) => r.time || 0));
 
 // A piece's illustration: the first image in its body, if the image is in the
@@ -82,30 +78,9 @@ export function frontInfo({ source = '', config = '', byPath, bodies, images, pi
     figure: leadFigure(leadPage.path, bodies.get(leadPage.path) || '', images, leadPage.frontFigure),
   } : null;
 
-  // Latest: released findings and essays, newest first by publication or
-  // correction (LATEST_ORDER says so on the page), leaving out the lead so
-  // that nothing on the page appears twice.
-  const latest = [...pieces, ...essays]
-    .filter((p) => eligible(p) && p.path !== lead?.path)
-    .sort((a, b) => currentAt(b) - currentAt(a) || (b.pubTime || 0) - (a.pubTime || 0) || a.path.localeCompare(b.path))
-    .slice(0, LATEST_COUNT)
-    .map(entry);
-
-  // Investigations: active ones first, each group in the order given (by title),
-  // with a line of facts about each.
+  // Investigations: active ones first, each group in the order given (by title).
   const isActive = (inv) => inv.attention === 'active';
-  const count = (n, one, many) => (n ? `${n} ${n === 1 ? one : many}` : '');
-  const investigationCards = [...investigations]
-    .sort((a, b) => Number(isActive(b)) - Number(isActive(a)))
-    .map((inv) => ({
-      ...inv,
-      facts: [
-        inv.attention && `Attention: ${inv.attention}`,
-        inv.started && `since ${inv.started}`,
-        count(inv.studies.length, 'study', 'studies'),
-        count(inv.pieces.filter((p) => !p.draft && !p.short).length, 'piece', 'pieces'),
-      ].filter(Boolean),
-    }));
+  const investigationCards = [...investigations].sort((a, b) => Number(isActive(b)) - Number(isActive(a))).map((inv) => ({ ...inv }));
 
   // The section fronts (/watch/, /articles/, /essays/, /map/).
   const sections = [
@@ -120,7 +95,7 @@ export function frontInfo({ source = '', config = '', byPath, bodies, images, pi
   ];
   for (const section of sections) section.entries = section.entries.filter((p) => p.path !== section.lead?.path);
 
-  return { lead, latest, latestOrder: LATEST_ORDER, investigations: investigationCards, sections, labels: Object.fromEntries(summaries), summaries, topicLabels };
+  return { lead, investigations: investigationCards, sections, labels: Object.fromEntries(summaries), summaries, topicLabels };
 }
 
 // Rendered Markdown without its leading h1, for a layout that sets the title itself.

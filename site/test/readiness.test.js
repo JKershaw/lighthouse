@@ -104,10 +104,10 @@ test('new run identity overrides free-form attribution and historical rows retai
     const run = latestRun({ started: '2026-11-14T1200Z', run_id: 'run-public-2' }, rows, root);
     assert.deepEqual(run.done.map((r) => r.id), ['claimed']);
     assert.deepEqual(run.waiting.map((r) => r.id), ['owned-wait']);
-    const historical = latestRun({ started: '2026-11-14T1200Z', plain: 'The retained original account.' }, rows, root);
+    const historical = latestRun({ started: '2026-11-14T1200Z', did: 'The retained original account.' }, rows, root);
     assert.equal(historical.count, 0);
     assert.equal(historical.waitingCount, 0);
-    assert.equal(historical.plain, 'The retained original account.');
+    assert.equal(historical.did, 'The retained original account.');
   });
 });
 

@@ -178,17 +178,7 @@ export default function (eleventyConfig) {
 
   // Section indexes and study pages, built from the scan rather than listed.
   const indexes = [
-    ["articles", { permalink: false, title: "Pieces", section: "articles" }],
     ["short", { permalink: "/articles/short/", title: "Short forms", section: "articles" }],
-    // Only when essays/ exists and has no index.md of its own.
-    [
-      "essays",
-      {
-        title: "Essays",
-        section: "essays",
-        permalink: false,
-      },
-    ],
     ["studies", { permalink: "/studies/", title: "Studies", section: "studies" }],
     ["notes", { permalink: "/notes/", title: "Notes", section: "notes" }],
     // Only when investigations/ exists and has no index.md of its own.

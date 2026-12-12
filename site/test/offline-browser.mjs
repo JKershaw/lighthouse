@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(site, '_site');
-const shots = path.join(site, 'test/screenshots/offline-36');
+const shots = path.join(site, 'test/screenshots/latest/offline-36');
 fs.mkdirSync(shots, { recursive: true });
 let edition = 1;
 let failArticle = false;
