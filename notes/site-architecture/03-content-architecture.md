@@ -10,7 +10,7 @@ status: draft for discussion, on branch claude/affectionate-einstein-otb5xj
 
 - **Three kinds of thing.** There are *works* (records, pieces, essays), *threads* (investigations and developing stories) and *entries* (dated developments inside a thread, such as a reported claim, one of our own readings or a notice on a piece).
 - **Three properties, held apart.** Each item has a *nature*, read from its path. It has a *standing*, read from its review evidence. It has an *eligibility*, read from its `status:` and from clearance evidence. Each is stored once and derived everywhere else.
-- **Two checks, not one.** Scientific review releases works, as now. A lighter *clearance* check, which the editor's daily review already performs, lets attributed entries be shown. This is what lets Lighthouse publish a developing story that has no study and no article yet.
+- **Two checks, not one.** Scientific review releases works, as now. A lighter *clearance* check, close to the one the editor's daily review already makes, lets attributed entries be shown. This is what lets Lighthouse publish a developing story that has no study and no article yet.
 - **One rule for the site.** The site may arrange, by rule, anything a check has passed, without a new check. Any words it adds by judgement are a new telling, and that needs its own check. This is the projection rule (§2.4).
 
 The starting concepts survive as two forms and three properties. "Investigation", "developing story" and "essay" are forms. "Finding" is a standing, a reviewed answer that has been released; it is not a form of its own. "Observation" is a kind of statement (design.md); as a public form it splits into our own readings and others' reported claims.
@@ -29,7 +29,22 @@ The smallest sequence (§9) starts with record status, then entries and clearanc
 - **Counts made for this note,** by script over the working tree at that commit:
   - 60 of the 68 study directories have a record file (`studies/LHnnn/LHnnn.md`);
   - 22 of those 60 have no header block;
-  - seven (LH037, LH038, LH039, LH044, LH050, LH052, LH055) have a header `status:` line, all seven in free text.
+  - seven (LH037, LH038, LH039, LH044, LH050, LH052, LH055) have a header `status:` line, all seven in free text;
+  - four (LH038, LH039, LH043, LH046) open with YAML `---` front matter, which `site/lib/header.js` does not parse, so by the build's own rule 26 records have no readable header;
+  - LH048 has no header block and states its status in a bold list in its body ("Status: released 7 December 2026 as an interim answer").
+- **Fact-check.** A fresh agent (Opus 5.5) checked the first draft, which is the branch's first commit, against the repository, read-only. It found three errors:
+  - the LH056 example, which named the wrong record as the releases.md case;
+  - the count of places the FBI item is typed;
+  - a contradiction about which records the migration releases.
+
+  It also found five conflicts with existing rules that the draft had not acknowledged:
+  - the assessment's §6.4;
+  - research-safety's adjacency test;
+  - the post hoc rule;
+  - the keeper's 13 November rule on unreviewed counts;
+  - writing.md's rule on essays' figures.
+
+  All are corrected or answered in the second commit. Its other points (timings, an overstated "one exception", a misattributed rule, the header formats above) are corrected too.
 - **What this is.** A design for discussion. It changes no code, record, prompt or schedule. Where it says a role's work changes, that is a proposal for the keeper.
 
 ## 1. What exists, seen as a content model
@@ -39,16 +54,15 @@ Three observations frame the design.
 **1. The repository already separates nature, standing and eligibility, but only for pieces.** A piece's nature comes from its path (`register`). Its standing is Reviewed only on review-note evidence (`statusOf`), and its eligibility is fail-closed `status: released` (`isReleased`). Records have none of this:
 - their review and release state is free text in a version line, a status line or the opening paragraph;
 - so the site badges every study Provisional;
-- the keeper noindexed study pages "until their publication eligibility can be established" (02-tidying §7);
-- and a record released without a piece (LH056, for one) can appear only as a hand-written note in releases.md.
+- the keeper noindexed study pages until their publication eligibility can be established (02-tidying §7 records the decision);
+- and a record released without a piece is visible only through hand-written lines. LH048 0.1 appears as a releases.md note. LH056 0.3, whose own version line says "released as a reviewed record, no article", appears as a line on the software-updates investigation page.
 
 **2. The developing-story machinery is the right shape but too narrow.** watch/php.md merges a released article's notices with an unreviewed log into one dated thread (`combinedThread`). That is a thread of entries, each labelled with its standing. But `stories.js:7` throws, failing the build, unless the story has a released full article *and* a log. A story with neither, which is what this phase asks for, cannot exist today.
 
 **3. The same dated development is typed by hand in several places.** Take the FBI's notice of 5 December:
 - an item in site/this-week.md (Editor);
 - a sentence in the "How AI attribution enters the record" thread in proposals.md (Horizon);
-- the sweep note's In short (Horizon);
-- "For the next review" (Horizon).
+- the In short of the sweep note of 8 December (Horizon).
 
 Take the GH Archive finding:
 - the record's Answer;
@@ -72,7 +86,10 @@ Some of these are legitimate tellings for different readers. The rest are copies
 | **Thread** | Something followed over time, with an opening that says where it stands | Investigations (`investigations/*.md`), developing stories (`watch/*.md`) | New entries and members; the opening is rewritten |
 | **Entry** | One dated development inside a thread, attributed | Story sections; notices on a thread's account piece; log days (PHP only) | Added, never silently edited (an edit needs a new check, §4.2) |
 
-Everything else is working material: briefs, checkpoints, data, review notes, sweeps, scout logs, proposals, programme, schedule. It is retained and public in the repository, but it is not *shown* by the site except on its own noindexed page. The one exception is the keeper's rule of 13 November that a running study's own page may show its unreviewed latest reading, labelled.
+Everything else is working material: briefs, checkpoints, data, review notes, sweeps, scout logs, proposals, programme, schedule. It is retained and public in the repository, but it is not *shown* by the site except on its own noindexed page. There are three existing exceptions, all labelled unreviewed, and the model keeps them:
+- the keeper's agreement of 13 November that a running study's own page may show "unreviewed live counts";
+- the same day's agreement to a "what we saw today" line, which is the `today:` line;
+- the PHP story's log days.
 
 An investigation and a developing story are the same form at two levels of commitment:
 - a **story** follows something happening in the world and promises nothing;
@@ -99,6 +116,10 @@ Some combinations are valid and are worth naming:
 - a cleared reported entry is *shown* with standing *reported*;
 - a cleared Lighthouse entry that cites an unreviewed reading is *shown* with standing *unreviewed*.
 
+**A published telling may quote a shown record.** An investigation's account, or a piece, may quote a reviewed record that is not released, as the model-found-bugs page quotes LH036 0.3 today. The quotation is covered by the telling's own check, and the record itself does not become published.
+
+**Records released today.** Current practice releases some reviewed interim records (LH048 0.1, "released 7 December 2026 as an interim answer") and not others (LH036 0.3, LH050 0.1). The model keeps that distinction, and §5.3 carries it over record by record without inferring it.
+
 ### 2.3 Eligibility: one ladder for every surface
 
 | Rung | Means | Gate | Surfaces |
@@ -113,16 +134,18 @@ Some combinations are valid and are worth naming:
 
 > The site may show only what a check has passed. It may select, order and group what has passed by a rule written in code: date, membership, eligibility, attribution. That needs no new check. Any words it adds by judgement, or any selection made by judgement, is a new telling and needs its own check.
 
-This answers the assessment's open question D14 without weakening §6.4 of that report:
+This is a proposed answer to the assessment's open question D14.
 
-- **It needs no new check:** a derived This week, an investigation timeline or a month archive of already-shown items. Each adds no sentence and selects nothing by judgement. The joins it makes are adjacency by date and declared membership, which each item's own check already saw.
+- **It needs no new text check:** a derived This week, an investigation timeline or a month archive of already-shown items. Each adds no sentence and selects nothing by judgement.
 - **It needs its own check:**
   - a new story's opening (§4.3);
   - a learned.md sentence;
   - a hand-picked front mark (a light check, as now);
   - an editorial summary.
 
-Research safety (schedule/research-safety.md) is part of every check. The rule does not exempt a projection from it; it puts the safety judgement where the words and the selection are made.
+**Adjacency still needs reading.** research-safety.md counts "adjacent records" as part of what a reader can infer, and asks the Editor to assess "new summaries and connections between records". No single item's check saw the week or a timeline as a whole. So the daily clearance check (§4.3) reads the derived week and the affected timelines as the build will show them, not only the new entries. This is the check the Editor's daily review already makes of the week, pointed at a derived view instead of a hand-written one. The rule removes the need to re-check words already checked; it does not remove the safety reading of what the joins show.
+
+**A deliberate departure from the assessment.** Its §6.4 said a view aggregating Horizon threads needs "the same research-safety assessment and reader-and-inference review as a piece". This proposal keeps the safety assessment for every entry and for the joined views. It gives the reader-and-inference review to each story's framing (its title and opening), which is where a story makes its inference, not to each later entry. That is lighter than §6.4 asked, and it is the keeper's choice (§10, decision 1).
 
 ## 3. The starting concepts, mapped
 
@@ -161,6 +184,7 @@ The body has three parts:
 - **an opening,** a `**In short.**` paragraph saying what is developing, why Lighthouse follows it, what is not known and what would change the judgement;
 - **dated entries,** newest first, each under a heading such as `## 11 December 2026 · Reported` or `## 10 December 2026 · Lighthouse`;
 - **entry content:** each claim attributed, with a link to the source's own page and the date it was read. A Lighthouse entry links the reading or record it rests on and says "unreviewed" where it is.
+- **no unreviewed counts outside their study's page.** A Lighthouse entry that rests on an unreviewed reading states only what the reading showed in words (for example "still not in CISA's catalogue") and links the study page. The counts stay there. This keeps the keeper's rule of 13 November: "unreviewed live counts on a running study's own page only". Reviewed figures may be quoted with their record version.
 
 There are no internal codes in the prose: records and proposals go in the header, as pieces keep theirs in colophons.
 
@@ -174,13 +198,14 @@ The parts map onto existing practice:
 ### 4.2 Clearance: one check, recorded once, failing closed
 
 **What the check covers.** Clearance is a fresh agent's check of entry text before the site shows it. It covers:
-- every sentence true to the page it links, opened by the checker;
-- attribution and labels (Reported or Lighthouse; unreviewed where it is);
-- the research-safety assessment of the join;
+- every sentence true to its source. The checker uses the retained record of the reading (the scout log, follow-up pass or checkpoint, with its URLs, read times and short quotes) and opens the page itself only where that record does not hold the words, as a one-off read under the robots rule;
+- attribution and labels (Reported or Lighthouse; unreviewed where it is), and no unreviewed counts (§4.1);
+- AGENTS.md's post hoc rule: a reading chosen after outcomes were seen is labelled post hoc, with its number of comparisons, and names the brief, amendment or issue that will test it, or says none can yet;
+- the research-safety assessment of the entry and of the views it joins (§2.4);
 - no claim in Lighthouse's voice of present harm or of a named system's compromise (these wait for the keeper);
 - the house style.
 
-It is the check R-0282 already performs on This week items each day, aimed at entries instead.
+It is close to the check R-0282 performs on This week items each day, aimed at entries instead. R-0282 checked its items against retained read files and opened no web page. Opening a page, where the retained record falls short, is new, and it is a cost.
 
 **How it is recorded.** The clearance note is an R-note, so it uses the existing numbering. It lists what it passed, one line per entry: the entry's anchor and a short digest of its text.
 
@@ -209,7 +234,7 @@ clears:
 
 proposals.md's "Developing threads" section becomes one line pointing at /watch/.
 
-**The Editor** owns eligibility. At the daily visit it has the fresh agent clear new entries, in place of checking items the Editor wrote itself. It decides which working threads to publish: a story's first clearance also takes a reader-and-inference read of its title and opening, because the framing is where a story makes its inference. It sets `front until:` on at most three stories.
+**The Editor** owns eligibility. At the daily visit it has the fresh agent clear new entries and read the derived week as the build will show it (§2.4), in place of checking items the Editor wrote itself. It decides which working threads to publish: a story's first clearance also takes a reader-and-inference read of its title and opening, because the framing is where a story makes its inference. It sets `front until:` on at most three stories.
 
 The Editor no longer writes This week items (§6). It may still write a Lighthouse entry in a story when a returning reader is owed one, for example a keeper decision.
 
@@ -221,7 +246,7 @@ The Editor no longer writes This week items (§6). It may still write a Lighthou
 
 - An entry's label is Reported or Lighthouse. A Lighthouse entry that rests on an unreviewed reading says so in its text, and the clearance check enforces it.
 - A story is never an investigation's `current:` account, never the front-page lead and never in learned.
-- Essays and pieces take Lighthouse's figures only from released records and pieces (writing.md). A story entry is not one.
+- Essays take Lighthouse's own figures only from released pieces or released records (writing.md), and pieces tell their records. A story entry is neither, so it can never be cited as a Lighthouse figure.
 - A cleared story page is indexable, as /watch/php/ is today, and carries its standing in its opening line: "A developing story: attributed reports and our unreviewed readings, checked for attribution, not reviewed as findings."
 - Uncleared entries remain in the public file, as Horizon's threads are public in proposals.md today. The site does not show them. The disclosure is the same as now; only the prominence gate is new.
 
@@ -229,7 +254,12 @@ The Editor no longer writes This week items (§6). It may still write a Lighthou
 
 ### 5.1 The record header
 
-Records gain two machine-read lines, in the header block only. The body's "status: open" lines in older records' question lists are not affected.
+Records gain two machine-read lines, in the header block only. The body's "status: open" lines in older records' question lists are not affected. Records come in three header shapes today:
+- the `key: value` block that header.js parses;
+- YAML front matter (four records);
+- no header at all, with any status in a bold list in the body (LH048 and 21 others).
+
+The reader handles the first two. A record of the third shape stays working until its header is added, which the migration does for any that are released.
 
 ```
 version: 0.3 (interim, to the read of 30 November 2026 ...)   ← leading token read; prose kept
@@ -255,12 +285,16 @@ reviewed: 0.3 by R-0187, R-0191, R-0192                       ← standing evide
 | Map record pages | Same rule as study pages |
 | releases.md notes for records without pieces | Derived from `status: released` on records; hand notes stay only for what no header can show |
 | Can a released record be an investigation's current account? | Yes; `current:` accepts any published work |
+| Which records may an essay take figures from? ("released records", writing.md) | Those with `status: released`. A reviewed record that is not released is not one, which makes today's undefined term exact. It may narrow what an essay may cite; §10, decision 2 |
 
 ### 5.3 What does not change
 
 The review process itself does not change: evidence review, reader-and-inference review, one recheck, and the R-note conventions.
 
-No record needs editing for correctness, because a record without the new lines stays working, exactly as it is shown today. A one-off migration, a Research task checked by a fresh agent against the named notes, would add the two lines to records whose current version is reviewed. It is metadata only.
+No record needs editing for correctness, because a record without the new lines stays working, exactly as it is shown today. A one-off migration would bring the existing records into line. It is a Research task, checked by a fresh agent against the named notes, and it is metadata only. It carries over what each record already says and infers nothing:
+- it adds `reviewed:` to records whose current version the named notes reviewed;
+- it adds `status: released` only where the record or releases.md already says the version was released (LH048 0.1 and LH056 0.3, for example);
+- records that say "not released" (LH050 and LH055, for example), and LH036 0.3, which says neither, get `reviewed:` alone.
 
 ## 6. Change over time: one change log, many views
 
@@ -277,7 +311,9 @@ Every visible change is an event derived from records. Nothing is hand-listed:
 | Story entry | Cleared entry | the entry's date |
 | Story or investigation started, ended or rested | `started:`, `ended:`, `attention:` | header dates |
 
-Header dates are the event's clock; git dates are only a fallback (AGENTS.md: use the clock that matches the question). Not events: routine reads, and checkpoints that change no account. This matches site/this-week.md's own rule 3 for what a returning reader is owed.
+Header dates are the event's clock; git dates are only a fallback (AGENTS.md: use the clock that matches the question). Not events: routine reads, and checkpoints that change no account.
+
+site/this-week.md's rule 3 also owes a returning reader keeper decisions and outside events. The table derives neither. They arrive as story entries: an outside event as a Reported entry, a keeper decision as a Lighthouse entry, which the Editor writes as it writes the item today. Any decision not written up as an entry would no longer reach This week.
 
 ### 6.2 Views over the one list
 
@@ -311,21 +347,22 @@ The study's short label belongs with the study. A `short title:` in its brief he
 
 ## 7. The architecture exercised on real material
 
-**A. A developing story with no study and no article: "Flaws credited to a model".** This is Horizon's seventh thread, added by the sweep of 11 December. Its proposal (P-0075) is in the backlog, uncommissioned. The material, from notes/horizon/2026-12-11T1210Z/followup-pass.md, read 11 December 12:16 to 12:19 UTC:
+**A. A developing story with no study and no article: "Flaws credited to a model".** This is Horizon's seventh thread, added by the sweep of 11 December. Its proposal (P-0075) is in the backlog, uncommissioned. The material, from notes/horizon/2026-12-11T1210Z/followup-pass.md, read 11 December from 12:16:00 to 12:18:46 UTC:
 - the finder's post says Searchlight Cyber and OpenAI jointly reported NemesIIS (CVE-2026-142748) to Microsoft on 2 December;
 - the CVE record was published on 8 December;
-- VulnCheck reports its canaries saw exploitation from about 09:00 Eastern on 9 December;
+- VulnCheck reports its canaries detected exploitation from "circa shortly after 9 AM Eastern Time" on 9 December;
 - CISA listed the flaw on 9 December with ransomware use "Known";
 - separately, Project Zero says a flaw it found with LLM help was reported in late February and fixed in iOS 26.5 and macOS 26.5. The nearest date read for that fix is the CVE record's publication on 11 May, and the method was published on 10 December.
 
 As a story, this would be one opening and three entries:
-- **The opening:** three cases chosen after their outcomes, so no rate; why the clocks matter to the investigation; what would change the judgement (a prospective ledger, or a vendor stating finder credit systematically). It carries the model disclosure the model-found-bugs investigation requires: the models Lighthouse runs on are Anthropic's, and OpenAI is Anthropic's competitor.
+- **The opening:** three cases chosen after their outcomes, so no rate, labelled post hoc. Nothing commissioned tests the reading yet; the backlog proposal for a prospective ledger would, if started, and the opening says so in plain words. It also says why the clocks matter to the investigation and what would change the judgement (a prospective ledger, or a vendor stating finder credit systematically). It carries the model disclosure the model-found-bugs investigation requires: the models Lighthouse runs on are Anthropic's, and OpenAI is Anthropic's competitor.
 - **11 December · Reported:** NemesIIS's dates, each attributed to the page that gives it. CISA's "Known" is CISA's word.
 - **11 December · Reported:** apple-zlib's dates, as Project Zero and the CVE record give them.
-- **10 December · Lighthouse:** our unreviewed Thursday reading of the Linux flaw that Anthropic says its model wrote an exploit for. It was still not in CISA's catalogue (version 2026.12.09), and its last reviewed record is version 0.3, to 30 November.
+- **10 December · Lighthouse:** our unreviewed Thursday reading of the Linux flaw that Anthropic says its model wrote an exploit for. It was still not in CISA's catalogue (version 2026.12.09), and its last reviewed record is version 0.3, to 30 November. The entry states this in words and gives no unreviewed count (§4.1).
 
 The clearance checker would:
-- open each linked page;
+- check each sentence against the follow-up pass's table of pages, and open a page only where the table lacks the words;
+- check the post hoc label and its plain-words pointer to what could test the reading;
 - confirm that no exploit mechanism is described (the pass read none, by its stop rule);
 - check that "about 1 day from fix to reported exploitation" is labelled as a derived interval on reported dates, not a cause;
 - confirm no Lighthouse claim of compromise;
@@ -335,11 +372,15 @@ The opening also takes a reader-and-inference read. After that, the site shows t
 
 None of this is possible today: `stories.js` would throw for want of a released account and a log.
 
-**B. One development, typed once: the FBI's notice of 5 December.** Today it is in four places (§1). Under the proposal it is one Reported entry in "How AI attribution enters the record". Its link to the FBI's notice and to our ARTEX record are as in today's This week item, and its wording keeps that item's attribution ("That is the FBI's assessment; we haven't seen the evidence behind it"). This week shows it by derivation. The sweep note and "For the next review" can link the entry instead of restating it.
+**B. One development, typed once: the FBI's notice of 5 December.** Today it is in three places (§1). Under the proposal it is one Reported entry in "How AI attribution enters the record". Its link to the FBI's notice and to our ARTEX record are as in today's This week item, and its wording keeps that item's attribution ("That is the FBI's assessment; we haven't seen the evidence behind it"). This week shows it by derivation. Later sweep notes can link the entry instead of restating it.
 
 **C. A reviewed interim record behind a piece: LH036 0.3.** The header would gain `reviewed: 0.3 by R-0187, R-0191, R-0192`. The version line already names all three notes and they exist. It would gain no `status:`, so it stays working for publication. The study page would read "Reviewed interim record 0.3 (to 30 November)". Its newest checkpoint (10 December) would stay labelled Unreviewed, in its own context. The page stays noindexed. The model-found-bugs timeline gains "Record version 0.3 reviewed, 30 November" beside the piece's release of 27 November. When a 0.4 is written without a new `reviewed:` line, the page falls back to Unreviewed by itself.
 
-**D. A record released without a piece: LH056 0.3.** Its version line says "released as a reviewed record, no article". The header would gain `status: released` and `reviewed: 0.3 by R-0221, R-0224, R-0225`. It then appears among findings as a record, its study page becomes indexable, and its release reaches This week and releases.md by derivation. Today it is visible only through a hand-written releases.md note.
+**D. Records released without a piece: LH048 0.1 and LH056 0.3.**
+- **LH048 0.1** has no header block. Its body says "Status: released 7 December 2026 as an interim answer", after R-0260, R-0264 and R-0266. Today it reaches readers through a hand-written releases.md note.
+- **LH056 0.3** says in its version line "released as a reviewed record, no article". Today it reaches readers only through a hand-written line on the software-updates investigation page; it has no releases.md note.
+
+The migration would give each a header with `status: released` and its `reviewed:` line. Each then appears among findings as a record, its study page becomes indexable, and its release reaches This week and releases.md by derivation. The two hand-written routes, which treated the two records differently, become one rule.
 
 **E. A finding told many times: GH Archive's missing pushes (LH046 0.4).** The tellings that stay are:
 - the record;
@@ -358,8 +399,8 @@ The tellings that become derivations are the This week item, the releases.md not
 
 | Today (owner) | Becomes | Needs |
 |---|---|---|
-| site/this-week.md items (Editor, 59 commits in a month) | The change log's week | §4, §5, §6 |
-| The day's `today:` line (Editor) | Retired, or a derived "read today" list of study labels without figures | Keeper decision |
+| site/this-week.md items (Editor; 59 commits in the month to 11 December, per 01-assessment) | The change log's week | §4, §5, §6 |
+| The day's `today:` line (Editor; the keeper agreed it on 13 November) | Kept; retired; or a derived "read today" list of study labels without figures | Keeper decision, since it revisits that agreement |
 | The daily front review checking items the Editor wrote (R-front) | The clearance check of others' entries; the format part is already in `content-check` | §4 |
 | proposals.md "Developing threads" (Horizon) | Story files | §4 |
 | "For the next review" restating thread facts | Links to entries | §4 |
@@ -398,7 +439,7 @@ Each step ships alone and is verified as the tidying was: `compare-builds.mjs` a
 
 1. **Model functions, with no output change.**
    - `standingOf` and `eligibilityOf` in `lib/model.js` generalise `statusOf` and `isReleased`.
-   - A header-only reader handles `status:`, `reviewed:` and `version:` on records.
+   - A header-only reader handles `status:`, `reviewed:` and `version:` on records, in `key: value` blocks and YAML front matter.
    - A contract test runs over all 60 records.
    - No record has the new lines yet, so every record stays working and the build diff is empty.
 2. **Record status.**
@@ -434,6 +475,7 @@ The layout redesign follows step 4, when every surface reads from one model.
 ### Trade-offs
 
 - **A lighter gate makes more public.** Clearance is weaker than scientific review by design. The mitigations are those in §4.4, the reader-and-inference read of each story's framing, and the fact that the gate's checklist is today's front-page check. A story can still be read as more than it is; its opening line must carry the standing.
+- **Clearance may read the web.** Where a scout's retained record lacks the words, the checker opens the page: a one-off read under the robots rule, at some cost. Scouts that keep fuller short quotes reduce it.
 - **Horizon writes for readers.** Each sweep's thread updates must avoid codes and be plain. That is a little more care, set against removing three or four restatements per development.
 - **Derived week items are drier.** A release item shows the piece's `summary:`, not a sentence written for the week. Improving summaries, which are reviewed with the piece, is the fix; a hand-written Lighthouse entry remains possible.
 - **Digests, not commit pins.** A digest needs a helper to print it, but it survives squash merges and previews. Pins need no tool but fail on any history the build cannot see.
@@ -442,10 +484,10 @@ The layout redesign follows step 4, when every surface reads from one model.
 
 ### Outstanding decisions for the keeper
 
-1. Adopt the three properties, the eligibility ladder (§2.3) and the projection rule (§2.4) as the answer to D14?
-2. Records: `status:` as a keyword and a `reviewed:` line. Should a released record be indexable and listed among findings?
+1. Adopt the three properties, the eligibility ladder (§2.3) and the projection rule (§2.4) as the answer to D14? That includes the departure from the assessment's §6.4: a reader-and-inference read for each story's framing, not for each entry, with the safety assessment kept for every entry and every joined view.
+2. Records: `status:` as a keyword and a `reviewed:` line, migrated only from what each record already says. Should a released record be indexable and listed among findings? Should "released records" in writing.md's rule for essays mean exactly `status: released`, which may narrow what an essay may cite?
 3. Horizon's threads as story files, with clearance owned by the Editor and a reader-and-inference read at each story's first publication. Pilot one thread first?
-4. This week derived from the change log, with front marks as `front until:` on stories. Retire the `today:` line, or replace it with a derived list without figures?
+4. This week derived from the change log, with front marks as `front until:` on stories. Keep the `today:` line, which you agreed on 13 November, retire it, or replace it with a derived list without figures?
 5. learned.md: keep it hand-written on the new clearance mechanism, or derive it from current accounts and summaries?
 6. The PHP story's unreviewed log days: keep them shown as now, as a recorded exception, or clear them once?
 7. Study membership: should the study's brief carry `investigation:` and a `short title:`?
