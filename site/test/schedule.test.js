@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildSchedule, refParts, dayOf, latestRun, proposalsNow, lookedInto, plainTask, withoutCode } from "../lib/schedule.js";
 
 const HEAD = "id,study,task,earliest,latest,status,updated,by,ref,note,kind,depends_on,run_id";
@@ -186,4 +187,27 @@ test("a row reads in plain words: the study's short label and the kind of work, 
     assert.equal(withoutCode("LH039: After it"), "After it");
     assert.equal(withoutCode("LH042 search log"), "LH042 search log");
   });
+});
+
+// proposals.md is read in two places: schedule/check.py's text report and the
+// site's Now box. The two must agree on what waits for the keeper.
+test("check.py and the site agree on the proposals waiting for the keeper", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "proposals-"));
+  try {
+    fs.mkdirSync(path.join(dir, "schedule"), { recursive: true });
+    // An empty queue (headers only), so the check reads proposals.md and nothing else.
+    for (const f of ["schedule/due.csv", "schedule/runs.csv"]) fs.writeFileSync(path.join(dir, f), fs.readFileSync(path.join(repoRoot, f), "utf8").split("\n")[0] + "\n");
+    fs.copyFileSync(path.join(repoRoot, "proposals.md"), path.join(dir, "proposals.md"));
+    fs.appendFileSync(path.join(dir, "proposals.md"), "\n## Extra\n\n### P-9998 A fixture waiting\n\n- Status: Waiting for the keeper since today.\n\n### P-9999 A fixture not waiting\n\n- Status: done.\n");
+    const out = execFileSync("python3", [path.join(repoRoot, "schedule/check.py"), "--root", dir], { encoding: "utf8" });
+    const block = out.split(/\n(?=\S)/).find((b) => b.startsWith("Proposals waiting for the keeper")) || "";
+    const fromPython = [...block.matchAll(/^ {2}(P-\d+) /gm)].map((m) => m[1]).sort();
+    const fromSite = proposalsNow(dir).waiting.map((p) => p.id).sort();
+    assert.ok(fromPython.includes("P-9998") && !fromPython.includes("P-9999"));
+    assert.deepEqual(fromSite, fromPython);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
