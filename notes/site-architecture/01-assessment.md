@@ -29,11 +29,12 @@ This note is an engineering assessment. It changes nothing in production code, p
 
 - **Commit.** `ab3514a` on main (11 December 2026, 20:31 UTC). The clone was unshallowed (`git fetch --unshallow`) so that git-derived dates match production, which builds with `fetch-depth: 0`.
 - **Environment.**
-  - Node 22.23.5 and Eleventy 3.1.6 (`site/package.json`).
+  - Node 22.23.5 (the container's; `site/package.json` requires 18 or later) and Eleventy 3.1.6 (pinned in `site/package.json`).
   - Python 3.13.18 locally; CI pins 3.12.
   - The container's preinstalled Chromium was used for the browser tests.
 - **Build used for the inventory.** `cd site && LIGHTHOUSE_NOW=2026-12-11T20:31:38Z npm run build`, which fixes the build clock at the commit time.
 - **Delegated work.** Three read-only subagents (Opus 5.5) traced information flows, mapped publication and safety boundaries, and mapped the lower layers. I checked their consequential claims against the code or the build before using them, as noted at each point. Their working reports are not committed; the facts used are restated here with file and line references.
+- **Fact-check.** A fourth, fresh subagent (Opus 5.5) checked about 70 claims in the first draft against the code and the build, read-only. It found 18 errors or imprecisions and 6 overreaches. Among them were the released-predicate count, line references, the LH032 page count, where the latest-read and PHP-cadence texts render, the notice counts, and three plan steps wrongly marked "no output change". It also found a new defect (P19). All were corrected in the second commit on this branch; the first commit holds the draft as checked. This is an engineering review contribution, not the review AGENTS.md step 4 requires of a piece.
 - **Supporting files beside this note.**
   - [routes.csv](routes.csv): every build output, with its route, source, whether it is virtual, and its family.
   - [route-families.md](route-families.md): counts per family.
@@ -74,7 +75,7 @@ python3 -I notes/site-architecture/route_inventory.py build.log site/_site route
 - **Explicit schedule contract.** The schedule page consumes a versioned JSON contract from the same model the agents use (`schema_version: 1`, `site/lib/schedule.js:44-60`), with fixtures and tests. This is the healthiest interface in the system.
 - **Fail-closed editorial blocks.** The editorial blocks fail safe: This week hides after 8 days, the day's line after 2, the lead pin lapses, and learned.md shows only when `status: reviewed`.
 - **Collection is gated in one place.** `scripts/lh_fetch.py` `save_body`/`keep_decision` (95 of 95 network-capable study scripts go through it, per the layers agent's count) and its self-tests pass: 57, 50 and 11 checks.
-- **Revision histories and notices are derived.** They are parsed from the pieces themselves, and corrections.md reconciles exactly with them (37 notices), as the traces agent checked.
+- **Revision histories and notices are derived.** They are parsed from the pieces themselves, not kept by hand. One exception, where two notices share a blockquote, is in §8.1 (P19).
 - **Raw HTML is off in Markdown** (`site/eleventy.config.js:105`).
 
 **Where complexity has accumulated (confirmed).**
@@ -93,18 +94,19 @@ python3 -I notes/site-architecture/route_inventory.py build.log site/_site route
 3. **Prose conventions parsed as interfaces.** About 24 couplings exist, in which the site reads headings, bold labels, file names and free-text fields from the files with the highest churn (proposals.md 88 commits since 15 November, investigations/ 86, due.csv 783).
    - **One is broken.** The watch-log flag is now written as `**Flagged for review:** text`, but `repo.js:397-399` only parses `**Flagged for review: text**`. The 26 November flag therefore rendered as nothing.
 4. **Duplicated decisions in code.**
-   - The "is this released?" predicate is written in at least six places with three different behaviours. A missing `status:` is treated as released, badged Reviewed and fed; no current piece is affected.
+   - The "is this released?" predicate is written in at least six places with two effective behaviours: `status === 'released'` for listings, badges and the knowledge map, and `!draft` for feeds. A missing `status:` becomes `released` in `pieceInfo` (`repo.js:261`), so such a piece would be listed, badged Reviewed and fed everywhere. No current piece is affected.
    - Investigation membership is decided two ways. One essay is in an investigation's feed while its page homes it under Essays.
-   - "Latest read" is computed from checkpoint files in one place and schedule rows in another, and the two disagree on the built front page.
-5. **A second content model.** `scripts/lineage/overview.mjs` re-scans the repository for the knowledge map, imports `site/lib` (an inverted dependency), hard-codes investigation intros in `site/lib/knowledge-map.js`, and carries 41 stale annotations with no owner.
-6. **Test baseline.**
+   - "Latest read" is computed from checkpoint files in one place and schedule rows in another. On the built site, a card on `/` says 11 December while the Now box on `/this-week/` lists 8 December for the same investigation's newest study.
+5. **Two notice parsers** disagree when two notices share a blockquote, so one released notice has no anchor or feed entry (§8.1, P19).
+6. **A second content model.** `scripts/lineage/overview.mjs` re-scans the repository for the knowledge map, imports `site/lib` (an inverted dependency), hard-codes investigation intros in `site/lib/knowledge-map.js`, and carries 41 stale annotations with no owner.
+7. **Test baseline.**
    - `npm test` passes (82 pass, 1 skipped).
    - The front-page budget test fails: 1,528 words against 1,250; height 6,745 px against 6,200 at 390 px. It is reported, not blocking, in CI.
    - One browser test fails on a stale assertion and is not run by CI.
    - One Python test fails on 3.13 only.
    - The lineage checks and the only CI browser tests run on pull requests, which the runs almost never use.
 
-**The smallest sensible sequence** (detail in §8):
+**The smallest sensible sequence** (detail in §9):
 
 1. A golden-build and route-inventory safety net.
 2. Remove dead code and stale tests.
@@ -171,14 +173,14 @@ The interface between the layers is almost entirely the files: header blocks (a 
 | `scripts/lineage/*`, `notes/knowledge-lineage/*` | Knowledge map catalogue and curated graph | Scripts; curation by hand, last on 11 Nov | `lineage.js`, `knowledge-map.js`; prebuild `overview.mjs --live` writes the git-ignored `site/.generated/knowledge-map.json` | Frozen yet run on every build; unowned |
 | `site/lib/*` | Content model and view models | — | — | Medium churn (19 commits/month) |
 
-Agent-produced stability counts are in commits touching each path since 15 November, from the layers agent's `git log` counts. I spot-checked them with my own counts from 12 November (`site/lib` 19, `site/this-week.md` 59, `proposals.md` 98, `schedule/due.csv` 819).
+Stability counts are commits touching each path since 15 November, from the layers agent's `git log` counts. My own counts from 12 November (`site/lib` 19, `site/this-week.md` 59, `proposals.md` 98, `schedule/due.csv` 819) use a different window, so they corroborate the ordering, not the numbers.
 
 ### 2.3 Established components to leave undisturbed
 
 - The readiness model and its JSON contract. The site should keep consuming it, not reimplement it.
 - The fetch and keep path in `scripts/` and its self-tests.
 - Study directory conventions: `brief.md`, `LHnnn.md`, `checkpoints/<date>[T<hhmm>Z]…md`, "In short" openings. All 68 study leads conform.
-- Piece header fields (`published`, `summary`, `status`, `investigation`, `revised`, `developing`, `next-revision`) and the notice syntax `> **Correction, D Month YYYY.**`. The traces agent's reconciliation parsed 37 notices across released full pieces and essays, all in the expected form.
+- Piece header fields (`published`, `summary`, `status`, `investigation`, `revised`, `developing`, `next-revision`) and the notice syntax `> **Correction, D Month YYYY.**`. The notice lines themselves follow the syntax. One placement, two notices in one blockquote, defeats one of the two parsers (P19).
 - The review-note naming (`notes/R-NNNN-…`) and the link-based Reviewed badge.
 - The offline service worker and versioned-asset filter (`lib/offline.js`), with its passing browser test.
 - URLs. Every page's URL is its repository path (`repo.js:pageUrl`). This is the citation contract (§8.0).
@@ -195,9 +197,9 @@ The site parses lower-layer conventions directly. The layers agent listed 24 cou
 | Checkpoint file name date and directory name (Watch, Research) | `repo.js:351, 582`; `overview.mjs` | Order, and "On watch" membership |
 | Schedule row id words (`brief`, `checkpoint`, `record`, `read`…) (every row writer) | `schedule.js:154-165` `taskKind` | Infers from the id although every row now has a `kind` column |
 | Free-text `ref` column: the first `.md` path is "what it made" | `schedule.js:77-95` | Links point to the study instead of the output |
-| `site/sections.md` `studies/LHnnn \| label` lines (Editor) | `schedule.js:136-140`, `repo.js:653`, **`overview.mjs:101,111`** | Codes leak onto reader surfaces; the knowledge-map catalogue depends on an editorial file |
-| Developing-story header (`account` must be a released full piece) | `stories.js:40` | **Throws and fails the build** when content changes state |
-| Investigation ids | **hard-coded** in `knowledge-map.js:72-77, 90` | A new investigation gets a generic intro, last in order |
+| `site/sections.md` `studies/LHnnn \| label` lines (Editor) | `schedule.js:136-140`, `repo.js:655`, **`overview.mjs:101,111`** | Codes leak onto reader surfaces; the knowledge-map catalogue depends on an editorial file |
+| Developing-story header (`account` must be a released full piece) | `stories.js:7` | **Throws and fails the build** when content changes state |
+| Investigation ids | **hard-coded** in `knowledge-map.js:4-9, 22` and in `knowledge-lineage.njk:61`, `knowledge-overview.njk:24` | A new investigation gets a generic intro, last in order |
 
 There are also two inverted dependencies:
 - `scripts/lineage/overview.mjs:8-9` imports `site/lib/header.js` and `site/lib/repo.js`, so the understanding-layer catalogue depends on presentation code.
@@ -207,7 +209,7 @@ There are also two inverted dependencies:
 
 ### 3.1 Mechanically generated route inventory
 
-From the fixed-clock build at `ab3514a`: **1,833 template outputs** (1,824 HTML pages and 9 Atom feeds), plus passthrough files: 48 SVG, 21 PNG, 5 WOFF2, 3 JS, 3 CSS, 2 licence `.md`, 2 JSON, the manifest and `sw.js`. Total output is 73 MB, of which 57.5 MB is HTML. The full list is [routes.csv](routes.csv); counts by family are in [route-families.md](route-families.md).
+From the fixed-clock build at `ab3514a`: **1,833 template outputs** (1,824 HTML pages and 9 Atom feeds), plus passthrough files: 48 SVG, 21 PNG, 5 WOFF2, 3 JS (two site scripts and `sw.js`), 3 CSS, 2 licence `.md`, 2 JSON and the manifest. Total output is 73 MB, of which 57.5 MB is HTML. The full list is [routes.csv](routes.csv); counts by family are in [route-families.md](route-families.md).
 
 | Family | Routes | Example |
 |---|---:|---|
@@ -233,15 +235,15 @@ From the fixed-clock build at `ab3514a`: **1,833 template outputs** (1,824 HTML 
 | Schedule fixtures (`schedule/fixtures/**/*.md`) | 4 | `/schedule/fixtures/readiness-v1/evidence/` |
 | Draft piece (`articles/drafts/`) | 1 | `/articles/drafts/reading-one-trace/` |
 | Developing story (`watch/php.md`) | 1 | `/watch/php/` |
-| Front page, 404, offline, follow, this-week, working, schedule, studies index, notes index, investigations index, short-forms index, section fronts (/watch/, /articles/, /essays/, /map/), knowledge map overview, trails and evidence, `/feed.xml` | 1 each (20) | — |
+| Front page, 404, offline, follow, this-week, working, schedule, studies index, notes index, investigations index, short-forms index, section fronts (/watch/, /articles/, /essays/, /map/), knowledge map overview, trails and evidence, `/feed.xml` | 1 each (19) | — |
 
 Observations from the inventory:
 
 - **Readers' material is a small minority.** Findings, essays, short forms and investigations are 53 of 1,824 pages (2.9%). The derived reader views add about 20.
-- **One study's data dominates.** `studies/LH032/data/` produces 535 pages and 34.8 MB of HTML. The largest single page is 1.34 MB, a changelog snapshot, rendered once per read date (16 copies).
+- **One study's data dominates.** `studies/LH032/data/` produces 512 pages and 34.8 MB of HTML; all of LH032 produces 535. The largest pages are snapshots of the list's changelog, one per read (17 renderings: 16 read dates plus `head-list-unanalysed`), of 0.85 to 1.34 MB each.
 - **Every study record has two URLs.** The record is at `/studies/LHnnn/LHnnn/` (the raw file page) and the derived study page is at `/studies/LHnnn/`. This Week links are rewritten to the latter (`front.js:linkWeekItems`).
 - **"Map" means two things.** `/map/` is the instrument map (the section front led by *Who watches the internet*). `/map/knowledge-lineage/` is the knowledge map. They share a prefix and nothing else.
-- **Two section indexes are dead code.** `index-articles.njk` and `index-essays.njk` are registered with `permalink: false` (`eleventy.config.js:183-195`) and never written; the section fronts replaced them.
+- **Two section indexes are dead code.** `index-articles.njk` and `index-essays.njk` are registered with `permalink: false` (`eleventy.config.js:181-195`) and never written; the section fronts replaced them.
 - **Repository files that are not Markdown** are passed through only if they are images (`repo.js:IMAGE_EXT`). CSV, JSON and scripts are not served; pages link them to GitHub (`sourceUrl`, `blob/main/…`).
 
 ### 3.2 Page families: purpose, sources, transformations, status
@@ -272,7 +274,7 @@ Key: **A** = authored (the page is the canonical record rendered), **D** = deriv
 
 - Every `*.md` outside the ignored paths, with its header, H1, "In short", byline date, notices and links.
 - Git: newest and oldest commit per path (`repo.js:gitDates`, one `git log` over all history), and HEAD's short hash (footer).
-- `schedule/due.csv`, `runs.csv`, `proposals.md` and study headers, all through `check.py --json`. runs.csv and proposals.md are also read directly by `schedule.js`.
+- `schedule/due.csv`, `runs.csv` and study headers through `check.py --json`. runs.csv and proposals.md are read directly by `schedule.js`. `check.py` parses proposals.md only in its text mode, so the JSON contract carries no proposals.
 - `site/sections.md`, `site/this-week.md`, `site/learned.md`, `site/site.json`, `site/budgets.json` (tests only), and README.md's header.
 - `notes/knowledge-lineage/graph.json`, `history-*.svg`; `site/.generated/knowledge-map.json` (prebuild from `git show HEAD:…`, so a local preview's map ignores uncommitted edits); `notes/knowledge-lineage/overview.json` as the fallback.
 - Images anywhere in the repository (passthrough).
@@ -294,12 +296,12 @@ Condensed from the traces subagent's report. I re-checked the inconsistencies ma
 - The Now box's "On watch" lists studies whose newest checkpoint file is at most 7 days old, under a hand-kept short label (D, plus a Dup label).
 - Investigation cards take their "latest read" from the newest done `kind=observe` row (D, from a different unit).
 - The Editor hand-writes the `today:` line and the This week items (Dup, agent-checked).
-- ✔ The two derived views disagree. The AI-cost card says "latest read 11 December", while "On watch" lists the npm worm-wave study at 8 December. LH063 and LH066 have no `checkpoints/` directory (their reads are data files), so they are absent from "On watch" although they were read daily and named in the day's line.
+- ✔ The two derived views disagree. The AI-cost card on `/` says "latest read 11 December", while "On watch" in the Now box on `/this-week/` lists the npm worm-wave study at 8 December. LH063 and LH066 have no `checkpoints/` directory (their reads are data files), so they are absent from "On watch" although they were read daily and named in the day's line.
 
 **3. An active investigation (*When a model finds the bug*).**
 - The header (`id`, `question`, `attention`, `started`, `studies:`, `pieces:`; no `current:`) is authored.
 - Membership is two-sided: `pieces:` in the investigation, and `investigation:` in each piece.
-- The body's In short and "Where the evidence stands", and `programme.md:104`, restate record figures. Six `due.csv` rows (`:250, :455, :460, :465, :491, :717`) instruct agents to retype an interim answer into the investigation page, programme.md and This week.
+- The body's In short and "Where the evidence stands", and `programme.md:104`, restate record figures. Four `due.csv` rows for this investigation (`:250, :455, :460, :465`) instruct agents to retype an interim answer into the investigation page, programme.md and This week. Rows of the same shape exist for other investigations (`:491` for LH042, `:717` for LH063).
 - Cards and the page header are derived (`investigation-now.js`).
 - ✔ Three of four front-page cards read "No reviewed current account yet; see the latest piece" with no link. `home.njk:62` never renders `now.reading`; the investigation page does.
 
@@ -318,7 +320,7 @@ Condensed from the traces subagent's report. I re-checked the inconsistencies ma
 **6. A correction (*We can see pieces…*, Correction of 5 December).**
 - Authored as a notice in the full piece and separately in its short form. The build derives the anchors, revision history, card kicker date, Latest order and the `/feeds/watch.xml` entry.
 - Hand-kept copies: `corrections.md` (counts plus one sentence per notice), `releases.md:9`, a This week item, a re-reviewed learned.md sentence, and the README figure caption.
-- corrections.md matches the 37 notices exactly. No process document names who keeps it.
+- corrections.md's count, 37 notices, matches a text search of the released pieces and essays. The build itself derives fewer: it reads notices only for `articles/` (`repo.js:466`), so essays' 3 notices are not fed, and it misses one more notice (P19). No process document names who keeps corrections.md.
 
 **What the traces show together.**
 - The build already derives selection, ordering, dates, status badges, counts, feeds and histories.
@@ -340,14 +342,14 @@ Condensed from the traces subagent's report. I re-checked the inconsistencies ma
 | sections.md `labels:` | Editorial | **Test** (`model.test.js`) | Already guarded |
 | sections.md `summaries:` (26 pieces, 54 study short titles; 14 studies have none) | Piece `summary:`; study H1 | None; missing falls back | Coverage checkable; the short title belongs in the study's own header |
 | releases.md | Piece header and colophon; review notes | None; currently complete (27 of 27) | Largely derivable |
-| corrections.md | Notices in pieces | None; currently exact | Derivable except one-line summaries |
+| corrections.md | Notices in pieces | None; its count matches a text search, not the build's parse (P19) | Derivable except one-line summaries |
 | observations.md | Study records | None; **stale** | Largely derivable from records, or retitled |
 | Investigation `pieces:`/`studies:` vs piece `investigation:` | One of the two | Warnings only for unresolved paths | **Yes**: choose one direction; already inconsistent once |
 | Investigation In short and evidence sections, programme.md status lines | Records | Release review (agent) | Status and version lines derivable; accounts not |
 | README.md beyond paragraph 1 | Front page, investigations | None; not rendered by the site; omits the newer pieces and investigations | Reduce to intro plus links (GitHub readers) |
 | Hard-coded copy: "(Mondays and Thursdays)" (`home-now.njk:9`), sections.md watch lede, knowledge-map intros (`knowledge-map.js:4-9`), Working files descriptions (`index-working.njk`) | The log, the schedule, investigation headers | None | Derive the cadence or apply a lapse rule; move intros into investigation headers |
 
-**The cost signal.** Since 25 November, 33 R-notes are front-page reviews and rechecks, one pair per day. In R-0282, the checked items include the week roll ("rules 1, 2, 5"), the front-mark count, the word count, ASCII-only text and no internal codes, alongside the claims. A lint run by `npm test` would take the first group off the reviewers. The judgement part ("Was an item owed?", whether a sentence is true to its source, keeper-reserved claims) stays with agents.
+**The cost signal.** Since 25 November, 33 R-notes are front-page reviews and rechecks, almost one pair a day (29 November has a review without a recheck). In R-0282, the checked items include the week roll ("rules 1, 2, 5"), the front-mark count, the word count, ASCII-only text and no internal codes, alongside the claims. A lint run by `npm test` would take the first group off the reviewers. The judgement part ("Was an item owed?", whether a sentence is true to its source, keeper-reserved claims) stays with agents.
 
 ### 5.2 Semantic work versus deterministic transformation
 
@@ -362,13 +364,13 @@ Condensed from the traces subagent's report. I re-checked the inconsistencies ma
 ### 5.3 Content model, loaders and view models
 
 - **One loader, good.** `scanRepo` reads the repository once and is frozen and shared (`eleventy.config.js:30-41`, a fix for a 4 GB heap overflow on 30 November). Keep this.
-- **A wide, implicit model.** The `repo` object has about 45 properties: pages, byPath, bodies, pieces, pieceGroups, shorts, essays, releasedEssays, investigations, studies, notes, front, stories, feeds, thisWeek, today, learned, explore and more. View-model assembly is spread across `repo.js` (lines 640-735 are front-page assembly inside the loader), `front.js`, `model.js`, `investigation-now.js` (called per card from a template filter) and `feed.js`.
+- **A wide, implicit model.** The `repo` object has 40 properties: pages, byPath, sourceBodies, pieces, pieceGroups, shorts, essays, releasedEssays, investigations, studies, notes, front, stories, feeds, thisWeek, today, learned, explore and more. View-model assembly is spread across `repo.js` (lines 640-735 are front-page assembly inside the loader), `front.js`, `model.js`, `investigation-now.js` (called per card from a template filter) and `feed.js`.
 - **Dead fields.**
   - `front.latest`, `latestOrder` and `LATEST_COUNT` are computed but no template reads them; "Recently published" was removed on 18 November.
   - `investigationCards[].facts` is computed but never rendered.
-  - The `plain` column path in `schedule.js` reads a runs.csv column that has been written 0 times in 102 recent runs (layers agent).
+  - The `plain` path in `schedule.js` reads a runs.csv column that does not exist. The header is `started,by,did,commit,run_id`, with 131 rows.
 - **Duplicated predicates.**
-  - The publication predicate appears at `repo.js:261` (default `released`), `repo.js:607, 725`, `front.js:61`, `model.js:20, 29`, `feed.js:32, 90, 102`, `investigation-now.js:19`, `stories.js:4, 40`, and `overview.mjs:33` (the only strict one).
+  - The publication predicate appears at `repo.js:261` (default `released`), `repo.js:607, 725`, `front.js:61`, `model.js:20, 29`, `feed.js:32, 90, 102`, `investigation-now.js:19` and `stories.js:4, 7`. `overview.mjs:33` tests `status === 'released'` on `pieceInfo`'s output, so it inherits the same default. Because `pieceInfo` never returns an empty status, the `!p.status ||` branches are dead.
   - They differ for a missing status and for statuses other than draft or released (§6.1).
 - **Duplicated membership.** `model.js:35-42` uses `inv.pieces`; `feed.js:102` uses `inv.pieces`, or `investigationId`, or context, or essays citing the page.
 - **Two "latest read" units.** `repo.js:onWatch` uses checkpoint files; `investigation-now.js:33-43` uses schedule rows.
@@ -381,7 +383,7 @@ Condensed from the traces subagent's report. I re-checked the inconsistencies ma
 - The front page and section fronts admit `!draft && (!status || status === 'released')`.
 - Feeds admit `!draft`, so a piece marked, say, `status: in review` would be fed but not listed.
 - The Reviewed badge is `statusOf`: released, so Reviewed.
-- `/feeds/watch.xml` is titled "reviewed watch notices" but holds every Correction and Later evidence notice from every released piece, full and short forms separately (58 entries). The name reflects the PHP watch's origins.
+- `/feeds/watch.xml` is titled "reviewed watch notices" but holds the parsed Correction and Later evidence notices of every released article, full and short forms separately (58 entries: 33 full and 25 short). Essays' notices are excluded by design (site/README.md). The name reflects the PHP watch's origins.
 
 ### 5.5 Seams worth keeping and seams worth closing
 
@@ -417,7 +419,7 @@ The method has four kinds of statement: observation, derived measurement, interp
 | Checkpoint | Live (≤ 7 days) / Provisional, "unreviewed" | Path plus build | Only on the study index, not on the checkpoint's own page |
 | `kind:` header | About 40 free-text variants | Author | Shown as metadata; not parsed except `developing story` |
 | Proposal lane | Started without review / Agreed by the keeper / waiting for the keeper | Heading position and Status wording | Parsed twice (`schedule.js`, `check.py`) |
-| Knowledge map | Explicit `released` only; `needs_review` on hash drift | Build | The only strict and the only version-aware gate |
+| Knowledge map | `status === 'released'` (same default as elsewhere); `needs_review` on hash drift | Build | The only version-aware gate |
 
 ### 6.2 Controls
 
@@ -477,7 +479,7 @@ All runs were at `ab3514a`, in this container, on 12 December 2026.
 |---|---|---|
 | Install | `cd site && npm ci` | OK (1.9 s) |
 | Unit and template tests | `npm test` (83 tests in 17 files) | **82 pass, 0 fail, 1 skipped** (the budget test skips itself before a build) |
-| Build | `npm run build` (prebuild `overview.mjs --live`, then Eleventy) | OK. 1,833 files written in 7.3 s (about 12 s wall). **176 warnings**, all "link does not resolve, shown as text"; 77 from LH032 data snapshots, the rest from retained third-party documents and review notes ([list](build-warnings.txt)). No other warnings |
+| Build | `npm run build` (prebuild `overview.mjs --live`, then Eleventy) | OK. 1,833 files written in 7.3 s (about 12 s wall). **176 warnings**, all "link does not resolve, shown as text"; 76 from LH032 data snapshots, 14 from other studies' retained data, 59 from review notes, 19 from other study files and 8 from other notes ([list](build-warnings.txt)). No other warnings |
 | Determinism | Two builds with `LIGHTHOUSE_NOW=2026-12-11T20:31:38Z`, `diff -rq` | **Identical** |
 | Front-page budget | `node --test test/budgets.test.js` (after build) | **Fails**: mainWords 1,528 > 1,250 (links 47 ≤ 60, nav 4 ≤ 5, footer 8 ≤ 8). Same at the commit's own clock. CI marks it `continue-on-error` |
 | Front-page height | `node test/measure.mjs --check` | **Over**: 6,745 px > 6,200 at 390 px |
@@ -488,7 +490,7 @@ All runs were at `ab3514a`, in this container, on 12 December 2026.
 | Browser: knowledge map | `node site/test/knowledge-browser.mjs` (from the root) | Pass, 68 studies at 390, 768 and 1,280 px, light and dark |
 | Browser: front | `test/front-browser.mjs` | **Fails**: expects a "Recently published" heading removed on 18 November. Not in CI |
 | Schedule unit tests | `python3 -m unittest discover -s schedule -p 'test_*.py'` | **60 run, 1 failure, 2 skipped.** The failure is `test_unresolvable_root_is_structured`: on Python 3.13 a symlink loop now gives a different error. CI pins 3.12. The skips are one-time migration audits |
-| Readiness | `python3 schedule/check.py` | Exit 0: 925 rows, 0 problems, 3 ready, 90 waiting; 4 proposals waiting for the keeper (layers agent) |
+| Readiness | `python3 schedule/check.py` (wall clock, 12 December morning UTC) | Exit 0: 925 rows, 0 problems, 3 ready, 90 waiting, 4 proposals waiting for the keeper. At the commit's clock it reports 0 ready (fact-check) |
 | Lineage frozen check | `node scripts/lineage/overview.mjs --check` | OK |
 | Lineage link check | `python3 scripts/lineage/check.py` | OK on a scratch copy (layers agent): 2,438 links, 0 failures. It **writes tracked `notes/knowledge-lineage/check-results*.json`**, and the committed copies are stale (73 nodes vs 99) |
 | Collector self-tests | `lh_fetch.py`, `robots_rules.py`, `content_signal.py` `--selftest`, without network | 57, 50 and 11 checks, all pass (layers agent); **not in any CI** |
@@ -512,10 +514,10 @@ All runs were at `ab3514a`, in this container, on 12 December 2026.
 | P1 | Watch-log flag parser misses the current form; a flagged day shows nothing | `repo.js:397-399`; log lines 28, 39, 78, 91, 117; 26 November parses to `flag: ""` (✔) | Reader-facing, silent |
 | P2 | Front-page card "see the latest piece" has no link | `home.njk:62`; built `/` (✔) | Reader-facing |
 | P3 | Investigation membership decided two ways; essay feed, page and home disagree | `model.js:35-42` vs `feed.js:102`; built feed and page (✔) | Reader-facing |
-| P4 | "Latest read" from two units disagrees between the card and the Now box | `repo.js:onWatch` vs `investigation-now.js:33-43` (traces agent; dates checked in the built `/`) | Reader-facing |
+| P4 | "Latest read" from two units disagrees between the card and the Now box | `repo.js:onWatch` vs `investigation-now.js:33-43` (traces agent; dates checked in the built `/` and `/this-week/`) | Reader-facing |
 | P5 | observations.md claims "every reading so far" but names no study after LH052; last changed 24 November; 16 later study directories | `grep` (✔); also claimed in the Explore note `repo.js:727` | Stale claim on a linked page |
 | P6 | Hard-coded "(Mondays and Thursdays)" for a log that ended 30 November; no lapse rule for the watch strip | `home-now.njk:9`; due.csv `log-*` rows end 30 November (✔) | Stale |
-| P7 | Publication predicate duplicated, with three behaviours; missing status fails open | §5.4 | Latent |
+| P7 | Publication predicate duplicated, with two effective behaviours (`released` for listings and badges, `!draft` for feeds); missing status fails open everywhere | §5.3, §5.4 | Latent |
 | P8 | Reviewed badge inferred from status; 5 short forms with no review link | §6.3 (✔) | Semantics |
 | P9 | Every Markdown file is a public, indexable page, including the draft, "not yet public" notes and third-party copies; no crawler directives | §6.3 (✔) | Boundary; keeper decision |
 | P10 | Front-page budget exceeded (words and height) | §7 | Policy drift |
@@ -527,6 +529,7 @@ All runs were at `ab3514a`, in this container, on 12 December 2026.
 | P16 | The proposal "waiting for the keeper" regex is duplicated in `schedule.js:245` and `check.py:59` | layers agent; read | Fragile |
 | P17 | Python 3.13 test failure; lineage `check.py` dirties the tree; collector self-tests not in CI | §7 | Test debt |
 | P18 | `site/for-driver.md`, a working note of 8 November, sits in `site/` (not rendered) | file | Tidy |
+| P19 | Two notice parsers disagree. `repo.js:236` `noticeDates` (dates and the "Corrected" label) reads each `> **…**` line; `updates.js:13-18` `datedNotices` (anchors, revision history, the notices feed, story threads) treats continuation `>` lines as part of the previous notice. In `articles/pins-move-over-weeks.md:16-18` the 27 September Later evidence notice shares a blockquote with the 4 December correction, so it gets no anchor, no revision-history entry and no feed entry, although its text still renders | `node` on both functions (✔); `/feeds/watch.xml` lists only the correction for that piece (✔) | Reader-facing, silent |
 
 ### 8.2 Potential improvements (not defects)
 
@@ -561,17 +564,17 @@ All runs were at `ab3514a`, in this container, on 12 December 2026.
 **T1. Remove dead code and stale tests (no output change).**
 - Remove `front.latest`, `LATEST_COUNT`, `latestOrder`, `investigationCards.facts`, `index-articles.njk` and `index-essays.njk` and their registrations.
 - Update `front-browser.mjs` to the 18 November front page.
-- Move `site/for-driver.md` to notes/.
+- Delete `site/for-driver.md`; git keeps its history. Moving it to notes/ would create a new public page, an output change.
 - Collapse site/README.md into one current description, with the history pointing to the dated notes.
 
 **T2. One publication predicate (no output change today).**
 - Add `isReleased(page)` in one module, used by `repo.js`, `front.js`, `model.js`, `feed.js`, `investigation-now.js`, `stories.js` and `overview.mjs`.
-- Keep today's semantics behind a single switch until the keeper decides the default (Q4). The golden diff must be empty.
+- Keep today's two rules as two named predicates (`isReleased` for listings, badges and the map; `isNotDraft` for feeds) until the keeper decides whether they should be one and what the default is (Q4). The golden diff must be empty.
 
-**T3. Contract tests for parsed conventions (no output change), then the P1 fix (output change).**
-- Add tests that run the site's parsers over the **real** repository files, not only fixtures. Every `### P-NNNN` heading parses; every "Flagged for review" line in the log yields a flag or "nothing"; every checkpoint name yields a date; every notice line parses; every investigation header path resolves.
+**T3. Contract tests for parsed conventions (no output change), then the P1 and P19 fixes (output change).**
+- Add tests that run the site's parsers over the **real** repository files, not only fixtures. Every `### P-NNNN` heading parses; every "Flagged for review" line in the log yields a flag or "nothing"; every checkpoint name yields a date; every notice line parses to the same set in `noticeDates` and `datedNotices` (P19); every investigation header path resolves.
 - These fail today on the flag (P1), which proves the method. Then fix `watchLog` to accept both forms.
-- Remove the duplicate proposals regex by having `schedule.js` take the keeper list from `check.py --json` (P16).
+- For the duplicated proposals regex (P16), either extend the readiness JSON additively with the proposals list, which changes the v1 contract and needs the model's owners to agree, or keep both and add a test that they return the same list.
 - Make `taskKind` use the `kind` column (P13). This may change wording on /schedule/, so review the diff.
 
 **T4. One membership rule and one "latest read" (output change).**
@@ -579,7 +582,7 @@ All runs were at `ab3514a`, in this container, on 12 December 2026.
 - Name the two "latest read" views distinctly, or base both on the schedule's done `observe` rows (P4).
 - Render the card's latest-piece link (P2).
 
-**T5. Mechanical lints for the editor's files (no output change).** Run in `npm test`, reporting on the real files:
+**T5. Mechanical lints for the editor's files (no output change).** Run as a separate, non-blocking CI step like the budget test, not inside `npm test`, whose failure stops the deploy. Make them blocking only if the keeper decides so (Q12). They report on the real files:
 - this-week.md: week window, items in the week, at most three `front` marks, no item older than the window, `today` length and ASCII, no `LHnnn` or `P-nnnn` codes in sentences;
 - learned.md: every path exists and is released, and no item predates its piece's latest notice or revision;
 - sections.md: summaries and short-title coverage;
@@ -595,7 +598,7 @@ The daily R-front review can then cite the lint result and confine itself to cla
 
 **T7. Decouple the lineage catalogue (no output change).**
 - Move `header.js`, `pageUrl`, `pieceInfo` and `inShortOf` to a neutral module imported by both `site/lib` and `scripts/lineage`.
-- Stop `overview.mjs` reading `site/sections.md`, or document it as an input.
+- Document `site/sections.md` as an input of `overview.mjs`. Ceasing to read it would change the knowledge map's labels and summaries, an output change.
 - Make lineage `check.py` write its results to an ignored path.
 
 **T8. CI hygiene (no output change; affects operations, so it needs the keeper's go-ahead).**
@@ -616,7 +619,7 @@ The daily R-front review can then cite the lint result and confine itself to cla
    - `front-browser.mjs` passes. No test rewrites a tracked file.
    - The schedule tests pass on Python 3.12 (CI) and 3.13.
 4. **Single sources.**
-   - `grep` finds one definition of the publication predicate and one investigation-membership function.
+   - `grep` finds one module defining the publication predicates (at most the two named in T2) and one investigation-membership function.
    - `schedule.js` and `check.py` no longer each hold the proposal-status regex.
    - No investigation id appears in `site/lib`.
 5. **No content change.** No file under articles/, essays/, studies/, investigations/, schedule/ (CSV and prompts), notes/ (other than this folder), AGENTS.md, runner.md or roles.md changes, except moving `site/for-driver.md` to notes/ if accepted.
@@ -638,7 +641,7 @@ The daily R-front review can then cite the lint result and confine itself to cla
 8. **Editor and reviewer scope.** Once lints cover the mechanical rules, may the daily front-page review drop those checks and focus on claims, sources and keeper-reserved boundaries?
 9. **corrections.md and releases.md.** Should their lists be generated from the pieces, with hand-written one-line summaries only?
 10. **Knowledge map.** Give lineage curation an owner and a schedule row, or retire the curated annotation layer and keep only the derived catalogue?
-11. **PHP watch.** Has the PHP log ended? If so, should the front page's watch strip and "Mondays and Thursdays" lede be retired, given the developing-story page keeps the thread?
+11. **PHP watch.** Has the PHP log ended? If so, should the watch strip and lede on `/watch/` and the "(Mondays and Thursdays)" line in the Now box on `/this-week/` be retired, given the developing-story page keeps the thread?
 12. **CI.** Which checks should block deploy, and should the lineage and collector checks run on every push to main?
 13. **Source links.** Should "From <path> in the repository" links pin the build's commit, so that a cited page's provenance does not drift?
 14. **Developing understanding.** Which material, if any, should a future "what we are working on" view aggregate? Should such a view be treated as a new summary that needs a research-safety assessment and a reader-and-inference review before it ships (§6.4)?
