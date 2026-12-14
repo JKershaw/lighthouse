@@ -1,0 +1,109 @@
+reads: 14
+counts.json top-level keys: ['counts', 'gets', 'mode', 'provider', 'read_label', 'script_sha256', 'user_agent']
+per-repository keys beyond approved set: none
+log entry key sets: [('body_kept', 'bytes', 'finish_utc', 'label', 'robots', 'sha256', 'start_utc', 'status'), ('body_kept', 'bytes', 'finish_utc', 'label', 'robots', 'sha256', 'start_utc', 'status', 'url')]
+
+read label                             R1                R2                R3                R4                R5
+ 1 read-2026-12-01T141454Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+ 2 read-2026-12-02T141331Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+ 3 read-2026-12-03T141231Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+ 4 read-2026-12-04T141103Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+ 5 read-2026-12-05T141102Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+ 6 read-2026-12-06T141106Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+ 7 read-2026-12-07T141136Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+ 8 read-2026-12-08T141112Z   429 None/None     429 None/None       200 389/389       200 191/191     429 None/None
+ 9 read-2026-12-09T141114Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+10 read-2026-12-10T141120Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+11 read-2026-12-11T141117Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+12 read-2026-12-12T141120Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+13 read-2026-12-13T141114Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+14 read-2026-12-14T141123Z   200 2236/2236     200 1257/1257       200 389/389       200 191/191       200 148/148
+hours between read starts: min 23.98 max 24.01
+first start 2026-12-01 14:14:54 last start 2026-12-14 14:11:23
+latest repository request time: 2026-12-14T14:11:24Z
+GETs per read: [6] log entries per read: [6]
+collector hashes: ['626e18a0339a94d012c9af5275729f79eff96a91a9e0972c6aa6571a7327c3f4']
+robots all allowed, recurring: True
+S1 (bytes, hash prefix) per read: [(210270, '4b24d933'), (210270, '4b24d933'), (210270, '4b24d933'), (212559, '43c1c21f'), (212559, '43c1c21f'), (212559, '43c1c21f'), (212559, '43c1c21f'), (212559, '43c1c21f'), (212559, '43c1c21f'), (212559, '43c1c21f'), (212559, '43c1c21f'), (212559, '43c1c21f'), (212559, 'd098ce94'), (212559, 'd098ce94')]
+
+classes per repository:
+  R1 {'public': 13, 'missing': 1} missing at reads [8] id_matches_hash at all 200: True distinct 200 body hashes: 1 30d==all-time at all 200: True
+  R2 {'public': 13, 'missing': 1} missing at reads [8] id_matches_hash at all 200: True distinct 200 body hashes: 1 30d==all-time at all 200: True
+  R3 {'public': 14} missing at reads [] id_matches_hash at all 200: True distinct 200 body hashes: 1 30d==all-time at all 200: True
+  R4 {'public': 14} missing at reads [] id_matches_hash at all 200: True distinct 200 body hashes: 1 30d==all-time at all 200: True
+  R5 {'public': 13, 'missing': 1} missing at reads [8] id_matches_hash at all 200: True distinct 200 body hashes: 1 30d==all-time at all 200: True
+
+removal intervals:
+  R1 never not public; no removal observed; last read 2026-12-14T14:11:24Z
+  R2 never not public; no removal observed; last read 2026-12-14T14:11:24Z
+  R3 never not public; no removal observed; last read 2026-12-14T14:11:24Z
+  R4 never not public; no removal observed; last read 2026-12-14T14:11:24Z
+  R5 never not public; no removal observed; last read 2026-12-14T14:11:24Z
+
+delta all-time between consecutive 200 answers:
+  R1: 12 changes, values [0], spans over gaps ['7->9 (47.99 h)']
+  R2: 12 changes, values [0], spans over gaps ['7->9 (47.99 h)']
+  R3: 13 changes, values [0], spans over gaps []
+  R4: 13 changes, values [0], spans over gaps []
+  R5: 12 changes, values [0], spans over gaps ['7->9 (47.99 h)']
+
+group sums of delta over consecutive read pairs:
+   1-> 2: A 0; B 0; five 0
+   2-> 3: A 0; B 0; five 0
+   3-> 4: A 0; B 0; five 0
+   4-> 5: A 0; B 0; five 0
+   5-> 6: A 0; B 0; five 0
+   6-> 7: A 0; B 0; five 0
+   7-> 8: A not formed; B not formed; five not formed
+   8-> 9: A not formed; B not formed; five not formed
+   9->10: A 0; B 0; five 0
+  10->11: A 0; B 0; five 0
+  11->12: A 0; B 0; five 0
+  12->13: A 0; B 0; five 0
+  13->14: A 0; B 0; five 0
+  span 7->9: A 0; B 0; five 0
+  span 1->14: A 0; B 0; five 0
+  pairs where all five formed: 11
+
+measure 4 (read 1 all-time minus Malspark 27 Nov):
+  R1: Malspark 1488, HF 2236, diff 748
+  R2: Malspark 458, HF 1257, diff 799
+  R3: Malspark 271, HF 389, diff 118
+  R4: Malspark 136, HF 191, diff 55
+  R5: Malspark 75, HF 148, diff 73
+  A: Malspark 1946, HF 3493, diff 1547
+  B: Malspark 482, HF 728, diff 246
+  five: Malspark 2428, HF 4221, diff 1793
+  five vs 26 Nov 1502: diff 2719
+
+last counts at last 200:
+  R1: read 14 at 2026-12-14T14:11:24Z: all-time 2236, 30-day 2236
+  R2: read 14 at 2026-12-14T14:11:24Z: all-time 1257, 30-day 1257
+  R3: read 14 at 2026-12-14T14:11:24Z: all-time 389, 30-day 389
+  R4: read 14 at 2026-12-14T14:11:24Z: all-time 191, 30-day 191
+  R5: read 14 at 2026-12-14T14:11:24Z: all-time 148, 30-day 148
+  A: 3493
+  B: 728
+  five: 4221
+
+string values in data files (to screen for names):
+   '*'
+   'A'
+   'Allow: /'
+   'B'
+   'Mozilla/5.0 (compatible; Lighthouse-research/1.0; +https://lighthouse.harbour.cat)'
+   'R1'
+   'R2'
+   'R3'
+   'R4'
+   'R5'
+   'S1'
+   'allowed by robots.txt'
+   'anthropic'
+   'https://malspark.com/blog/malicious-gguf-models-hugging-face/'
+   'missing'
+   'no: names are read in memory only (brief, Names)'
+   'no: never kept (brief, Collection)'
+   'outcome'
+   'public'
+   'recurring'
