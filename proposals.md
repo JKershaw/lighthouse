@@ -411,7 +411,8 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Why: whether "answered 200 with an unchanged counter" means a repository still served and not fetched, or one disabled and not served, changes how LH063's record reads; the documentation read allows both.
 - Cost: one gated read of five repositories with `expand[]=disabled` added, through LH063's collector with that one field approved, names kept as hashes, no body kept; or nothing, if the record can say "unknown" well enough. Chosen after the counts were seen, so post hoc; it cannot date a disabling, only say the state at the read.
 - Research safety: as LH063's thirteen gate conditions; adds one boolean field, no page or file.
-- Next step: the gate decides between this read, before LH063-record's reviews, or leaving the question unknown in the record.
+- Reader-and-inference review of LH063 0.1 ([R-0290](notes/R-0290-lh063-v01-reader.md), 14 December): recommends taking it before release, adding in the same run one read of the benign instrument-test repository's counter (to see whether the site's counters refresh at all), and writing down before the read how each outcome would change the record's In short; if declined, release with the question left unknown.
+- Next step: the gate decides between this read, before LH063's release, or leaving the question unknown in the record.
 
 ### P-0058 When Palo Alto's fixed PAN-OS hotfix builds were first released, from the vendor's own release notes
 

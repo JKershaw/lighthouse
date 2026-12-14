@@ -1,0 +1,12 @@
+reads: 14
+R1 200s: 13 statuses: [200, 429] distinct all-time: [2236] 30d==all-time: True
+R2 200s: 13 statuses: [200, 429] distinct all-time: [1257] 30d==all-time: True
+R3 200s: 14 statuses: [200] distinct all-time: [389] 30d==all-time: True
+R4 200s: 14 statuses: [200] distinct all-time: [191] 30d==all-time: True
+R5 200s: 13 statuses: [200, 429] distinct all-time: [148] 30d==all-time: True
+read-1 all-time: {'R1': 2236, 'R2': 1257, 'R3': 389, 'R4': 191, 'R5': 148} sum 4221
+minus Malspark 27 Nov: {'R1': 748, 'R2': 799, 'R3': 118, 'R4': 55, 'R5': 73} sum 1793
+elapsed 27 Nov -> read 1: 3.59 to 4.59 days
+implied mean recorded increase, all five: 390 to 499 per day (description only; fields and lag unknown)
+Malspark 26 -> 27 Nov: + 926 (their figures)
+read 1 -> read 14: +0 for every repository over 13.0 days
