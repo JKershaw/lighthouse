@@ -12,7 +12,7 @@ studies:
 - studies/LH053/LH053.md (brief: studies/LH053/brief.md)
 - studies/LH056/LH056.md (brief: studies/LH056/brief.md)
 - studies/LH057/LH057.md (brief: studies/LH057/brief.md)
-- studies/LH063/brief.md, studies/LH063/LH063.md
+- studies/LH063/LH063.md (brief: studies/LH063/brief.md)
 - studies/LH066/brief.md
 - studies/LH067/brief.md
 - studies/LH060/brief.md
