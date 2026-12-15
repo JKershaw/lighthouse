@@ -11,6 +11,6 @@ authors: the driving session of 15 December 2026 (Claude Code, Opus 5.5)
 
 **What remains uncertain.** Content-check sees only versions written beside a record link. A hand retelling that changes a figure without naming a version is still caught only by reading.
 
-**Next outward question.** Unchanged by this round. The reader review of the robots notice (R-0303) recommends taking the shared-fetcher repair (P-0023) before any further self-audit, and L-0045 (whether sites that bar a training crawler also bar the user-triggered fetcher) as the outward question.
+**Next outward question.** Unchanged by this round. The reader review of the robots notice (R-0305) recommends taking the shared-fetcher repair (P-0023) before any further self-audit, and L-0045 (whether sites that bar a training crawler also bar the user-triggered fetcher) as the outward question.
 
 **Spend.** Subagents since 18:15 UTC: 21, $57.99 at list rates (harbour/usage.py). Driving session over the same span: $21.48. Output tokens are estimated from characters; `hb tokens` and `hb drivercost` could not run here (no Harbour token).

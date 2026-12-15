@@ -21,7 +21,7 @@ review of that notice reads its item here again; if the item still holds
 unchanged, set `checked: YYYY-MM-DD (the note)`.
 -->
 date: 2026-12-08
-checked: 2026-12-15 (notes/R-0299-notices-2026-12-15-evidence.md)
+checked: 2026-12-15 (notes/R-0301-notices-2026-12-15-evidence.md)
 status: reviewed
 reviews:
 - notes/R-0069-front-learned-evidence.md

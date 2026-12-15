@@ -66,7 +66,7 @@ Drift audit rerun, cluster mfb ("When a model finds the bug"), site built 15 Dec
 - Fix that would stop it recurring: a required `model disclosure:` header for records and pieces whose investigation sets the rule, checked by a site test.
 
 ### D-mfb-9 Footer names commit 2f6fc5c, but the pages carry HEAD c7e2a6a's text
-- Surfaces: A: every page in the cluster, "Built from the repository on 15 December 2026, at commit 2f6fc5c." B: /articles/model-found-flaw-dates/ shows the colophon of c7e2a6a ("changes made in and after those reviews ... Version 1.1 released on 15 December 2026 by the driving session of the drift-fix round"), which differs from 2f6fc5c's articles/model-found-flaw-dates.md (`git diff 2f6fc5c c7e2a6a`), and site/_site holds notes/R-0301-…, which 2f6fc5c does not.
+- Surfaces: A: every page in the cluster, "Built from the repository on 15 December 2026, at commit 2f6fc5c." B: /articles/model-found-flaw-dates/ shows the colophon of c7e2a6a ("changes made in and after those reviews ... Version 1.1 released on 15 December 2026 by the driving session of the drift-fix round"), which differs from 2f6fc5c's articles/model-found-flaw-dates.md (`git diff 2f6fc5c c7e2a6a`), and site/_site holds notes/R-0303-…, which 2f6fc5c does not.
 - Authority: git: site/_site files dated 19:17:16 UTC, c7e2a6a committed 19:17:17 UTC, 2f6fc5c 19:13:35 UTC.
 - Kind: derived field wrong (site code)
 - Severity: cosmetic (site-wide, not only this cluster)

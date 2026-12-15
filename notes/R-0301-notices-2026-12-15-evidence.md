@@ -1,4 +1,4 @@
-# R-0299: evidence review of three notices of 15 December 2026
+# R-0301: evidence review of three notices of 15 December 2026
 
 **In short.** A fresh agent checked the three notices added on 15 December 2026, to the short form of where software updates go, to the piece on the dates of the model-found kernel flaw and to the essay on what the watch would see, with each one's `revised:` entry, colophon line and changed body text, and the changed sentence on the AI cost investigation page, against the full account and the latest reading they follow, LH036's record and SUSE table, R-0292, schedule rows LH038-revise and LH036-stop, LH038's brief, LH046's record 0.4 and its review notes. Every figure was reproduced from retained data with this review's own code: SUSE 42 of 121 at 16 November and 44 of 121 from 19 November to 14 December, and the long-term-support twin pattern already present at 16 November; GH Archive 79 of 116 re-check files from 8 November to 6 December, the three types always absent together, in 16 runs. Each notice says no more than its record, and each is the right kind. Three small fixes were made, none must-fix. Cleared.
 
@@ -120,7 +120,7 @@ Nothing must be fixed. Every figure matches, each notice is the right kind and s
 
 1. articles/short/where-software-updates-go.md, the notice: "the pooled count by more" now reads "the added-up count by more". The short form never uses "pooled" and calls the same count "added up" two sentences earlier, so this is a plain-words fix, not a change of meaning.
 2. releases.md, the 27 November release note: "(by 13 January 2027, since rescheduled to 14 to 31 January 2027, row LH038-revise)" now reads "(by 13 January 2027 as first written here; its schedule row, LH038-revise, sets 14 to 31 January 2027, after the watch stops)". Nothing shows a rescheduling: the row's window carries the brief's date of 4 November, and the piece's notice rightly treats "by 13 January" as a misreading. So "since rescheduled" told a different story from the Correction.
-3. site/learned.md: added `checked: 2026-12-15 (notes/R-0299-notices-2026-12-15-evidence.md)`, as that file's comment asks of the review of a new notice. Item 3, on the model-found piece, states neither corrected claim and holds unchanged; no other item's piece has a notice after 8 December (content-check reported only this one).
+3. site/learned.md: added `checked: 2026-12-15 (notes/R-0301-notices-2026-12-15-evidence.md)`, as that file's comment asks of the review of a new notice. Item 3, on the model-found piece, states neither corrected claim and holds unchanged; no other item's piece has a notice after 8 December (content-check reported only this one).
 
 ## Left for the round that releases these
 

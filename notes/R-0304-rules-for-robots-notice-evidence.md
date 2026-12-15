@@ -1,4 +1,4 @@
-# R-0302: evidence review of the later-evidence notice in "The web's rules for robots are mostly requests"
+# R-0304: evidence review of the later-evidence notice in "The web's rules for robots are mostly requests"
 
 **In short.** A fresh agent checked the notice of 15 December 2026 added under the byline of articles/rules-for-robots.md, with its new `revised:` line and Corrections bullet, against the LH047 record (version 0.6), the week-47 re-audit's judged table and the review outputs the record cites. Most of its figures reproduce exactly: 1,649, 2 and 3, 53 as 40 + 11 + 2, 159, no robots.txt breach through the shared tool, 97, 85, and the comparison's 12 and 2. Three things must be fixed. The "1,170" in the comparison is too small by 20 for what it is said to leave out (it should be 1,190, and the record carries the same slip). "159 can't be judged" rests on a way of counting unknowns that the record labels post hoc, and the sentence gives the cause as one tool when it is two tools plus notes that don't record the User-Agent. And the notice leaves out the limit the record itself gives as the reason the audits can't be compared as a trend: the later week saw only logged requests. Not cleared.
 
@@ -20,9 +20,9 @@ Nothing was fetched from the internet.
 
 ## What was reproduced
 
-Script: [R-0302-rules-for-robots-notice-evidence/check.py](R-0302-rules-for-robots-notice-evidence/check.py). Output: [check.out](R-0302-rules-for-robots-notice-evidence/check.out). Replay, offline, from the repository root:
+Script: [R-0304-rules-for-robots-notice-evidence/check.py](R-0304-rules-for-robots-notice-evidence/check.py). Output: [check.out](R-0304-rules-for-robots-notice-evidence/check.out). Replay, offline, from the repository root:
 
-    python3 -I notes/R-0302-rules-for-robots-notice-evidence/check.py
+    python3 -I notes/R-0304-rules-for-robots-notice-evidence/check.py
 
 It reads only the two committed judged tables. Results, each against the notice:
 
@@ -94,4 +94,4 @@ Not cleared. Apply M1 (in the notice and, with a dated correction, in the record
 - Optional points taken: "(27 if it isn't)"; the wall description labelled as made after seeing the rows; "counted" for "logged"; "we'd check"; the shared tool described where it is named; the 97 introduced as part of the 113.
 - Not taken: the page-requests-only comparison (12 of 988 against 2 of 969), because it is the reviewer's own post hoc computation and is in neither the record nor its reviews; a later re-audit can make it from data it has not read.
 
-These changes go to the reader-and-inference review (R-0303) and one recheck (R-0304).
+These changes go to the reader-and-inference review (R-0305) and one recheck (R-0306).

@@ -1,7 +1,7 @@
-"""R-0302: reproduce the figures in the 15 December 2026 later-evidence notice
+"""R-0304: reproduce the figures in the 15 December 2026 later-evidence notice
 of articles/rules-for-robots.md from the judged tables. Offline; reads only
 committed CSVs. Run from the repository root:
-    python3 -I notes/R-0302-rules-for-robots-notice-evidence/check.py
+    python3 -I notes/R-0304-rules-for-robots-notice-evidence/check.py
 """
 import csv
 from collections import Counter

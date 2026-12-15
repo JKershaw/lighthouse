@@ -1,7 +1,7 @@
-"""R-0303 reader review: set 8 November's breaches beside week 47's, rule by rule,
+"""R-0305 reader review: set 8 November's breaches beside week 47's, rule by rule,
 with and without LH041's collector, and with robots.txt reads and transcript-only
 requests set aside. Offline; reads the two committed judged tables only.
-Run from the repository root: python3 -I studies/LH047/review/r0303/compare_audits.py"""
+Run from the repository root: python3 -I studies/LH047/review/r0305/compare_audits.py"""
 import csv, collections
 from urllib.parse import urlsplit
 

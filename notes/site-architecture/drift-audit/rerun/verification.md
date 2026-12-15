@@ -104,5 +104,5 @@ It did not read notes/site-architecture/04-drift-audit.md or any commit message.
 - D-ref-14 and new disagreement 3: observations.md now points to each study's own page for its current version.
 - Commit-marker gap: the footer now marks a build with untracked files as uncommitted (ignored files, such as the built site, do not count).
 - New 1 and 2: LH041's and LH044's openings say when they were released; content-check now flags any record whose header says released while its In short says "not released" (a test covers it). programme.md's checkpoint of 9 November is dated history and is left as written.
-- New 4: settled by the release of LH047 0.7 after its recheck (R-0304); the record's header now reads `reviewed: 0.7`.
+- New 4: settled by the release of LH047 0.7 after its recheck (R-0306); the record's header now reads `reviewed: 0.7`.
 - New 5: home-page kickers use the piece's latest-change label (Corrected, Later evidence, Revised) from the same displayState as /articles/ (site/_includes/home.njk).
