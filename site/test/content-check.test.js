@@ -30,7 +30,7 @@ test('learned: items name released pieces, reviews exist, and a later notice ask
   const problems = checkLearned(source, repo);
   assert.deepEqual(problems, [
     'site/learned.md: review notes/R-9999.md is not in the repository',
-    'site/learned.md item 1: articles/a.md has a notice of 2026-11-20, after this file\'s date 2026-11-18; check the item still holds',
+    'site/learned.md item 1: articles/a.md has a notice of 2026-11-20, after this file\'s date 2026-11-18; check the item still holds, then set checked:',
     'site/learned.md item 2: articles/b.md is not released',
     'site/learned.md item 3: articles/c.md is not in the repository',
     'site/learned.md item 4: not "path | headline | sentence"',

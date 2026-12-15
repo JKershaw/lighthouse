@@ -368,7 +368,7 @@ def is_bot(name, email):
 def authorship(d, m):
     first_line = m['msg'].splitlines()[0] if m['msg'] else ''
     info = dict(author_is_bot='yes' if is_bot(m['an'], m['ae']) else 'no', bot_name=m['an'] if is_bot(m['an'], m['ae']) else '',
-                committer_class='GitHub web' if m['ce'].lower() == '[email withheld by Lighthouse]' else ('bot' if is_bot(m['cn'], m['ce']) else 'person'),
+                committer_class='GitHub web' if m['ce'].lower() == 'noreply@github.com' else ('bot' if is_bot(m['cn'], m['ce']) else 'person'),
                 merge='yes' if len(m['parents']) > 1 else 'no', merged_tip_author_is_bot='', merged_tip_bot='',
                 message_first_line=first_line[:160], security_word='', ai_coauthor='', bot_coauthor='')
     text = m['msg']
