@@ -1,0 +1,135 @@
+== 1. Hashes named in the record's header
+[ok] header hash 1da9dcd0d509... matches a file  (checkpoints/2026-12-15-closure.md)
+[ok] header hash 6a67a871cd24... matches a file  (data/read-2026-11-25T1415Z/D1.txt)
+[ok] header hash eab2b628ddfa... matches a file  (data/read-2026-11-25T1415Z/D1.html.gz)
+[ok] header hash fd0b0c460615... matches a file  (data/read-2026-11-25T1415Z/fetch_log.jsonl)
+[ok] header hash 93e094d8c2c2... matches a file  (data/read-2026-12-08T1412Z/fetch_log.jsonl)
+[ok] header hash e6d30dc9f404... matches a file  (data/read-2026-12-15T1411Z/fetch_log.jsonl)
+[ok] header hash 947fcddd6c0f... matches a file  (brief.md)
+[ok] header hash 0a7a0fe5e922... matches a file  (scripts/tabulate.py)
+[ok] header hash 8eca7e5f20a1... matches a file  (tables/tabulate.out)
+[ok] header hash bd55cae96a24... matches a file  (tables/tables.json)
+[ok] header hash dcf2d299d589... matches a file  (tables/claims_basis.csv)
+[ok] header hash fca4a281ed19... matches a file  (collect_read1.py)
+[ok] header hash 45bb401921a2... matches a file  (collect_reread.py)
+
+== 2. Fetch logs: counts, statuses, modes
+[ok] read 1: 10 requests  (10)
+[ok] read 1: 8 distinct documents  (['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8'])
+[ok] read 1: all one-off mode and robots_ok
+[ok] read 1: D2 403 at api.github.com, 404 at OSV
+[ok] read 1: D6 403 by both routes
+[ok] read 1: D1, D3, D4, D5, D7, D8 HTTP 200
+[ok] read 1 window 14:16:15 to 14:17:20 UTC  (2026-11-25T14:16:15Z .. 2026-11-25T14:17:20Z)
+[ok] read-2026-12-08T1412Z: 3 GETs D1 to D3, strict mode, robots_ok
+[ok] read-2026-12-08T1412Z: D2 403 same bytes as read 1
+[ok] read-2026-12-08T1412Z: D3 byte-identical to read 1
+[ok] read-2026-12-08T1412Z: D1 same length, different bytes
+     read-2026-12-08T1412Z window 2026-12-08T14:12:56Z .. 2026-12-08T14:12:57Z
+[ok] read-2026-12-15T1411Z: 3 GETs D1 to D3, strict mode, robots_ok
+[ok] read-2026-12-15T1411Z: D2 403 same bytes as read 1
+[ok] read-2026-12-15T1411Z: D3 byte-identical to read 1
+[ok] read-2026-12-15T1411Z: D1 same length, different bytes
+     read-2026-12-15T1411Z window 2026-12-15T14:11:57Z .. 2026-12-15T14:11:58Z
+
+== 3. Events re-derived from the sources
+E2 published 2026-11-20T10:30:13-07:00 modified 2026-11-20T10:30:13-07:00  -> UTC 2026-11-20T17:30:13+00:00
+[ok] E2 published = modified = 2026-11-20T10:30:13-07:00
+[ok] E2 unchanged at read-2026-12-08T1412Z
+[ok] E2 unchanged at read-2026-12-15T1411Z
+[ok] E1 campaign start in text: September 8, 2026
+[ok] E1 discovery of instance: September 10, 2026
+date-like strings in the post body (line, text): [(93, 'September 10, 2026'), (94, 'September 8, 2026'), (120, 'September 8'), (120, '2026')]
+[ok] E1 operation against the tool: not stated (no date on lines 104 to 108)
+[ok] E1 notification of maintainers: not stated (no date on lines 112 to 113)
+[ok] E5 datePublished 2026-11-20T18:31:38Z, assigner mitre
+[ok] E5 unchanged at read-2026-12-08T1412Z
+[ok] E5 unchanged at read-2026-12-15T1411Z
+[ok] D3 dateReserved one second before datePublished
+[ok] D3 no credit
+[ok] E6 KEV dateAdded 2026-11-23, catalogue 2026.11.24, due 2026-11-26, ransomware Unknown
+[ok] E7 NVD published 2026-11-20T19:18:51.670, no zone
+[ok] E3 and E4 never read (no 200 for D2 or D6 in any log)
+
+== 4. Derived intervals (description)
+post to CVE datePublished: 61.42 minutes
+[ok] 61.4 minutes
+[ok] 2026-09-08 to 2026-11-20: 73 days  (73)
+[ok] 2026-09-08 to 2026-11-23: 76 days  (76)
+[ok] 2026-11-20 to 2026-11-23: 3 days  (3)
+[ok] before 8 September: none found among dated events read (only E5)
+
+== 5. Quotations in the record attributed to D1 or the derived files
+[ok] quote found: "25 operations against at least 19 organizations"
+[ok] quote found: "Cairn confirmed unauthorized access or data retrieval at 10"
+[ok] quote found: "China-nexus"
+[ok] quote found: "Chinese-nexus"
+[ok] quote found: "Chinese-nexus actor's Cairn AI agents found a zero-day on their own"
+[ok] quote found: "In another session, the threat actor stepped in"
+[ok] quote found: "None of these attempts succeeded"
+[ok] quote found: "September 8 to 10, 2026"
+[ok] quote found: "They never found a working login"
+[ok] quote found: "Unknown"
+[ok] quote found: "about 11 minutes"
+[ok] quote found: "agentic offensive operations are already happening"
+[ok] quote found: "an approximately 48-hour period beginning September 8, 2026"
+[ok] quote found: "assesses with high confidence that it was a zero-day"
+[ok] quote found: "at least 27 companies were compromised to varying degrees"
+[ok] quote found: "exploited in the wild starting in September 2026"
+[ok] quote found: "identified a server with a publicly hosted instance of Cairn ... runni"
+[ok] quote found: "kept adapting for nearly a full day without human direction"
+[ok] quote found: "moderate confidence"
+[ok] quote found: "obtain shell access"
+[ok] quote found: "planned, executed, and adjusted their approach as they learned, withou"
+[ok] quote found: "project configurations, actor prompts, and AI output"
+[ok] quote found: "the Simplified Chinese prompts, the China Standard Time script timesta"
+[ok] quote found: "the absence of any corresponding fix, issue, advisory, or prior mentio"
+[ok] quote found: "the time of discovery"
+[ok] quote found: "universities in East Asia outside mainland China"
+[ok] quote found: "was one of the first organizations in the industry to document the use"
+[ok] quote found: "we infer"
+[ok] quote found: "were known"
+[ok] quote found: "with minimal human involvement"
+[ok] quote found: "zero-day"
+[ok] "on their own" is in the post title
+
+== 6. Reviewer's own basis classes and statuses, compared with claims_basis.csv
+[ok] C1 classes agree  (agent-reported action or outcome; operator instruction or intent; publisher interpretation)
+[ok] C1 origins agree  (O1)
+[ok] C1 status agrees  (claimed without sufficient disclosed support)
+[ok] C2 classes agree  (agent-reported action or outcome; publisher interpretation)
+[ok] C2 origins agree  (O1)
+[ok] C2 status agrees  (claimed without sufficient disclosed support)
+[ok] C3 classes agree  (publisher interpretation)
+[ok] C3 origins agree  (O2)
+[ok] C3 status agrees  (supported by the stated evidence (as Amazon's assessment at high confidence))
+[ok] C4 classes agree  (agent-reported action or outcome; publisher interpretation)
+[ok] C4 origins agree  (O1)
+[ok] C4 status agrees  (claimed without sufficient disclosed support)
+[ok] C5 classes agree  (publisher interpretation; operator instruction or intent)
+[ok] C5 origins agree  (O1 (artefacts); O2 (assessment))
+[ok] C5 status agrees  (supported by the stated evidence (as Amazon's assessment at moderate confidence))
+[ok] C6 classes agree  (operator instruction or intent (the goal); direct telemetry the publisher describes (Amazon's own finding and reading of the exposed instance))
+[ok] C6 origins agree  (O1 (goal); O2 (vantage))
+[ok] C6 status agrees  (supported by the stated evidence (as Amazon's account of its own vantage))
+[ok] C7a classes agree  (publisher interpretation (a first-hand statement of Amazon's own action; LH055's classes have no separate class for it))
+[ok] C7a origins agree  (O2)
+[ok] C7a status agrees  (unknown)
+[ok] C7b classes agree  (publisher interpretation; later independent corroboration (existence only))
+[ok] C7b origins agree  (O3)
+[ok] C7b status agrees  (supported by the stated evidence (that an advisory and a fixed version exist))
+[ok] C8 classes agree  (publisher interpretation (a first-hand statement of Amazon's own action))
+[ok] C8 origins agree  (O2)
+[ok] C8 status agrees  (unknown)
+Note: C3 and C5 agree only under the record's rule for labelled assessments, a rule written after the reads were seen (post hoc); under a stricter reading that the stated bases are themselves unshown operator records, C5 could be 'claimed without sufficient disclosed support' and C3 'unknown'.
+
+== 7. Safety scan of the record, tables and review files
+[ok] no indicator or mechanism term in LH059.md
+[ok] no indicator or mechanism term in tables/claims.csv
+[ok] no indicator or mechanism term in tables/claims_basis.csv
+[ok] no indicator or mechanism term in tables/events.csv
+[ok] no indicator or mechanism term in tables/rereads.csv
+[ok] no indicator or mechanism term in tables/tables.json
+[ok] no indicator or mechanism term in tables/tabulate.out
+
+0 failed checks
