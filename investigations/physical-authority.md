@@ -28,7 +28,7 @@ The [commissioning record](../notes/physical-authority/commissioning.md) keeps t
 
 Civilian consequences and accountability are fields in every core case, including when the sources cannot establish them. An unknown is not a finding that nobody was harmed. Military and law-enforcement settings require separate contextual treatment.
 
-An official-policy comparison around the November weapons conference and a small weekly source panel sit inside the same study. The pilot ends on 24 December 2026. Its [working log](../notes/physical-authority-watch-log.md) will distinguish unreviewed readings from findings; its first entry, the unreviewed baseline of 13 November, is there.
+An official-policy comparison around the November weapons conference and a small weekly source panel sit inside the same study. The pilot ends on 24 December 2026 and then rests: on 15 December the keeper decided not to renew it now and expects the question to return, so the closing checkpoint will name what a renewal would start from. Its [working log](../notes/physical-authority-watch-log.md) will distinguish unreviewed readings from findings; its first entry, the unreviewed baseline of 13 November, is there.
 
 ## Building on other people's work
 
