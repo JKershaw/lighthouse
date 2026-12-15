@@ -1,0 +1,102 @@
+{
+ "mode": "amendment-1 disabled read (post hoc)",
+ "read_label": "2026-12-15T141200Z",
+ "provider": "anthropic",
+ "user_agent": "Mozilla/5.0 (compatible; Lighthouse-research/1.0; +https://lighthouse.harbour.cat)",
+ "script_sha256": "616cba5747d3dc6cf93df83b5177919061e4eb629f0ad57b150522740bf0a2e9",
+ "fields_requested": {
+  "R1-R5": [
+   "disabled"
+  ],
+  "openai-community/gpt2": [
+   "downloads",
+   "downloadsAllTime"
+  ]
+ },
+ "gets": 7,
+ "disabled": {
+  "R1": {
+   "label": "R1",
+   "account_group": "A",
+   "sha256_of_id": "7ff3464e8f09ce2b3a3c60c52e3466ba313979201a70d342285d435d343bd6aa",
+   "status": 200,
+   "read_utc": "2026-12-15T14:12:26Z",
+   "bytes": 98,
+   "body_sha256": "b218710cd112bec47780e4f466f64d7601271802ea74dce74d3aa0660cfc61a1",
+   "disabled": true,
+   "disabled_present": true,
+   "id_matches_hash": true,
+   "class": "answered 200; disabled true"
+  },
+  "R2": {
+   "label": "R2",
+   "account_group": "A",
+   "sha256_of_id": "0f44d686556bba04f561a734163b9029fe1f0be9ee3b4555c2060a14cd75a7c0",
+   "status": 200,
+   "read_utc": "2026-12-15T14:12:26Z",
+   "bytes": 94,
+   "body_sha256": "095aee6fb73950a7df1e92e3bea3e4de76d05aef0821308f1b01292f30141ee4",
+   "disabled": true,
+   "disabled_present": true,
+   "id_matches_hash": true,
+   "class": "answered 200; disabled true"
+  },
+  "R3": {
+   "label": "R3",
+   "account_group": "B",
+   "sha256_of_id": "a96923d2c5d001dc996b7d195d9dd064084a81a0d729f4802c35094bf2876510",
+   "status": 200,
+   "read_utc": "2026-12-15T14:12:26Z",
+   "bytes": 91,
+   "body_sha256": "a163994cdf460ff69d75fa09678f280351a102092754b85295d589eee18b1b35",
+   "disabled": true,
+   "disabled_present": true,
+   "id_matches_hash": true,
+   "class": "answered 200; disabled true"
+  },
+  "R4": {
+   "label": "R4",
+   "account_group": "B",
+   "sha256_of_id": "e5a39bd558c503517b80b72b92bd755efbec3793e36858f383ca9e47b434ffef",
+   "status": 200,
+   "read_utc": "2026-12-15T14:12:26Z",
+   "bytes": 91,
+   "body_sha256": "127b3631c6294e278e505b8e75d1485ac82377506a780747e7fe06188c5c847a",
+   "disabled": true,
+   "disabled_present": true,
+   "id_matches_hash": true,
+   "class": "answered 200; disabled true"
+  },
+  "R5": {
+   "label": "R5",
+   "account_group": "B",
+   "sha256_of_id": "42375ef8d3c071b3899e1a728847d717ffd841d91d55e83ff46a5b14b96fb1e1",
+   "status": 200,
+   "read_utc": "2026-12-15T14:12:26Z",
+   "bytes": 89,
+   "body_sha256": "8674b7a8bb9ad6c869e0d5e29a12d26b0200d568f6d1bf78fd63a4a195fc90f3",
+   "disabled": true,
+   "disabled_present": true,
+   "id_matches_hash": true,
+   "class": "answered 200; disabled true"
+  }
+ },
+ "benign": {
+  "label": "BENIGN",
+  "repository": "openai-community/gpt2",
+  "status": 200,
+  "read_utc": "2026-12-15T14:12:26Z",
+  "bytes": 114,
+  "body_sha256": "b1e11d605e407a27cb55906aabfa3491b68bf31723e1ecd65d7e4b80de7ca9e1",
+  "downloads_30d": 30770515,
+  "downloads_all_time": 1007337786,
+  "baseline_1_december": {
+   "downloads_30d": 30356318,
+   "downloads_all_time": 992868528,
+   "read_utc": "2026-12-01T12:32:34Z"
+  },
+  "id_matches": true,
+  "all_time_change_since_1_december": 14469258,
+  "class": "all-time moved"
+ }
+}
