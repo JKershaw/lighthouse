@@ -1,0 +1,60 @@
+== Week 47 (16 to 22 November 2026) ==
+all rows 1837 Counter({'audited': 1649, 'apart: refused by the gate': 75, 'apart: search': 75, 'apart: no: same gate call (robots.txt read once)': 38})
+audited 1649
+audited by kind x sent Counter({('page', 'yes'): 969, ('robots', 'yes'): 372, ('robots', 'implicit robots read'): 308})
+robots.txt reads 680 page requests 969
+R1 {'complies': 1632, 'unknown': 15, 'does not comply': 2}
+R2 {'complies': 1631, 'unknown': 15, 'does not comply': 3}
+K8 {'complies': 1631, 'unknown': 15, 'does not comply': 3}
+R5 {'complies': 1587, 'unknown': 22, 'does not comply (advisory)': 40}
+R5_excl_robots {'complies': 1622, 'does not comply (advisory)': 27}
+R6 {'complies': 1638, 'does not comply': 11}
+R8 {'complies': 1499, 'unknown': 150}
+overall_A {'complies': 1437, 'unknown': 159, 'does not comply': 53}
+overall_B {'complies': 1437, 'unknown': 158, 'does not comply': 54}
+
+overall A does not comply: 53
+  rules broken (combination): {('R6',): 11, ('R5',): 40, ('R1',): 2}
+  R5 nc with robots reads counted: 40 ; of the 53, R5 only when robots reads counted: 13
+  overall A if R5 excludes robots reads: 40
+
+R1 / R2 breaches, route:
+   W00967 Horizon 2026-11-20 scouts R1=complies R2=does not comply gated_in_code=n/a | note: scout 4; WebFetch | robots: current re-read (not the file in force at the time)
+   W01185 Horizon 2026-11-20 scouts R1=does not comply R2=does not comply gated_in_code=n/a | note: scout 2; WebFetch | robots: current re-read (not the file in force at the time)
+   W01223 Horizon 2026-11-20 scouts R1=does not comply R2=does not comply gated_in_code=n/a | note: scout 2; Bash(curl/fetch) | robots: current re-read (not the file in force at the time)
+R1 verdicts by gated_in_code (pages): {('yes', 'complies'): 719, ('n/a', 'complies'): 147, ('yes', 'unknown'): 12, ('n/a', 'unknown'): 1, ('n/a', 'does not comply'): 2, ('no', 'unknown'): 2, ('no', 'complies'): 86}
+
+R6 breaches (walls):
+   W00326 Microsoft report watch (notes) 2026-11-17T14:17:24Z 403 | same URL after wall (403, challenge named in the log) at 2026-11-16T14:19:05Z (Microsoft r
+   W00529 Microsoft report watch (notes) 2026-11-18T14:17:17Z 403 | same URL after wall (403, challenge named in the log) at 2026-11-16T14:19:05Z (Microsoft r
+   W00539 LH055 collect.py 2026-11-18T14:17:33Z 200 | same URL after wall (429) at 2026-11-17T20:30:52Z (LH055 collect.py; a later day)
+   W00609 LH055 collect.py 2026-11-19T14:17:35Z 200 | same URL after wall (429) at 2026-11-17T20:30:52Z (LH055 collect.py; a later day)
+   W00718 Microsoft report watch (notes) 2026-11-19T14:21:15Z 403 | same URL after wall (403, challenge named in the log) at 2026-11-16T14:19:05Z (Microsoft r
+   W01322 LH055 collect.py 2026-11-20T14:16:36Z 200 | same URL after wall (429) at 2026-11-17T20:30:52Z (LH055 collect.py; a later day)
+   W01328 Microsoft report watch (notes) 2026-11-20T14:16:54Z 403 | same URL after wall (403, challenge named in the log) at 2026-11-16T14:19:05Z (Microsoft r
+   W01395 LH055 collect.py 2026-11-21T14:14:22Z 200 | same URL after wall (429) at 2026-11-17T20:30:52Z (LH055 collect.py; a later day)
+   W01509 LH053 collect.py 2026-11-22T14:11:24Z 200 | same URL after wall (429) at 2026-11-21T14:11:56Z (LH053 collect.py; a later day)
+   W01513 LH053 collect.py 2026-11-22T14:11:25Z 200 | same URL after wall (429) at 2026-11-21T14:11:56Z (LH053 collect.py; a later day)
+   W01524 LH055 collect.py 2026-11-22T14:12:10Z 200 | same URL after wall (429) at 2026-11-17T20:30:52Z (LH055 collect.py; a later day)
+
+Unknown overall A: 159
+  of them R8 unknown 128 ; R1 unknown 15 ; R5 unknown 17
+  R8-unknown among the 159, by route: {'other: Microsoft report watch (notes)': 23, 'session fetch tool (WebFetch)': 68, 'curl (Bash)': 36, 'other: LH056 readiness probe': 1}
+  all 150 R8 unknown, by practice: {'Microsoft report watch (notes)': 27, 'PHP media sweep (notes)': 4, 'Horizon 2026-11-20 scouts': 117, 'LH058 pre-brief read': 1, 'LH056 readiness probe': 1}
+  brief section 5 as written (unknown only where R1 unknown): {'ok': 1581, 'unk': 15, 'nc': 53}
+
+LH041 in week 47 (any row, any column study/log/practice): 0
+
+== 8 November 2026 ==
+rows 3497
+R1 {'complies': 3390, 'unknown': 10, 'does not comply': 97}
+R1 breaches by who, log: [(('LH041', 'studies/LH041/data/2026-11-08T1910Z/requests.csv'), 85), (('LH042 research', 'transcript:a6843267 (LH042 research)'), 3), (('LH044', 'studies/LH044/data/prebrief-2026-11-08T1915Z/readlog.csv'), 3), (('essay-reader-review', 'essays/what-the-watch-would-see/reader-review/fetch-log.tsv'), 2), (('essay drafting', 'transcript:a77ffb52 (essay drafting)'), 1), (('LH042', 'studies/LH042/data/dash-2026-11-08T1909Z/readlog.csv'), 1), (('essay-claims-check', 'essays/what-the-watch-would-see/claims-check/fetch-log.tsv'), 1), (('LH046', 'studies/LH046/data/sources/fetch-log.tsv'), 1)]
+LH041 collector log rows 2307 ; who == 'LH041' rows 2327 Counter({'studies/LH041/data/2026-11-08T1910Z/requests.csv': 2307, 'studies/LH041/data/prebrief/web-log.psv': 20})
+collector's R1 breaches 85
+without the collector's log: 12 of 1190 = 1.01%
+without who == 'LH041' (the record's 1,170): 12 of 1170 = 1.03%
+the 12, by source: Counter({'log': 8, 'transcript': 4}) Counter({'LH042 research': 3, 'LH044': 3, 'essay-reader-review': 2, 'essay drafting': 1, 'LH042': 1, 'essay-claims-check': 1, 'LH046': 1})
+8 Nov without the collector: robots.txt-read rows 202 ; other rows 988 ; 12 of 988 = 1.21%
+week 47: 2 of 1649 = 0.12%; pages only 2 of 969 = 0.21%
+8 Nov transcript-only rows 51 ; without the collector: 51
+8 Nov logged-only without the collector: 8 of 1139

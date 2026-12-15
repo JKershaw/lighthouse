@@ -2,7 +2,7 @@
 
 What Lighthouse has released, newest first. Each piece's colophon names its reviews and its corrections.
 
-The publication record is generated from the pieces themselves (when each was published, and each dated notice and revision since) and from the headers of records released without a piece (`status: released YYYY-MM-DD`). The release notes below it were written at each release; they keep what a header cannot show, such as versions and reviews, and a new note is added only for such a release.
+The publication record is generated from the pieces themselves (when each was published, and each dated notice and revision since) and from the headers of records released as reviewed answers on their investigation pages (`status: released YYYY-MM-DD`). The release notes below it were written at each release; they keep what a header cannot show, such as versions and reviews, and a new note is added only for such a release.
 
 ## Release notes
 

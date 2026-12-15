@@ -10,6 +10,10 @@ Usage:
 Import:
   from redact_emails import redact_bytes                 for collectors, before writing a body
 Binary files (PDF, ZIP, images, gzip) are skipped; their text conversions are redacted.
+Kept, because they reach no person: addresses at domains reserved for examples and
+tests (RFC 2606, RFC 6761) and a few service no-reply addresses that code compares
+against. A letter that ends a backslash escape (the "n" of "\n") is not read as
+part of an address, so a "\n@decorator" in code is left alone.
 """
 import hashlib, os, re, sys
 
@@ -20,10 +24,32 @@ EMAIL_ENC = re.compile(rb"[A-Za-z0-9._%+-]+(?:\\u0040|%40|&#64;)[A-Za-z0-9-]+(?:
 BINARY_EXT = {".pdf", ".zip", ".gz", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2", ".parquet"}
 
 
+RESERVED = re.compile(rb"(?:^|\.)(?:example\.(?:com|net|org)|example|invalid|test|localhost)$", re.I)
+SERVICE = {b"noreply@github.com"}
+
+
+def _sub(pattern, b):
+    n = 0
+    def repl(m):
+        nonlocal n
+        addr, keep = m.group(0), b""
+        if m.start() and b[m.start() - 1:m.start()] == b"\\":
+            # the first letter belongs to an escape such as "\n"; the address starts after it
+            keep, addr = addr[:1], addr[1:]
+            if addr.startswith(b"@"):
+                return keep + addr
+        domain = re.split(rb"@|\\u0040|%40|&#64;", addr)[-1]
+        if RESERVED.search(domain) or addr.lower() in SERVICE:
+            return keep + addr
+        n += 1
+        return keep + PLACEHOLDER
+    return pattern.sub(repl, b), n
+
+
 def redact_bytes(b):
     """Return (redacted bytes, number of addresses replaced)."""
-    b, n1 = EMAIL.subn(PLACEHOLDER, b)
-    b, n2 = EMAIL_ENC.subn(PLACEHOLDER, b)
+    b, n1 = _sub(EMAIL, b)
+    b, n2 = _sub(EMAIL_ENC, b)
     return b, n1 + n2
 
 

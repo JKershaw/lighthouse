@@ -65,10 +65,10 @@ export function releaseIndex(repo) {
   for (const n of notices.shorts) {
     if (!mainKey.has(`${n.iso} ${n.kind} ${fullOf.get(n.pieceUrl)}`)) events.push({ iso: n.iso, what: n.label, title: n.title, url: n.url, note: 'its short form' });
   }
-  // A record released without a piece, from its own header (status: released YYYY-MM-DD).
+  // A record released as a reviewed answer on its investigation page, from its own header (status: released YYYY-MM-DD).
   for (const study of repo.studies || []) {
     const w = study.writeup;
-    if (w && w.record && w.record.released && w.record.releasedIso) events.push({ iso: w.record.releasedIso, what: 'Record', title: w.title, url: study.url, note: 'released as a reviewed record, no piece' });
+    if (w && w.record && w.record.released && w.record.releasedIso) events.push({ iso: w.record.releasedIso, what: 'Record', title: w.title, url: study.url, note: /carried/.test(w.record.status || '') ? 'released as a reviewed record, also carried by a piece' : 'released as a reviewed record, no piece' });
   }
   const days = [];
   for (const e of events.sort((a, b) => b.iso.localeCompare(a.iso))) {
