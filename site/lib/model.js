@@ -8,7 +8,7 @@
 
 // The three statuses a reader meets, one badge each, the same everywhere.
 export const STATUS = {
-  reviewed: { label: 'Reviewed', title: 'Checked against its sources by fresh agents before release' },
+  reviewed: { label: 'Reviewed', title: 'Its current version has completed its reviews' },
   provisional: { label: 'Provisional', title: 'Its current version has not completed its reviews, and may change' },
   live: { label: 'Live', title: 'Unreviewed, read today or recently, and dated' },
 };

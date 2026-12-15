@@ -153,8 +153,8 @@ test("a dated notice in the text counts as a substantive update in listings", ()
   assert.equal(short.revised, "26 September 2026");
   assert.equal(short.revisedLabel, "Corrected");
   assert.equal(short.revisions.length, 0);
-  // The full piece's header item and its Later evidence notice fall on the same day.
-  assert.equal(repo.byPath["articles/updated.md"].revisedLabel, "Revised");
+  // The full piece's header item and its Later evidence notice fall on the same day: the notice names it.
+  assert.equal(repo.byPath["articles/updated.md"].revisedLabel, "Later evidence");
   assert.deepEqual(noticeDates("> **Later evidence, 1 May 2026.** X\n\n> A plain quotation.\n\n> **Note, 2 May 2026.** Y").map((n) => n.kind), ["later-evidence"]);
   // An unreadable header date is ignored rather than breaking the build.
   const bad = pieceInfo({ fields: [{ key: "published", value: "2026-13-45", items: [] }] }, "# T\n\nOpening.\n\n*3 March 2025 · Lighthouse*\n", 0);
@@ -401,7 +401,8 @@ test("a study lists its checkpoints newest first, and a checkpoint moves its las
 
 test("in short: a document's plain opening, else its answer or question", () => {
   assert.deepEqual(inShortOf("# T\n\n**Study:** x.\n\n**In short.** A plain *summary* with a [link](a.md).\n\n## Answer\n\nDense."), { inShort: "A plain summary with a link.", inShortFrom: "in short" });
-  assert.equal(inShortOf("# T\n\nIntro.\n\nIn short: no KEV listing.\n\nMore.").inShort, "no KEV listing.");
+  assert.equal(inShortOf("# T\n\nIntro.\n\nIn short: no KEV listing.\n\nMore.").inShort, "no KEV listing. More.");
+  assert.equal(inShortOf("# T\n\nIn short: no KEV listing.\n\nRead at 14:00 UTC.").inShort, "no KEV listing.");
   assert.deepEqual(inShortOf("# T\n\n## Answer\n\nThe answer so far.\n\nMore."), { inShort: "The answer so far.", inShortFrom: "answer" });
   assert.equal(inShortOf("# T\n\n## Question\n\nWhat moves?\n").inShortFrom, "question");
   assert.equal(inShortOf("# T\n\n## Answer\n\n| a | b |\n").inShort, "");

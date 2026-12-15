@@ -13,5 +13,5 @@ test('status is explicit, notices and header revisions combine, and earlier edit
  const header=parseHeader('status: released\ndeveloping: true\nnext-revision: After reviewed evidence changes.\n\n# T');
  const info=revisionInfo(header,body,[{time:Date.UTC(2026,9,24),iso:'2026-10-24',date:'24 October 2026',text:'An explicit header revision.'}]);
  assert.equal(info.displayState,'Developing');assert.equal(info.nextRevision,'After reviewed evidence changes.');assert.deepEqual(info.revisionHistory.map(r=>r.iso),['2026-10-27','2026-10-24','2026-10-23']);assert.equal(info.revisionHistory[0].earlierEdition.target,'https://example.test/v1');assert.equal(info.revisionHistory[2].earlierEdition,null);
- assert.equal(revisionInfo(null,body).displayState,'Revised');assert.equal(revisionInfo(null,'# A piece').displayState,'Released');assert.equal(revisionInfo(header,body,[],true).displayState,'Draft');assert.equal(revisionInfo(null,'Will be revised at day 30.').nextRevision,'');
+ assert.equal(revisionInfo(null,body).displayState,'Corrected');assert.equal(revisionInfo(null,'# A piece').displayState,'Released');assert.equal(revisionInfo(header,body,[],true).displayState,'Draft');assert.equal(revisionInfo(null,'Will be revised at day 30.').nextRevision,'');
 });

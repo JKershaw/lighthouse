@@ -28,9 +28,9 @@ test('a released current account is the answer with its own status; otherwise th
   // A released account without a review note carries no Reviewed label.
   assert.equal(investigationNow(inv({ current: { path: 'articles/b.md' } }), repo, schedule).answer.status, 'released');
   // A current account that is not released is not shown as the answer.
-  assert.equal(investigationNow(inv({ current: { path: 'articles/d.md' } }), repo, schedule).answer.status, 'provisional');
+  assert.equal(investigationNow(inv({ current: { path: 'articles/d.md' } }), repo, schedule).answer.status, ''); // no badge: no version is under review
   const without = investigationNow(inv({ pieces: [{ path: 'articles/b.md' }, { path: 'essays/c.md' }, { path: 'articles/a.md', draft: true }] }), repo, schedule);
-  assert.equal(without.answer.status, 'provisional');
+  assert.equal(without.answer.status, '');
   assert.deepEqual(without.reading, { title: 'An essay', url: '/essays/c/', kind: 'Latest essay' });
   assert.equal(without.pieces, 2);
 });

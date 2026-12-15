@@ -3,7 +3,7 @@
   <p class="kicker">{% if story.ended %}Developing story, ended{% else %}Developing story{% endif %}</p><h1>{{ story.title }}</h1>
   {% if story.ended %}<p class="when">The watch log's scheduled entries ended on <time datetime="{{ story.ended.iso }}">{{ story.ended.label }}</time>. The account, its notices and the log are kept as they stood.{% if story.outcome %} {{ story.outcome | mdInline | safe }}{% endif %}</p>{% endif %}
   <div class="story-account">
-    <p class="kicker">Reviewed account{% if not (story.account.revised and story.account.displayState == 'Revised') %} · {{ story.account.displayState }}{% endif %}{% if story.account.revised %} · {{ story.account.revisedLabel }} {{ story.account.revised }}{% endif %}</p>
+    <p class="kicker">Reviewed account{% if not (story.account.revised and story.account.displayState == story.account.revisedLabel) %} · {{ story.account.displayState }}{% endif %}{% if story.account.revised %} · {{ story.account.revisedLabel }} {{ story.account.revised }}{% endif %}</p>
     <h2><a href="{{ story.account.url }}">{{ story.account.title }}</a></h2>
     <p>{{ story.account.summary }}</p>
     <p class="when">Published {{ story.account.published }}. <a href="{{ story.account.url }}">Read the reviewed account and its sources</a>.</p>

@@ -263,7 +263,8 @@ export function pieceInfo(header, body, time, added = time) {
   const revisions = (field("revised") ? field("revised").items : []).map(parseRevision);
   // The latest substantive update: a `revised` item or a dated notice.
   const updates = [...revisions.filter((r) => r.time).map((r) => ({ kind: "revised", time: r.time })), ...noticeDates(body)];
-  const latestRevision = updates.sort((a, b) => b.time - a.time)[0] || null;
+  const strength = { correction: 3, "later-evidence": 2, revised: 1 };
+  const latestRevision = updates.sort((a, b) => b.time - a.time || strength[b.kind] - strength[a.kind])[0] || null;
   // Fail closed: only an explicit `status: released` publishes a piece.
   const status = value("status").toLowerCase();
   const released = status === "released";
@@ -632,7 +633,8 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
         .filter((p) => [`${d}/checkpoints`, `${d}/readings`].includes(path.posix.dirname(p.path)))
         .map((p) => ({ ...link(p), ...checkpointWhen(p), inShort: p.inShortFrom === "in short" ? p.inShort : "" }))
         .sort((a, b) => b.key.localeCompare(a.key) || b.path.localeCompare(a.path));
-      const time = Math.max(0, ...below.map((p) => p.time));
+      let time = Math.max(0, ...below.map((p) => p.time));
+      for (const [file, t] of dates) if (file.startsWith(`${d}/`) && t > time) time = t;
       // Without a record, the page shows the brief's question, not its In short,
       // whose plan ("nothing has been read yet") goes stale once reads begin.
       const qm = !writeup && lead ? (bodies.get(lead.path) || "").match(/^##\s+(?:The )?[Qq]uestion\b[^\n]*\n+([\s\S]*?)(?:\n\s*\n|$)/m) : null;

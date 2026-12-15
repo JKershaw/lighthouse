@@ -9,10 +9,13 @@ function earlierEdition(markdown) {
  }
  return null;
 }
+// On the same day, a correction outranks later evidence, which outranks a plain revision.
+const STRENGTH={correction:3,'later-evidence':2,revised:1};
+const LATEST={correction:'Corrected','later-evidence':'Later evidence',revised:'Revised'};
 export function revisionInfo(header,body,revisions=[],draft=false) {
  const value=name=>headerField(header?.fields,name)?.value || '';
  const history=[...revisions.filter(r=>r.time).map(r=>({time:r.time,iso:r.iso,date:r.date,kind:'revised',label:'Revised',markdown:r.text,earlierEdition:earlierEdition(r.text)})),
-  ...datedNotices(body).map(n=>({...n,date:display(n.time),earlierEdition:earlierEdition(n.markdown)}))].sort((a,b)=>b.time-a.time);
+  ...datedNotices(body).map(n=>({...n,date:display(n.time),earlierEdition:earlierEdition(n.markdown)}))].sort((a,b)=>b.time-a.time||(STRENGTH[b.kind]||0)-(STRENGTH[a.kind]||0));
  const developing=/^(true|yes|developing)$/i.test(value('developing'));
- return {displayState:draft?'Draft':developing?'Developing':history.length?'Revised':'Released',developing,nextRevision:value('next-revision'),revisionHistory:history};
+ return {displayState:draft?'Draft':developing?'Developing':history.length?(LATEST[history[0].kind]||'Revised'):'Released',developing,nextRevision:value('next-revision'),revisionHistory:history};
 }

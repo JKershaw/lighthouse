@@ -125,7 +125,7 @@ test('front cards: a first sentence that ignores stops inside links, and a short
   assert.equal(firstSentence('When was it reported? No source says.'),'When was it reported?');
   assert.equal(firstSentence('Version 1.26.1 shipped. Then more.'),'Version 1.26.1 shipped.');
   assert.equal(firstSentence('No stop at all'),'No stop at all');
-  assert.deepEqual(cardKicker({essay:true,displayState:'Revised',revised:'8 November 2026',published:'8 November 2026',revisionHistory:[{iso:'2026-11-08'}]}),{kind:'Essay',essay:true,state:'Revised',date:'8 Nov',iso:'2026-11-08'});
+  assert.deepEqual(cardKicker({essay:true,displayState:'Revised',revised:'8 November 2026',published:'8 November 2026',revisionHistory:[{iso:'2026-11-08'}]}),{kind:'Essay',essay:true,state:'Revised',date:'8 Nov',revised:true,iso:'2026-11-08'});
   assert.equal(cardKicker({displayState:'Released',published:'30 October 2026',publishedIso:'2026-10-30'}).date,'30 Oct');
   assert.equal(cardKicker(null),null);
 });
