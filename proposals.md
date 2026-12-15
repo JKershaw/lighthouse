@@ -251,6 +251,7 @@ Rewritten by /keeper at the review of 15 December 2026 (17:50 UTC); the sweep of
 - Cost: small: one dated amendment fixed before the read, one run of a collector restricted to the two counter fields for the five, names kept as hashes, no body kept, on or after about 7 January 2027; then a record version with its reviews. LH063 releases on 30 December without it.
 - Next step: the keeper's line, if wanted; otherwise LH063 stays as released, with the assumption stated.
 - Keeper, 2026-12-15: agree, in conversation at the review. Next step: Research fixes amendment 2 (row P-0078-amendment, by 6 January 2027) before the read on or after 7 January.
+- Amendment 2 fixed 15 December 2026 by Research run 2026-12-15T203000Z-anthropic-research ([brief](studies/LH063/brief.md), "Amendment 2"), before any read, with its collector: one read of the two counter fields, 7 to 14 January 2027 (row LH063-window-read), then record 0.3 and its reviews.
 
 ### P-0024 Lab-run agents on shared public infrastructure in 2026: a dated ledger of the reported incidents, and what each named host's own public records show
 
