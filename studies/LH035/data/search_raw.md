@@ -67,7 +67,7 @@
 4. Detecting Partial Reachability In The Internet Core | https://ar5iv.labs.arxiv.org/html/2107.11439
 5. ant.isi.edu | https://ant.isi.edu/~johnh/PAPERS/Fan10b.pdf
 6. internet measurements | https://www.ripe.net/analyse/internet-measurements/
-7. lists-ext-2.ripe.net | https://lists-ext-2.ripe.net/archives/list/ripe-list@ripe.net/message/3DSBUXFMGNITYFP3JJEWSU6UCS7OKEK2/
+7. lists-ext-2.ripe.net | https://lists-ext-2.ripe.net/archives/list/[email withheld by Lighthouse]/message/3DSBUXFMGNITYFP3JJEWSU6UCS7OKEK2/
 8. EP 2705652 B1 20190828 - METHODS PROVIDING PUBLIC REACHABILITY AND RELATED SYSTEMS AND DEVICES | https://data.epo.org/gpi/EP2705652B1
 9. core.ac.uk | https://core.ac.uk/download/162912805.pdf
 10. network reachability.smtdata | https://canon.whisper.security/host/network-reachability.smtdata.com
@@ -93,7 +93,7 @@
 6. Data Source Handbook | https://shop.falter.at/detail/9781449303143/data-source-handbook
 7. api.crossref.org | https://api.crossref.org/works/10.1145%2F3687234.3687236
 8. The Intelius Nickname Collection: Quantitative Analyses from Billions of Public Records | https://paperswithcode.com/paper/the-intelius-nickname-collection-quantitative
-9. Berkman: "Net Data Directory" | https://server-nexa.polito.it/hyperkitty/list/nexa@server-nexa.polito.it/thread/TMSGPJP4ZXOE7S4TZVOSKDCSSRBBTAZT/
+9. Berkman: "Net Data Directory" | https://server-nexa.polito.it/hyperkitty/list/[email withheld by Lighthouse]/thread/TMSGPJP4ZXOE7S4TZVOSKDCSSRBBTAZT/
 10. 0% found this document useful (0 votes) | https://www.scribd.com/document/485355419/InternetData
 11. www.waterstones.com | https://www.waterstones.com/books/search/term/data+source+handbook+pete+warden
 12. DNS Coffee | https://dns.coffee/faq
@@ -139,9 +139,9 @@
 2. ooni.org | https://OONI.org/documents/imv2020-slides/mlab.pdf
 3. keynote katz basset | https://irtf.org/raim-2015-slides/keynote-katz-basset.pdf
 4. www-old.caida.org | https://www-old.caida.org/workshops/isma/0902/slides/tfriedman.pdf
-5. M Lab @ Internet Resilience Webinar | https://cfdev.internetsociety.org/wp-content/uploads/2020/07/M-Lab-@-Internet-Resilience-Webinar.pdf
+5. M Lab @ Internet Resilience Webinar | https://cfdev.internetsociety.org/wp-content/uploads/2020/07/[email withheld by Lighthouse]
 6. Network Working Group M. Schwartz | https://www.rfc-editor.org/rfc/rfc1273.html
-7. www-old.caida.org | https://www-old.caida.org/workshops/conmi/0503/slides/NETI@home.pdf
+7. www-old.caida.org | https://www-old.caida.org/workshops/conmi/0503/slides/[email withheld by Lighthouse]
 
 ## L6b "running services and their software public data internet-wide" (2 Nov 2026)
 1. ccs15 censys | https://faculty.cc.gatech.edu/~mbailey/publications/ccs15_censys.pdf
@@ -261,7 +261,7 @@
 12. nines26 blindmen | https://ayushmishranet.netlify.app/pdfs/nines26-blindmen.pdf
 13. author:"Cho, Kenjiro" | https://par.nsf.gov/search/author:"Cho, Kenjiro"
 14. drops.dagstuhl.de | https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/OASIcs.NINeS.2026.25/OASIcs.NINeS.2026.25.pdf
-15. lists-ext-2.ripe.net | https://lists-ext-2.ripe.net/archives/list/mat-wg@ripe.net/message/BIJBMGAKYADUQX4SWZOUB66RSXUSRNTV
+15. lists-ext-2.ripe.net | https://lists-ext-2.ripe.net/archives/list/[email withheld by Lighthouse]/message/BIJBMGAKYADUQX4SWZOUB66RSXUSRNTV
 16. developers.cloudflare.com | https://developers.cloudflare.com:2087/radar
 17. Data in Brief (Jun 2018) | https://doaj.org/article/13fcf903bee0499d9a01262a8f1ad039
 18. www.usenix.org | https://www.usenix.org/legacy/event/usenix2000/freenix/cho.html

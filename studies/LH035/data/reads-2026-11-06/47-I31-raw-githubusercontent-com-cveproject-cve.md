@@ -81,7 +81,7 @@ There are 2 main ways to download CVE Records from this repository:
 
 ## git
 
-Using the [`git` command line tool](https://git-scm.com/) or [any git UI clients](https://git-scm.com/downloads/guis) is the easiest way to stay up-to-date with the CVE List.  To get started, clone this repository:  `git clone git@github.com:CVEProject/cvelistV5.git`.
+Using the [`git` command line tool](https://git-scm.com/) or [any git UI clients](https://git-scm.com/downloads/guis) is the easiest way to stay up-to-date with the CVE List.  To get started, clone this repository:  `git clone [email withheld by Lighthouse]:CVEProject/cvelistV5.git`.
 Once cloned, `git pull` at any time you need to get the latest updates, just like any other GitHub repository.
 
 ## Releases

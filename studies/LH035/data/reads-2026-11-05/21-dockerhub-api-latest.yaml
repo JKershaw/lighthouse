@@ -1638,7 +1638,7 @@ paths:
                 description: "CSV columns: Name, Username, Email, Type, Role, Teams, and Date Joined. The Role column contains the assigned role label. When administrative insights are available, the export also includes Last Logged-in Date, Docker Desktop Version, Last Seen Date, and Opted Out Analytics."
               example: |
                 Name,Username,Email,Type,Role,Teams,Date Joined
-                Jon Snow,dockeruser,example@docker.com,User,Owner,owners,2021-01-05 21:06:53.5064 +0000 UTC
+                Jon Snow,dockeruser,[email withheld by Lighthouse],User,Owner,owners,2021-01-05 21:06:53.5064 +0000 UTC
           headers:
             Content-Disposition:
               schema:
@@ -1749,7 +1749,7 @@ paths:
                   - data:
                       - id: e36eca69-4cc8-4f17-9845-ae8c2b832691
                         inviter_username: moby
-                        invitee: invitee@docker.com
+                        invitee: [email withheld by Lighthouse]
                         org: docker
                         team: owners
                         created_at: "2021-10-28T18:30:19.520861Z"
@@ -2058,7 +2058,7 @@ paths:
                         full_name: Jon Snow
                         type: User
                         date_joined: "2021-01-05T21:06:53.506400Z"
-                        email: example@docker.com
+                        email: [email withheld by Lighthouse]
         "401":
           $ref: "#/components/responses/unauthorized"
         "403":
@@ -2367,7 +2367,7 @@ paths:
           schema:
             type: string
           description: "SCIM filter expression used to select users."
-          example: userName eq "jon.snow@docker.com"
+          example: userName eq "[email withheld by Lighthouse]"
         - $ref: "#/components/parameters/scim_attributes"
         - description: Sort direction applied to the attribute specified by sortBy.
           name: sortOrder
@@ -2827,15 +2827,15 @@ components:
                   - schemas:
                       - urn:ietf:params:scim:schemas:core:2.0:User
                     id: d80f7c79-7730-49d8-9a41-7c42fb622d9c
-                    userName: jon.snow@docker.com
+                    userName: [email withheld by Lighthouse]
                     name:
                       givenName: Jon
                       familyName: Snow
                     displayName: jonsnow
                     active: true
                     emails:
-                      - value: jon.snow@docker.com
-                        display: jon.snow@docker.com
+                      - value: [email withheld by Lighthouse]
+                        display: [email withheld by Lighthouse]
                         primary: true
                     groups:
                       - value: nightswatch
@@ -3944,7 +3944,7 @@ components:
         invitee:
           type: string
           description: can either be a dockerID for registered users or an email for non-registered users
-          example: invitee@docker.com
+          example: [email withheld by Lighthouse]
         org:
           type: string
           description: name of the org to join
@@ -3976,18 +3976,18 @@ components:
                 $ref: "#/components/schemas/invite"
       example:
         invitees:
-          - invitee: invitee@docker.com
+          - invitee: [email withheld by Lighthouse]
             status: invited
             invite:
               id: e36eca69-4cc8-4f17-9845-ae8c2b832691
               inviter_username: moby
-              invitee: invitee@docker.com
+              invitee: [email withheld by Lighthouse]
               org: docker
               team: owners
               created_at: 2021-10-28T18:30:19.520861Z
-          - invitee: invitee2@docker.com
+          - invitee: [email withheld by Lighthouse]
             status: existing_org_member
-          - invitee: invitee3@docker.com
+          - invitee: [email withheld by Lighthouse]
             status: invalid_email_or_docker_id
     error:
       type: object
@@ -4057,7 +4057,7 @@ components:
         email:
           type: string
           description: User's email address
-          example: example@docker.com
+          example: [email withheld by Lighthouse]
         role:
           type: string
           description: |
@@ -4084,7 +4084,7 @@ components:
         primary_email:
           type: string
           description: The user's email primary address.
-          example: example@docker.com
+          example: [email withheld by Lighthouse]
           deprecated: true
         last_logged_in_at:
           type:
@@ -4116,7 +4116,7 @@ components:
           full_name: Jon Snow
           type: User
           date_joined: "2021-01-05T21:06:53.506400Z"
-          email: example@docker.com
+          email: [email withheld by Lighthouse]
           role: Owner
           groups:
             - owners
@@ -4155,7 +4155,7 @@ components:
               full_name: Jon Snow
               type: User
               date_joined: "2021-01-05T21:06:53.506400Z"
-              email: example@docker.com
+              email: [email withheld by Lighthouse]
               role: Owner
               groups:
                 - owners
@@ -4232,7 +4232,7 @@ components:
           example: dockeruser
         email:
           type: string
-          example: dockeruser@docker.com
+          example: [email withheld by Lighthouse]
     email_address:
       type: object
       properties:
@@ -4242,7 +4242,7 @@ components:
           type: number
         email:
           type: string
-          example: dockeruser@docker.com
+          example: [email withheld by Lighthouse]
         verified:
           type: boolean
         primary:
@@ -4424,10 +4424,10 @@ components:
       properties:
         value:
           type: string
-          example: jon.snow@docker.com
+          example: [email withheld by Lighthouse]
         display:
           type: string
-          example: jon.snow@docker.com
+          example: [email withheld by Lighthouse]
         primary:
           type: boolean
           example: true
@@ -4443,7 +4443,7 @@ components:
     scim_user_username:
       type: string
       description: The user's email address. This must be reachable via email.
-      example: jon.snow@docker.com
+      example: [email withheld by Lighthouse]
     scim_user_name:
       type: object
       properties:
@@ -4472,15 +4472,15 @@ components:
         - schemas:
             - urn:ietf:params:scim:schemas:core:2.0:User
           id: d80f7c79-7730-49d8-9a41-7c42fb622d9c
-          userName: jon.snow@docker.com
+          userName: [email withheld by Lighthouse]
           name:
             givenName: Jon
             familyName: Snow
           displayName: jonsnow
           active: true
           emails:
-            - value: jon.snow@docker.com
-              display: jon.snow@docker.com
+            - value: [email withheld by Lighthouse]
+              display: [email withheld by Lighthouse]
               primary: true
           groups:
             - value: nightswatch
@@ -4918,8 +4918,8 @@ components:
                 role: member
                 invitees:
                   - invitee1DockerId
-                  - invitee2@docker.com
-                  - invitee3@docker.com
+                  - [email withheld by Lighthouse]
+                  - [email withheld by Lighthouse]
                 dry_run: true
             type: object
             required:
@@ -4946,8 +4946,8 @@ components:
                   description: invitee email or Docker ID
                 example:
                   - invitee1DockerId
-                  - invitee2@docker.com
-                  - invitee3@docker.com
+                  - [email withheld by Lighthouse]
+                  - [email withheld by Lighthouse]
               dry_run:
                 type: boolean
                 description: Optional, run through validation but don't actually change data.
@@ -4960,7 +4960,7 @@ components:
             examples:
               - schemas:
                   - urn:ietf:params:scim:schemas:core:2.0:User
-                userName: jon.snow@docker.com
+                userName: [email withheld by Lighthouse]
                 name:
                   givenName: Jon
                   familyName: Snow
@@ -4998,7 +4998,7 @@ components:
             examples:
               - schemas:
                   - urn:ietf:params:scim:schemas:core:2.0:User
-                userName: jon.snow@docker.com
+                userName: [email withheld by Lighthouse]
                 name:
                   givenName: Jon
                   familyName: Snow

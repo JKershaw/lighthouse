@@ -1868,7 +1868,7 @@ github.com/apache/airflow,aaf1bee38a2a,Dockerfile,0,1062,COPY,12," then
            --firstname ""${_AIRFLOW_WWW"
 github.com/apache/airflow,aaf1bee38a2a,Dockerfile,0,1062,COPY,13,"_USER_FIRSTNAME=""Airflow""}"" \
            --lastname ""${_AIRFLOW_WWW_USER_LASTNAME=""Admin""}"" \
-           --email ""${_AIRFLOW_WWW_USER_EMAIL=""airflowadmin@example.com""}"" \
+           --email ""${_AIRFLOW_WWW_USER_EMAIL=""[email withheld by Lighthouse]""}"" \
            --role ""${_AIRFLOW_WWW_USER_ROLE=""Admin""}"" \
            --password ""${local_password}"" || true
     else
@@ -3154,7 +3154,7 @@ github.com/apache/airflow,aaf1bee38a2a,Dockerfile.ci,0,794,COPY,10,"NVIRONMENT_E
 
     if [[ ${SKIP_SSH_SETUP=""false""} == ""false"" ]]; then
         # Set up ssh keys
-        echo 'yes' | ssh-keygen -t rsa -C your_email@youremail.com -m PEM -P '' -f ~/.ssh/id_rsa \
+        echo 'yes' | ssh-keygen -t rsa -C [email withheld by Lighthouse] -m PEM -P '' -f ~/.ssh/id_rsa \
             >""${AIRFLOW_HOME}/log"
 github.com/apache/airflow,aaf1bee38a2a,Dockerfile.ci,0,794,COPY,11,"s/ssh-keygen.log"" 2>&1
 
@@ -3389,7 +3389,7 @@ github.com/apache/airflow,aaf1bee38a2a,Dockerfile.ci,0,794,COPY,31," return
 github.com/apache/airflow,aaf1bee38a2a,Dockerfile.ci,0,794,COPY,32,"le dags parsing finished""
     if airflow config get-value core auth_manager | grep -q ""FabAuthManager""; then
         echo ""Create admin user""
-        airflow users create -u admin -p admin -f Thor -l Administrator -r Admin -e admin@email.domain || true
+        airflow users create -u admin -p admin -f Thor -l Administrator -r Admin -e [email withheld by Lighthouse] || true
         echo ""Admin user created""
     else
         echo ""Skipping user creation as auth manager different from Fab is used""
@@ -4030,14 +4030,14 @@ github.com/apache/airflow,a3555c74cfcf,Dockerfile,0,111,COPY,23,"}"" -eq 3 && ""
         # Sigstore verification for Python >= 3.11 (PEP 761)
         declare -A sigstore_identities=(
             # https://peps.python.org/pep-0664/#release-manager-and-crew
-            [3.11]=""pablogsal@python.org""
+            [3.11]=""[email withheld by Lighthouse]""
             # https://peps.python.org/pep-0693/#release-manager-and-crew
-            [3.12]=""thomas@python.org""
+            [3.12]=""[email withheld by Lighthouse]""
             # https://peps.pytho"
 github.com/apache/airflow,a3555c74cfcf,Dockerfile,0,111,COPY,24,"n.org/pep-0719/#release-manager-and-crew
-            [3.13]=""thomas@python.org""
+            [3.13]=""[email withheld by Lighthouse]""
             # https://peps.python.org/pep-0745/#release-manager-and-crew
-            [3.14]=""hugo@python.org""
+            [3.14]=""[email withheld by Lighthouse]""
         )
         declare -A sigstore_issuers=(
             [3.11]=""https://accounts.google.com""
@@ -4062,7 +4062,7 @@ github.com/apache/airflow,a3555c74cfcf,Dockerfile,0,111,COPY,26,"}]}""
         # PGP verification for Python 3.10
         declare -A keys=(
             # gpg: key 64E628F8D684696D: public key ""Pablo "
-github.com/apache/airflow,a3555c74cfcf,Dockerfile,0,111,COPY,27,"Galindo Salgado <pablogsal@gmail.com>"" imported
+github.com/apache/airflow,a3555c74cfcf,Dockerfile,0,111,COPY,27,"Galindo Salgado <[email withheld by Lighthouse]>"" imported
             # https://peps.python.org/pep-0619/#release-manager-and-crew
             [3.10]=""A035C8C19219BA821ECEA86B64E628F8D684696D""
         )
@@ -5329,7 +5329,7 @@ github.com/apache/airflow,a3555c74cfcf,Dockerfile,0,1486,COPY,13,"rd} ]]; then
            --firstname ""${_AIRF"
 github.com/apache/airflow,a3555c74cfcf,Dockerfile,0,1486,COPY,14,"LOW_WWW_USER_FIRSTNAME=""Airflow""}"" \
            --lastname ""${_AIRFLOW_WWW_USER_LASTNAME=""Admin""}"" \
-           --email ""${_AIRFLOW_WWW_USER_EMAIL=""airflowadmin@example.com""}"" \
+           --email ""${_AIRFLOW_WWW_USER_EMAIL=""[email withheld by Lighthouse]""}"" \
            --role ""${_AIRFLOW_WWW_USER_ROLE=""Admin""}"" \
            --password ""${local_password}"" || true
     else
@@ -6057,14 +6057,14 @@ github.com/apache/airflow,a3555c74cfcf,Dockerfile.ci,0,51,COPY,23,"}"" -eq 3 && 
         # Sigstore verification for Python >= 3.11 (PEP 761)
         declare -A sigstore_identities=(
             # https://peps.python.org/pep-0664/#release-manager-and-crew
-            [3.11]=""pablogsal@python.org""
+            [3.11]=""[email withheld by Lighthouse]""
             # https://peps.python.org/pep-0693/#release-manager-and-crew
-            [3.12]=""thomas@python.org""
+            [3.12]=""[email withheld by Lighthouse]""
             # https://peps.pytho"
 github.com/apache/airflow,a3555c74cfcf,Dockerfile.ci,0,51,COPY,24,"n.org/pep-0719/#release-manager-and-crew
-            [3.13]=""thomas@python.org""
+            [3.13]=""[email withheld by Lighthouse]""
             # https://peps.python.org/pep-0745/#release-manager-and-crew
-            [3.14]=""hugo@python.org""
+            [3.14]=""[email withheld by Lighthouse]""
         )
         declare -A sigstore_issuers=(
             [3.11]=""https://accounts.google.com""
@@ -6089,7 +6089,7 @@ github.com/apache/airflow,a3555c74cfcf,Dockerfile.ci,0,51,COPY,26,"}]}""
         # PGP verification for Python 3.10
         declare -A keys=(
             # gpg: key 64E628F8D684696D: public key ""Pablo "
-github.com/apache/airflow,a3555c74cfcf,Dockerfile.ci,0,51,COPY,27,"Galindo Salgado <pablogsal@gmail.com>"" imported
+github.com/apache/airflow,a3555c74cfcf,Dockerfile.ci,0,51,COPY,27,"Galindo Salgado <[email withheld by Lighthouse]>"" imported
             # https://peps.python.org/pep-0619/#release-manager-and-crew
             [3.10]=""A035C8C19219BA821ECEA86B64E628F8D684696D""
         )
@@ -13250,7 +13250,7 @@ github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,49,R
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,49,RUN,1,"""$USERNAME ALL=(ALL) NOPASSWD:ALL"" >> /etc/sudoers && echo ""$USERNAME ALL=(ALL) NOPASSWD:ALL"" > /etc/sudoers.d/$USERNAME && chmod 0440 /etc/sudoers.d/$USERNAME; fi"
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,66,RUN,0,"echo ""Set disable_coredump false"" > /etc/sudo.conf"
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,71,ARG,0,"ARG_USER_FULLNAME=""Dev User"""
-github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,72,ARG,0,"ARG_USER_EMAIL=""dev@domain.com"""
+github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,72,ARG,0,"ARG_USER_EMAIL=""[email withheld by Lighthouse]"""
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,73,ARG,0,"ARG_GITHUB_USERNAME="""""
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,74,ARG,0,"ARG_SYSTEM_HOSTNAME=""dev-container"""
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,75,ARG,0,"ARG_WORKSPACE_LOCATION=""/"""
@@ -13297,7 +13297,7 @@ github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,49,R
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,49,RUN,1,"""$USERNAME ALL=(ALL) NOPASSWD:ALL"" >> /etc/sudoers && echo ""$USERNAME ALL=(ALL) NOPASSWD:ALL"" > /etc/sudoers.d/$USERNAME && chmod 0440 /etc/sudoers.d/$USERNAME; fi"
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,66,RUN,0,"echo ""Set disable_coredump false"" > /etc/sudo.conf"
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,71,ARG,0,"ARG_USER_FULLNAME=""Dev User"""
-github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,72,ARG,0,"ARG_USER_EMAIL=""dev@domain.com"""
+github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,72,ARG,0,"ARG_USER_EMAIL=""[email withheld by Lighthouse]"""
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,73,ARG,0,"ARG_GITHUB_USERNAME="""""
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,74,ARG,0,"ARG_SYSTEM_HOSTNAME=""dev-container"""
 github.com/entelecheia/intronlp-2024,946f3b37e7ad,.docker/Dockerfile.base,0,75,ARG,0,"ARG_WORKSPACE_LOCATION=""/"""
@@ -20375,7 +20375,7 @@ github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,1,71,RUN,0,npm i
 github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,1,72,COPY,0,docs/ /docs/
 github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,1,73,RUN,0,npm run build && npm cache clean --force
 github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,2,78,FROM,0,base AS backend
-github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,2,83,RUN,0,"git config --global user.name ""Infrahub"" && git config --global user.email ""infrahub@opsmill.com"" && git config --global --add safe.directory '*' && git config --global credential.usehttppath true && git config --global credential.helper ""/usr/bin/env infrahub-git-credential"""
+github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,2,83,RUN,0,"git config --global user.name ""Infrahub"" && git config --global user.email ""[email withheld by Lighthouse]"" && git config --global --add safe.directory '*' && git config --global credential.usehttppath true && git config --global credential.helper ""/usr/bin/env infrahub-git-credential"""
 github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,2,89,RUN,0,mkdir -p /opt/infrahub/git /opt/infrahub/storage /opt/infrahub/source /opt/infrahub/frontend/app/dist /opt/infrahub/workflow
 github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,2,91,WORKDIR,0,/source
 github.com/opsmill/infrahub,7a97d8e609da,development/Dockerfile,2,93,ENV,0,"PREFECT_WORKER_QUERY_SECONDS=""2"" PREFECT_SERVER_EVENTS_MAXIMUM_RELATED_RESOURCES=500 PREFECT_API_DATABASE_TIMEOUT=60 PREFECT_FLOWS_HEARTBEAT_FREQUENCY=30"
@@ -20451,7 +20451,7 @@ github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,128,ENV,0,"PRE
 github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,136,RUN,0,apt-get update && apt-get upgrade -y && apt-get install --no-install-recommends -y tini git curl ca-certificates && apt-get autoremove -y && apt-get clean all && rm -rf /var/lib/apt/lists/*
 github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,145,COPY,0,--from=base /root/.local/bin/uv /root/.local/bin/uvx /usr/local/bin/
 github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,147,RUN,0,mkdir /prom_shared /remote && mkdir -p /opt/infrahub/git /opt/infrahub/storage /opt/infrahub/source /opt/infrahub/frontend/app/dist /opt/infrahub/workflow
-github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,153,RUN,0,"git config --global user.name ""Infrahub"" && git config --global user.email ""infrahub@opsmill.com"" && git config --global --add safe.directory '*' && git config --global credential.usehttppath true && git config --global credential.helper ""/usr/bin/env infrahub-git-credential"""
+github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,153,RUN,0,"git config --global user.name ""Infrahub"" && git config --global user.email ""[email withheld by Lighthouse]"" && git config --global --add safe.directory '*' && git config --global credential.usehttppath true && git config --global credential.helper ""/usr/bin/env infrahub-git-credential"""
 github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,159,WORKDIR,0,/source
 github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,163,COPY,0,--from=builder /.venv /.venv
 github.com/opsmill/infrahub,ddd85cacf2df,development/Dockerfile,5,164,COPY,0,--from=builder /source /source

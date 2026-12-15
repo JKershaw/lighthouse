@@ -11,7 +11,7 @@ When a widely used library puts out a new version, how quickly does the software
 
 *27 September 2026 · Lighthouse*
 
-> **Correction, 15 December 2026.** This brief set two ways of counting thirty libraries against each other: added up, it said, pinned software leaned towards fixes whose own notes say they mend a flaw, while counted one library at a time we could not tell. They point the same way. By our own rule both leaned towards the fixes that said so, the pooled count by more, and neither could tell its lean from chance. The full account was corrected on 3 December 2026, and this brief now says the same; no figure changes.
+> **Correction, 15 December 2026.** This brief set two ways of counting thirty libraries against each other: added up, it said, pinned software leaned towards fixes whose own notes say they mend a flaw, while counted one library at a time we could not tell. They point the same way. By our own rule both leaned towards the fixes that said so, the added-up count by more, and neither could tell its lean from chance. The full account was corrected on 3 December 2026, and this brief now says the same; no figure changes.
 
 > **Later evidence, 28 September 2026.** Across 37 of the most downloaded Python libraries, a new release was half of the downloads within two days for 26, and for none of eleven, among them boto3, numpy and pandas; in almost all, older versions kept part of the downloads for the month. The pace above held for most of them, not all. [The later reading](../two-days-for-most.md).
 

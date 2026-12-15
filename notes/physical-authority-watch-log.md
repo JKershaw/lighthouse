@@ -1,8 +1,8 @@
 # Armed robotics: the working watch log
 
-**In short.** Lighthouse is preparing a small watch on armed AI-powered robots, human control and civilian consequences. There are no observations under its new protocol yet. Future entries will be dated working material, not reviewed findings.
+**In short.** This log holds the dated working entries of Lighthouse's small watch on armed AI-powered robots, human control and civilian consequences (study LH050), from the baseline of 13 November 2026 to the weekly panel read of 10 December: the baseline and policy snapshot, the post-conference and final policy reads of 21 and 27 November, weekly panel reads from 19 November, and Ukraine's ground-robot mission notices read on 13 November and 9 December. Every entry is working material, unreviewed, not a finding; the reviewed account of the baseline is [LH050's record](../studies/LH050/LH050.md), version 0.1. The pilot rests after its closing checkpoint of 24 December 2026 (row LH050-close).
 
-The [investigation](../investigations/physical-authority.md) explains the question; [the brief](../studies/LH050/brief.md) fixes the cases and end date. Collection waits for the preparation branch to land after reconciliation with the completed scheduled work. A schedule is not an observation.
+The [investigation](../investigations/physical-authority.md) explains the question; [the brief](../studies/LH050/brief.md) fixes the cases and end date. A schedule is not an observation.
 
 ## 12 November 2026: preparation only
 

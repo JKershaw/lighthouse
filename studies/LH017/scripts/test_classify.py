@@ -140,7 +140,7 @@ CASES = [
     ('hatch run with the pin in the T manifest', {'.github/workflows/ci.yml': wf('- run: pipx install hatch\n- run: hatch run test'),
                                                   'pyproject.toml': PY}, ['pyproject.toml'], (1, '', 'no')),
     ('nox session installing a T file', {'.github/workflows/ci.yml': wf('- run: nox -s tests'),
-                                         'noxfile.py': 'import nox\n@nox.session\ndef tests(session):\n    session.install("-r", "requirements.txt")\n    session.run("pytest")\n',
+                                         'noxfile.py': 'import nox\[email withheld by Lighthouse]\ndef tests(session):\n    session.install("-r", "requirements.txt")\n    session.run("pytest")\n',
                                          'requirements.txt': 'cryptography==46.0.5\n'}, ['requirements.txt'], (1, '', 'no')),
     ('an unsubstituted secret decides', {'.github/workflows/ci.yml': wf('- run: pip install -r ${{ secrets.REQS }}'),
                                          'requirements.txt': 'cryptography==46.0.5\n'}, ['requirements.txt'], (6, 'build argument', 'no')),

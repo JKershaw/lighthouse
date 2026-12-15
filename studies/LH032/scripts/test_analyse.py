@@ -27,7 +27,7 @@ class HistoryTest(unittest.TestCase):
         self.repo.mkdir()
         self.git('init', '-b', 'main')
         self.git('config', 'user.name', 'Fixture')
-        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.email', '[email withheld by Lighthouse]')
 
     def tearDown(self):
         self.tmp.cleanup()

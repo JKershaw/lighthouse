@@ -52,11 +52,11 @@
 1. Bias in Internet Measurement Platforms | https://arxiv.org/pdf/2307.09958
 2. Day in the Life of RIPE Atlas: Operational Insights and Applications in Network Measurements | https://arxiv.org/pdf/2511.22474
 3. ripe85.ripe.net | https://ripe85.ripe.net/archives/steno/52
-4. On Sep 14, 2013, at 9:16 PM, Randy Bush wrote: | https://lists-ext-2.ripe.net/archives/list/ripe-atlas@ripe.net/message/4L5UQGGVDMKALKFSIKM5QH4U3EHL3LGU/
-5. On Sep 14, 2013, at 9:16 PM, Randy Bush wrote: | https://mailman.ripe.net/archives/list/ripe-atlas@ripe.net/message/4L5UQGGVDMKALKFSIKM5QH4U3EHL3LGU/
+4. On Sep 14, 2013, at 9:16 PM, Randy Bush wrote: | https://lists-ext-2.ripe.net/archives/list/[email withheld by Lighthouse]/message/4L5UQGGVDMKALKFSIKM5QH4U3EHL3LGU/
+5. On Sep 14, 2013, at 9:16 PM, Randy Bush wrote: | https://mailman.ripe.net/archives/list/[email withheld by Lighthouse]/message/4L5UQGGVDMKALKFSIKM5QH4U3EHL3LGU/
 6. Romain Fontugne | https://www.bohrium.com/scholar/33d668Q2/Romain_Fontugne
 7. arxiv.org | https://arxiv.org/abs/2511.22474v1
-8. lists-ext-2.ripe.net | https://lists-ext-2.ripe.net/archives/list/ripe-atlas@ripe.net/message/CWZF4ZXMPHXB2I2MNLJMKRE2NGVHZQZI
+8. lists-ext-2.ripe.net | https://lists-ext-2.ripe.net/archives/list/[email withheld by Lighthouse]/message/CWZF4ZXMPHXB2I2MNLJMKRE2NGVHZQZI
 9. 45 AI4NetMon final ripe84 | https://ripe84.ripe.net/presentations/45-AI4NetMon-final-ripe84.pdf
 10. www.ripe.net | https://www.ripe.net/ripe/mail/archives/ripe-atlas/2013-September/001021.html
 
