@@ -1,0 +1,22 @@
+claim  claims_basis.csv statuses  |  Answer table statuses  | agree
+C1       ['claimed without sufficient disclosed support'] | ['claimed without sufficient disclosed support'] | True
+C2       ['claimed without sufficient disclosed support'] | ['claimed without sufficient disclosed support'] | True
+C3       ['unknown'] | ['unknown'] | True
+C4       ['claimed without sufficient disclosed support'] | ['claimed without sufficient disclosed support'] | True
+C5       ['claimed without sufficient disclosed support'] | ['claimed without sufficient disclosed support'] | True
+C6       ['claimed without sufficient disclosed support', 'unknown'] | ['claimed without sufficient disclosed support', 'unknown'] | True
+C7a      ['unknown'] | ['unknown'] | True
+C7b      ['supported by the stated evidence'] | ['supported by the stated evidence', 'NOT ONE OF FOUR: their dates unread'] | False
+C8       ['unknown'] | ['unknown'] | True
+added-1  ['claimed without sufficient disclosed support'] | ['(not in Answer table)'] | n/a
+added-2  ['claimed without sufficient disclosed support'] | ['(not in Answer table)'] | n/a
+added-3  ['unknown'] | ['(not in Answer table)'] | n/a
+added-4  ['claimed without sufficient disclosed support'] | ['(not in Answer table)'] | n/a
+rule unknown rows: {'C3': ['unknown'], 'C8': ['unknown'], 'C7a': ['unknown']} C6 vantage: unknown
+rule cwsds rows (C5, C6 goal, O1-only rows): {'C1': ['claimed without sufficient disclosed support'], 'C2': ['claimed without sufficient disclosed support'], 'C4': ['claimed without sufficient disclosed support'], 'C5': ['claimed without sufficient disclosed support'], 'added-1': ['claimed without sufficient disclosed support'], 'added-2': ['claimed without sufficient disclosed support'], 'added-4': ['claimed without sufficient disclosed support']} C6 goal: claimed without sufficient disclosed support
+outside the rule: {'C7b': ['supported by the stated evidence'], 'added-3': ['unknown']}
+tabulate.out tally:
+  claimed without sufficient disclosed support: C1, C2, C4, C5, C6
+  unknown: C3, C7a, C8
+  supported by the stated evidence: C7b
+replay byte-identical to committed working tables: True
