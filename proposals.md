@@ -364,6 +364,14 @@ Agreed and not yet started: the next run takes these after the started lane (sch
 
 ## Waiting for the keeper
 
+### P-0078 Do LH063's five disabled repositories still have a counter that is recomputed? One read of their 30-day field after 31 December
+
+- Kind: repair of measurement (a post hoc extension of LH063's counter reads). Priority: normal, not urgent. Status: waiting for the keeper, because LH063's brief allows no counter read after its stop "without a keeper line" (studies/LH063/brief.md, Stop). Added 15 December 2026 by Research run 2026-12-15T151000Z-anthropic-research from the reader-and-inference review of LH063 record 0.2 ([R-0297](notes/R-0297-lh063-v02-reader.md), Next step). Investigation: software updates.
+- Source: LH063's 14 reads found the five's 30-day field equal to their all-time field (4,221 together) at every read, and the amendment read of 15 December found all five reported disabled. Record 0.2's reading that "no longer served" is the likelier account assumes their counter fields were still being recomputed; if they were frozen when disabled, the flat counts say nothing about serving.
+- Why: if the fields are recomputed over a rolling 30-day window (undocumented) and nothing has been counted since 1 December, the five's 30-day sum should fall below 4,221 from about 27 December and reach 0 from about 31 December, plus an unknown lag; a frozen field stays at 4,221. One read could tell those apart (studies/LH063/review/reader_v02_window.out). It would be post hoc, chosen after the counts and the disabled state were seen, and a window assumption the documentation does not state stays an assumption.
+- Cost: small: one dated amendment fixed before the read, one run of a collector restricted to the two counter fields for the five, names kept as hashes, no body kept, on or after about 7 January 2027; then a record version with its reviews. LH063 releases on 30 December without it.
+- Next step: the keeper's line, if wanted; otherwise LH063 stays as released, with the assumption stated.
+
 ### P-0062 Harbour dispatching to any model, so a study can put the same frozen prompt to several providers' models from one run
 
 - Kind: repair of method (instrument). Priority: normal, not urgent. Status: waiting for the keeper, at the keeper's own suggestion on 1 December 2026 ("Potentially, we can request an update to Harbour to allow dispatching to any model - potentially something to discuss later?"). Investigation: none; first user would be P-0059.
