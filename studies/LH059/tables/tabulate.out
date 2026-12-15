@@ -40,7 +40,7 @@ d3be40187e21fc544384d92b5dcc4a28a6ee97fa9e8d2a33c18fbb358148702b  data/read-2026
 3ba354b99f1119399b86fd99d3c7025673cdccf9532c46fb19dd905af7dd0c0d  data/read-2026-12-15T1411Z/robots/D2.json
 d354da08e5c91b27da5a17f03060585978fce69214f0fbdeaf95a0abf63925c0  data/read-2026-12-15T1411Z/robots/D3.json
 947fcddd6c0f918d85338e86cae586cbf33af9871783c3bb7971685d00536561  brief.md
-dcf2d299d5898d97fec022f1022a4c3984f62e8bbae27de1bb1ed3633026e747  tables/claims_basis.csv
+0e024bba57311bcbccf3c7d21addb135034d86211cfed29c30fe48ba0be8f0ba  tables/claims_basis.csv
 
 == Reread comparison (brief, Rereads)
 read-2026-11-25T1415Z  D1  2026-11-25T14:16:15Z  HTTP 200  1571638 bytes  sha256 4bb11ce7cc73...  published 2026-11-20T10:30:13-07:00  modified 2026-11-20T10:30:13-07:00  | earliest retained version
@@ -65,7 +65,7 @@ C2       status: claimed without sufficient disclosed support
          origin: O1; independent corroboration: none found
          quotes (2): all on cited lines; lines [104, 105]
          rereads: unchanged outside D1.txt lines [104, 105], which carry hand-withheld passages and were not compared word by word at either reread
-C3       status: supported by the stated evidence (as Amazon's assessment at high confidence)
+C3       status: unknown (Amazon's assessment at high confidence)
          bases: publisher interpretation
          origin: O2; independent corroboration: none: the before-8-September check found no earlier notice among what was read, incomplete (advisory and release record not read); none found is not confirmation
          quotes (2): all on cited lines; lines [106]
@@ -75,12 +75,12 @@ C4       status: claimed without sufficient disclosed support
          origin: O1; independent corroboration: none found
          quotes (8): all on cited lines; lines [94, 99, 100, 101, 102, 104]
          rereads: unchanged outside D1.txt lines [104], which carry hand-withheld passages and were not compared word by word at either reread
-C5       status: supported by the stated evidence (as Amazon's assessment at moderate confidence)
+C5       status: claimed without sufficient disclosed support (Amazon's assessment at moderate confidence)
          bases: publisher interpretation; operator instruction or intent
          origin: O1 (artefacts); O2 (assessment); independent corroboration: none: Unit 42 assesses another Cairn campaign as China-nexus at moderate confidence on similar kinds of evidence; context, not corroboration
          quotes (3): all on cited lines; lines [110]
          rereads: unchanged at both rereads (cited lines identical)
-C6       status: supported by the stated evidence (as Amazon's account of its own vantage)
+C6       status: claimed without sufficient disclosed support (the goal); unknown (Amazon's vantage)
          bases: operator instruction or intent (the goal); direct telemetry the publisher describes (Amazon's own finding and reading of the exposed instance)
          origin: O1 (goal); O2 (vantage); independent corroboration: none found
          quotes (7): all on cited lines; lines [91, 93, 96]
@@ -126,9 +126,9 @@ Claims by origin (brief, Dependence: one origin per exposed instance or record s
   O2: C3, C5, C6, C7a, C8, added-3, added-4
   O3: C7b
 Fixed-list claims (C1 to C8, C7 in two parts): 9; with any independent corroboration: 1 ['C7b']
-  claimed without sufficient disclosed support: C1, C2, C4
-  supported by the stated evidence: C3, C5, C6, C7b
-  unknown: C7a, C8
+  claimed without sufficient disclosed support: C1, C2, C4, C5, C6
+  unknown: C3, C7a, C8
+  supported by the stated evidence: C7b
 
 == Event table (brief, Events, defined before reading)
 E1  campaign start: 2026-09-08  [D1, read 2026-11-25T14:16:15Z]  an approximately 48-hour period beginning September 8, 2026 (line 94)

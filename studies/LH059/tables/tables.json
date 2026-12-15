@@ -34,8 +34,8 @@
    "bases": "publisher interpretation",
    "origin": "O2",
    "independent_corroboration": "none: the before-8-September check found no earlier notice among what was read, incomplete (advisory and release record not read); none found is not confirmation",
-   "status": "supported by the stated evidence (as Amazon's assessment at high confidence)",
-   "reason": "Amazon states the basis of its assessment, an absence check at the undated time of discovery, and labels it high confidence; read as an assessment, the stated basis bears on it. Lighthouse cannot repeat the check as of that time. The CVE record was reserved and published on 20 November; the advisory's dates and the release date were never read, so the earlier-notice check is incomplete. Zero-day stays Amazon's assessment.",
+   "status": "unknown (Amazon's assessment at high confidence)",
+   "reason": "Amazon states the basis of its assessment, an absence check at the undated time of discovery, and labels it high confidence; read as an assessment, the stated basis bears on it. Lighthouse cannot repeat the check as of that time. The CVE record was reserved and published on 20 November; the advisory's dates and the release date were never read, so the earlier-notice check is incomplete. Zero-day stays Amazon's assessment. Status changed from 'supported by the stated evidence' on the reader-and-inference review R-0308: the absence check is dated only by the operator's records and cannot be repeated.",
    "quotes_verified": "all on cited lines",
    "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
   },
@@ -60,8 +60,8 @@
    "bases": "publisher interpretation; operator instruction or intent",
    "origin": "O1 (artefacts); O2 (assessment)",
    "independent_corroboration": "none: Unit 42 assesses another Cairn campaign as China-nexus at moderate confidence on similar kinds of evidence; context, not corroboration",
-   "status": "supported by the stated evidence (as Amazon's assessment at moderate confidence)",
-   "reason": "Amazon lists three bases (prompt language, configured time zone, choice of targets); all three are the operator's own settings and choices as seen in its records, which the post describes and does not show. Chinese-nexus is Amazon's term, at moderate confidence; the record does not use any stronger term.",
+   "status": "claimed without sufficient disclosed support (Amazon's assessment at moderate confidence)",
+   "reason": "Amazon lists three bases (prompt language, configured time zone, choice of targets); all three are the operator's own settings and choices as seen in its records, which the post describes and does not show. Chinese-nexus is Amazon's term, at moderate confidence; the record does not use any stronger term. Status changed on R-0308: the three bases are the operator's unshown records, as for C1, C2 and C4.",
    "quotes_verified": "all on cited lines",
    "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
   },
@@ -73,8 +73,8 @@
    "bases": "operator instruction or intent (the goal); direct telemetry the publisher describes (Amazon's own finding and reading of the exposed instance)",
    "origin": "O1 (goal); O2 (vantage)",
    "independent_corroboration": "none found",
-   "status": "supported by the stated evidence (as Amazon's account of its own vantage)",
-   "reason": "The goal is the operator's instruction as Amazon read it in the records. Amazon's vantage is Amazon's: it says it found the unauthenticated instance on 10 September and read its history. How Amazon found the instance is not stated. The post describes no Amazon network telemetry of the operations themselves; its paragraph on honeypots and traffic analysis is about AWS defences generally and is not tied to this campaign.",
+   "status": "claimed without sufficient disclosed support (the goal); unknown (Amazon's vantage)",
+   "reason": "The goal is the operator's instruction as Amazon read it in the records. Amazon's vantage is Amazon's: it says it found the unauthenticated instance on 10 September and read its history. How Amazon found the instance is not stated. The post describes no Amazon network telemetry of the operations themselves; its paragraph on honeypots and traffic analysis is about AWS defences generally and is not tied to this campaign. Status changed on R-0308: the goal comes from the unshown records; the vantage is Amazon's first-hand account, which nothing read can check, as for C7a and C8.",
    "quotes_verified": "all on cited lines",
    "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
   },
