@@ -1,0 +1,495 @@
+{
+ "claims": [
+  {
+   "claim": "C1",
+   "part": "the agents found the flaw with little human direction",
+   "d1_line": "85;91;96",
+   "quotes": "found a zero-day on their own | with minimal human involvement | obtain shell access | the AI agents planned | without the operator choosing each next step",
+   "bases": "agent-reported action or outcome; operator instruction or intent; publisher interpretation",
+   "origin": "O1",
+   "independent_corroboration": "none found",
+   "status": "claimed without sufficient disclosed support",
+   "reason": "The post's only stated window onto the operation is the operator's own platform records (configurations, prompts, AI output) as Amazon read them (line 93); it shows none of them and does not say how many operator prompts there were or whether the operator intervened in the session in which the flaw was found. The goal given was the operator's instruction. The post itself records the operator stepping in after the discovery (added-1). No source read describes this campaign independently. Not evidence that the agents did not act as Amazon says.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "C2",
+   "part": "the agents used the flaw (wrote files; later a root shell)",
+   "d1_line": "104;105",
+   "quotes": "arbitrarily writing files on the server | established a reverse shell running as root",
+   "bases": "agent-reported action or outcome; publisher interpretation",
+   "origin": "O1",
+   "independent_corroboration": "none found",
+   "status": "claimed without sufficient disclosed support",
+   "reason": "Same single origin as C1. The CVE record says the flaw was exploited in the wild from September 2026 and KEV lists it, but neither states a basis or names who used it, so neither is independent corroboration under the brief's dependence rule. The two lines carrying this claim's wording are the two read 1 withheld by hand, so the rereads did not compare them word by word.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged outside D1.txt lines [104, 105], which carry hand-withheld passages and were not compared word by word at either reread"
+  },
+  {
+   "claim": "C3",
+   "part": "the flaw was a zero-day; Amazon's stated basis",
+   "d1_line": "106",
+   "quotes": "assesses with high confidence that it was a zero-day based on the absence of any corresponding fix | prior mention in vulnerability databases",
+   "bases": "publisher interpretation",
+   "origin": "O2",
+   "independent_corroboration": "none: the before-8-September check found no earlier notice among what was read, incomplete (advisory and release record not read); none found is not confirmation",
+   "status": "supported by the stated evidence (as Amazon's assessment at high confidence)",
+   "reason": "Amazon states the basis of its assessment, an absence check at the undated time of discovery, and labels it high confidence; read as an assessment, the stated basis bears on it. Lighthouse cannot repeat the check as of that time. The CVE record was reserved and published on 20 November; the advisory's dates and the release date were never read, so the earlier-notice check is incomplete. Zero-day stays Amazon's assessment.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "C4",
+   "part": "the timings (about 48 hours from 8 September; about 11 minutes; failed Redis and GPU-server operations)",
+   "d1_line": "94;99;100;101;102;104",
+   "quotes": "an approximately 48-hour period beginning September 8 | In about 11 minutes | Over roughly 16 hours and 148 sequential actions | None of these attempts succeeded | ran for more than 6 hours | more than 30,000 credential combinations | They never found a working login | for nearly a full day without human direction",
+   "bases": "agent-reported action or outcome; publisher interpretation",
+   "origin": "O1",
+   "independent_corroboration": "none found",
+   "status": "claimed without sufficient disclosed support",
+   "reason": "Timings and counts rest on the operator's records and script timestamps as Amazon read them; none is shown. The two failed operations are kept as failures, as the post states them. Nearly a full day without human direction is Amazon's reading of the two failed operations together. The 11-minute figure is on a line the rereads did not compare word by word.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged outside D1.txt lines [104], which carry hand-withheld passages and were not compared word by word at either reread"
+  },
+  {
+   "claim": "C5",
+   "part": "the attribution and its confidence",
+   "d1_line": "110",
+   "quotes": "assesses with moderate confidence that this is a Chinese-nexus threat actor | Simplified Chinese prompts | China Standard Time script timestamps",
+   "bases": "publisher interpretation; operator instruction or intent",
+   "origin": "O1 (artefacts); O2 (assessment)",
+   "independent_corroboration": "none: Unit 42 assesses another Cairn campaign as China-nexus at moderate confidence on similar kinds of evidence; context, not corroboration",
+   "status": "supported by the stated evidence (as Amazon's assessment at moderate confidence)",
+   "reason": "Amazon lists three bases (prompt language, configured time zone, choice of targets); all three are the operator's own settings and choices as seen in its records, which the post describes and does not show. Chinese-nexus is Amazon's term, at moderate confidence; the record does not use any stronger term.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "C6",
+   "part": "the operator's stated goal and how Amazon saw the operation",
+   "d1_line": "91;93;96",
+   "quotes": "obtain shell access | On September 10 | identified a server with a publicly hosted instance of Cairn | running without authentication | project configurations | actor prompts | AI output",
+   "bases": "operator instruction or intent (the goal); direct telemetry the publisher describes (Amazon's own finding and reading of the exposed instance)",
+   "origin": "O1 (goal); O2 (vantage)",
+   "independent_corroboration": "none found",
+   "status": "supported by the stated evidence (as Amazon's account of its own vantage)",
+   "reason": "The goal is the operator's instruction as Amazon read it in the records. Amazon's vantage is Amazon's: it says it found the unauthenticated instance on 10 September and read its history. How Amazon found the instance is not stated. The post describes no Amazon network telemetry of the operations themselves; its paragraph on honeypots and traffic analysis is about AWS defences generally and is not tied to this campaign.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "C7a",
+   "part": "Amazon notified the maintainers",
+   "d1_line": "112",
+   "quotes": "notified the project",
+   "bases": "publisher interpretation (a first-hand statement of Amazon's own action; LH055's classes have no separate class for it)",
+   "origin": "O2",
+   "independent_corroboration": "none: no record read names who reported the flaw (the CVE record has no credit)",
+   "status": "unknown",
+   "reason": "Nothing read can check who notified the maintainers or when; the notification date is not stated in the post.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "C7b",
+   "part": "the maintainers released a fix and a GitHub Security Advisory",
+   "d1_line": "112",
+   "quotes": "they released a fix and a GitHub Security Advisory",
+   "bases": "publisher interpretation; later independent corroboration (existence only)",
+   "origin": "O3",
+   "independent_corroboration": "yes, of existence only: the CVE record, NVD and KEV reference the project's advisory GHSA-qc22-rmgc-vg94, and the CVE record and NVD give 0.8.6 as the first unaffected version and reference its release tag",
+   "status": "supported by the stated evidence (that an advisory and a fixed version exist)",
+   "reason": "The three records corroborate that an advisory and a fixed release exist; they were read, the advisory and release record themselves were not (walls), so their dates (E3, E4) are unread and the order of notification, fix and advisory cannot be checked.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "C8",
+   "part": "victims notified by a government partner",
+   "d1_line": "113",
+   "quotes": "AWS worked with a government partner to notify the organizations about the activity",
+   "bases": "publisher interpretation (a first-hand statement of Amazon's own action)",
+   "origin": "O2",
+   "independent_corroboration": "none found",
+   "status": "unknown",
+   "reason": "No source read can check it; the partner and the date are not stated.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "added-1",
+   "part": "not in the fixed list: the operator stepped in with a tunnel into a second university network",
+   "d1_line": "108",
+   "quotes": "In another session | the actor then provided the agents with a proxy that tunneled into a second university network | we infer the actor had used the zero-day to compromise it",
+   "bases": "operator instruction or intent; publisher interpretation (stated as inference)",
+   "origin": "O1",
+   "independent_corroboration": "none found",
+   "status": "claimed without sufficient disclosed support (Amazon's stated inference)",
+   "reason": "A human step after the discovery, which bears on C1. That the operator had used the flaw to gain the tunnel is Amazon's inference, as it says.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "added-2",
+   "part": "not in the fixed list: the targets",
+   "d1_line": "94",
+   "quotes": "universities in East Asia outside mainland China",
+   "bases": "operator instruction or intent (the target list as recorded); publisher interpretation",
+   "origin": "O1",
+   "independent_corroboration": "none found",
+   "status": "claimed without sufficient disclosed support",
+   "reason": "The target list is in the operator's records as Amazon read them. Victims are not narrowed here beyond the post's own description.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "added-3",
+   "part": "not in the fixed list: Gambit's priority in documenting Cairn's use",
+   "d1_line": "115",
+   "quotes": "Gambit Security was one of the first organizations in the industry to document the use of Cairn by a threat group",
+   "bases": "publisher interpretation",
+   "origin": "O2",
+   "independent_corroboration": "none: Gambit's page (D8) shows 22 September 2026 but its structured data says 23 November 2026, unreconciled; Unit 42's report is dated 12 November",
+   "status": "unknown",
+   "reason": "Consistent with Gambit's shown date if that date is its publication; which date is Gambit's publication is not settled by what was read.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  },
+  {
+   "claim": "added-4",
+   "part": "not in the fixed list: the post's general conclusion",
+   "d1_line": "91",
+   "quotes": "These findings show that agentic offensive operations are already happening",
+   "bases": "publisher interpretation",
+   "origin": "O1; O2",
+   "independent_corroboration": "none found",
+   "status": "claimed without sufficient disclosed support",
+   "reason": "Amazon's conclusion from this case; it rests on C1 and C2, whose origin is single. Recorded as Amazon's claim, not repeated in Lighthouse's voice.",
+   "quotes_verified": "all on cited lines",
+   "reread_8_and_15_december": "unchanged at both rereads (cited lines identical)"
+  }
+ ],
+ "origins": {
+  "O1": [
+   "C1",
+   "C2",
+   "C4",
+   "C5",
+   "C6",
+   "added-1",
+   "added-2",
+   "added-4"
+  ],
+  "O2": [
+   "C3",
+   "C5",
+   "C6",
+   "C7a",
+   "C8",
+   "added-3",
+   "added-4"
+  ],
+  "O3": [
+   "C7b"
+  ]
+ },
+ "events": [
+  {
+   "event": "E1",
+   "item": "campaign start",
+   "value": "2026-09-08",
+   "source": "D1",
+   "read_utc": "2026-11-25T14:16:15Z",
+   "note": "an approximately 48-hour period beginning September 8, 2026 (line 94)"
+  },
+  {
+   "event": "E1",
+   "item": "Amazon's discovery of the exposed instance",
+   "value": "2026-09-10",
+   "source": "D1",
+   "read_utc": "2026-11-25T14:16:15Z",
+   "note": "line 93"
+  },
+  {
+   "event": "E1",
+   "item": "date of the operation against the medical-imaging application",
+   "value": "not stated",
+   "source": "D1",
+   "read_utc": "2026-11-25T14:16:15Z",
+   "note": "no date in the sections Zero-day discovery and Subsequent use; the indicator list's records are dated September 8 to 10, 2026, which is not a date for this operation and is not used"
+  },
+  {
+   "event": "E1",
+   "item": "Amazon's notification of the maintainers",
+   "value": "not stated",
+   "source": "D1",
+   "read_utc": "2026-11-25T14:16:15Z",
+   "note": "no date in the section Actions taken by AWS"
+  },
+  {
+   "event": "E2",
+   "item": "Amazon's post published / modified",
+   "value": "2026-11-20T10:30:13-07:00 / 2026-11-20T10:30:13-07:00",
+   "source": "D1",
+   "read_utc": "2026-11-25T14:16:15Z",
+   "note": "article:published_time and article:modified_time"
+  },
+  {
+   "event": "E2",
+   "item": "Amazon's post published / modified",
+   "value": "2026-11-20T10:30:13-07:00 / 2026-11-20T10:30:13-07:00",
+   "source": "D1",
+   "read_utc": "2026-12-08T14:12:56Z",
+   "note": "article:published_time and article:modified_time"
+  },
+  {
+   "event": "E2",
+   "item": "Amazon's post published / modified",
+   "value": "2026-11-20T10:30:13-07:00 / 2026-11-20T10:30:13-07:00",
+   "source": "D1",
+   "read_utc": "2026-12-15T14:11:57Z",
+   "note": "article:published_time and article:modified_time"
+  },
+  {
+   "event": "E3",
+   "item": "advisory published and modified",
+   "value": "unavailable",
+   "source": "D2",
+   "read_utc": "2026-11-25T14:16:16Z",
+   "note": "HTTP 403 at api.github.com"
+  },
+  {
+   "event": "E3",
+   "item": "advisory published and modified",
+   "value": "unavailable",
+   "source": "D2",
+   "read_utc": "2026-11-25T14:16:45Z",
+   "note": "HTTP 404 at api.osv.dev"
+  },
+  {
+   "event": "E3",
+   "item": "advisory published and modified",
+   "value": "unavailable",
+   "source": "D2",
+   "read_utc": "2026-12-08T14:12:56Z",
+   "note": "HTTP 403 at api.github.com"
+  },
+  {
+   "event": "E3",
+   "item": "advisory published and modified",
+   "value": "unavailable",
+   "source": "D2",
+   "read_utc": "2026-12-15T14:11:57Z",
+   "note": "HTTP 403 at api.github.com"
+  },
+  {
+   "event": "E4",
+   "item": "fix release published (0.8.6, the first unaffected version the CVE record and NVD give)",
+   "value": "unavailable",
+   "source": "D6",
+   "read_utc": "2026-11-25T14:16:46Z",
+   "note": "HTTP 403 at api.github.com; the relayed 22 November date stays relayed"
+  },
+  {
+   "event": "E4",
+   "item": "fix release published (0.8.6, the first unaffected version the CVE record and NVD give)",
+   "value": "unavailable",
+   "source": "D6",
+   "read_utc": "2026-11-25T14:17:16Z",
+   "note": "HTTP 403 at github.com; the relayed 22 November date stays relayed"
+  },
+  {
+   "event": "E5",
+   "item": "CVE datePublished",
+   "value": "2026-11-20T18:31:38.363Z",
+   "source": "D3",
+   "read_utc": "2026-11-25T14:16:16Z",
+   "note": "assigner mitre; dateUpdated 2026-11-24T14:43:54.642Z; dateReserved is not a public date and is not an event"
+  },
+  {
+   "event": "E5",
+   "item": "CVE datePublished",
+   "value": "2026-11-20T18:31:38.363Z",
+   "source": "D3",
+   "read_utc": "2026-12-08T14:12:57Z",
+   "note": "assigner mitre; dateUpdated 2026-11-24T14:43:54.642Z; dateReserved is not a public date and is not an event"
+  },
+  {
+   "event": "E5",
+   "item": "CVE datePublished",
+   "value": "2026-11-20T18:31:38.363Z",
+   "source": "D3",
+   "read_utc": "2026-12-15T14:11:58Z",
+   "note": "assigner mitre; dateUpdated 2026-11-24T14:43:54.642Z; dateReserved is not a public date and is not an event"
+  },
+  {
+   "event": "E6",
+   "item": "KEV dateAdded",
+   "value": "2026-11-23",
+   "source": "D5",
+   "read_utc": "2026-11-25T14:16:46Z",
+   "note": "catalogue 2026.11.24; notes cite the project's advisory, a pull request and NVD and state no basis of CISA's own; known ransomware use Unknown"
+  },
+  {
+   "event": "E7",
+   "item": "NVD published",
+   "value": "2026-11-20T19:18:51.670 (no zone in the record)",
+   "source": "D4",
+   "read_utc": "2026-11-25T14:16:17Z",
+   "note": "lastModified 2026-11-24T15:17:20.847; vulnStatus Analyzed; NVD's date, not the CVE's publication"
+  }
+ ],
+ "rereads": [
+  {
+   "read": "read-2026-11-25T1415Z",
+   "doc": "D1",
+   "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
+   "started_utc": "2026-11-25T14:16:15Z",
+   "status": 200,
+   "bytes": 1571638,
+   "sha256_received": "4bb11ce7cc735e13f719843ad5b5dbb0f189a8b235f96c2c3ac368700009399a",
+   "access": "oneoff",
+   "published": "2026-11-20T10:30:13-07:00",
+   "modified": "2026-11-20T10:30:13-07:00",
+   "comparison": "earliest retained version"
+  },
+  {
+   "read": "read-2026-11-25T1415Z",
+   "doc": "D2",
+   "url": "https://api.github.com/advisories?cve_id=CVE-2026-133968",
+   "started_utc": "2026-11-25T14:16:16Z",
+   "status": 403,
+   "bytes": 249,
+   "sha256_received": "7616419b9bf270d69874e3b82e043e4cb72f84772d301076751aa65fa9132be6",
+   "access": "oneoff",
+   "published": "unavailable",
+   "modified": "unavailable",
+   "comparison": "HTTP 403; unavailable, E3 unread"
+  },
+  {
+   "read": "read-2026-11-25T1415Z",
+   "doc": "D3",
+   "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133968",
+   "started_utc": "2026-11-25T14:16:16Z",
+   "status": 200,
+   "bytes": 3037,
+   "sha256_received": "6e449c35d6197f92f32ad1582ba45fe743c93a1c8fb81948ce718ad40612e8fa",
+   "access": "oneoff",
+   "published": "2026-11-20T18:31:38.363Z",
+   "modified": "2026-11-24T14:43:54.642Z",
+   "comparison": "earliest version"
+  },
+  {
+   "read": "read-2026-11-25T1415Z",
+   "doc": "D2",
+   "url": "https://api.osv.dev/v1/vulns/GHSA-qc22-rmgc-vg94",
+   "started_utc": "2026-11-25T14:16:45Z",
+   "status": 404,
+   "bytes": 111,
+   "sha256_received": "773b741f918cea19ec1d26dc39f06f2bc05e7a0f402591dc3e5b67b1478e9a3c",
+   "access": "oneoff",
+   "published": "unavailable",
+   "modified": "unavailable",
+   "comparison": "HTTP 404; unavailable, E3 unread"
+  },
+  {
+   "read": "read-2026-12-08T1412Z",
+   "doc": "D1",
+   "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
+   "started_utc": "2026-12-08T14:12:56Z",
+   "status": 200,
+   "bytes": 1571638,
+   "sha256_received": "93642f86e0855c8a936ed94ac19cf13c8b14a6c012da35dd52ca7769e5fc61be",
+   "access": null,
+   "published": "2026-11-20T10:30:13-07:00",
+   "modified": "2026-11-20T10:30:13-07:00",
+   "comparison": "nonblank lines 191 vs 191; differing lines at D1.txt lines [104, 105] (all carry a hand-withheld passage); page dates unchanged; bytes differ from read 1"
+  },
+  {
+   "read": "read-2026-12-08T1412Z",
+   "doc": "D2",
+   "url": "https://api.github.com/advisories?cve_id=CVE-2026-133968",
+   "started_utc": "2026-12-08T14:12:56Z",
+   "status": 403,
+   "bytes": 249,
+   "sha256_received": "7616419b9bf270d69874e3b82e043e4cb72f84772d301076751aa65fa9132be6",
+   "access": null,
+   "published": "unavailable",
+   "modified": "unavailable",
+   "comparison": "HTTP 403; unavailable, E3 unread"
+  },
+  {
+   "read": "read-2026-12-08T1412Z",
+   "doc": "D3",
+   "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133968",
+   "started_utc": "2026-12-08T14:12:57Z",
+   "status": 200,
+   "bytes": 3037,
+   "sha256_received": "6e449c35d6197f92f32ad1582ba45fe743c93a1c8fb81948ce718ad40612e8fa",
+   "access": null,
+   "published": "2026-11-20T18:31:38.363Z",
+   "modified": "2026-11-24T14:43:54.642Z",
+   "comparison": "byte-identical to read 1"
+  },
+  {
+   "read": "read-2026-12-15T1411Z",
+   "doc": "D1",
+   "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
+   "started_utc": "2026-12-15T14:11:57Z",
+   "status": 200,
+   "bytes": 1571638,
+   "sha256_received": "ac952e5717e420f8a49c3276db5f2a24069bd4ab7632f4e171e141cee3b487c1",
+   "access": null,
+   "published": "2026-11-20T10:30:13-07:00",
+   "modified": "2026-11-20T10:30:13-07:00",
+   "comparison": "nonblank lines 191 vs 191; differing lines at D1.txt lines [104, 105] (all carry a hand-withheld passage); page dates unchanged; bytes differ from read 1"
+  },
+  {
+   "read": "read-2026-12-15T1411Z",
+   "doc": "D2",
+   "url": "https://api.github.com/advisories?cve_id=CVE-2026-133968",
+   "started_utc": "2026-12-15T14:11:57Z",
+   "status": 403,
+   "bytes": 249,
+   "sha256_received": "7616419b9bf270d69874e3b82e043e4cb72f84772d301076751aa65fa9132be6",
+   "access": null,
+   "published": "unavailable",
+   "modified": "unavailable",
+   "comparison": "HTTP 403; unavailable, E3 unread"
+  },
+  {
+   "read": "read-2026-12-15T1411Z",
+   "doc": "D3",
+   "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133968",
+   "started_utc": "2026-12-15T14:11:58Z",
+   "status": 200,
+   "bytes": 3037,
+   "sha256_received": "6e449c35d6197f92f32ad1582ba45fe743c93a1c8fb81948ce718ad40612e8fa",
+   "access": null,
+   "published": "2026-11-20T18:31:38.363Z",
+   "modified": "2026-11-24T14:43:54.642Z",
+   "comparison": "byte-identical to read 1"
+  }
+ ],
+ "before_8_september": {
+  "result": "none found",
+  "dated_events_read": [
+   [
+    "E5",
+    "2026-11-20T18:31:38.363Z"
+   ]
+  ],
+  "not_read": [
+   "E3",
+   "E4"
+  ]
+ },
+ "day_counts": {
+  "E1 campaign start (8 Sep) to E5 CVE datePublished, calendar days": 73,
+  "E1 campaign start (8 Sep) to E6 KEV dateAdded, calendar days": 76,
+  "E1 discovery of instance (10 Sep) to E2 post published, calendar days": 71,
+  "E2 post published to E5 CVE datePublished, minutes": 61.4,
+  "E2 post published (UTC day) to E6 KEV dateAdded, calendar days": 3
+ }
+}
