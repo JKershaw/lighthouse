@@ -2,7 +2,7 @@ title: Site architecture, phase 4: drift audit
 kind: working note (audit)
 date: 2026-12-15
 authors: the driving session of 15 December 2026 (Claude Code), with five fresh Claude Code subagents as page-by-page readers
-status: complete; findings not yet acted on except the four noted under "Fixed already"
+status: complete; all findings fixed or verified, with a fresh re-audit and a verification of it (see "What was done")
 
 # Site architecture, phase 4: drift audit
 
@@ -101,13 +101,23 @@ It does not support adding surfaces before subtracting. The proposed story files
 
 The proposal's clearance check (`clears:` digests) and the stamp in recommendation 3 are the same idea at two grains, and could share one implementation.
 
-## Fixed already
+## What was done
 
-Four findings came from the keeper commit of 15 December (bcb4057) and were fixed in this session's commit:
+On the evening of 15 December 2026, after the keeper agreed the recommendations, the session fixed the 61 findings, ran a fresh re-audit, fixed what it found, and had a third agent verify each re-audit finding against the rebuilt site. Commits 256eeed to 72be9c4 on branch claude/affectionate-einstein-otb5xj.
 
-- D-su-3, A: the PHP revision described as pending, investigations/software-updates.md;
-- D-su-4, A and B: P-0078 described as waiting, investigations/software-updates.md and programme.md;
-- D-ref-4: the keeper's rest decision added to investigations/physical-authority.md and programme.md;
-- D-ref-6: P-0078 in programme.md, the same edit as D-su-4.
+**The fixes, by cause.**
 
-D-su-4's third surface, the released LH063 record's Next, is left for the Research run that writes the P-0078 amendment, since a released record changes only with its own version. Nothing else was changed: the fixes for the 7 misleading findings and the other 50 wait for the keeper's decisions on this audit and PR 69.
+- **Release and review state as free prose (class C).** Every record (61) now has the Harbour header with `reviewed: X.Y (notes)` and `status: released YYYY-MM-DD` or `status: not released`; 26 records were converted to that header form. notes/writing.md gives the release rule: a record is released on the day a done schedule row first puts a reviewed version of it on its investigation page as an answer. /releases/ lists such records from the header, so releases.md needs a hand note only for what a header can't show. Applying the rule set 20 records' release dates from their rows.
+- **One fact computed two ways (class B).** One badge definition for study standing (model.js statusOf, "reviewed" only when the reviewed version is the current one); a latest read covered by a reviewed record says so rather than showing a live badge; the strongest label wins for a piece's latest change (Correction over Later evidence over Revised) on every surface, the home kickers included; short forms show their full form's notices; study dates count every committed file under the study; story and card dates come from the story's own end or newest entry; the footer marks an uncommitted build.
+- **Hand retellings (class A).** programme.md's Answered entries were rewritten against their records, each naming its record's version, with later decisions as dated lines; investigation pages, the front page, This week, about, glossary, corrections and observations were corrected against their sources; dated checkpoints were left as history.
+- **Released pieces.** Four pieces needed a dated notice: three released at version 1.1 after R-0299 to R-0301, and the robots piece after R-0302 to R-0304, whose reviews also corrected one denominator in LH047 (version 0.7) and added that only robots.txt breaches fell. Its post hoc comparisons are to be tested under [issue #70](https://github.com/jkershaw/lighthouse/issues/70).
+
+**What now stops it recurring.** `node site/content-check.mjs` (which reports and never blocks) checks that every record header has `version`, `date`, `reviewed` and `status`; that a version named beside a record link in programme.md, README, about, This week, learned or an investigation page is not older than the record's (dated history skipped); that every programme Answered entry names a version; that an investigation links only studies in its `studies:` list; that corrections.md links every incident directory; that learned.md items are rechecked after a later notice (`checked:`); and that a released record's In short does not call it unreleased. The drift-audit script (drift-audit/audit.py) adds the built-site comparisons. notes/writing.md says hand summaries are rewritten, not appended, and that the step completing a review or release updates the header and closes the record's Next. The email redaction no longer rewrites code (reserved example domains, service no-reply addresses and escape letters are left alone), which twice corrupted five study scripts this round.
+
+**The re-audit.** Five fresh readers on Opus 5.5 read the rebuilt site at c7e2a6a ([rerun/](drift-audit/rerun/)) and found 50 disagreements, 4 of them misleading, all from 2 problems that two readers each found: programme.md's hand-copied answers for LH007 and LH005 kept readings their records had withdrawn. Most of the rest were the same classes at lower rates, plus a few the first fixes introduced (a release list that missed short-form notices, a card date). The fixes followed the same pattern, with the programme-version check as the new guard.
+
+**Verification.** A third fresh agent checked each of the 50 against the rebuilt site and its sources without reading any account of the fixes ([verification.md](drift-audit/rerun/verification.md)): 45 resolved, 5 partly, none unresolved, and 5 new disagreements; all 10 were then fixed, as its resolution section lists. After that, content-check and audit.py report nothing, the schedule check reports 0 problems, and the site tests pass apart from 3 that need full git history (they pass in CI, which clones it).
+
+**What remains.** Content-check sees only versions written beside a record link, a header field, or an "In short"; a hand retelling that changes a figure without naming a version is still caught only by reading. That is the case for recommendation 3's "written from" stamp, which was not built: the version-beside-link convention covers the summaries that exist, and a stamp field would add a routine step for every writer. A later audit can say whether the gap shows.
+
+**Spend.** Subagents since 18:15 UTC (the re-audit readers, the text and code fixers, four reviews and the recheck chain, the verification): 21 agents, $57.99 at list rates by harbour/usage.py; the driving session $21.48 over the same span (output estimated from characters, as usage.py labels it). The first audit's readers, $18.45, are in its own run line.

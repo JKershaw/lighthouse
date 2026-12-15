@@ -95,3 +95,14 @@ This verification was done by a fresh Claude Code subagent on Opus 5.5 (claude-o
 - schedule/due.csv rows for LH013, LH041, LH050 and LH053, and notes/writing.md:17 (the release rule).
 
 It did not read notes/site-architecture/04-drift-audit.md or any commit message. It edited no file except this one; the rebuilds touched only the ignored site/_site.
+
+## Resolution, by the driving session (15 December 2026, commit b889581 and after)
+
+- D-front-1: the short form's 15 December revision has a same-day Correction notice, listed under "Notices on short forms"; the "Revisions shown without a notice" list now holds only revisions no same-day notice shows (site/lib/indexes.js revisionIndex), including a short form's own when its full form lacks it, so /releases/ no longer lists a noticed revision a second time.
+- D-front-4: releases.md's LH036 note now gives the window ("for the first time in the 59 days we hold").
+- D-front-6 and D-su-9: an ended story's card reads "Developing story, ended", with a summary that says so (site/lib/repo.js).
+- D-ref-14 and new disagreement 3: observations.md now points to each study's own page for its current version.
+- Commit-marker gap: the footer now marks a build with untracked files as uncommitted (ignored files, such as the built site, do not count).
+- New 1 and 2: LH041's and LH044's openings say when they were released; content-check now flags any record whose header says released while its In short says "not released" (a test covers it). programme.md's checkpoint of 9 November is dated history and is left as written.
+- New 4: settled by the release of LH047 0.7 after its recheck (R-0304); the record's header now reads `reviewed: 0.7`.
+- New 5: home-page kickers use the piece's latest-change label (Corrected, Later evidence, Revised) from the same displayState as /articles/ (site/_includes/home.njk).

@@ -73,3 +73,7 @@ One thing remains for the release step, not for wording: the record's header sti
 ## Verdict
 
 Cleared, with the changes listed above. Nothing in the changed passages must still change before release.
+
+## After the recheck, by the driving session (15 December 2026)
+
+One change after this recheck, recorded here rather than sent to another reader: the passages that said no planned study tests the post hoc comparisons now name [issue #70](https://github.com/jkershaw/lighthouse/issues/70), filed the same evening to test them on a later week judged under fixed rules (the notice's last sentence, W5 and Next in the record, the investigation page and programme.md). No figure or reading changed.
