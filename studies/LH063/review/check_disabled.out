@@ -1,0 +1,95 @@
+== hashes (record header claims vs files on disk)
+  9e20b19f7ba25fdf43b0a0dc7386ff9dace1fd8f043818650966c0dce3ed2649 studies/LH063/data/disabled-2026-12-15T141200Z/disabled.json
+PASS header hash matches studies/LH063/data/disabled-2026-12-15T141200Z/disabled.json
+  0e7d3897a784fd7cd22e884c025eeab0fa08a1d50c05016b89ae309184f5683f studies/LH063/data/disabled-2026-12-15T141200Z/read_log.json
+PASS header hash matches studies/LH063/data/disabled-2026-12-15T141200Z/read_log.json
+  616cba5747d3dc6cf93df83b5177919061e4eb629f0ad57b150522740bf0a2e9 studies/LH063/scripts/collect_disabled.py
+PASS header hash matches studies/LH063/scripts/collect_disabled.py
+  444821e993f7cf73aa72db5954e2c4d851e9e9b9ec00f5878ffeace591a20293 studies/LH063/brief.md
+PASS header hash matches studies/LH063/brief.md
+PASS disabled.json script_sha256 == collect_disabled.py on disk
+PASS read_log.json script_sha256 == collect_disabled.py on disk
+PASS b0d4181 copy of studies/LH063/brief.md equals file on disk
+PASS b0d4181 copy of studies/LH063/scripts/collect_disabled.py equals file on disk
+  b0d4181 committed at 2026-12-15T12:28:00+00:00; first GET of the read starts 2026-12-15T14:12:25Z
+PASS amendment committed before the read
+
+== request log
+PASS log has 7 entries; header gets == 7 in both files
+PASS GETs do not exceed the amendment ceiling of 7
+PASS labels are S1, R1..R5, BENIGN once each
+  S1     2026-12-15T14:12:25Z..2026-12-15T14:12:26Z status 200 bytes 212299 robots allowed=True access=recurring by=* rule='Allow: /'
+PASS S1 robots allowed in recurring (strict) mode
+PASS S1 time inside 2026-12-15T14:12:25Z..14:12:26Z
+PASS S1 status 200
+PASS S1 no body kept
+  R1     2026-12-15T14:12:26Z..2026-12-15T14:12:26Z status 200 bytes 98 robots allowed=True access=recurring by=* rule='Allow: /'
+PASS R1 robots allowed in recurring (strict) mode
+PASS R1 time inside 2026-12-15T14:12:25Z..14:12:26Z
+PASS R1 status 200
+PASS R1 no body kept
+  R2     2026-12-15T14:12:26Z..2026-12-15T14:12:26Z status 200 bytes 94 robots allowed=True access=recurring by=* rule='Allow: /'
+PASS R2 robots allowed in recurring (strict) mode
+PASS R2 time inside 2026-12-15T14:12:25Z..14:12:26Z
+PASS R2 status 200
+PASS R2 no body kept
+  R3     2026-12-15T14:12:26Z..2026-12-15T14:12:26Z status 200 bytes 91 robots allowed=True access=recurring by=* rule='Allow: /'
+PASS R3 robots allowed in recurring (strict) mode
+PASS R3 time inside 2026-12-15T14:12:25Z..14:12:26Z
+PASS R3 status 200
+PASS R3 no body kept
+  R4     2026-12-15T14:12:26Z..2026-12-15T14:12:26Z status 200 bytes 91 robots allowed=True access=recurring by=* rule='Allow: /'
+PASS R4 robots allowed in recurring (strict) mode
+PASS R4 time inside 2026-12-15T14:12:25Z..14:12:26Z
+PASS R4 status 200
+PASS R4 no body kept
+  R5     2026-12-15T14:12:26Z..2026-12-15T14:12:26Z status 200 bytes 89 robots allowed=True access=recurring by=* rule='Allow: /'
+PASS R5 robots allowed in recurring (strict) mode
+PASS R5 time inside 2026-12-15T14:12:25Z..14:12:26Z
+PASS R5 status 200
+PASS R5 no body kept
+  BENIGN 2026-12-15T14:12:26Z..2026-12-15T14:12:26Z status 200 bytes 114 robots allowed=True access=recurring by=* rule='Allow: /'
+PASS BENIGN robots allowed in recurring (strict) mode
+PASS BENIGN time inside 2026-12-15T14:12:25Z..14:12:26Z
+PASS BENIGN status 200
+PASS BENIGN no body kept
+PASS R1 URL asks only for disabled and shows no name
+PASS R1 log sha/bytes/status/time == disabled.json
+PASS R2 URL asks only for disabled and shows no name
+PASS R2 log sha/bytes/status/time == disabled.json
+PASS R3 URL asks only for disabled and shows no name
+PASS R3 log sha/bytes/status/time == disabled.json
+PASS R4 URL asks only for disabled and shows no name
+PASS R4 log sha/bytes/status/time == disabled.json
+PASS R5 URL asks only for disabled and shows no name
+PASS R5 log sha/bytes/status/time == disabled.json
+PASS BENIGN log sha/bytes/status/time == disabled.json
+PASS fields requested: R1-R5 only disabled; gpt2 only the two counters
+
+== amendment 1 classes (re-derived)
+  R1 group A status 200 bytes 98 disabled True id_matches_hash True -> disabled true
+PASS R1 id matches committed hash
+  R2 group A status 200 bytes 94 disabled True id_matches_hash True -> disabled true
+PASS R2 id matches committed hash
+  R3 group B status 200 bytes 91 disabled True id_matches_hash True -> disabled true
+PASS R3 id matches committed hash
+  R4 group B status 200 bytes 91 disabled True id_matches_hash True -> disabled true
+PASS R4 id matches committed hash
+  R5 group B status 200 bytes 89 disabled True id_matches_hash True -> disabled true
+PASS R5 id matches committed hash
+PASS R1 sha256_of_id appears in the brief
+PASS R2 sha256_of_id appears in the brief
+PASS R3 sha256_of_id appears in the brief
+PASS R4 sha256_of_id appears in the brief
+PASS R5 sha256_of_id appears in the brief
+  amendment outcome rule that applies: All five disabled true
+
+== gpt2 all-time change
+  sources.md baseline: 2026-12-01 12:32:34 UTC, 30-day 30356318, all-time 992868528
+PASS collector's stored baseline equals sources.md
+  15 December all-time 1007337786; change +14469258; 30-day 30770515 (reported, not differenced)
+PASS stored change equals recomputed change
+PASS gpt2 id matches
+  amendment outcome rule that applies: gpt2 all-time moved
+
+== summary: 0 failed check(s)

@@ -1,0 +1,9 @@
+reads: 14
+   read-2026-12-08T141112Z answered 200: ['R3', 'R4'] others: {'R1': 429, 'R2': 429, 'R5': 429}
+200 answers: 67 ; 30-day equals all-time at every 200 answer: True
+five-sum (30-day, all-time) at reads where all five answered 200: [(4221, 4221)] over 13 reads
+read 1 earliest answer: 2026-12-01T14:14:55+00:00
+4221 - 1502 = 2719 ; 4221 - 2428 = 1793
+26 Nov figure leaves a 720-hour window by: 2026-12-27T00:00:00+00:00 (plus unknown lag)
+every request counted by read 1 leaves the window by: 2026-12-31T14:14:55+00:00 (plus unknown lag)
+P-0078's 'on or after about 7 January 2027' is 6 days after that, a margin for the lag

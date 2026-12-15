@@ -1,0 +1,108 @@
+{
+ "label": "2026-12-13T1412Z",
+ "classifier": "0.5",
+ "requests": 273,
+ "bytes_retained": 2579766,
+ "by_stratum": {
+  "named": {
+   "robots_disallowed": 30,
+   "unread_proxy": 2,
+   "open": 49,
+   "challenge": 2,
+   "refused": 1,
+   "wall_at_robots": 7,
+   "js_notice": 1,
+   "robots_unreachable": 2,
+   "unreachable": 1,
+   "open_unconfirmed": 1,
+   "redirect_other": 3,
+   "gone": 2
+  },
+  "drawn": {
+   "robots_unreachable": 15,
+   "gone": 5,
+   "wall_at_robots": 2,
+   "robots_disallowed": 16,
+   "redirect_other": 7,
+   "open": 13,
+   "open_unconfirmed": 1,
+   "refused": 1
+  }
+ },
+ "robots_parsed_html": [
+  "O13"
+ ],
+ "robots_4xx_rules": [
+  "D09"
+ ],
+ "robots_rules": "amendment 5 (scripts/robots_rules.py)",
+ "provider": "anthropic",
+ "max_requests_to_one_host": 4,
+ "routes": {
+  "egress-proxy": 205,
+  "direct": 4,
+  "direct-http": 64
+ },
+ "by_stratum_route": {
+  "named|egress-proxy": {
+   "robots_disallowed": 28,
+   "unread_proxy": 2,
+   "open": 47,
+   "challenge": 2,
+   "refused": 1,
+   "wall_at_robots": 7,
+   "js_notice": 1,
+   "robots_unreachable": 2,
+   "unreachable": 1,
+   "open_unconfirmed": 1,
+   "redirect_other": 3,
+   "gone": 2
+  },
+  "named|direct": {
+   "robots_disallowed": 2,
+   "open": 1
+  },
+  "named|direct-http": {
+   "open": 1
+  },
+  "drawn|direct-http": {
+   "robots_unreachable": 8,
+   "wall_at_robots": 1,
+   "redirect_other": 6,
+   "robots_disallowed": 10,
+   "gone": 2,
+   "open": 10
+  },
+  "drawn|egress-proxy": {
+   "gone": 3,
+   "robots_disallowed": 6,
+   "open": 3,
+   "robots_unreachable": 7,
+   "redirect_other": 1,
+   "open_unconfirmed": 1,
+   "wall_at_robots": 1,
+   "refused": 1
+  }
+ },
+ "egress_ip_echoed": {
+  "egress-proxy": [
+   "160.79.106.144",
+   "160.79.106.145",
+   "160.79.106.146",
+   "160.79.106.149",
+   "160.79.106.152",
+   "160.79.106.153"
+  ],
+  "direct-http": [
+   "34.63.123.249"
+  ]
+ },
+ "echoed_blocks_16": {
+  "egress-proxy": [
+   "160.79.0.0/16"
+  ],
+  "direct-http": [
+   "34.63.0.0/16"
+  ]
+ }
+}

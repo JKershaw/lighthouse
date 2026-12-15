@@ -1,0 +1,109 @@
+LH063 tabulator output (brief protocol 0.1; no network request)
+reads found: 14
+collector SHA-256 now: 626e18a0339a94d012c9af5275729f79eff96a91a9e0972c6aa6571a7327c3f4
+Malspark 27 Nov per-repository figures sum to 2428 (brief gives 2428)
+
+== Checks (observation) ==
+read  1 2026-12-01T141454Z gets 6 robots all allowed (recurring): True S1 200 210270 bytes sha256 4b24d933d79ec1fa  problems: none
+read  2 2026-12-02T141331Z gets 6 robots all allowed (recurring): True S1 200 210270 bytes sha256 4b24d933d79ec1fa  problems: none
+read  3 2026-12-03T141231Z gets 6 robots all allowed (recurring): True S1 200 210270 bytes sha256 4b24d933d79ec1fa  problems: none
+read  4 2026-12-04T141103Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read  5 2026-12-05T141102Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read  6 2026-12-06T141106Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read  7 2026-12-07T141136Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read  8 2026-12-08T141112Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read  9 2026-12-09T141114Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read 10 2026-12-10T141120Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read 11 2026-12-11T141117Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read 12 2026-12-12T141120Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 43c1c21fe747b446  problems: none
+read 13 2026-12-13T141114Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 d098ce949272d53c  problems: none
+read 14 2026-12-14T141123Z gets 6 robots all allowed (recurring): True S1 200 212559 bytes sha256 d098ce949272d53c  problems: none
+
+Malspark page (S1) hash changes between consecutive reads (body not kept; what changed unknown):
+  between read 3 and read 4: bytes 210270 -> 212559
+  between read 12 and read 13: bytes 212559 -> 212559
+
+Hours between consecutive reads (first request time of each read):
+  23.98, 23.98, 23.98, 24.00, 24.00, 24.01, 23.99, 24.00, 24.00, 24.00, 24.00, 24.00, 24.00  (min 23.98, max 24.01)
+  first read starts 2026-12-01T14:14:54Z, last read starts 2026-12-14T14:11:23Z
+
+== Measure 1: per repository, per read: class, downloads_30d, downloads_all_time ==
+class 'public' is the brief's label and means only: answered 200 to the counter call
+read                        R1                        R2                        R3                        R4                        R5
+   1             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+   2             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+   3             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+   4             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+   5             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+   6             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+   7             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+   8               429 missing               429 missing               200 389/389               200 191/191               429 missing
+   9             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+  10             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+  11             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+  12             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+  13             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+  14             200 2236/2236             200 1257/1257               200 389/389               200 191/191               200 148/148
+cells: status 30-day/all-time
+
+Other observations on measure 1:
+  R1: 200 at 13 of 14 reads; distinct all-time values [2236]; distinct 30-day values [2236]; 30-day equals all-time at every 200: True; distinct 200 body hashes: 1
+  R2: 200 at 13 of 14 reads; distinct all-time values [1257]; distinct 30-day values [1257]; 30-day equals all-time at every 200: True; distinct 200 body hashes: 1
+  R3: 200 at 14 of 14 reads; distinct all-time values [389]; distinct 30-day values [389]; 30-day equals all-time at every 200: True; distinct 200 body hashes: 1
+  R4: 200 at 14 of 14 reads; distinct all-time values [191]; distinct 30-day values [191]; 30-day equals all-time at every 200: True; distinct 200 body hashes: 1
+  R5: 200 at 13 of 14 reads; distinct all-time values [148]; distinct 30-day values [148]; 30-day equals all-time at every 200: True; distinct 200 body hashes: 1
+
+== Measure 2: removal interval per repository ==
+  R1: no read classed it not public; no removal observed in the window, which ends at its last read 2026-12-14T14:11:24Z (read 14); missing reads [8]; other reads none
+  R2: no read classed it not public; no removal observed in the window, which ends at its last read 2026-12-14T14:11:24Z (read 14); missing reads [8]; other reads none
+  R3: no read classed it not public; no removal observed in the window, which ends at its last read 2026-12-14T14:11:24Z (read 14); missing reads none; other reads none
+  R4: no read classed it not public; no removal observed in the window, which ends at its last read 2026-12-14T14:11:24Z (read 14); missing reads none; other reads none
+  R5: no read classed it not public; no removal observed in the window, which ends at its last read 2026-12-14T14:11:24Z (read 14); missing reads [8]; other reads none
+  latest request time at any read: 2026-12-14T14:11:24Z
+
+== Measure 3: change in all-time counter between consecutive reads at which the repository answered 200 ==
+  R1: 12 changes; values [0]; sum 0; intervals spanning a read without 200: ['7->9 (47.99 h, spans read [8])']
+  R2: 12 changes; values [0]; sum 0; intervals spanning a read without 200: ['7->9 (47.99 h, spans read [8])']
+  R3: 13 changes; values [0]; sum 0; intervals spanning a read without 200: none
+  R4: 13 changes; values [0]; sum 0; intervals spanning a read without 200: none
+  R5: 12 changes; values [0]; sum 0; intervals spanning a read without 200: ['7->9 (47.99 h, spans read [8])']
+
+Sums over consecutive read pairs (formed only where every summed repository answered 200 at both reads):
+  read  1-> 2: A 0; B 0; all five 0
+  read  2-> 3: A 0; B 0; all five 0
+  read  3-> 4: A 0; B 0; all five 0
+  read  4-> 5: A 0; B 0; all five 0
+  read  5-> 6: A 0; B 0; all five 0
+  read  6-> 7: A 0; B 0; all five 0
+  read  7-> 8: A not formed; B not formed; all five not formed
+  read  8-> 9: A not formed; B not formed; all five not formed
+  read  9->10: A 0; B 0; all five 0
+  read 10->11: A 0; B 0; all five 0
+  read 11->12: A 0; B 0; all five 0
+  read 12->13: A 0; B 0; all five 0
+  read 13->14: A 0; B 0; all five 0
+  span over read 8 (read 7->9): A 0; B 0; all five 0
+  read 1->14 (first to last; all answered 200 at both): A 0; B 0; all five 0
+  30-day field: not differenced across reads (brief); its values are in measure 1
+
+== Measure 4: first read beside Malspark's figures (description only; two readings by different readers at different times of fields Malspark does not name; no growth rate) ==
+  R1: Malspark 27 Nov  1488; read 1 (2026-12-01T14:14:55Z) all-time  2236, 30-day  2236; difference (all-time minus Malspark)   748
+  R2: Malspark 27 Nov   458; read 1 (2026-12-01T14:14:55Z) all-time  1257, 30-day  1257; difference (all-time minus Malspark)   799
+  R3: Malspark 27 Nov   271; read 1 (2026-12-01T14:14:56Z) all-time   389, 30-day   389; difference (all-time minus Malspark)   118
+  R4: Malspark 27 Nov   136; read 1 (2026-12-01T14:14:56Z) all-time   191, 30-day   191; difference (all-time minus Malspark)    55
+  R5: Malspark 27 Nov    75; read 1 (2026-12-01T14:14:56Z) all-time   148, 30-day   148; difference (all-time minus Malspark)    73
+  A: Malspark 27 Nov 1946; read 1 all-time 3493, 30-day 3493; difference 1547
+  B: Malspark 27 Nov 482; read 1 all-time 728, 30-day 728; difference 246
+  all five: Malspark 27 Nov 2428; read 1 all-time 4221, 30-day 4221; difference 1793
+  all five beside Malspark's 26 Nov 1,502: read 1 all-time 4221; difference 2719
+  every first-read all-time figure above Malspark's 27 Nov figure for the same repository: True
+
+== Measure 5: last counts at each repository's last 200 answer ==
+  R1: read 14 (2026-12-14T14:11:24Z) all-time 2236, 30-day 2236
+  R2: read 14 (2026-12-14T14:11:24Z) all-time 1257, 30-day 1257
+  R3: read 14 (2026-12-14T14:11:24Z) all-time 389, 30-day 389
+  R4: read 14 (2026-12-14T14:11:24Z) all-time 191, 30-day 191
+  R5: read 14 (2026-12-14T14:11:24Z) all-time 148, 30-day 148
+  A: all-time sum at read 14 3493
+  B: all-time sum at read 14 728
+  all five: all-time sum at read 14 4221

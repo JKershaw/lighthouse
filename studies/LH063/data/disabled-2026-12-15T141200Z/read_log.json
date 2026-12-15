@@ -1,0 +1,152 @@
+{
+ "mode": "amendment-1 disabled read (post hoc)",
+ "read_label": "2026-12-15T141200Z",
+ "provider": "anthropic",
+ "user_agent": "Mozilla/5.0 (compatible; Lighthouse-research/1.0; +https://lighthouse.harbour.cat)",
+ "script_sha256": "616cba5747d3dc6cf93df83b5177919061e4eb629f0ad57b150522740bf0a2e9",
+ "fields_requested": {
+  "R1-R5": [
+   "disabled"
+  ],
+  "openai-community/gpt2": [
+   "downloads",
+   "downloadsAllTime"
+  ]
+ },
+ "gets": 7,
+ "log": [
+  {
+   "label": "S1",
+   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+   "start_utc": "2026-12-15T14:12:25Z",
+   "finish_utc": "2026-12-15T14:12:26Z",
+   "status": 200,
+   "bytes": 212299,
+   "sha256": "af366245604d575f2ad7cdc0f7d6055de82553ff2c75bb78e7b979d4475c9373",
+   "body_kept": "no: names are read in memory only (brief, Names)",
+   "robots": {
+    "allowed": true,
+    "access": "recurring",
+    "robots_status": 200,
+    "robots_sha256": "b8a64dad127e386a69e24526f1ec58affb00ca74585451aa50f76ab9d178d695",
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "reason": "allowed by robots.txt"
+   }
+  },
+  {
+   "label": "R1",
+   "url_template": "https://huggingface.co/api/models/<R1>?expand%5B%5D=disabled",
+   "start_utc": "2026-12-15T14:12:26Z",
+   "finish_utc": "2026-12-15T14:12:26Z",
+   "status": 200,
+   "bytes": 98,
+   "sha256": "b218710cd112bec47780e4f466f64d7601271802ea74dce74d3aa0660cfc61a1",
+   "body_kept": "no: never kept (brief, Collection; amendment 1)",
+   "robots": {
+    "allowed": true,
+    "access": "recurring",
+    "robots_status": 200,
+    "robots_sha256": "045c12bc2b5f1820752a5c149d2c96030ecfb8f32c42dd034cead715be277193",
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "reason": "allowed by robots.txt"
+   }
+  },
+  {
+   "label": "R2",
+   "url_template": "https://huggingface.co/api/models/<R2>?expand%5B%5D=disabled",
+   "start_utc": "2026-12-15T14:12:26Z",
+   "finish_utc": "2026-12-15T14:12:26Z",
+   "status": 200,
+   "bytes": 94,
+   "sha256": "095aee6fb73950a7df1e92e3bea3e4de76d05aef0821308f1b01292f30141ee4",
+   "body_kept": "no: never kept (brief, Collection; amendment 1)",
+   "robots": {
+    "allowed": true,
+    "access": "recurring",
+    "robots_status": 200,
+    "robots_sha256": "045c12bc2b5f1820752a5c149d2c96030ecfb8f32c42dd034cead715be277193",
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "reason": "allowed by robots.txt"
+   }
+  },
+  {
+   "label": "R3",
+   "url_template": "https://huggingface.co/api/models/<R3>?expand%5B%5D=disabled",
+   "start_utc": "2026-12-15T14:12:26Z",
+   "finish_utc": "2026-12-15T14:12:26Z",
+   "status": 200,
+   "bytes": 91,
+   "sha256": "a163994cdf460ff69d75fa09678f280351a102092754b85295d589eee18b1b35",
+   "body_kept": "no: never kept (brief, Collection; amendment 1)",
+   "robots": {
+    "allowed": true,
+    "access": "recurring",
+    "robots_status": 200,
+    "robots_sha256": "045c12bc2b5f1820752a5c149d2c96030ecfb8f32c42dd034cead715be277193",
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "reason": "allowed by robots.txt"
+   }
+  },
+  {
+   "label": "R4",
+   "url_template": "https://huggingface.co/api/models/<R4>?expand%5B%5D=disabled",
+   "start_utc": "2026-12-15T14:12:26Z",
+   "finish_utc": "2026-12-15T14:12:26Z",
+   "status": 200,
+   "bytes": 91,
+   "sha256": "127b3631c6294e278e505b8e75d1485ac82377506a780747e7fe06188c5c847a",
+   "body_kept": "no: never kept (brief, Collection; amendment 1)",
+   "robots": {
+    "allowed": true,
+    "access": "recurring",
+    "robots_status": 200,
+    "robots_sha256": "045c12bc2b5f1820752a5c149d2c96030ecfb8f32c42dd034cead715be277193",
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "reason": "allowed by robots.txt"
+   }
+  },
+  {
+   "label": "R5",
+   "url_template": "https://huggingface.co/api/models/<R5>?expand%5B%5D=disabled",
+   "start_utc": "2026-12-15T14:12:26Z",
+   "finish_utc": "2026-12-15T14:12:26Z",
+   "status": 200,
+   "bytes": 89,
+   "sha256": "8674b7a8bb9ad6c869e0d5e29a12d26b0200d568f6d1bf78fd63a4a195fc90f3",
+   "body_kept": "no: never kept (brief, Collection; amendment 1)",
+   "robots": {
+    "allowed": true,
+    "access": "recurring",
+    "robots_status": 200,
+    "robots_sha256": "045c12bc2b5f1820752a5c149d2c96030ecfb8f32c42dd034cead715be277193",
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "reason": "allowed by robots.txt"
+   }
+  },
+  {
+   "label": "BENIGN",
+   "url": "https://huggingface.co/api/models/openai-community/gpt2?expand%5B%5D=downloads&expand%5B%5D=downloadsAllTime",
+   "start_utc": "2026-12-15T14:12:26Z",
+   "finish_utc": "2026-12-15T14:12:26Z",
+   "status": 200,
+   "bytes": 114,
+   "sha256": "b1e11d605e407a27cb55906aabfa3491b68bf31723e1ecd65d7e4b80de7ca9e1",
+   "body_kept": "no: derived counts only",
+   "robots": {
+    "allowed": true,
+    "access": "recurring",
+    "robots_status": 200,
+    "robots_sha256": "045c12bc2b5f1820752a5c149d2c96030ecfb8f32c42dd034cead715be277193",
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "reason": "allowed by robots.txt"
+   }
+  }
+ ]
+}

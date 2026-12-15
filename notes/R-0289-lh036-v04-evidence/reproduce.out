@@ -1,0 +1,179 @@
+reads 14 ['2026-11-01T0830Z', '2026-11-02T1526Z', '2026-11-05T1414Z', '2026-11-09T1430Z', '2026-11-12T1417Z', '2026-11-16T1419Z', '2026-11-19T1420Z', '2026-11-23T1427Z', '2026-11-26T1414Z', '2026-11-30T1416Z', '2026-12-03T1414Z', '2026-12-07T1412Z', '2026-12-10T1414Z', '2026-12-14T1412Z']
+
+# EPSS: earliest read holding each date
+first 2026-10-16 last 2026-12-13 n dates 59 later disagreements 0
+missing calendar dates in range: []
+day-on-day pairs 58 up 9 down 1 unchanged 48
+  2026-10-25 0.00165 -> 0.00388 factor 2.3515 pct 0.05368 -> 0.32583 first read 2026-11-01T0830Z STEP
+  2026-10-30 0.00388 -> 0.00445 factor 1.1469 pct 0.32813 -> 0.38738 first read 2026-11-01T0830Z
+  2026-10-31 0.00445 -> 0.00457 factor 1.0270 pct 0.38738 -> 0.39673 first read 2026-11-01T0830Z
+  2026-11-03 0.00457 -> 0.00760 factor 1.6630 pct 0.39649 -> 0.55326 first read 2026-11-05T1414Z
+  2026-11-13 0.00760 -> 0.00777 factor 1.0224 pct 0.55771 -> 0.56375 first read 2026-11-16T1419Z
+  2026-11-21 0.00777 -> 0.82130 factor 105.7014 pct 0.56731 -> 0.99664 first read 2026-11-23T1427Z STEP
+  2026-11-25 0.82130 -> 0.84840 factor 1.0330 pct 0.99661 -> 0.99803 first read 2026-11-26T1414Z
+  2026-12-01 0.84840 -> 0.85091 factor 1.0030 pct 0.99801 -> 0.99713 first read 2026-12-03T1414Z
+  2026-12-02 0.85091 -> 0.86655 factor 1.0184 pct 0.99713 -> 0.99740 first read 2026-12-03T1414Z
+  2026-12-11 0.86655 -> 0.81643 factor 0.9422 pct 0.99744 -> 0.99672 first read 2026-12-14T1412Z
+  days from events for 2026-10-25 {'E0': 10, 'E1': 1, 'E2': -2, 'E3': -4} points 0.223
+  days from events for 2026-11-21 {'E0': 37, 'E1': 28, 'E2': 25, 'E3': 23} points 81.353
+  days from events for 2026-12-11 {'E0': 57, 'E1': 48, 'E2': 45, 'E3': 43} points -5.012
+max 0.86655 on 2026-12-02..2026-12-10; max/first 525.2; last 0.81643; last/first 494.8; last/0.8213 0.9941
+days 21 Nov step -> 11 Dec fall 20
+post hoc reading: one statement ("only fall") made over 58 day pairs; falls found 1
+   2026-11-30 0.8484 0.99801 2026-12-03T1414Z
+   2026-12-01 0.85091 0.99713 2026-12-03T1414Z
+   2026-12-02 0.86655 0.9974 2026-12-03T1414Z
+   2026-12-03 0.86655 0.9974 2026-12-07T1412Z
+   2026-12-04 0.86655 0.9974 2026-12-07T1412Z
+   2026-12-05 0.86655 0.99741 2026-12-07T1412Z
+   2026-12-06 0.86655 0.99741 2026-12-07T1412Z
+   2026-12-07 0.86655 0.99742 2026-12-10T1414Z
+   2026-12-08 0.86655 0.99742 2026-12-10T1414Z
+   2026-12-09 0.86655 0.99744 2026-12-10T1414Z
+   2026-12-10 0.86655 0.99744 2026-12-14T1412Z
+   2026-12-11 0.81643 0.99672 2026-12-14T1412Z
+   2026-12-12 0.81643 0.99672 2026-12-14T1412Z
+   2026-12-13 0.81643 0.99672 2026-12-14T1412Z
+
+# KEV per read (all reads; those since 30 November marked *)
+   2026-11-01T0830Z version 2026.10.30 released 2026-10-30T17:02:45.3665Z count 1766 entries 1766 listed False bytes-contain-id False
+   2026-11-02T1526Z version 2026.10.30 released 2026-10-30T17:02:45.3665Z count 1766 entries 1766 listed False bytes-contain-id False
+   2026-11-05T1414Z version 2026.11.04 released 2026-11-04T20:00:05.774Z count 1768 entries 1768 listed False bytes-contain-id False
+   2026-11-09T1430Z version 2026.11.06 released 2026-11-06T19:44:45.1797Z count 1769 entries 1769 listed False bytes-contain-id False
+   2026-11-12T1417Z version 2026.11.10 released 2026-11-10T19:03:29.8375Z count 1779 entries 1779 listed False bytes-contain-id False
+   2026-11-16T1419Z version 2026.11.13 released 2026-11-13T20:24:18.3008Z count 1781 entries 1781 listed False bytes-contain-id False
+   2026-11-19T1420Z version 2026.11.18 released 2026-11-18T19:17:41.0354Z count 1786 entries 1786 listed False bytes-contain-id False
+   2026-11-23T1427Z version 2026.11.23 released 2026-11-23T12:54:37.9646Z count 1790 entries 1790 listed False bytes-contain-id False
+   2026-11-26T1414Z version 2026.11.25 released 2026-11-25T19:48:12.4344Z count 1805 entries 1805 listed False bytes-contain-id False
+ * 2026-11-30T1416Z version 2026.11.27 released 2026-11-27T18:03:12.5733Z count 1808 entries 1808 listed False bytes-contain-id False
+ * 2026-12-03T1414Z version 2026.11.30 released 2026-11-30T19:44:39.2733Z count 1810 entries 1810 listed False bytes-contain-id False
+ * 2026-12-07T1412Z version 2026.12.04 released 2026-12-04T18:49:17.5459Z count 1814 entries 1814 listed False bytes-contain-id False
+ * 2026-12-10T1414Z version 2026.12.09 released 2026-12-09T20:16:27.4496Z count 1821 entries 1821 listed False bytes-contain-id False
+ * 2026-12-14T1412Z version 2026.12.11 released 2026-12-11T20:18:40.5654Z count 1826 entries 1826 listed False bytes-contain-id False
+distinct catalogue versions read 13
+
+# CVE record per read: dateUpdated, containers, references
+  2026-11-01T0830Z 2026-10-31T21:04:43.990Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-10-31T21:04:43.990Z')] refs 11 distinct 11 
+  2026-11-02T1526Z 2026-10-31T21:04:43.990Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-10-31T21:04:43.990Z')] refs 11 distinct 11 same bytes as previous
+  2026-11-05T1414Z 2026-11-03T06:08:32.425Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-11-03T06:08:32.425Z')] refs 12 distinct 12 
+  2026-11-09T1430Z 2026-11-03T06:08:32.425Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-11-03T06:08:32.425Z')] refs 12 distinct 12 same bytes as previous
+  2026-11-12T1417Z 2026-11-03T06:08:32.425Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-11-03T06:08:32.425Z')] refs 12 distinct 12 same bytes as previous
+  2026-11-16T1419Z 2026-11-03T06:08:32.425Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-11-03T06:08:32.425Z')] refs 12 distinct 12 same bytes as previous
+  2026-11-19T1420Z 2026-11-03T06:08:32.425Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-11-03T06:08:32.425Z')] refs 12 distinct 12 same bytes as previous
+  2026-11-23T1427Z 2026-11-03T06:08:32.425Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-11-03T06:08:32.425Z')] refs 12 distinct 12 same bytes as previous
+  2026-11-26T1414Z 2026-11-03T06:08:32.425Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-11-03T06:08:32.425Z')] refs 12 distinct 12 same bytes as previous
+  2026-11-30T1416Z 2026-11-03T06:08:32.425Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-11-03T06:08:32.425Z')] refs 12 distinct 12 same bytes as previous
+  2026-12-03T1414Z 2026-12-01T16:07:58.746Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-12-01T16:07:58.746Z')] refs 13 distinct 13 
+  2026-12-07T1412Z 2026-12-01T16:07:58.746Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-12-01T16:07:58.746Z')] refs 13 distinct 13 same bytes as previous
+  2026-12-10T1414Z 2026-12-08T12:59:39.118Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-12-01T16:07:58.746Z'), ('siemens-SADP', 'supplier', '2026-12-08T12:59:39.118Z')] refs 14 distinct 14 
+  2026-12-14T1412Z 2026-12-08T12:59:39.118Z CNA ['CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H'] [9.8] 2026-10-24T14:08:46.326Z ADP [('CVE', None, '2026-12-01T16:07:58.746Z'), ('siemens-SADP', 'supplier', '2026-12-08T12:59:39.118Z')] refs 14 distinct 14 same bytes as previous
+  last-read ADP CVE type None False affected None refs ['http://www.openwall.com/lists/oss-security/2026/10/30/1', 'http://www.openwall.com/lists/oss-security/2026/10/30/6', 'http://www.openwall.com/lists/oss-security/2026/10/31/5', 'http://www.openwall.com/lists/oss-security/2026/11/03/1', 'https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0020']
+  last-read ADP siemens-SADP type supplier False affected [{'vendor': 'Siemens', 'product': 'SENTRON 7KT PAC1261 Data Manager', 'versions': [{'status': 'affected', 'version': '0', 'lessThan': '*', 'versionType': 'custom'}], 'defaultStatus': 'unknown'}] refs ['https://cert-portal.siemens.com/productcert/html/ssa-427637.html']
+  any CISA provider in any read: False
+  SSVC string anywhere in last body: False
+
+# NVD and OSV per read from 30 November
+  2026-11-30T1416Z NVD Analyzed 2026-11-12T18:23:34.890 refs 12 {'cvssMetricV31': [('Secondary', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 9.8)]} | OSV 2026-11-20T17:27:33.784814511Z refs 15 related 177
+  2026-12-03T1414Z NVD Modified 2026-12-01T17:17:46.270 refs 13 {'cvssMetricV31': [('Secondary', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 9.8)]} | OSV 2026-12-02T20:45:41.450145536Z refs 16 related 177
+  2026-12-07T1412Z NVD Modified 2026-12-01T17:17:46.270 refs 13 {'cvssMetricV31': [('Secondary', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 9.8)]} | OSV 2026-12-07T13:12:39.091579370Z refs 16 related 175
+  2026-12-10T1414Z NVD Modified 2026-12-08T13:21:00.687 refs 14 {'cvssMetricV31': [('Secondary', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 9.8)]} | OSV 2026-12-08T14:02:26.516929959Z refs 17 related 175
+  2026-12-14T1412Z NVD Modified 2026-12-08T13:21:00.687 refs 14 {'cvssMetricV31': [('Secondary', '416baaa9-dc9f-4396-8d5f-8c081fb06d67', 9.8)]} | OSV 2026-12-10T20:45:55.042377386Z refs 17 related 175
+
+# Debian status table (source package, release, version, status)
+  2026-11-01T0830Z [('linux', 'bookworm', '6.1.176-1', 'vulnerable'), ('linux', 'bookworm (security)', '6.1.190-1', 'fixed'), ('linux', 'trixie', '6.12.107-1', 'vulnerable'), ('linux', 'trixie (security)', '6.12.113-1', 'fixed'), ('linux', 'forky', '7.2.12-1', 'fixed'), ('linux', 'sid', '7.2.14-1', 'fixed'), ('linux-6.12', 'bookworm (security)', '6.12.113-1~deb12u1', 'fixed')]
+  2026-11-30T1416Z [('linux', 'bookworm', '6.1.176-1', 'vulnerable'), ('linux', 'bookworm (security)', '6.1.192-3', 'fixed'), ('linux', 'trixie', '6.12.117-1', 'fixed'), ('linux', 'trixie (security)', '6.12.118-1', 'fixed'), ('linux', 'forky, sid', '7.3.6-1', 'fixed'), ('linux-6.12', 'bookworm (security)', '6.12.118-1~deb12u1', 'fixed')]
+  2026-12-03T1414Z [('linux', 'bookworm', '6.1.176-1', 'vulnerable'), ('linux', 'bookworm (security)', '6.1.192-3', 'fixed'), ('linux', 'trixie', '6.12.117-1', 'fixed'), ('linux', 'trixie (security)', '6.12.118-1', 'fixed'), ('linux', 'forky, sid', '7.3.6-1', 'fixed'), ('linux-6.12', 'bookworm (security)', '6.12.118-1~deb12u1', 'fixed')]
+  2026-12-07T1412Z [('linux', 'bookworm', '6.1.176-1', 'vulnerable'), ('linux', 'bookworm (security)', '6.1.192-3', 'fixed'), ('linux', 'trixie', '6.12.117-1', 'fixed'), ('linux', 'trixie (security)', '6.12.121-1', 'fixed'), ('linux', 'forky', '7.3.6-1', 'fixed'), ('linux', 'sid', '7.3.8-1', 'fixed'), ('linux-6.12', 'bookworm (security)', '6.12.118-1~deb12u1', 'fixed')]
+  2026-12-10T1414Z [('linux', 'bookworm', '6.1.176-1', 'vulnerable'), ('linux', 'bookworm (security)', '6.1.194-1', 'fixed'), ('linux', 'trixie', '6.12.117-1', 'fixed'), ('linux', 'trixie (security)', '6.12.121-1', 'fixed'), ('linux', 'forky', '7.3.6-1', 'fixed'), ('linux', 'sid', '7.3.8-1', 'fixed'), ('linux-6.12', 'bookworm (security)', '6.12.118-1~deb12u1', 'fixed')]
+  2026-12-14T1412Z [('linux', 'bookworm', '6.1.176-1', 'vulnerable'), ('linux', 'bookworm (security)', '6.1.194-1', 'fixed'), ('linux', 'trixie', '6.12.117-1', 'fixed'), ('linux', 'trixie (security)', '6.12.121-1', 'fixed'), ('linux', 'sid, forky', '7.3.8-1', 'fixed'), ('linux-6.12', 'bookworm (security)', '6.12.118-1~deb12u1', 'fixed')]
+  last read linux suites [('bookworm', 'vulnerable'), ('bookworm (security)', 'fixed'), ('trixie', 'fixed'), ('trixie (security)', 'fixed'), ('sid', 'fixed'), ('forky', 'fixed')] fixed 5 of 6
+  advisory ids on page [b'DLA-4841-1', b'DLA-4850-1', b'DSA-6568-1']
+
+# Ubuntu linux package per read
+  2026-11-01T0830Z high affected releases 7 released 0 {'stonking': 'pending', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'bionic': 'needed', 'focal': 'needed', 'trusty': 'not-affected', 'xenial': 'needed'} notices 0
+  2026-11-02T1526Z high affected releases 7 released 0 {'stonking': 'pending', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'bionic': 'needed', 'focal': 'needed', 'trusty': 'not-affected', 'xenial': 'needed'} notices 0
+  2026-11-05T1414Z critical affected releases 7 released 0 {'stonking': 'pending', 'jammy': 'pending', 'noble': 'pending', 'resolute': 'pending', 'bionic': 'needed', 'focal': 'needed', 'trusty': 'not-affected', 'xenial': 'needed'} notices 0
+  2026-11-09T1430Z critical affected releases 7 released 1 {'stonking': 'released', 'jammy': 'pending', 'noble': 'pending', 'focal': 'pending', 'xenial': 'pending', 'resolute': 'pending', 'trusty': 'not-affected', 'bionic': 'pending'} notices 0
+  2026-11-12T1417Z critical affected releases 7 released 4 {'stonking': 'released', 'focal': 'pending', 'xenial': 'pending', 'trusty': 'not-affected', 'bionic': 'pending', 'jammy': 'released', 'noble': 'released', 'resolute': 'released'} notices 15
+  2026-11-16T1419Z critical affected releases 7 released 4 {'stonking': 'released', 'focal': 'pending', 'xenial': 'pending', 'trusty': 'not-affected', 'bionic': 'pending', 'jammy': 'released', 'noble': 'released', 'resolute': 'released'} notices 20
+  2026-11-19T1420Z critical affected releases 7 released 4 {'stonking': 'released', 'focal': 'pending', 'xenial': 'pending', 'trusty': 'not-affected', 'bionic': 'pending', 'jammy': 'released', 'noble': 'released', 'resolute': 'released'} notices 23
+  2026-11-23T1427Z critical affected releases 7 released 7 {'stonking': 'released', 'trusty': 'not-affected', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 29
+  2026-11-26T1414Z critical affected releases 7 released 7 {'stonking': 'released', 'trusty': 'not-affected', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 31
+  2026-11-30T1416Z critical affected releases 7 released 7 {'stonking': 'released', 'trusty': 'not-affected', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 31
+  2026-12-03T1414Z critical affected releases 7 released 7 {'stonking': 'released', 'trusty': 'not-affected', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 32
+  2026-12-07T1412Z critical affected releases 7 released 7 {'stonking': 'released', 'trusty': 'not-affected', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 32
+  2026-12-10T1414Z critical affected releases 7 released 7 {'stonking': 'released', 'trusty': 'not-affected', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 32
+  2026-12-14T1412Z critical affected releases 7 released 7 {'stonking': 'released', 'trusty': 'not-affected', 'jammy': 'released', 'noble': 'released', 'resolute': 'released', 'bionic': 'released', 'focal': 'released', 'xenial': 'released'} notices 32
+  last read needed [] pending [('linux-azure-nvidia', 'noble'), ('linux-xilinx', 'noble'), ('linux-xilinx-zynqmp', 'jammy')]
+  notice USN-9018-1 resolute 7.0.0-43.43 2026-11-10T08:42:59.690866
+  notice USN-9027-1 jammy 5.15.0-203.213 2026-11-10T08:45:39.949765
+  notice USN-9022-1 noble 6.8.0-149.149 2026-11-10T09:09:50.911830
+  notice USN-9170-1 focal 5.4.0-247.267 2026-11-19T13:42:53.392683
+  notice USN-9171-1 bionic 4.15.0-263.275 2026-11-19T13:43:00.377662
+  notice USN-9172-1 xenial 4.4.0-293.327 2026-11-19T13:43:11.401816
+  notice LSN-0123-1 jammy 5.15.0-71 2026-11-30T09:32:59
+  notice LSN-0123-1 jammy 5.15.0-24 2026-11-30T09:32:59
+  notice LSN-0123-1 noble 6.8.0-1 2026-11-30T09:32:59
+  notice LSN-0123-1 resolute 7.0.0-1 2026-11-30T09:32:59
+
+# Red Hat per read
+  2026-11-01T0830Z products 0 advisories 0 rows 0 distinct 0 affected [('Red Hat Enterprise Linux 10', 'kernel'), ('Red Hat Enterprise Linux 8', 'kernel'), ('Red Hat Enterprise Linux 8', 'kernel-rt'), ('Red Hat Enterprise Linux 9', 'kernel'), ('Red Hat Enterprise Linux 9', 'kernel-rt'), ('Red Hat Enterprise Linux for NVIDIA 26', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')] RHEL AI in body False
+  2026-11-02T1526Z products 4 advisories 4 rows 6 distinct 5 affected [('Red Hat Enterprise Linux 9', 'kernel-rt'), ('Red Hat Enterprise Linux for NVIDIA 26', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')] RHEL AI in body False
+    advisories added ['RHSA-2026:93412', 'RHSA-2026:93413', 'RHSA-2026:93414', 'RHSA-2026:93415'] removed []
+  2026-11-05T1414Z products 15 advisories 13 rows 18 distinct 17 affected [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-9'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')] RHEL AI in body True
+    advisories added ['RHSA-2026:93775', 'RHSA-2026:94109', 'RHSA-2026:94303', 'RHSA-2026:94438', 'RHSA-2026:94477', 'RHSA-2026:94508', 'RHSA-2026:94558', 'RHSA-2026:94623', 'RHSA-2026:94996'] removed []
+  2026-11-09T1430Z products 19 advisories 17 rows 22 distinct 21 affected [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel'), ('Red Hat OpenShift Container Platform 4', 'openshift/ose-rhel-coreos-8'), ('Red Hat OpenShift Container Platform 5', 'openshift/ose-rhel-coreos-9')] RHEL AI in body True
+    advisories added ['RHSA-2026:95346', 'RHSA-2026:95377', 'RHSA-2026:95408', 'RHSA-2026:95523'] removed []
+  2026-11-12T1417Z products 27 advisories 27 rows 55 distinct 42 affected [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')] RHEL AI in body True
+    advisories added ['RHBA-2026:95104', 'RHSA-2026:94537', 'RHSA-2026:95229', 'RHSA-2026:95416', 'RHSA-2026:95508', 'RHSA-2026:95745', 'RHSA-2026:95754', 'RHSA-2026:95755', 'RHSA-2026:96282', 'RHSA-2026:98608'] removed []
+  2026-11-16T1419Z products 27 advisories 27 rows 55 distinct 42 affected [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')] RHEL AI in body True
+    advisories added ['RHSA-2026:95104'] removed ['RHBA-2026:95104']
+  2026-11-19T1420Z products 28 advisories 32 rows 61 distinct 48 affected [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')] RHEL AI in body True
+    advisories added ['RHSA-2026:100521', 'RHSA-2026:100522', 'RHSA-2026:100523', 'RHSA-2026:100524', 'RHSA-2026:100525'] removed []
+  2026-11-23T1427Z products 29 advisories 34 rows 63 distinct 50 affected [('Red Hat Enterprise Linux AI (RHEL AI) 3', 'kernel')] RHEL AI in body True
+    advisories added ['RHSA-2026:100693', 'RHSA-2026:100694'] removed []
+  2026-11-26T1414Z products 29 advisories 34 rows 63 distinct 50 affected [] RHEL AI in body False
+  2026-11-30T1416Z products 29 advisories 34 rows 70 distinct 50 affected [] RHEL AI in body False
+  2026-12-03T1414Z products 29 advisories 33 rows 46 distinct 38 affected [] RHEL AI in body False
+    advisories added [] removed ['RHSA-2026:95754']
+  2026-12-07T1412Z products 29 advisories 33 rows 46 distinct 38 affected [] RHEL AI in body False
+  2026-12-10T1414Z products 29 advisories 34 rows 50 distinct 39 affected [] RHEL AI in body False
+    advisories added ['RHSA-2026:97873'] removed []
+  2026-12-14T1412Z products 29 advisories 34 rows 50 distinct 39 affected [] RHEL AI in body False
+    {'product_name': 'Red Hat Enterprise Linux 9', 'release_date': '2026-11-11T00:00:00Z', 'advisory': 'RHSA-2026:97873', 'cpe': 'cpe:/a:redhat:enterprise_linux:9', 'package': 'kernel-0:5.14.0-741.20.1.el9_9'}
+    {'product_name': 'Red Hat Enterprise Linux 9', 'release_date': '2026-11-11T00:00:00Z', 'advisory': 'RHSA-2026:97873', 'cpe': 'cpe:/a:redhat:enterprise_linux:9::nfv', 'package': 'kernel-0:5.14.0-741.20.1.el9_9'}
+    {'product_name': 'Red Hat Enterprise Linux 9', 'release_date': '2026-11-11T00:00:00Z', 'advisory': 'RHSA-2026:97873', 'cpe': 'cpe:/a:redhat:enterprise_linux:9::realtime', 'package': 'kernel-0:5.14.0-741.20.1.el9_9'}
+    {'product_name': 'Red Hat Enterprise Linux 9', 'release_date': '2026-11-11T00:00:00Z', 'advisory': 'RHSA-2026:97873', 'cpe': 'cpe:/o:redhat:enterprise_linux:9', 'package': 'kernel-0:5.14.0-741.20.1.el9_9'}
+  earliest release_date 2026-11-01T00:00:00Z
+
+# SUSE products by main kernel packages per read
+  2026-11-01T0830Z named 124 counted 112 {'released': 19, 'only_affected': 81, 'only_inprogress': 6, 'not_affected': 4, 'other': 2} rows 475 {'In progress': 242, 'Affected': 104, 'Released': 124, 'Not affected': 5} stamps 10 earliest UTC 2026-10-29 12:04:53 last modified Sat Oct 31 20:54:14 2026 Liberty 9.6 EMS False
+  2026-11-02T1526Z named 124 counted 112 {'released': 19, 'only_affected': 81, 'only_inprogress': 6, 'not_affected': 4, 'other': 2} rows 424 {'In progress': 136, 'Affected': 104, 'Released': 179, 'Not affected': 5} stamps 25 earliest UTC 2026-10-29 12:04:53 last modified Mon Nov  2 14:50:28 2026 Liberty 9.6 EMS False
+  2026-11-05T1414Z named 127 counted 115 {'released': 36, 'only_affected': 73, 'only_inprogress': 2, 'not_affected': 4, 'other': 0} rows 560 {'Released': 405, 'Affected': 87, 'In progress': 63, 'Not affected': 5} stamps 109 earliest UTC 2026-10-29 12:04:53 last modified Thu Nov  5 13:56:17 2026 Liberty 9.6 EMS False
+  2026-11-09T1430Z named 127 counted 115 {'released': 38, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 566 {'Released': 413, 'Affected': 87, 'In progress': 61, 'Not affected': 5} stamps 149 earliest UTC 2026-10-29 12:04:53 last modified Mon Nov  9 11:59:29 2026 Liberty 9.6 EMS False
+  2026-11-12T1417Z named 131 counted 119 {'released': 38, 'only_affected': 77, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 576 {'Released': 472, 'Affected': 95, 'In progress': 4, 'Not affected': 5} stamps 189 earliest UTC 2026-10-29 12:04:53 last modified Thu Nov 12 13:57:37 2026 Liberty 9.6 EMS False
+  2026-11-16T1419Z named 131 counted 121 {'released': 42, 'only_affected': 73, 'only_inprogress': 2, 'not_affected': 4, 'other': 0} rows 602 {'Released': 500, 'Affected': 87, 'In progress': 10, 'Not affected': 5} stamps 190 earliest UTC 2026-10-29 12:04:53 last modified Mon Nov 16 13:54:32 2026 Liberty 9.6 EMS False
+  2026-11-19T1420Z named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 603 {'Released': 510, 'Affected': 86, 'In progress': 2, 'Not affected': 5} stamps 193 earliest UTC 2026-10-29 12:04:53 last modified Thu Nov 19 14:57:27 2026 Liberty 9.6 EMS False
+  2026-11-23T1427Z named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5} stamps 194 earliest UTC 2026-10-29 12:04:53 last modified Mon Nov 23 12:51:53 2026 Liberty 9.6 EMS False
+  2026-11-26T1414Z named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5} stamps 198 earliest UTC 2026-10-29 12:04:53 last modified Thu Nov 26 13:53:47 2026 Liberty 9.6 EMS False
+  2026-11-30T1416Z named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5} stamps 198 earliest UTC 2026-10-29 12:04:53 last modified Sun Nov 29 16:55:55 2026 Liberty 9.6 EMS False
+  2026-12-03T1414Z named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5} stamps 198 earliest UTC 2026-10-29 12:04:53 last modified Thu Dec  3 13:56:10 2026 Liberty 9.6 EMS False
+  2026-12-07T1412Z named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5} stamps 198 earliest UTC 2026-10-29 12:04:53 last modified Sun Dec  6 14:54:25 2026 Liberty 9.6 EMS False
+  2026-12-10T1414Z named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5} stamps 199 earliest UTC 2026-10-29 12:04:53 last modified Thu Dec 10 13:05:19 2026 Liberty 9.6 EMS True
+  2026-12-14T1412Z named 131 counted 121 {'released': 44, 'only_affected': 73, 'only_inprogress': 0, 'not_affected': 4, 'other': 0} rows 604 {'Released': 511, 'Affected': 86, 'In progress': 2, 'Not affected': 5} stamps 199 earliest UTC 2026-10-29 12:04:53 last modified Sat Dec 12 12:52:41 2026 Liberty 9.6 EMS True
+  ESSA-2026:0244 stamp Mon Dec  7 16:09:24 UTC 2026
+  Liberty 9.6 EMS packages 41 first kernel >= 5.14.0-570.144.3.el9_6
+
+# day counts (calendar days, E0 = 2026-10-15 per the brief)
+  read 14 Dec 60 Monday
+  read 30 Nov 46 Monday
+  stop read 11 Jan 2027 88 Monday
+  E0 + 90 days 2027-01-13
+  E2 -> first read 1 Nov 5 ; E2 -> 1 Nov (Red Hat date) 5 ; E2 -> 19 Nov 23 ; E2 -> 29 Oct (SUSE stamp) 2
+
+# LH054 comparison flaw values 9 to 13 December (as quoted)
+  2026-12-09 {'epss': 0.00716, 'percentile': 0.5539, 'first_read': '2026-12-10T1414Z'}
+  2026-12-10 {'epss': 0.00716, 'percentile': 0.55388, 'first_read': '2026-12-14T1412Z'}
+  2026-12-11 {'epss': 0.00716, 'percentile': 0.55497, 'first_read': '2026-12-14T1412Z'}
+  2026-12-12 {'epss': 0.00716, 'percentile': 0.5549, 'first_read': '2026-12-14T1412Z'}
+  2026-12-13 {'epss': 0.00716, 'percentile': 0.55492, 'first_read': '2026-12-14T1412Z'}
