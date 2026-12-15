@@ -1,6 +1,6 @@
 # What Lighthouse has observed
 
-Every study Lighthouse has run, with the reads the schedule records for it, then the account written by hand of what was observed and through whose instruments. The study index is generated from the studies and the schedule; the hand-kept table below it was written row by row up to 24 November 2026 and is kept as it was written, so a version it names is the one current when that row was last touched, not necessarily on 24 November; the study index above gives each record's current version.
+Every study Lighthouse has run, with the reads the schedule records for it, then the account written by hand of what was observed and through whose instruments. The study index is generated from the studies and the schedule; the hand-kept table below it was written row by row up to 24 November 2026 and is kept as it was written, so a version it names is the one current when that row was last touched, not necessarily on 24 November; each study's own page gives its record's current version.
 
 ## What we observe, and through whose instruments
 

@@ -168,7 +168,7 @@ function gitCommit(root) {
     const git = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
     // A build from a tree with uncommitted changes says so, rather than naming a
     // commit whose text it does not show (the deployed build is always clean).
-    return git(["rev-parse", "--short", "HEAD"]) + (git(["status", "--porcelain", "--untracked-files=no"]) ? " with uncommitted changes" : "");
+    return git(["rev-parse", "--short", "HEAD"]) + (git(["status", "--porcelain"]) ? " with uncommitted changes" : "");
   } catch {
     return "";
   }
@@ -702,7 +702,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   // A study's plain name for the "you are here" line: its label in site/sections.md, else its title without the code.
   const studyLabels = Object.fromEntries(studies.map((st) => [st.id, front.labels[st.dir] || front.labels[`${st.dir}/`] || (withoutCode(st.lead.title).length <= 70 ? withoutCode(st.lead.title) : "This study")]));
   const watchSection = front.sections.find(section => section.id === "watch");
-  watchSection.entries.unshift(...stories.map(story => ({ title: story.title, url: story.url, path: story.path, compactSummary: "Reviewed notices and unreviewed watch logs in one dated thread.", entryKind: "Developing story", entryDate: (story.ended && story.ended.label) || (story.entries.length ? story.entries.map((e) => e.iso).sort().at(-1) && formatDate(new Date(`${story.entries.map((e) => e.iso).sort().at(-1)}T00:00:00Z`)) : "") || story.account.revised || story.account.published })));
+  watchSection.entries.unshift(...stories.map(story => ({ title: story.title, url: story.url, path: story.path, compactSummary: story.ended ? "Reviewed notices and unreviewed watch logs in one dated thread, now ended." : "Reviewed notices and unreviewed watch logs in one dated thread.", entryKind: story.ended ? "Developing story, ended" : "Developing story", entryDate: (story.ended && story.ended.label) || (story.entries.length ? story.entries.map((e) => e.iso).sort().at(-1) && formatDate(new Date(`${story.entries.map((e) => e.iso).sort().at(-1)}T00:00:00Z`)) : "") || story.account.revised || story.account.published })));
 
   const repo = {
     root,

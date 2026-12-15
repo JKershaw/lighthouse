@@ -121,6 +121,9 @@ export function checkStanding(repo, readFile) {
     if (!/^(released \d{4}-\d{2}-\d{2}|not released)\b/.test(value('status'))) missing.push('status: released YYYY-MM-DD or not released');
     if (missing.length) problems.push(`${rel}: header lacks ${missing.join(', ')}`);
     versions.set(study.id, XY(value('version')));
+    // A released record's opening must not still call it unreleased.
+    const opening = (text.match(/^\*\*In short\.\*\*[^\n]*/m) || [''])[0];
+    if (/^released\b/.test(value('status')) && /\bnot (yet )?released\b/i.test(opening)) problems.push(`${rel}: header says ${value('status').split(/[;(]/)[0].trim()}, but the In short says "not released"`);
   }
   // Hand summaries: "[...](studies/LH047/LH047.md) is version 0.6", "record version 0.4", "(record 0.3".
   const summaries = ['programme.md', 'README.md', 'about.md', 'site/this-week.md', 'site/learned.md', ...(repo.investigations || []).map((i) => i.path)];

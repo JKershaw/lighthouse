@@ -37,13 +37,21 @@ export function noticeIndex(repo) {
   };
 }
 
-// Dated revisions in a piece's `revised:` header, shown beside the piece
-// rather than as a notice; a short form with the same revision joins its full form.
+// Dated revisions in a piece's `revised:` header that no notice of the same
+// day on that piece already shows; a short form's revision joins its full
+// form's when both have it, and is listed on its own when only it has it.
 export function revisionIndex(repo) {
-  const twinOf = new Map((repo.pieceGroups || []).filter((g) => g.twin).map((g) => [g.lead.path, g.twin]));
-  return released(repo).filter((p) => !p.short).flatMap((p) => (p.revisions || []).filter((r) => r.time).map((r) => {
+  const groups = (repo.pieceGroups || []).filter((g) => g.twin);
+  const twinOf = new Map(groups.map((g) => [g.lead.path, g.twin]));
+  const fullOf = new Map(groups.map((g) => [g.twin.path, g.lead]));
+  const days = (p) => new Set((p.revisions || []).filter((r) => r.time).map((r) => r.iso));
+  return released(repo).flatMap((p) => (p.revisions || []).filter((r) => r.time).filter((r) => {
+    if ((p.notices || []).some((n) => n.iso === r.iso)) return false;
+    const full = p.short && fullOf.get(p.path);
+    return !(full && days(full).has(r.iso));
+  }).map((r) => {
     const twin = twinOf.get(p.path);
-    return { iso: r.iso, date: r.date, title: p.title, url: p.url, text: plainText(r.text),
+    return { iso: r.iso, date: r.date, title: p.title + (p.short ? ' (short form)' : ''), url: p.url, text: plainText(r.text),
       withShort: Boolean(twin && (twin.revisions || []).some((t) => t.iso === r.iso)) };
   })).sort(byNewest);
 }

@@ -53,7 +53,7 @@ test('records: model warnings and notice lines that do not parse are reported', 
 test('standing: record headers, release notes, named versions, membership and incidents are checked', () => {
   const head = (v, reviewed, status) => `title: Q\nversion: ${v}\ndate: 2026-12-01\nreviewed: ${reviewed}\nstatus: ${status}\n\n# Q\n`;
   const files = {
-    'studies/LH001/LH001.md': head('0.3', '0.3 (R-0001)', 'released 2026-12-02 (as a reviewed record, no piece)'),
+    'studies/LH001/LH001.md': head('0.3', '0.3 (R-0001)', 'released 2026-12-02 (as a reviewed record, no piece)') + '\n**In short.** A finding; it is not yet released.\n',
     'studies/LH002/LH002.md': 'title: Q\nversion: 0.2\n\n# Q\n',
     'releases.md': '- 2 December 2026. [Q](studies/LH009/LH009.md)\n',
     'programme.md': 'The [record](studies/LH001/LH001.md) is version 0.2, after review.\n\n### Checkpoint, 1 December 2026\n\n[LH001](studies/LH001/LH001.md), at version 0.1, then.\n',
@@ -68,7 +68,8 @@ test('standing: record headers, release notes, named versions, membership and in
   assert.ok(!problems.some((p) => p.startsWith('programme.md:5')), 'a dated checkpoint is history');
   assert.ok(problems.some((p) => p.startsWith('investigations/x.md: links LH002')));
   assert.ok(problems.some((p) => p === 'corrections.md: does not link notes/incidents/2026-11-20-b'));
-  assert.equal(problems.length, 4);
+  assert.ok(problems.some((p) => p.startsWith('studies/LH001/LH001.md: header says released 2026-12-02, but the In short says')));
+  assert.equal(problems.length, 5);
 });
 
 import { inShortOf } from '../lib/repo.js';
