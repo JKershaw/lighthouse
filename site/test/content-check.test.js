@@ -61,7 +61,7 @@ test('standing: record headers, release notes, named versions, membership and in
     'corrections.md': '- [incident](notes/incidents/2026-11-08-a/)\n',
   };
   const repo = { studies: [{ id: 'LH001' }, { id: 'LH002' }], investigations: [{ path: 'investigations/x.md', studies: [{ study: 'LH001' }] }],
-    incidentDirs: ['2026-11-08-a', '2026-11-20-b'] };
+    incidentDirs: ['2026-11-08-a', '2026-11-20-b'], reviewNotes: ['R-0001-a.md', 'R-0002-b.md', 'R-0002-c.md', 'R-0003-d.md'] };
   const problems = checkStanding(repo, (rel) => files[rel]);
   assert.ok(problems.some((p) => p.startsWith('studies/LH002/LH002.md: header lacks date')));
   assert.ok(problems.some((p) => p.startsWith('programme.md:1: names LH001 version 0.2; the record is at 0.3')));
@@ -69,7 +69,8 @@ test('standing: record headers, release notes, named versions, membership and in
   assert.ok(problems.some((p) => p.startsWith('investigations/x.md: links LH002')));
   assert.ok(problems.some((p) => p === 'corrections.md: does not link notes/incidents/2026-11-20-b'));
   assert.ok(problems.some((p) => p.startsWith('studies/LH001/LH001.md: header says released 2026-12-02, but the In short says')));
-  assert.equal(problems.length, 5);
+  assert.ok(problems.some((p) => p.startsWith('notes/: R-0002 names 2 reviews')));
+  assert.equal(problems.length, 6);
 });
 
 import { inShortOf } from '../lib/repo.js';

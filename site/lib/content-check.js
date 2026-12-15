@@ -157,6 +157,10 @@ export function checkStanding(repo, readFile) {
     for (const id of linked) if (!listed.has(id)) problems.push(`${inv.path}: links ${id} but its studies: list does not include it`);
   }
   const corrections = read('corrections.md');
+  // Two sessions can pick the same review number; each R-number names one review.
+  const byNumber = new Map();
+  for (const f of repo.reviewNotes || []) { const k = f.slice(0, 6); byNumber.set(k, new Set([...(byNumber.get(k) || []), f.replace(/\.md$/, '')])); }
+  for (const [k, names] of byNumber) if (names.size > 1) problems.push(`notes/: ${k} names ${names.size} reviews (${[...names].join(', ')}); give the later one the next free number`);
   for (const dir of repo.incidentDirs || []) if (!corrections.includes(`notes/incidents/${dir}`)) problems.push(`corrections.md: does not link notes/incidents/${dir}`);
   return problems;
 }

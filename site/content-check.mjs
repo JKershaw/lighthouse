@@ -15,6 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => (fs.existsSync(path.join(root, rel)) ? fs.readFileSync(path.join(root, rel), 'utf8') : '');
 const repo = scanRepo(root);
 const incidents = path.join(root, 'notes/incidents');
+repo.reviewNotes = fs.readdirSync(path.join(root, 'notes')).filter((f) => /^R-\d{4}-.*\.md$/.test(f));
 repo.incidentDirs = fs.existsSync(incidents) ? fs.readdirSync(incidents).filter((d) => fs.statSync(path.join(incidents, d)).isDirectory()) : [];
 const problems = [
   ...checkThisWeek(read('site/this-week.md'), buildNow()),
