@@ -263,7 +263,7 @@ export function cardKicker(p) {
   if (!p) return null;
   const date = p.revised || p.published || '';
   const short = date.replace(/^(\d+) (\w{3})\w* \d{4}$/, '$1 $2');
-  return { kind: p.essay ? 'Essay' : 'Finding', essay: Boolean(p.essay), state: p.displayState || '', date: short, iso: (p.revisionHistory?.[0]?.iso) || p.publishedIso || '' };
+  return { kind: p.essay ? 'Essay' : 'Finding', essay: Boolean(p.essay), state: p.displayState || '', date: short, revised: Boolean(p.revised), iso: (p.revisionHistory?.[0]?.iso) || p.publishedIso || '' };
 }
 
 // An investigation page's plain opening, lifted from its rendered body so it

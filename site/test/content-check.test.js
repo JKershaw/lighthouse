@@ -63,11 +63,18 @@ test('standing: record headers, release notes, named versions, membership and in
   const repo = { studies: [{ id: 'LH001' }, { id: 'LH002' }], investigations: [{ path: 'investigations/x.md', studies: [{ study: 'LH001' }] }],
     incidentDirs: ['2026-11-08-a', '2026-11-20-b'] };
   const problems = checkStanding(repo, (rel) => files[rel]);
-  assert.ok(problems.some((p) => p.startsWith('studies/LH001/LH001.md: status says released, but releases.md')));
   assert.ok(problems.some((p) => p.startsWith('studies/LH002/LH002.md: header lacks date')));
   assert.ok(problems.some((p) => p.startsWith('programme.md:1: names LH001 version 0.2; the record is at 0.3')));
   assert.ok(!problems.some((p) => p.startsWith('programme.md:5')), 'a dated checkpoint is history');
   assert.ok(problems.some((p) => p.startsWith('investigations/x.md: links LH002')));
   assert.ok(problems.some((p) => p === 'corrections.md: does not link notes/incidents/2026-11-20-b'));
-  assert.equal(problems.length, 5);
+  assert.equal(problems.length, 4);
+});
+
+import { inShortOf } from '../lib/repo.js';
+test('in short: an opening may run to a second plain paragraph, but not into provenance', () => {
+  const two = 'title: Q\n\n**In short.** First half.\n\nBy 14 December the second half.\n\n## Answer\n\nA.';
+  assert.equal(inShortOf(two).inShort, 'First half. By 14 December the second half.');
+  const prov = '**In short.** Only this.\n\nVersion 0.1, 8 November 2026. Read by an agent.\n';
+  assert.equal(inShortOf(prov).inShort, 'Only this.');
 });

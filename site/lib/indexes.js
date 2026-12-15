@@ -58,6 +58,18 @@ export function releaseIndex(repo) {
     ...noticeIndex(repo).main.map((n) => ({ iso: n.iso, what: n.label, title: n.title, url: n.url, note: '' })),
     ...revisionIndex(repo).map((r) => ({ iso: r.iso, what: 'Revised', title: r.title, url: r.url, note: r.withShort ? 'with its short form' : '' })),
   ];
+  // A short form's own notice, on a day its full form has none of that kind.
+  const fullOf = new Map((repo.pieceGroups || []).filter((g) => g.twin).map((g) => [g.twin.url, g.lead.url]));
+  const notices = noticeIndex(repo);
+  const mainKey = new Set(notices.main.map((n) => `${n.iso} ${n.kind} ${n.pieceUrl}`));
+  for (const n of notices.shorts) {
+    if (!mainKey.has(`${n.iso} ${n.kind} ${fullOf.get(n.pieceUrl)}`)) events.push({ iso: n.iso, what: n.label, title: n.title, url: n.url, note: 'its short form' });
+  }
+  // A record released without a piece, from its own header (status: released YYYY-MM-DD).
+  for (const study of repo.studies || []) {
+    const w = study.writeup;
+    if (w && w.record && w.record.released && w.record.releasedIso) events.push({ iso: w.record.releasedIso, what: 'Record', title: w.title, url: study.url, note: 'released as a reviewed record, no piece' });
+  }
   const days = [];
   for (const e of events.sort((a, b) => b.iso.localeCompare(a.iso))) {
     if (days.at(-1)?.iso !== e.iso) days.push({ iso: e.iso, date: formatDate(new Date(`${e.iso}T00:00:00Z`)), events: [] });

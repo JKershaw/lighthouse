@@ -100,15 +100,13 @@ const XY = (v) => (String(v || '').match(/^\s*(\d+)\.(\d+)/) || []).slice(1).map
 const older = (a, b) => a.length && b.length && (a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]));
 
 // The drift checks of 15 December 2026 (notes/site-architecture/04-drift-audit.md):
-// a record states its version, review and release in its header; a release
-// has a release note; a hand summary that names a record's version names the
+// a record states its version, review and release in its header; a hand summary that names a record's version names the
 // current one (dated checkpoints and notes are history, and are skipped); an
 // investigation lists the studies its page links; and each incident note is
 // listed. (A short form shows its full form's notices by itself: repo.js.)
 export function checkStanding(repo, readFile) {
   const read = (rel) => String((readFile && readFile(rel)) || '');
   const problems = [];
-  const releases = read('releases.md');
   const versions = new Map();
   for (const study of repo.studies || []) {
     const rel = `studies/${study.id}/${study.id}.md`;
@@ -123,7 +121,6 @@ export function checkStanding(repo, readFile) {
     if (!/^(released \d{4}-\d{2}-\d{2}|not released)\b/.test(value('status'))) missing.push('status: released YYYY-MM-DD or not released');
     if (missing.length) problems.push(`${rel}: header lacks ${missing.join(', ')}`);
     versions.set(study.id, XY(value('version')));
-    if (/^released\b/.test(value('status')) && !releases.includes(`](${rel})`)) problems.push(`${rel}: status says released, but releases.md has no note linking it`);
   }
   // Hand summaries: "[...](studies/LH047/LH047.md) is version 0.6", "record version 0.4", "(record 0.3".
   const summaries = ['programme.md', 'README.md', 'about.md', 'site/this-week.md', 'site/learned.md', ...(repo.investigations || []).map((i) => i.path)];
@@ -139,6 +136,17 @@ export function checkStanding(repo, readFile) {
         if (current && older(XY(m[2]), current)) problems.push(`${rel}:${n}: names ${m[1]} version ${m[2]}; the record is at ${current.join('.')}`);
       }
     }
+  }
+  // programme.md's Answered entries ("**LHnnn Title.** ...") each name their
+  // record's version, so a record that moves on is flagged above until its
+  // answer here is read again.
+  const programme = read('programme.md');
+  const answered = (programme.split(/^## Answered\b/m)[1] || '').split(/^## /m)[0];
+  for (const m of answered.matchAll(/^\*\*(LH\d{3}) [^\n]*/gm)) {
+    const id = m[1];
+    if (!versions.has(id)) continue;
+    const named = new RegExp(`studies/${id}/${id}\\.md\\)[^.\\n]{0,40}?\\b(?:is |at )?(?:record |version |record version )\\d+\\.\\d+`);
+    if (!named.test(m[0])) problems.push(`programme.md: the Answered entry for ${id} names no record version (write "[record](studies/${id}/${id}.md) version X.Y")`);
   }
   for (const inv of repo.investigations || []) {
     const listed = new Set((inv.studies || []).map((s) => s.study || (s.path || '').split('/')[1]));

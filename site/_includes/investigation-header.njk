@@ -25,7 +25,7 @@
 </details>{% endif %}
 {% if inv.pieces.length %}<details class="inv-pieces" open>
   <summary>Pieces, in reading order</summary>
-  <ol>{% for p in inv.pieces %}{% set full = repo.byPath[p.path] %}<li>{% if full and full.reader %}<span class="topic">{{ full.reader.label }}{% set status = full.reader.status %}{% include "status.njk" %}</span>{% endif %}<a href="{{ p.url }}">{{ p.title }}</a>{% if p.draft %} <span class="tag">Draft</span>{% endif %}{% if p.twin %} <span class="twin">(<a href="{{ p.twin.url }}">short form</a>)</span>{% endif %}</li>{% endfor %}</ol>
+  <ol>{% for p in inv.pieces %}{% set full = repo.byPath[p.path] %}<li>{% if full and full.reader %}<span class="topic">{{ full.reader.label }}{% set status = full.reader.status %}{% include "status.njk" %}</span>{% endif %}<a href="{{ p.url }}">{{ p.title }}</a>{% if p.draft %} <span class="tag">Draft</span>{% endif %}{% if p.twin %} <span class="twin">(<a href="{{ p.twin.url }}">short form</a>)</span>{% endif %}{% if full and full.notices and full.notices.length %}{% set n = full.notices | sort(attribute="iso") | last %} <span class="when"><a href="{{ p.url }}#{{ n.id }}">{{ n.label }}, {{ n.day }}</a></span>{% endif %}</li>{% endfor %}</ol>
 </details>{% endif %}
 {# The schedule's queue for this investigation: working detail, so it comes last. #}
 {% if now.waiting.length %}<details class="inv-waiting"><summary>Work waiting ({{ now.waiting.length }})</summary><ul class="sched-list">{% for row in now.waiting %}<li><span title="{{ row.id | escape }}">{{ row.task | escape }}</span>: {% for reason in row.reasons %}{{ reason | escape }}{% if not loop.last %}; {% endif %}{% endfor %}</li>{% endfor %}</ul></details>{% endif %}

@@ -49,14 +49,14 @@ export function investigationNow(inv, repo, schedule) {
 
   // Where it stands: the current account if there is a released one, with its
   // own status (Reviewed only on a review note's evidence, lib/model.js);
-  // otherwise no reviewed finding yet (Provisional). The newest released piece
+  // otherwise no reviewed finding yet, shown without a badge, since no version is under review. The newest released piece
   // or essay is shown beside it as reading, never as the investigation's answer.
   const named = inv.current ? repo.byPath[inv.current.path] : null;
   // A record released as the answer counts too, when its current version is reviewed.
   const current = isReleased(named) || (named && named.record && named.record.released && statusOf(named) === 'reviewed') ? named : null;
   const answer = current
     ? { title: current.title, url: current.url, status: statusOf(current), kind: 'Current account' }
-    : { title: newestPiece ? 'No reviewed current account yet' : 'No reviewed finding yet; working records only', url: '', status: 'provisional', kind: '' };
+    : { title: newestPiece ? 'No reviewed current account yet' : 'No reviewed finding yet; working records only', url: '', status: '', kind: '' };
   const reading = !current && newestPiece ? { title: newestPiece.title, url: newestPiece.url, kind: newestPiece.essay ? 'Latest essay' : 'Latest piece' } : null;
 
   const reads = readsOf(rows, repo, ids);

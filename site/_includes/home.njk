@@ -27,7 +27,7 @@
 
 {% if l and l.question %}<div class="learned-question front-question">{{ l.question | sourceMarkdown("site/learned.md", "question") | safe }}</div>{% endif %}
 
-{% macro kickerLine(k, label) %}<p class="card-kicker{% if k.essay %} card-kicker-essay{% endif %}">{% if label %}{{ label }} · {% endif %}{% if k.essay %}Essay · {% endif %}<time datetime="{{ k.iso }}">{{ k.date }}</time></p>{% endmacro %}
+{% macro kickerLine(k, label) %}<p class="card-kicker{% if k.essay %} card-kicker-essay{% endif %}">{% if label %}{{ label }} · {% endif %}{% if k.essay %}Essay · {% endif %}{% if k.revised %}Revised {% endif %}<time datetime="{{ k.iso }}">{{ k.date }}</time></p>{% endmacro %}
 
 {% if lead %}<article class="front-story" aria-labelledby="lead-title">
   <p class="front-label">{{ "Editor's pick" if lead.pinned else "Latest" }}</p>

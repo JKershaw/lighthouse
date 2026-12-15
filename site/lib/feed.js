@@ -79,7 +79,7 @@ const plain = (markdown) => String(markdown || '').replace(/!\[([^\]]*)\]\([^)]*
 export function feedCatalog(repo) {
   const base = repo.siteUrl || '', all = feedEntries(repo);
   const notices = [...repo.pieces, ...repo.releasedEssays].filter(p => p.released).flatMap(p => (p.notices || []).map(n => ({
-    title: `${n.label}: ${p.title}`, summary: plain(n.markdown), url: base + p.url + '#' + n.id,
+    title: `${n.label}: ${p.title}${p.short ? ' (short form)' : p.essay ? ' (essay)' : ''}`, summary: plain(n.markdown), url: base + p.url + '#' + n.id,
     published: rfc3339(n.time), updated: rfc3339(n.time), kind: n.kind,
   }))).sort((a,b) => b.published.localeCompare(a.published) || a.url.localeCompare(b.url));
   const feeds = [

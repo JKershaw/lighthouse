@@ -165,11 +165,10 @@ export function headRevision(root) {
 function gitCommit(root) {
   if (!isGitRoot(root)) return "";
   try {
-    return execFileSync("git", ["rev-parse", "--short", "HEAD"], {
-      cwd: root,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
+    const git = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    // A build from a tree with uncommitted changes says so, rather than naming a
+    // commit whose text it does not show (the deployed build is always clean).
+    return git(["rev-parse", "--short", "HEAD"]) + (git(["status", "--porcelain", "--untracked-files=no"]) ? " with uncommitted changes" : "");
   } catch {
     return "";
   }
@@ -329,8 +328,21 @@ export function inShortOf(body) {
   const text = String(body || "").replace(/\r\n?/g, "\n");
   const paras = text.split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p && !p.startsWith("#"));
   const OPEN = /^(?:\*\*)?In short(?:[.:](?:\*\*)?|(?:\*\*)?(?: \([^)]*\))?[.:])\s+/;
-  const lead = paras.slice(0, 6).find((p) => OPEN.test(p));
-  if (lead) return { inShort: plainText(lead.replace(OPEN, "")), inShortFrom: "in short" };
+  const at = paras.slice(0, 6).findIndex((p) => OPEN.test(p));
+  if (at >= 0) {
+    // An opening may run to a second paragraph of plain prose (LH036's, split
+    // after a review), up to the next heading or labelled paragraph.
+    const raw = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    const from = raw.indexOf(paras[at]);
+    const more = [];
+    for (const p of raw.slice(from + 1)) {
+      if (!/^[A-Z]/.test(p) || /^[A-Z][\w ]{0,40}:\s/.test(p) || /:$/.test(p)) break;
+      if (/^(?:Version|Replay|Reads?|Written|Decided|Row|Protocol|Unreviewed|Collected|Dated note|This opening|The opening)\b/.test(p)) break;
+      more.push(p);
+      if (more.length === 2) break;
+    }
+    return { inShort: plainText([paras[at].replace(OPEN, ""), ...more].join(" ")), inShortFrom: "in short" };
+  }
   for (const [name, from] of [["Answer", "answer"], ["Question", "question"]]) {
     const m = text.match(new RegExp(`^##\\s+${name}\\b[^\\n]*\\n+([\\s\\S]*?)(?:\\n\\s*\\n|$)`, "m"));
     if (m && m[1].trim() && !m[1].trim().startsWith("|")) return { inShort: plainText(m[1].trim()), inShortFrom: from };
@@ -343,7 +355,7 @@ export function recordStanding(header) {
   const reviewed = (value("reviewed").match(/^(\d+\.\d+)/) || [])[1] || "";
   const status = value("status");
   const releasedOn = /^released\b/i.test(status) ? headerDate((status.match(/(\d{4}-\d{2}-\d{2})/) || [])[1]) : null;
-  return { reviewed, released: /^released\b/i.test(status), releasedOn: formatDate(releasedOn), status };
+  return { reviewed, released: /^released\b/i.test(status), releasedOn: formatDate(releasedOn), releasedIso: releasedOn ? releasedOn.toISOString().slice(0, 10) : "", status };
 }
 
 // When a checkpoint was written: the date and time in its file name
@@ -472,7 +484,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   }
   for (const page of pages) {
     page.register = registerOf(page);
-    page.notices = ((page.section === "articles" || page.essay) && page.released) ? datedNotices(bodies.get(page.path)) : [];
+    page.notices = ((page.section === "articles" || page.essay) && page.released) ? datedNotices(bodies.get(page.path)).map((n) => ({ ...n, day: formatDate(new Date(n.time)) })) : [];
   }
 
   // A released finding links its review notes; a draft shows none.
@@ -596,7 +608,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     if (p.short && twin) {
       const own = new Set((p.notices || []).map((n) => `${n.iso} ${n.kind}`));
       context.fullNotices = (twin.notices || []).filter((n) => !own.has(`${n.iso} ${n.kind}`))
-        .map((n) => ({ label: n.label, date: formatDate(new Date(`${n.iso}T00:00:00Z`)), iso: n.iso, url: `${twin.url}#${n.id}` }));
+        .map((n) => ({ label: n.label, date: n.day, iso: n.iso, url: `${twin.url}#${n.id}` }));
     }
     p.context = context;
   }
@@ -688,7 +700,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   // A study's plain name for the "you are here" line: its label in site/sections.md, else its title without the code.
   const studyLabels = Object.fromEntries(studies.map((st) => [st.id, front.labels[st.dir] || front.labels[`${st.dir}/`] || (withoutCode(st.lead.title).length <= 70 ? withoutCode(st.lead.title) : "This study")]));
   const watchSection = front.sections.find(section => section.id === "watch");
-  watchSection.entries.unshift(...stories.map(story => ({ title: story.title, url: story.url, path: story.path, compactSummary: "Reviewed notices and unreviewed watch logs in one dated thread.", entryKind: "Developing story", entryDate: story.account.revised || story.account.published })));
+  watchSection.entries.unshift(...stories.map(story => ({ title: story.title, url: story.url, path: story.path, compactSummary: "Reviewed notices and unreviewed watch logs in one dated thread.", entryKind: "Developing story", entryDate: (story.ended && story.ended.label) || (story.entries.length ? story.entries.map((e) => e.iso).sort().at(-1) && formatDate(new Date(`${story.entries.map((e) => e.iso).sort().at(-1)}T00:00:00Z`)) : "") || story.account.revised || story.account.published })));
 
   const repo = {
     root,
@@ -719,7 +731,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     warnings,
     commit,
     revision,
-    commitUrl: commit ? `${REPO_URL}/commit/${commit}` : "",
+    commitUrl: commit ? `${REPO_URL}/commit/${commit.split(" ")[0]}` : "",
     repoUrl: REPO_URL,
     buildDate: formatDate(buildDate),
     buildIso: buildDate.toISOString(),
