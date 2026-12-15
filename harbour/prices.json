@@ -1,7 +1,7 @@
 {
-  "source": "https://claude.com/pricing and https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-  "readAt": "2026-09-26",
-  "unit": "USD per million tokens. cacheWrite is the five minute tier, cacheWrite1h the one hour tier. Cache reads are a tenth of input except Opus 5.5 (a twentieth) and Fable 5.1 (a fortieth), as the caching page states.",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing (model table and prompt caching section), with https://claude.com/pricing",
+  "readAt": "2026-12-15",
+  "unit": "USD per million tokens. cacheWrite is the five minute tier, cacheWrite1h the one hour tier. Cache reads are a tenth of input except Opus 5.5 and Sonnet 5.5 (a twentieth) and Fable 5.1 and 5.2 (a fortieth), as the pricing page states. Every row was checked against the page on readAt; Sonnet 5.5 and Fable 5.2 were added then. Haiku 5.5 has no row because its price depends on prompt length (above 100,000 tokens it costs five times as much), which this table cannot express, so usage.py reports it as unpriced.",
   "models": {
     "claude-haiku-4-5": {
       "input": 1.0,
@@ -14,6 +14,13 @@
       "input": 2.0,
       "output": 10.0,
       "cacheRead": 0.2,
+      "cacheWrite": 2.5,
+      "cacheWrite1h": 4.0
+    },
+    "claude-sonnet-5-5": {
+      "input": 2.0,
+      "output": 10.0,
+      "cacheRead": 0.1,
       "cacheWrite": 2.5,
       "cacheWrite1h": 4.0
     },
@@ -37,6 +44,13 @@
       "cacheRead": 0.25,
       "cacheWrite": 12.5,
       "cacheWrite1h": 20.0
+    },
+    "claude-fable-5-2": {
+      "input": 8.0,
+      "output": 40.0,
+      "cacheRead": 0.2,
+      "cacheWrite": 10.0,
+      "cacheWrite1h": 16.0
     }
   }
 }
