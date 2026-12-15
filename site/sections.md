@@ -35,7 +35,7 @@ summaries:
 - articles/what-we-can-see.md | Seventeen partial sources whose counts cannot be added into a total of AI activity.
 - articles/where-a-software-update-went.md | Nine projects' public records show moves, without explaining why or establishing a run.
 - notes/php-watch-log.md | Unreviewed dated readings from fixed sources; changes await review before becoming findings.
-- observations.md | Every reading so far, linked to its record and the instruments it relied on.
+- observations.md | Every study and the reads the schedule records for it, then an earlier hand-kept account of whose instruments we relied on.
 - investigations/software-updates.md | The question, current account and studies behind the software-update investigation.
 - investigations/physical-authority.md | A pilot investigation of armed robots, human control and civilian consequences; a reviewed baseline and its reader account, no deployment or harm finding.
 - studies/LH002 | Where a change in a small software neighbourhood shows next
@@ -59,7 +59,7 @@ summaries:
 - studies/LH032 | PHP fixes in products, by the Dutch NCSC
 - studies/LH033 | PHP's fix on internet-facing servers
 - studies/LH034 | Node.js's fix in downloads
-- studies/LH036 | The kernel flaw a model exploited
+- studies/LH036 | The kernel flaw in Anthropic's exploit account
 - studies/LH037 | Vendors that ship PHP
 - studies/LH038 | The kernel flaw's disclosure timeline
 - studies/LH039 | WordPress's fix for its own updater

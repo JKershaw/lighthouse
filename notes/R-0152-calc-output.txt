@@ -263,4 +263,4 @@ Reading of section 3: 570 GETs in 30 logs; bytes per read 2,231,233 to 2,511,342
 == 6. Addresses still in retained bodies (read only; counted with scripts/redact_emails.py's patterns, nothing changed)
 $ python3 -c "import sys,glob; sys.path.insert(0,'scripts'); from redact_emails import redact_bytes; ...count per file over studies/LH030/data/read-*/*.raw"
   files with matches: 96 in 24 reads ( read-2026-10-23T1715Z to read-2026-11-05T1414Z ); by URL: {'ncsc_uk_0.raw': 24, 'php_0.raw': 24, 'google_cloud_1.raw': 24, 'cert_eu_0.raw': 24}
-  The matches are CERT-EU's contact address, one address in Google Cloud's bulletins page, a social-media handle on PHP's page, and image file names that look like addresses (logo@2x.png, encoded on NCSC's page). Addresses not printed here.
+  The matches are CERT-EU's contact address, one address in Google Cloud's bulletins page, a social-media handle on PHP's page, and image file names that look like addresses ([email withheld by Lighthouse], encoded on NCSC's page). Addresses not printed here.

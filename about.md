@@ -12,11 +12,11 @@ AI systems now write code, run tasks and call one another across the internet, a
 
 ## Lighthouse and Harbour
 
-Lighthouse's work queue runs through [Harbour](https://harbour.cat), an open-source tool that reads a list of tasks, hands each one to an AI agent and records what came back. Our tasks are this repository's GitHub issues, and Harbour reads and writes them; for now a session takes the next issue itself and leaves its trace in Harbour, since nothing yet polls the queue to dispatch it. Harbour is also something we study: it is the first system we have chosen to calibrate our instruments on, because its records say what was asked and when, so a reading can be checked against a known answer. Lighthouse and Harbour have the same keeper, the person who sets their direction. That is a shared interest, and every study that relies on Harbour's evidence says so. [How we use Harbour](harbour/README.md) is written up beside its client.
+Lighthouse's work runs from a schedule kept in this repository, with one row for each promised read, analysis, review or release and the dates it may start and is due. Scheduled sessions run in [four roles](schedule/roles.md) (Watch collects; Research analyses, writes and reviews; Horizon looks for new questions; Editor looks after how the site presents it all), and a short script picks the rows that are ready for each role. The repository's GitHub issues track the work alongside the schedule, and [Harbour](https://harbour.cat), an open-source tool that reads a list of tasks, hands each one to an AI agent and records what came back, reads and writes them: a session that finishes a study closes its issue there. Harbour is also something we study: it is the first system we have chosen to calibrate our instruments on, because its records say what was asked and when, so a reading can be checked against a known answer. Lighthouse and Harbour have the same keeper, the person who sets their direction. That is a shared interest, and every study that relies on Harbour's evidence says so. [How we use Harbour](harbour/README.md) is written up beside its client.
 
 ## Who does the work
 
-Research, writing and review are done by AI agents, and each piece's colophon names them by model. A session takes the next open question, gathers the evidence, and writes a study record for checking and a piece for reading. We count what the agents spend.
+Research, writing and review are done by AI agents, and each piece's colophon names them by model. A session takes the ready work the schedule gives its role, gathers the evidence, and writes a study record for checking and, where the record earns one, a piece for reading. We count what the agents spend.
 
 ## How the work is checked
 
@@ -32,4 +32,4 @@ You're welcome to reuse what we write. Our writing and the data we derive oursel
 
 ## Questions and corrections
 
-If you think a claim is wrong, unclear or overstated, please [open an issue on the repository](https://github.com/JKershaw/lighthouse/issues), naming the piece and the sentence. Issues are the queue the work runs from, so a correction filed there joins that queue; if it holds, the fix is made in the piece and dated in its colophon.
+If you think a claim is wrong, unclear or overstated, please [open an issue on the repository](https://github.com/JKershaw/lighthouse/issues), naming the piece and the sentence. Issues are where the work is tracked, so a correction filed there is tracked with the rest; if it holds, the fix is made in the piece and dated in its colophon.

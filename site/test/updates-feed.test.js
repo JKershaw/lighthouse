@@ -16,14 +16,14 @@ const piece={path:'articles/p.md',url:'/articles/p/',title:'Finding & limit',rel
 const essay={...piece,path:'essays/e.md',url:'/essays/e/',title:'Interpretation',essay:true,investigationId:'',notices:[]};
 const draft={...piece,path:'articles/draft.md',url:'/articles/draft/',title:'DRAFT EXCLUDED',released:false,draft:true};
 const unmarked={...piece,path:'articles/unmarked.md',url:'/articles/unmarked/',title:'NO STATUS EXCLUDED',released:false,draft:true};
-function repo(){return {siteUrl:'https://example.test',strap:'A watch',pieces:[piece,draft,unmarked],releasedEssays:[essay],investigations:[{id:'one',title:'Question',path:'investigations/one.md',url:'/investigations/one/',pieces:[{path:piece.path},{path:essay.path},{path:unmarked.path}]}],stories:[{path:'watch/one.md',url:'/watch/one/',title:'Story',entries:combinedThread(account,log).map(e=>({...e,title:(e.reviewed?'Reviewed':'Unreviewed daily log')+': '+e.iso,url:'/watch/one/#'+e.id}))}]};}
+function repo(){return {siteUrl:'https://example.test',strap:'A watch',pieces:[piece,draft,unmarked],releasedEssays:[essay],investigations:[{id:'one',title:'Question',path:'investigations/one.md',url:'/investigations/one/',pieces:[{path:piece.path},{path:essay.path},{path:unmarked.path}]}],stories:[{path:'watch/one.md',url:'/watch/one/',title:'Story',entries:combinedThread(account,log).map(e=>({...e,title:(e.reviewed?'Reviewed':'Unreviewed watch log')+': '+e.iso,url:'/watch/one/#'+e.id}))}]};}
 test('section and investigation feeds separate kinds, carry an investigation\'s members and exclude anything not released',()=>{
   const r=repo();r.feeds=feedCatalog(r);assert.equal(r.feeds.length,6);
   assert.ok(r.feeds.find(f=>f.id==='findings').entries.every(e=>e.kind==='piece'));
   assert.ok(r.feeds.find(f=>f.id==='essays').entries.every(e=>e.kind==='essay'));
   const inv=r.feeds.find(f=>f.id==='investigation-one');assert.equal(inv.entries.length,2);
   const watch=r.feeds.find(f=>f.id==='watch');assert.deepEqual(new Set(watch.entries.map(e=>e.kind)),new Set(['correction','later-evidence']));
-  const story=r.feeds.find(f=>f.id.startsWith('story-'));assert.ok(story.entries.filter(e=>e.kind==='unreviewed-log').every(e=>e.title.startsWith('Unreviewed daily log:') && e.summary.startsWith('Unreviewed')));
+  const story=r.feeds.find(f=>f.id.startsWith('story-'));assert.ok(story.entries.filter(e=>e.kind==='unreviewed-log').every(e=>e.title.startsWith('Unreviewed watch log:') && e.summary.startsWith('Unreviewed')));
   for(const feed of r.feeds){const xml=atomFeed(r,feed);assert.ok(!xml.includes('DRAFT EXCLUDED'));assert.ok(!xml.includes('NO STATUS EXCLUDED'));assert.match(xml,/xmlns="http:\/\/www.w3.org\/2005\/Atom"/);for(const entry of feed.entries){assert.match(entry.published,/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);assert.match(entry.updated,/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);assert.ok(entry.kind);}}
   assert.match(atomFeed(r,r.feeds[1]),/Finding &amp; limit/);
   assert.deepEqual(relevantFeeds(r,{section:'articles',investigationId:'one'}).map(f=>f.id),['all','findings','investigation-one']);

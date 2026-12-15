@@ -1,7 +1,7 @@
 // The mechanical checks of site/this-week.md and site/learned.md.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkThisWeek, checkLearned, checkRecords } from '../lib/content-check.js';
+import { checkThisWeek, checkLearned, checkRecords, checkStanding } from '../lib/content-check.js';
 
 test('this week: format, internal codes, dashes and the front-page three are checked', () => {
   const now = new Date('2026-11-18T12:00:00Z');
@@ -48,4 +48,26 @@ test('records: model warnings and notice lines that do not parse are reported', 
   assert.equal(problems.length, 2);
   assert.ok(problems[0].includes('not shown as a member'));
   assert.ok(problems[1].startsWith('articles/b.md: 1 notice lines, 0 parsed'));
+});
+
+test('standing: record headers, release notes, named versions, membership and incidents are checked', () => {
+  const head = (v, reviewed, status) => `title: Q\nversion: ${v}\ndate: 2026-12-01\nreviewed: ${reviewed}\nstatus: ${status}\n\n# Q\n`;
+  const files = {
+    'studies/LH001/LH001.md': head('0.3', '0.3 (R-0001)', 'released 2026-12-02 (as a reviewed record, no piece)'),
+    'studies/LH002/LH002.md': 'title: Q\nversion: 0.2\n\n# Q\n',
+    'releases.md': '- 2 December 2026. [Q](studies/LH009/LH009.md)\n',
+    'programme.md': 'The [record](studies/LH001/LH001.md) is version 0.2, after review.\n\n### Checkpoint, 1 December 2026\n\n[LH001](studies/LH001/LH001.md), at version 0.1, then.\n',
+    'investigations/x.md': 'title: X\nstudies:\n- studies/LH001/LH001.md\n\nSee [LH002](../studies/LH002/LH002.md).\n',
+    'corrections.md': '- [incident](notes/incidents/2026-11-08-a/)\n',
+  };
+  const repo = { studies: [{ id: 'LH001' }, { id: 'LH002' }], investigations: [{ path: 'investigations/x.md', studies: [{ study: 'LH001' }] }],
+    incidentDirs: ['2026-11-08-a', '2026-11-20-b'] };
+  const problems = checkStanding(repo, (rel) => files[rel]);
+  assert.ok(problems.some((p) => p.startsWith('studies/LH001/LH001.md: status says released, but releases.md')));
+  assert.ok(problems.some((p) => p.startsWith('studies/LH002/LH002.md: header lacks date')));
+  assert.ok(problems.some((p) => p.startsWith('programme.md:1: names LH001 version 0.2; the record is at 0.3')));
+  assert.ok(!problems.some((p) => p.startsWith('programme.md:5')), 'a dated checkpoint is history');
+  assert.ok(problems.some((p) => p.startsWith('investigations/x.md: links LH002')));
+  assert.ok(problems.some((p) => p === 'corrections.md: does not link notes/incidents/2026-11-20-b'));
+  assert.equal(problems.length, 5);
 });

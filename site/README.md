@@ -60,7 +60,7 @@ The page budget (site/budgets.json) is advisory (the keeper, 12 December 2026): 
 
 Section fronts are at /watch/, /articles/, /essays/ and /map/; study pages at /studies/<id>/, led by the study's plain "In short" and its newest checkpoint; investigation pages open with where the investigation stands, its studies and its pieces in order. /schedule/ shows the readiness model's view of schedule/due.csv and schedule/runs.csv; an invalid queue shows its diagnostics and no executable work.
 
-/follow/ lists the feeds: all content, findings, essays, reviewed notices, one per investigation (its members and their short forms) and one per developing story (reviewed notices and unreviewed daily logs, each labelled). Every entry carries a kind and RFC 3339 dates; a date with no time is encoded at midnight UTC without claiming an event time.
+/follow/ lists the feeds: all content, findings, essays, reviewed notices, one per investigation (its members and their short forms) and one per developing story (reviewed notices and unreviewed watch logs, each labelled). Every entry carries a kind and RFC 3339 dates; a date with no time is encoded at midnight UTC without claiming an event time.
 
 Side notes are written inline as `A public trace.^[The qualification, with a [source](sources.md).]`; they open in the margin at 1450 px and wider, by tap or keyboard on phones, and stay visible without JavaScript and in print. They are demonstrated in the draft articles/drafts/reading-one-trace.md and have not been used in released prose.
 

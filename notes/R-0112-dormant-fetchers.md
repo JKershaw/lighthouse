@@ -66,7 +66,7 @@ It covers what collectors_wired.md lists, and its stubs are restored in `finally
 
 ### Other optional points
 
-3. `write_derived` writes `extracted` without withholding email addresses. In the LH005 run above, the derived rows kept `someone@example.org`. `python3 -I scripts/redact_emails.py <dir>` before a commit catches JSON, so this is a backstop, not a leak. Redacting inside `write_derived` would make the one path complete.
+3. `write_derived` writes `extracted` without withholding email addresses. In the LH005 run above, the derived rows kept `[email withheld by Lighthouse]`. `python3 -I scripts/redact_emails.py <dir>` before a commit catches JSON, so this is a backstop, not a leak. Redacting inside `write_derived` would make the one path complete.
 4. LH005 `curl()`'s docstring says it returns "the response's header block". It returns only (status, body), and `head` is computed and unused.
 5. LH039: packagist.py writes NAME.derived.json with the daily series, but tabulate.py stops ("readings unavailable") and doesn't read it. That's safe (unavailable, never zero) but leaves the derived file unused. repo.packagist.org's robots.txt answered 404 today, so it doesn't bite now.
 6. LH014 replay step 1: cut brief.md at its 9 November amendment, as LH013's replay does. That failure predates this change.

@@ -4,13 +4,14 @@ layout: base.njk
 <article class="index">
   {% set h = repo.studyHome[study.id] %}<nav class="crumbs kicker" aria-label="You are here"><a href="/">Lighthouse</a><span class="sep" aria-hidden="true">›</span>{% if h %}<a href="{{ h.url }}">{{ h.title }}</a>{% else %}<a href="/studies/">Studies</a>{% endif %}</nav>
   <h1><a href="{{ study.lead.url }}" title="{{ study.lead.title }}">{{ study.lead.title | withoutCode }}</a></h1>
-  <p class="topic">A study{% set status = "provisional" %}{% include "status.njk" %}</p>
-  {% if study.inShort %}<p class="in-short">{% if study.inShortFrom == "in short" %}<strong>In short.</strong> {% elif study.inShortFrom == "question" %}<strong>The question.</strong> {% else %}<strong>The answer so far.</strong> {% endif %}{{ study.inShort | escape }}</p>{% endif %}
-  {% if study.checkpoints.length %}{% set c = study.checkpoints[0] %}<p class="in-short in-short-latest">{% set status = "live" if c.recent else "provisional" %}{% include "status.njk" %} <strong>Latest read, {{ c.date }}{% if c.time %}, {{ c.time }}{% endif %}</strong> (unreviewed working note){% if c.inShort %}: {{ c.inShort | escape }}{% else %}.{% endif %} <a href="{{ c.url }}">Read the note</a></p>{% endif %}
+  <p class="topic">A study{% set status = study.writeup | statusOf %}{% include "status.njk" %}</p>
+  {% if study.writeup %}{% if study.inShort %}<p class="in-short">{% if study.inShortFrom == "in short" %}<strong>In short.</strong> {% elif study.inShortFrom == "question" %}<strong>The question.</strong> {% else %}<strong>The answer so far.</strong> {% endif %}{{ study.inShort | escape }}</p>{% endif %}
+  {% elif study.question %}<p class="in-short"><strong>The question.</strong> {{ study.question | escape }} <span class="when">(from the brief; no record yet)</span></p>{% endif %}
+  {% set r = schedule | latestRead(repo, study.id) %}{% if r %}<p class="in-short in-short-latest">{% set status = "live" if r.recent else "provisional" %}{% include "status.njk" %} <strong>Latest read, {{ r.date }}</strong> (unreviewed){% if r.inShort and (not study.writeup or not study.writeup.docIso or r.iso > study.writeup.docIso) %}: {{ r.inShort | escape }}{% else %}.{% endif %}{% if r.url and r.url != study.url %} <a href="{{ r.url }}">What it read</a>{% endif %}</p>{% endif %}
   {% set studyPage = true %}{% include "entry-study.njk" %}
   {% if study.checkpoints.length %}
-  <h2 id="checkpoints">Checkpoints</h2>
-  <p class="when">The working notes written at each read, newest first. They are unreviewed: a finding reaches a piece only after review.</p>
+  <h2 id="checkpoints">Working notes</h2>
+  <p class="when">The working notes written at reads and decisions, newest first. They are unreviewed: a finding reaches a piece only after review.</p>
   <ul class="files">
     {% for c in study.checkpoints %}<li><a href="{{ c.url }}">{{ c.title }}</a> <span class="path">{% if c.time %}{{ c.time }} · {% endif %}{{ c.path }}</span></li>
     {% endfor %}

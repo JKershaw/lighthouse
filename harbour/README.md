@@ -4,7 +4,7 @@
 
 ## The backlog
 
-One issue per study or question, its title beginning with the study's identifier where it has one (LH005, C-0001), the design or the reason it matters in the body, and the label `question` on a question no study has taken yet. The programme file is the narrative of what is answered and what is next; the issues are the queue. A session that finishes a study closes its issue with a comment naming the record and the commit.
+One issue per study or question, its title beginning with the study's identifier where it has one (LH005, C-0001), the design or the reason it matters in the body, and the label `question` on a question no study has taken yet. The programme file is the narrative of what is answered and what is next; the issues track the work, and the schedule (schedule/due.csv) says what is ready. A session that finishes a study closes its issue with a comment naming the record and the commit.
 
 ```
 hb status                                  the open stack and recent dispatches

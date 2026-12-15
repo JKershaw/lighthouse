@@ -9,7 +9,7 @@
 // The three statuses a reader meets, one badge each, the same everywhere.
 export const STATUS = {
   reviewed: { label: 'Reviewed', title: 'Checked against its sources by fresh agents before release' },
-  provisional: { label: 'Provisional', title: 'A working record: not yet reviewed, and may change' },
+  provisional: { label: 'Provisional', title: 'Its current version has not completed its reviews, and may change' },
   live: { label: 'Live', title: 'Unreviewed, read today or recently, and dated' },
 };
 
@@ -23,6 +23,10 @@ export const isReleased = (p) => Boolean(p && p.released);
 // provisional.
 export function statusOf(p) {
   if (!p) return 'provisional';
+  // A study's record is Reviewed when the version it now presents is the one
+  // its `reviewed:` line names (repo.js recordStanding); any later version,
+  // or none named, is Provisional until its own reviews clear.
+  if (p.record) return p.record.reviewed && p.record.reviewed === (String(p.version || '').match(/\d+\.\d+/) || [])[0] ? 'reviewed' : 'provisional';
   if ((p.section === 'articles' || p.essay) && isReleased(p) && (p.reviewEvidence || []).length) return 'reviewed';
   if ((p.section === 'articles' || p.essay) && isReleased(p)) return 'released';
   return 'provisional';

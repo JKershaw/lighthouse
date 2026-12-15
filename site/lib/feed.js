@@ -8,7 +8,7 @@ const KINDS = {
   essay: "Essay",
   correction: "Correction",
   "later-evidence": "Later evidence",
-  "unreviewed-log": "Unreviewed daily log",
+  "unreviewed-log": "Unreviewed watch log",
 };
 
 export function escapeXml(value) {
@@ -96,7 +96,7 @@ export function feedCatalog(repo) {
       entries:feedEntries({...repo,pieces:selected.filter(p => !p.essay),releasedEssays:selected.filter(p => p.essay)}) });
   }
   for (const story of repo.stories || []) feeds.push({
-    id:`story-${story.path}`,title:`Lighthouse: ${story.title} (reviewed notices and unreviewed daily logs)`,feedPath:story.url+'feed.xml',homePath:story.url,
+    id:`story-${story.path}`,title:`Lighthouse: ${story.title} (reviewed notices and unreviewed watch logs)`,feedPath:story.url+'feed.xml',homePath:story.url,
     entries:story.entries.map(entry => ({ title:entry.title,summary:(entry.reviewed?'Reviewed notice. ':'Unreviewed working log, not a finding. ')+plain(entry.markdown),url:base+entry.url,
       published:rfc3339(entry.time),updated:rfc3339(entry.time),kind:entry.kind })),
   });

@@ -57,6 +57,10 @@ export function checkLearned(source, repo) {
   if (!header) return ['site/learned.md: no header'];
   const out = [];
   const date = headerField(header.fields, 'date')?.value || '';
+  // `checked: YYYY-MM-DD (note)`: the items were read again against notices
+  // added since `date` and still hold, with the text unchanged.
+  const checked = ((headerField(header.fields, 'checked')?.value || '').match(/^\d{4}-\d{2}-\d{2}/) || [''])[0];
+  const since = checked > date ? checked : date;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) out.push('site/learned.md: date is not YYYY-MM-DD');
   for (const note of headerField(header.fields, 'reviews')?.items || []) {
     if (!repo.byPath[note.trim()]) out.push(`site/learned.md: review ${note.trim()} is not in the repository`);
@@ -70,7 +74,7 @@ export function checkLearned(source, repo) {
     if (!page.released) out.push(`${where}: ${path} is not released`);
     out.push(...sentenceProblems(where, `${headline} ${rest.join('|')}`));
     const notice = (page.notices || []).map((n) => n.iso).sort().at(-1);
-    if (notice && date && notice > date) out.push(`${where}: ${path} has a notice of ${notice}, after this file's date ${date}; check the item still holds`);
+    if (notice && since && notice > since) out.push(`${where}: ${path} has a notice of ${notice}, after this file's date ${since}; check the item still holds, then set checked:`);
   }
   return out;
 }
@@ -88,5 +92,60 @@ export function checkRecords(repo, read) {
     const parsed = datedNotices(text).length;
     if (seen !== parsed) problems.push(`${p.path}: ${seen} notice lines, ${parsed} parsed as dated notices (expected "> **Correction, 4 December 2026.**")`);
   }
+  problems.push(...checkStanding(repo, read));
+  return problems;
+}
+
+const XY = (v) => (String(v || '').match(/^\s*(\d+)\.(\d+)/) || []).slice(1).map(Number);
+const older = (a, b) => a.length && b.length && (a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]));
+
+// The drift checks of 15 December 2026 (notes/site-architecture/04-drift-audit.md):
+// a record states its version, review and release in its header; a release
+// has a release note; a hand summary that names a record's version names the
+// current one (dated checkpoints and notes are history, and are skipped); an
+// investigation lists the studies its page links; and each incident note is
+// listed. (A short form shows its full form's notices by itself: repo.js.)
+export function checkStanding(repo, readFile) {
+  const read = (rel) => String((readFile && readFile(rel)) || '');
+  const problems = [];
+  const releases = read('releases.md');
+  const versions = new Map();
+  for (const study of repo.studies || []) {
+    const rel = `studies/${study.id}/${study.id}.md`;
+    const text = read(rel);
+    if (!text) continue;
+    const fields = (parseHeader(text) || {}).fields;
+    const value = (name) => (headerField(fields, name)?.value || '').trim();
+    const missing = [];
+    if (!XY(value('version')).length) missing.push('version: X.Y');
+    if (!/^\d{4}-\d{2}-\d{2}/.test(value('date'))) missing.push('date: YYYY-MM-DD');
+    if (!/^(\d+\.\d+|none)\b/.test(value('reviewed'))) missing.push('reviewed: X.Y (notes) or none');
+    if (!/^(released \d{4}-\d{2}-\d{2}|not released)\b/.test(value('status'))) missing.push('status: released YYYY-MM-DD or not released');
+    if (missing.length) problems.push(`${rel}: header lacks ${missing.join(', ')}`);
+    versions.set(study.id, XY(value('version')));
+    if (/^released\b/.test(value('status')) && !releases.includes(`](${rel})`)) problems.push(`${rel}: status says released, but releases.md has no note linking it`);
+  }
+  // Hand summaries: "[...](studies/LH047/LH047.md) is version 0.6", "record version 0.4", "(record 0.3".
+  const summaries = ['programme.md', 'README.md', 'about.md', 'site/this-week.md', 'site/learned.md', ...(repo.investigations || []).map((i) => i.path)];
+  const named = /studies\/(LH\d{3})\/\1\.md\)[^.\n]{0,40}?\b(?:is |at )?(?:record |version |record version )(\d+\.\d+)/g;
+  for (const rel of summaries) {
+    let dated = false;
+    for (const [line, n] of read(rel).split('\n').map((l, i) => [l, i + 1])) {
+      const day = /\b\d{1,2} [A-Z][a-z]+ \d{4}\b/;
+      if (/^#{1,6} /.test(line)) dated = day.test(line);
+      if (dated || /^(\*\*[^*]*|Dated note, )/.test(line) && day.test(line.slice(0, 80))) continue;
+      for (const m of line.matchAll(named)) {
+        const current = versions.get(m[1]);
+        if (current && older(XY(m[2]), current)) problems.push(`${rel}:${n}: names ${m[1]} version ${m[2]}; the record is at ${current.join('.')}`);
+      }
+    }
+  }
+  for (const inv of repo.investigations || []) {
+    const listed = new Set((inv.studies || []).map((s) => s.study || (s.path || '').split('/')[1]));
+    const linked = new Set([...read(inv.path).matchAll(/\(\.\.\/studies\/(LH\d{3})\//g)].map((m) => m[1]));
+    for (const id of linked) if (!listed.has(id)) problems.push(`${inv.path}: links ${id} but its studies: list does not include it`);
+  }
+  const corrections = read('corrections.md');
+  for (const dir of repo.incidentDirs || []) if (!corrections.includes(`notes/incidents/${dir}`)) problems.push(`corrections.md: does not link notes/incidents/${dir}`);
   return problems;
 }

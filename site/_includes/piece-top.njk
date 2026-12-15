@@ -12,6 +12,9 @@
     {%- if ctx.twin %}<li><a href="{{ ctx.twin.url }}">{%- if ctx.twin.short %}Short form{% else %}Full piece{%- endif %}</a></li>{%- endif %}
   </ul>
 </aside>{%- endif %}
+{%- if ctx and ctx.fullNotices and ctx.fullNotices.length %}<aside class="notice notice-full" aria-label="Notices on the full piece">
+  <p>The full piece carries {% for n in ctx.fullNotices %}<a href="{{ n.url }}">a {{ n.label }} notice of <time datetime="{{ n.iso }}">{{ n.date }}</time></a>{% if not loop.last %}{% if loop.revindex == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}.</p>
+</aside>{%- endif %}
 {%- if doc.revisions and doc.revisions.length %}<aside class="notice notice-revised" aria-label="Revised">
   {%- for r in doc.revisions %}<p><strong>Revised{%- if r.date %}, <time datetime="{{ r.iso }}">{{ r.date }}</time>{%- endif %}.</strong> {{ r.text | mdInline(page) | safe }}</p>
   {%- endfor %}

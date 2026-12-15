@@ -28,7 +28,7 @@ export function dailyEntries(body) {
   const out=[];
   for(const match of String(body||'').matchAll(/^## (\d{1,2} [A-Za-z]+ \d{4})[ \t]*\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)) {
     const day=datedDay(match[1]);if(!day)continue;
-    out.push({...day,kind:'unreviewed-log',id:`log-${day.iso}`,label:'Unreviewed daily log',reviewed:false,markdown:match[2].trim()});
+    out.push({...day,kind:'unreviewed-log',id:`log-${day.iso}`,label:'Unreviewed watch log',reviewed:false,markdown:match[2].trim()});
   }
   return out;
 }

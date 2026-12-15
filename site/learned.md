@@ -16,7 +16,9 @@ Only `status: reviewed` is shown on the site. A draft is shown only in a
 preview build (LIGHTHOUSE_PREVIEW=drafts), marked "Draft, not yet reviewed".
 It changes through an evidence review (every sentence against its piece), a
 reader-and-inference review and a recheck (row ux-5-answer); `date` is the
-day the reviewed text was fixed.
+day the reviewed text was fixed. When a piece gains a notice later, the
+review of that notice reads its item here again; if the item still holds
+unchanged, set `checked: YYYY-MM-DD (the note)`.
 -->
 date: 2026-12-08
 status: reviewed

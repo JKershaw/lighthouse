@@ -338,6 +338,14 @@ export function inShortOf(body) {
   return { inShort: "", inShortFrom: "" };
 }
 
+export function recordStanding(header) {
+  const value = (name) => (headerField(header && header.fields, name)?.value || "").trim();
+  const reviewed = (value("reviewed").match(/^(\d+\.\d+)/) || [])[1] || "";
+  const status = value("status");
+  const releasedOn = /^released\b/i.test(status) ? headerDate((status.match(/(\d{4}-\d{2}-\d{2})/) || [])[1]) : null;
+  return { reviewed, released: /^released\b/i.test(status), releasedOn: formatDate(releasedOn), status };
+}
+
 // When a checkpoint was written: the date and time in its file name
 // (2026-11-05.md, 2026-11-02T1530Z.md, interim-2026-10-30.md), else the day
 // the file last changed. `key` sorts them.
@@ -434,6 +442,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
       kind: header ? header.kind : "",
       version: header ? header.version : "",
       docDate: header ? formatDate(headerDate(header.date)) : "",
+      docIso: header && headerDate(header.date) ? headerDate(header.date).toISOString().slice(0, 10) : "",
       ownH1: (!header || isPiece) && startsWithH1,
       ...inShortOf(body),
       summary: "",
@@ -452,6 +461,11 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
       page.fields = header.fields;
     }
     page.frontFigure = headerField(header?.fields, "front figure")?.value.trim() || "";
+    // A study's record states its own standing in two header lines that the
+    // publish and review rows set: `reviewed: <version> (<notes>)` and
+    // `status: released <date>` (or `reviewed, not released`, `unreviewed`).
+    // Every surface that shows a record's standing reads it from here.
+    if (/^studies\/(LH\d{3})\/\1\.md$/.test(rel)) page.record = recordStanding(header);
     pages.push(page);
     byPath[rel] = page;
     bodies.set(rel, body);
@@ -577,6 +591,13 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
       context.prev = at > 0 ? near(inv.pieces[at - 1]) : null;
       context.next = at >= 0 && at < order.length - 1 ? near(inv.pieces[at + 1]) : null;
     }
+    // A short form shows, as links, the dated notices its full form carries
+    // and it does not, so a correction made to one is never missing from the other.
+    if (p.short && twin) {
+      const own = new Set((p.notices || []).map((n) => `${n.iso} ${n.kind}`));
+      context.fullNotices = (twin.notices || []).filter((n) => !own.has(`${n.iso} ${n.kind}`))
+        .map((n) => ({ label: n.label, date: formatDate(new Date(`${n.iso}T00:00:00Z`)), iso: n.iso, url: `${twin.url}#${n.id}` }));
+    }
     p.context = context;
   }
 
@@ -600,7 +621,11 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
         .map((p) => ({ ...link(p), ...checkpointWhen(p), inShort: p.inShortFrom === "in short" ? p.inShort : "" }))
         .sort((a, b) => b.key.localeCompare(a.key) || b.path.localeCompare(a.path));
       const time = Math.max(0, ...below.map((p) => p.time));
-      return { id, dir: d, url: `/${d}/`, source: sourceUrl(d, true, revision), writeup, lead, others, checkpoints, time, changed: formatDate(time), inShort: lead ? lead.inShort : "", inShortFrom: lead ? lead.inShortFrom : "" };
+      // Without a record, the page shows the brief's question, not its In short,
+      // whose plan ("nothing has been read yet") goes stale once reads begin.
+      const qm = !writeup && lead ? (bodies.get(lead.path) || "").match(/^##\s+(?:The )?[Qq]uestion\b[^\n]*\n+([\s\S]*?)(?:\n\s*\n|$)/m) : null;
+      const question = qm && !qm[1].trim().startsWith("|") && !qm[1].trim().endsWith(":") ? plainText(qm[1].trim()) : "";
+      return { id, dir: d, url: `/${d}/`, source: sourceUrl(d, true, revision), writeup, lead, others, checkpoints, time, changed: formatDate(time), inShort: lead ? lead.inShort : "", inShortFrom: lead ? lead.inShortFrom : "", question };
     })
     .filter((s) => s.lead)
     .sort((a, b) => b.id.localeCompare(a.id, "en", { numeric: true }));
@@ -663,7 +688,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
   // A study's plain name for the "you are here" line: its label in site/sections.md, else its title without the code.
   const studyLabels = Object.fromEntries(studies.map((st) => [st.id, front.labels[st.dir] || front.labels[`${st.dir}/`] || (withoutCode(st.lead.title).length <= 70 ? withoutCode(st.lead.title) : "This study")]));
   const watchSection = front.sections.find(section => section.id === "watch");
-  watchSection.entries.unshift(...stories.map(story => ({ title: story.title, url: story.url, path: story.path, compactSummary: "Reviewed notices and unreviewed daily logs in one dated thread.", entryKind: "Developing story", entryDate: story.account.revised || story.account.published })));
+  watchSection.entries.unshift(...stories.map(story => ({ title: story.title, url: story.url, path: story.path, compactSummary: "Reviewed notices and unreviewed watch logs in one dated thread.", entryKind: "Developing story", entryDate: story.account.revised || story.account.published })));
 
   const repo = {
     root,
@@ -731,7 +756,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     has("studies") && { url: "/studies/", title: "Studies", note: `${n(studies.length, "study", "studies")}, each with its question, its data and its record` },
     has("articles") && { url: "/articles/", title: "Findings", note: `${n(fulls.filter((p) => p.released).length, "finding", "findings")}, each reviewed against its sources` },
     releasedEssays.length && { url: "/essays/", title: "Essays", note: `${n(releasedEssays.length, "essay", "essays")}: readings of the evidence, marked as readings` },
-    byPath["observations.md"] && { url: byPath["observations.md"].url, title: "What we've observed", note: "every reading so far, and whose instruments it relied on" },
+    byPath["observations.md"] && { url: byPath["observations.md"].url, title: "What we've observed", note: "every study and the reads the schedule records for it, then an earlier hand-kept account of whose instruments we relied on" },
     files.includes("notes/knowledge-lineage/graph.json") && { url: "/map/knowledge-lineage/", title: "A map of what we know", note: "how each finding rests on its studies and sources" },
     has("map") && { url: "/map/", title: "Who watches the internet", note: "the public instruments we rely on, and where each one stops" },
     byPath["data-and-replay.md"] && { url: byPath["data-and-replay.md"].url, title: "Data and replay", note: "the data we keep, and how to rerun a study" },

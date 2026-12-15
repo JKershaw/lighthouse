@@ -91,8 +91,16 @@ SURFACES = ["README.md", "programme.md", "site/this-week.md", "site/learned.md",
     sorted("investigations/" + f for f in os.listdir(os.path.join(ROOT, "investigations")) if f.endswith(".md"))
 
 ver_pat = re.compile(r"(?:record|version|interim|edition)(?: version)?\s+(\d+\.\d+)", re.I)
+DAY = re.compile(r"\b\d{1,2} [A-Z][a-z]+ \d{4}\b")
 for surf in SURFACES:
+    dated = False
     for n, line in enumerate(read(surf).splitlines(), 1):
+        # Dated checkpoints and dated notes are history (added 15 December 2026, after
+        # the first run's five false flags in programme.md); they are not revised.
+        if re.match(r"#{1,6} ", line):
+            dated = bool(DAY.search(line))
+        if dated or (re.match(r"(\*\*[^*]*|Dated note, )", line) and DAY.search(line[:80])):
+            continue
         # Split the line into sentences, so a version is tied to the study named nearest to it.
         for sent in re.split(r"(?<=[.;])\s+(?=[A-Z\[(])", line):
             ids = set(re.findall(r"\b(LH\d{3})\b", sent))
@@ -141,19 +149,28 @@ def piece_title(p):
     return m.group(1).strip() if m else None
 
 
-for n, line in enumerate(read("site/learned.md").splitlines(), 1):
-    parts = [x.strip() for x in line.split("|")]
-    path = parts[0].lstrip("- ").strip() if parts else ""
-    if len(parts) >= 3 and path.endswith(".md") and path.startswith(("articles/", "essays/")):
-        title = piece_title(path)
-        if title and parts[1].rstrip(".") != title.rstrip("."):
-            flag("learned-headline", f"site/learned.md:{n}", parts[1][:110], title[:110])
+# The learned block's headlines are fresh wording by design (site/learned.md); the first
+# run's six flags were all at the pieces' certainty, so the check was dropped on 15 December 2026.
 
-# 6. Study pages: the template badges every study page provisional (index-study.njk), so the
-# released records shown as provisional are one cause, reported once.
-released = sorted(set(re.findall(r"\]\(studies/(LH\d{3})/\1\.md\), record version", read("releases.md"))))
-flag("study-badge", "site/_includes/index-study.njk:7", "provisional on every study page",
-     f"{len(released)} records released without an article per releases.md: {', '.join(released)}")
+# 6. Study pages: the badge each study page shows against its record's header
+# (reviewed when the reviewed version is the current one; rewritten 15 December 2026,
+# when the template stopped badging every study page provisional).
+def field(text, name):
+    m = re.search(rf"^{name}:\s*(.*)$", text[:6000], re.M)
+    return m.group(1).strip() if m else ""
+
+for s_id in studies:
+    if not os.path.exists(os.path.join(ROOT, f"studies/{s_id}/{s_id}.md")):
+        continue
+    t = read(f"studies/{s_id}/{s_id}.md")
+    v = (re.match(r"\d+\.\d+", field(t, "version")) or [None])[0]
+    rv = (re.match(r"\d+\.\d+", field(t, "reviewed")) or [None])[0]
+    want = "reviewed" if v and rv == v else "provisional"
+    page = read(f"site/_site/studies/{s_id}/index.html")
+    m = re.search(r'class="status status-(\w+)"', page.split("<main", 1)[-1])
+    shown = m.group(1) if m else "none"
+    if shown != want:
+        flag("study-badge", f"/studies/{s_id}/", shown, f"{want} (record {v}, reviewed {rv})")
 
 print("check\twhere\tshown\texpected")
 for r in out:

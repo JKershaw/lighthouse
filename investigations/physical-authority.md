@@ -3,6 +3,7 @@ kind: investigation
 id: physical-authority
 attention: active
 question: What can public evidence establish about the capabilities, deployment and human control of armed AI-powered robots, and the consequences for people subjected to them?
+current: articles/armed-robots-who-decides.md
 started: 2026-11-12
 studies:
 - studies/LH050/brief.md
@@ -12,7 +13,7 @@ pieces:
 
 # When AI acquires physical authority
 
-**In short.** An armed robot can carry out a person's instructions reliably and still put other people at risk. This small investigation, begun on 12 November 2026 as a pilot that runs to 24 December, asks what these machines can do, what decisions people delegate to them, and what public evidence says about civilian consequences. The first study's record of its 13 November baseline was reviewed on 16 November: the public sources we could read say how far the two readable cases of three chosen ones had got, mostly in the maker's or the government's own words, and none says who picks targets or decides to use force in practice; the two cases that could have shown it couldn't be read. The Geneva weapons conference's posted final document, read on 27 November and not yet reviewed, keeps autonomous weapons with an expert group reporting in 2028. Our reader account of what those sources say, [Who decides when a robot may use force?](../articles/armed-robots-who-decides.md), was released on 28 November. Ukraine's Ministry of Defence's notice of 8 December, read on 9 December and not yet reviewed, claims 31,769 ground-robot logistics and evacuation missions in November and, like its earlier notices, doesn't say whether any was armed or how the robots were controlled ([checkpoint](../studies/LH050/checkpoints/2026-12-09-ukraine-notice.md)). No deployment or harm finding has been made.
+**In short.** An armed robot can carry out a person's instructions reliably and still put other people at risk. This small investigation, begun on 12 November 2026 as a pilot that runs to 24 December and then rests, asks what these machines can do, what decisions people delegate to them, and what public evidence says about civilian consequences. The first study's record of its 13 November baseline was reviewed on 16 November: the public sources we could read say how far the two readable cases of three chosen ones had got, mostly in the maker's or the government's own words, and none says who picks targets or decides to use force in practice; the two cases that could have shown it couldn't be read. The Geneva weapons conference's posted final document, read on 27 November and not yet reviewed, keeps autonomous weapons with an expert group reporting in 2028. Our reader account of what those sources say, [Who decides when a robot may use force?](../articles/armed-robots-who-decides.md), was released on 28 November. Ukraine's Ministry of Defence's notice of 8 December, read on 9 December and not yet reviewed, claims 31,769 ground-robot logistics and evacuation missions in November and, like its earlier notices, doesn't say whether any was armed or how the robots were controlled ([checkpoint](../studies/LH050/checkpoints/2026-12-09-ukraine-notice.md)). No deployment or harm finding has been made.
 
 ## Why we are watching
 
@@ -24,11 +25,11 @@ The [commissioning record](../notes/physical-authority/commissioning.md) keeps t
 
 ## The first question
 
-[The baseline study](../studies/LH050/brief.md) compares three deliberately selected cases: Foundation's Phantom humanoid robot and its reported proposed use in Gaza; an armed non-humanoid robot; and a civilian airport patrol comparison whose armament is not established by the sources read. Their selection reflects prior reading, not a representative sample. It will record armament, the functions said to use AI, who chooses targets and authorises force, and whether the evidence concerns a proposal, test, purchase, delivery or operational use.
+[The baseline study](../studies/LH050/brief.md) compares three deliberately selected cases: Foundation's Phantom humanoid robot and its reported proposed use in Gaza; an armed non-humanoid robot; and a civilian airport patrol comparison whose armament is not established by the sources read. Their selection reflects prior reading, not a representative sample. It records armament, the functions said to use AI, who chooses targets and authorises force, and whether the evidence concerns a proposal, test, purchase, delivery or operational use.
 
 Civilian consequences and accountability are fields in every core case, including when the sources cannot establish them. An unknown is not a finding that nobody was harmed. Military and law-enforcement settings require separate contextual treatment.
 
-An official-policy comparison around the November weapons conference and a small weekly source panel sit inside the same study. The pilot ends on 24 December 2026 and then rests: on 15 December the keeper decided not to renew it now and expects the question to return, so the closing checkpoint will name what a renewal would start from. Its [working log](../notes/physical-authority-watch-log.md) will distinguish unreviewed readings from findings; its first entry, the unreviewed baseline of 13 November, is there.
+An official-policy comparison around the November weapons conference and a small weekly source panel sit inside the same study. The pilot ends on 24 December 2026 and then rests: on 15 December the keeper decided not to renew it now and expects the question to return, so the closing checkpoint will name what a renewal would start from. Its [working log](../notes/physical-authority-watch-log.md) keeps each read as dated, unreviewed working material, apart from findings.
 
 ## Building on other people's work
 
@@ -50,4 +51,4 @@ The work uses public records. It does not test weapons, optimise tactics, contac
 
 ## Checkpoint
 
-After the last pilot read, compare continuing the question, repairing its evidence method and resting the panel in favour of another outward question. A useful, reviewable explanation of a blind spot can justify the work even if no deployment change is established. Any renewal must state its scope, capacity and end date. Running a fourth investigation alongside the other three is temporary, and doesn't become permanent by default.
+The closing checkpoint, due on 24 December 2026 after the last pilot read, compares continuing the question, repairing its evidence method and another outward question. The reader reviews of both pieces left two things for it: reading the elements document the conference endorsed, which we haven't read, and one rule-bound route to a readable record of a tested or fielded armed ground robot, the only evidence that could tell a blind spot in public records on control from the limits on what we could read. A useful, reviewable explanation of a blind spot can justify the work even if no deployment change is established. Any renewal must state its scope, capacity and end date. Running a fourth investigation alongside the other three is temporary, and doesn't become permanent by default.

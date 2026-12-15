@@ -52,7 +52,8 @@ export function investigationNow(inv, repo, schedule) {
   // otherwise no reviewed finding yet (Provisional). The newest released piece
   // or essay is shown beside it as reading, never as the investigation's answer.
   const named = inv.current ? repo.byPath[inv.current.path] : null;
-  const current = isReleased(named) ? named : null;
+  // A record released as the answer counts too, when its current version is reviewed.
+  const current = isReleased(named) || (named && named.record && named.record.released && statusOf(named) === 'reviewed') ? named : null;
   const answer = current
     ? { title: current.title, url: current.url, status: statusOf(current), kind: 'Current account' }
     : { title: newestPiece ? 'No reviewed current account yet' : 'No reviewed finding yet; working records only', url: '', status: 'provisional', kind: '' };

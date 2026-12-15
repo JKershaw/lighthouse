@@ -10,7 +10,7 @@ import { loadKnowledgeMap } from "./lib/knowledge-map.js";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { HtmlBasePlugin } from "@11ty/eleventy";
-import { scanRepo, pageUrl, IGNORED_DIRS, IGNORED_FILES } from "./lib/repo.js";
+import { scanRepo, pageUrl, formatDate, IGNORED_DIRS, IGNORED_FILES } from "./lib/repo.js";
 import { stripHeader } from "./lib/header.js";
 import lighthousePlugin, { unresolved } from "./lib/markdown.js";
 import { arrangePiece, markNotices } from "./lib/html.js";
@@ -20,8 +20,8 @@ import sideNotes from "./lib/side-notes.js";
 import { buildSchedule, withoutCode } from "./lib/schedule.js";
 import { buildNow } from "./lib/clock.js";
 import { homeContent, withoutTitle, takeInShort } from "./lib/front.js";
-import { STATUS } from "./lib/model.js";
-import { investigationNow, onWatch } from "./lib/investigation-now.js";
+import { STATUS, statusOf } from "./lib/model.js";
+import { investigationNow, onWatch, readsOf } from "./lib/investigation-now.js";
 import { GENERATED, beforeFirstH2, noticeIndex, observationIndex, releaseIndex, revisionIndex } from "./lib/indexes.js";
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
@@ -147,6 +147,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("versioned", (url) => versionedAsset(url, path.join(siteDir, "assets")));
   eleventyConfig.addFilter("investigationNow", investigationNow);
   eleventyConfig.addFilter("onWatch", onWatch);
+  // A study's newest completed read, from the schedule: the same unit the
+  // investigation pages and the Now box use (investigation-now.js readsOf).
+  eleventyConfig.addFilter("latestRead", (schedule, repo, id) => {
+    const r = readsOf(schedule && schedule.rows, repo, new Set([id]))[0];
+    if (!r) return null;
+    const study = (repo.studies || []).find((s) => s.id === id);
+    const note = study && study.checkpoints.find((c) => c.url === r.url);
+    const day = new Date(`${r.iso}T00:00:00Z`);
+    return { ...r, date: formatDate(day), recent: buildNow().getTime() - day.getTime() <= 7 * 86400000, inShort: note ? note.inShort : "" };
+  });
+  eleventyConfig.addFilter("statusOf", statusOf);
   eleventyConfig.addFilter("noticeIndex", noticeIndex);
   eleventyConfig.addFilter("revisionIndex", revisionIndex);
   eleventyConfig.addFilter("releaseIndex", releaseIndex);

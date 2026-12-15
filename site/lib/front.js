@@ -34,6 +34,14 @@ export function leadFigure(leadPath, body, images, preferred = '') {
   return { url: `/${imagePath}`, alt: image[1], caption };
 }
 
+// A log is dated by its newest day heading (`## 30 November 2026`), not by
+// the last commit that touched the file, which may be a later tidy.
+function lastLogDay(body) {
+  const days = [...String(body || '').matchAll(/^##\s+(\d{1,2} [A-Z][a-z]+ \d{4})\s*$/gm)].map((m) => m[1]);
+  const times = days.map((d) => Date.parse(`${d} UTC`)).filter((x) => !Number.isNaN(x));
+  return times.length ? days[times.indexOf(Math.max(...times))] : '';
+}
+
 export function frontInfo({ source = '', config = '', byPath, bodies, images, pieces, essays, investigations, logs = [], now = new Date() }) {
   const header = parseHeader(source);
   const settings = parseHeader(config);
@@ -52,7 +60,7 @@ export function frontInfo({ source = '', config = '', byPath, bodies, images, pi
     ...p,
     compactSummary: summaries.get(p.path) || p.summary || '',
     entryKind: kindOf(p),
-    entryDate: p.published || p.changed,
+    entryDate: p.published || (logs.includes(p.path) ? lastLogDay(bodies && bodies.get(p.path)) : '') || p.changed,
   } : null;
   const eligible = (p) => Boolean(p && p.released);
   const chosen = (name, accepts = () => true) => {
