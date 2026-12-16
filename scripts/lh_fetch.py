@@ -283,13 +283,17 @@ def _selftest():
         check('keep_decision: an ordinary page on an open site is kept',
               keep_decision('https://open.test/a', b'<p>hello</p>', {'Content-Type': 'text/html'})[0])
 
-        # save_body writing or not writing
+        # save_body writing or not writing. The fixture address is built at run time on a domain that
+        # is not reserved for examples (redact_emails keeps those), so the redaction neither spares it
+        # nor rewrites this file.
+        ADDR = 'someone' + '@' + 'mail.fixture-mailbox.net'
+        ADDRB = ADDR.encode()
         with tempfile.TemporaryDirectory() as td:
             p1 = os.path.join(td, 'kept.html')
-            k1 = save_body(p1, b'<p>write to someone@example.org</p>', 'https://open.test/a')
+            k1 = save_body(p1, b'<p>write to ' + ADDRB + b'</p>', 'https://open.test/a')
             data1 = open(p1, 'rb').read() if os.path.exists(p1) else b''
             check('save_body: kept on an open site, file written', k1[0] and os.path.exists(p1))
-            check('save_body: email addresses withheld from the kept body', b'someone@example.org' not in data1
+            check('save_body: email addresses withheld from the kept body', ADDRB not in data1
                   and data1.startswith(b'<p>write to '))
             p2 = os.path.join(td, 'refused.html')
             k2 = save_body(p2, b'<p>x</p>', 'https://train.test/a')
@@ -328,12 +332,12 @@ def _selftest():
             check('write_derived: field order url, metadata, body_kept, body_removed, extracted',
                   list(rec) == ['url', 'read_utc', 'http_status', 'sha256', 'body_kept', 'body_removed', 'extracted'])
             pe = os.path.join(td, 'e.derived.json')
-            write_derived(pe, 'https://train.test/a', k2[1], {'rows': [{'maintainer': 'someone@example.org'}],
-                          'note': 'write to someone@example.org'}, contact='someone@example.org')
+            write_derived(pe, 'https://train.test/a', k2[1], {'rows': [{'maintainer': ADDR}],
+                          'note': 'write to ' + ADDR}, contact=ADDR)
             raw_e = open(pe, encoding='utf-8').read()
             rec_e = _json.loads(raw_e)
             check('write_derived: email addresses withheld from extracted and metadata, JSON still valid',
-                  'someone@example.org' not in raw_e and rec_e['extracted']['note'].startswith('write to ')
+                  ADDR not in raw_e and rec_e['extracted']['note'].startswith('write to ')
                   and rec_e['url'] == 'https://train.test/a')
 
         # lh_fetch.urlopen and its redirect handler pass the access mode
