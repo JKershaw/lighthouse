@@ -264,7 +264,9 @@ def _coverage(root: Path, rows: list[dict], by_id: dict[str, dict], today: date 
         study = brief.parent.name
         record = brief.parent / f'{study}.md'
         try:
-            interim = record.exists() and bool(re.search(r'^version:.*interim', record.read_text(encoding='utf-8'), re.M | re.I))
+            # Only the current version (before the first ';') counts; a history of earlier interim versions does not.
+            current = re.search(r'^version:([^;\n]*)', record.read_text(encoding='utf-8'), re.M | re.I) if record.exists() else None
+            interim = bool(current and 'interim' in current.group(1).lower())
         except (OSError, UnicodeError):
             interim = True
         if study not in active_studies and (not record.exists() or interim):
