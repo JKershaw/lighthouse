@@ -1,0 +1,45 @@
+{
+ "read": "2026-12-16T1411Z",
+ "started": "2026-12-16T14:11:06Z",
+ "protocol": "0.1",
+ "provider": "anthropic",
+ "cut": "2026-12-08T15:00:00Z",
+ "end": "2027-03-31T23:59:59Z",
+ "active_days": 21,
+ "terms": [
+  "lineage:shai[- _]?hulud",
+  "lineage:sha1[- _]?hulud",
+  "lineage:mini shai",
+  "lineage:miasma",
+  "lineage:chaindrop",
+  "lineage:canistersprawl",
+  "lineage:canisterworm",
+  "lineage:teampcp",
+  "lineage:\\bhades\\b",
+  "generic:\\bworm(s|able|like)?\\b",
+  "generic:self[- ]?(propagat|replicat|spread)"
+ ],
+ "salt": "random per poll, held in memory only; never written",
+ "export": {
+  "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
+  "status": 200,
+  "bytes": 224502164,
+  "sha256": "6524065e350968855a03f82f778c5d73bf4d0c8dacb7451779ddcaf6a097b11a",
+  "last_modified": "Wed, 16 Dec 2026 05:48:27 GMT",
+  "generation": "1797400107114540"
+ },
+ "counts": {
+  "mal_npm": 226122,
+  "mal_npm_published_in_window": 286,
+  "qualifying": 0,
+  "withdrawn_in_window": 0
+ },
+ "active_packages": 0,
+ "packuments": {
+  "active_read_or_attempted": 0,
+  "versions_with_publisher": 0,
+  "stopped_at_wall": null
+ },
+ "finished": "2026-12-16T14:11:13Z",
+ "outcome": "poll retained"
+}
