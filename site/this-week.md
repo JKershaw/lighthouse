@@ -47,7 +47,7 @@ The block shows no finding. Whether the editor may change it without review is
 the gate's decision on proposals.md P-0018.
 -->
 title: This week
-today: 2026-12-16 | Unreviewed: none of the 286 npm malware records OSV listed since 8 December matches our fixed list of worm terms, so no wave by our rule; a fixed search found no hosts' own accounts of AI agents beyond those we knew.
+today: 2026-12-17 | Unreviewed: CISA's 16 December list of flaws known to be exploited still doesn't include the Linux flaw Anthropic says its model wrote an exploit for; none of the 340 npm malware records OSV listed since 8 December matches our fixed worm terms.
 items:
 - 2026-12-15 | lighthouse | front | Amazon's report that an attacker's AI agents found an unknown flaw in a medical-imaging AI tool "on their own", and then used it, rests, for everything it says the agents did and how fast, on one origin: the operator's own platform records, which Amazon says it found open on the internet. No source we read describes the campaign independently, and the flaw's public CVE record was published about an hour after Amazon's post. [Our record](studies/LH059/LH059.md)
 - 2026-12-15 | lighthouse | front | We corrected our [piece dating the fix for the Linux flaw Anthropic says its model wrote an exploit for](articles/model-found-flaw-dates.md): its count of SUSE products with a fixed kernel is a count of entries on SUSE's tracker page, not a share of SUSE systems, and the dates will be read once more between 14 and 31 January 2027, not by 13 January. No date in its timeline changes.
