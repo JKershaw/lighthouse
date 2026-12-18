@@ -1,0 +1,116 @@
+{
+ "read_label": "2026-12-18T141142Z",
+ "mode": "outcome",
+ "window": [
+  "2026-09-01",
+  "2026-12-16"
+ ],
+ "clickpy_last_day": "2026-12-17",
+ "q1_status": 200,
+ "q2_status": 200,
+ "clickpy_queries": 2,
+ "osv_posts": 8,
+ "script_sha256": "cd6201013ef02a27ea73e5f6d272df1fd6806000437923d2db3763339ea210c8",
+ "log": [
+  {
+   "source": "S1",
+   "url": "https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer",
+   "utc": "2026-12-18T14:11:42Z",
+   "status": 200,
+   "bytes": 300162,
+   "sha256": "8baf31783e6d3ad724f4d99506ab0b759f7afdd813281124c0f907452ad1fb23",
+   "body_kept": "no",
+   "robots": {
+    "allowed": true,
+    "decided_by": "*",
+    "rule": "Allow: /",
+    "robots_status": 200,
+    "robots_sha256": "073d8a03068c79584c7bd5d320c8cd50f6c0195d263d770dfec00175c0e1e310"
+   },
+   "campaign_count": 8,
+   "waves_count": 8,
+   "methods_agree": true,
+   "all_match_committed_hashes": true
+  },
+  {
+   "utc": "2026-12-18T14:11:42Z",
+   "status": 200,
+   "bytes": 2556,
+   "sha256": "d58ae0a6fd069cc060e2e13b64d3cefbabedb713cc241da228e2f0ba73e8d6c1",
+   "step": "osv",
+   "label": "P1"
+  },
+  {
+   "utc": "2026-12-18T14:11:42Z",
+   "status": 200,
+   "bytes": 2509,
+   "sha256": "58c0efad792034c866451fec7bc3275ee804b66caba75581b2bc0ea739ad237d",
+   "step": "osv",
+   "label": "P2"
+  },
+  {
+   "utc": "2026-12-18T14:11:42Z",
+   "status": 200,
+   "bytes": 2137,
+   "sha256": "21afd85232799f122a2e04d6f4cf371ebeb1b70c52b6f7192a453faaf3aa3e71",
+   "step": "osv",
+   "label": "P3"
+  },
+  {
+   "utc": "2026-12-18T14:11:43Z",
+   "status": 200,
+   "bytes": 4631,
+   "sha256": "2c982a2ff8c0604392b245fc019e9576c26491b83e8fde348ac31c8ccefeb3cf",
+   "step": "osv",
+   "label": "P4"
+  },
+  {
+   "utc": "2026-12-18T14:11:43Z",
+   "status": 200,
+   "bytes": 4024,
+   "sha256": "dcc2ef355a808e2099ca38cd63c1ab2597e49323b859b193b911a1cb4e78ea8f",
+   "step": "osv",
+   "label": "P5"
+  },
+  {
+   "utc": "2026-12-18T14:11:43Z",
+   "status": 200,
+   "bytes": 4301,
+   "sha256": "a2d75a0dedb6cad224769f382edbeb5b931a83223ed1d9cb61feff02f2ed4fff",
+   "step": "osv",
+   "label": "P6"
+  },
+  {
+   "utc": "2026-12-18T14:11:43Z",
+   "status": 200,
+   "bytes": 2806,
+   "sha256": "7b085eda326756f5ba83bd923fca9cbeca77da8d9154ac7f8ab3a9dbdf9cf7cb",
+   "step": "osv",
+   "label": "P7"
+  },
+  {
+   "utc": "2026-12-18T14:11:43Z",
+   "status": 200,
+   "bytes": 2806,
+   "sha256": "b543a01032775995902b8c86bd62090c2bd792e14b8c43e906549cc204288628",
+   "step": "osv",
+   "label": "P8"
+  },
+  {
+   "utc": "2026-12-18T14:11:43Z",
+   "status": 200,
+   "bytes": 24,
+   "sha256": "f930dc25c252baaba9e1f13d887eb47fcf3252cc48263c36ccda2ecd0105dcac",
+   "step": "Q1",
+   "sql": "SELECT max(date) AS last_day FROM pypi.pypi_downloads_per_day WHERE date >= '2026-12-01'"
+  },
+  {
+   "utc": "2026-12-18T14:11:44Z",
+   "status": 200,
+   "bytes": 8915,
+   "sha256": "31d2168ef7b795075f678ac002d7bfd5a4abd1ca4ea9d12c67405e0442a279cf",
+   "step": "Q2",
+   "sql": "SELECT project, date, sum(count) AS count FROM pypi.pypi_downloads_per_day WHERE project IN (<P1 form>, <P2 form>, <P3 form>, <P4 form>, <P5 form>, <P6 form>, <P7 form>, <P8 form>) AND date BETWEEN '2026-09-01' AND '2026-12-16' GROUP BY project, date ORDER BY project, date"
+  }
+ ]
+}
