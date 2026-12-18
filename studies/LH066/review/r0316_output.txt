@@ -1,0 +1,60 @@
+1. Island's post (S1): bytes and SHA-256 prefix at every retained read, in order
+   2026-12-04     S1 299692 bytes, sha 17e1292d715a; robots sha 5e045ce37886
+   2026-12-06     S1 299692 bytes, sha 17e1292d715a; robots sha 5e045ce37886
+   2026-12-07     S1 299692 bytes, sha 5537b3368a03; robots sha d589bf2ba204
+   2026-12-08     S1 299727 bytes, sha 17cb66f235c9; robots sha d589bf2ba204
+   2026-12-09     S1 299283 bytes, sha 522a6f82c9eb; robots sha d589bf2ba204
+   2026-12-10     S1 299323 bytes, sha 06ecd9774e7b; robots sha d589bf2ba204
+   2026-12-11     S1 299680 bytes, sha 73989b997292; robots sha d589bf2ba204
+   2026-12-12     S1 299680 bytes, sha 73989b997292; robots sha d589bf2ba204
+   2026-12-13     S1 299680 bytes, sha 73989b997292; robots sha d589bf2ba204
+   2026-12-14     S1 299680 bytes, sha c9ed754f3b2a; robots sha d589bf2ba204
+   2026-12-15     S1 300080 bytes, sha ea5252528599; robots sha d589bf2ba204
+   count 18 Dec   S1 300162 bytes, sha 8baf31783e6d; robots sha 073d8a03068c
+   island 18 Dec  S1 300162 bytes, sha 8baf31783e6d; robots sha 073d8a03068c
+   distinct at the eleven status reads: 8; distinct over all reads: 9; changes between successive reads: 8
+2. Medians and means from a week after the first row to 16 Dec (analysis/m2_daily.csv)
+   P1: 30 days, median 8.5, mean 29.4, days >= 10: 12
+   P2: 44 days, median 6.0, mean 10.7, days >= 10: 14
+   P3: 50 days, median 4.0, mean 6.3, days >= 10: 7
+   P4: 50 days, median 15.0, mean 26.6, days >= 10: 44
+   P5: 51 days, median 0, mean 1.3, days >= 10: 2
+   P6: 51 days, median 0, mean 1.3, days >= 10: 1
+   P7: 63 days, median 1, mean 0.9, days >= 10: 0
+   P8: 76 days, median 1.0, mean 9.4, days >= 10: 9
+3. 'Before' without the first-row day against 'from' (Island's post, day 0 = 2 Dec)
+   P1: before w/o first day 29.8 over 21; from 24.4 over 15; before > from: True
+   P2: before w/o first day 10.3 over 35; from 12.9 over 15; before > from: False
+   P3: before w/o first day 7.6 over 41; from 7.0 over 15; before > from: True
+   P4: before w/o first day 25.7 over 41; from 37.1 over 15; before > from: False
+4. Seven-day windows (zero rule) and 4 December's share of each 'from' week
+   post 2 Dec P1: -7..-1 60.1/day, 0..+6 46.9/day, 4 Dec share of 0..+6 40%
+   post 2 Dec P2: -7..-1 10.9/day, 0..+6 24.3/day, 4 Dec share of 0..+6 52%
+   post 2 Dec P3: -7..-1 4.6/day, 0..+6 13.9/day, 4 Dec share of 0..+6 55%
+   post 2 Dec P4: -7..-1 38.3/day, 0..+6 57.3/day, 4 Dec share of 0..+6 56%
+   post 2 Dec P5: -7..-1 1.9/day, 0..+6 3.6/day, 4 Dec share of 0..+6 40%
+   post 2 Dec P6: -7..-1 2.4/day, 0..+6 2.6/day, 4 Dec share of 0..+6 50%
+   post 2 Dec P7: -7..-1 0.6/day, 0..+6 1.3/day, 4 Dec share of 0..+6 44%
+   post 2 Dec P8: -7..-1 0.7/day, 0..+6 2.0/day, 4 Dec share of 0..+6 50%
+   report 1 Dec P1: -7..-1 12.9/day, 0..+6 95.4/day, 4 Dec share of 0..+6 19%
+   report 1 Dec P2: -7..-1 7.7/day, 0..+6 27.4/day, 4 Dec share of 0..+6 46%
+   report 1 Dec P3: -7..-1 4.3/day, 0..+6 14.7/day, 4 Dec share of 0..+6 51%
+   report 1 Dec P4: -7..-1 40.1/day, 0..+6 58.6/day, 4 Dec share of 0..+6 54%
+   report 1 Dec P5: -7..-1 1.9/day, 0..+6 3.4/day, 4 Dec share of 0..+6 42%
+   report 1 Dec P6: -7..-1 2.4/day, 0..+6 2.4/day, 4 Dec share of 0..+6 53%
+   report 1 Dec P7: -7..-1 0.6/day, 0..+6 1.1/day, 4 Dec share of 0..+6 50%
+   report 1 Dec P8: -7..-1 0.7/day, 0..+6 1.9/day, 4 Dec share of 0..+6 54%
+   OSV clock P5: -7..-1 total 0, mean 0.0
+   OSV clock P6: -7..-1 total 0, mean 0.0
+   OSV clock P7: -7..-1 total 323, mean 46.1
+   shared days of the two 'from' weeks: 6
+5. Measure 4: P5 to P8 days with a row, 3 to 16 Dec
+   P5: 13 of 14
+   P6: 13 of 14
+   P7: 13 of 14
+   P8: 14 of 14
+6. Names: tokens of LH066.md, the investigation page and the R-0316 note against the brief's eight hashes
+   studies/LH066/LH066.md: 0 hash matches
+   investigations/software-updates.md: 0 hash matches
+   notes/R-0316-lh066-recheck.md: 0 hash matches
+   brief hashes found: 8; total matches: 0

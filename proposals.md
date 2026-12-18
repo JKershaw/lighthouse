@@ -113,7 +113,7 @@ Rewritten by the sweep of 18 December 2026 ([sweep file](notes/horizon/2026-12-1
 - Source: Island's post of 2 December 2026, https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer (read by scout 3 through a summariser, 4 December 2026, about 12:14 UTC; [log](notes/horizon/2026-12-04T1211Z/scout-3-supply-chain.md)): it reports eight packages in four waves since 25 September, which Island says it reported to PyPI on 1 December, "some still live" on 2 December. Reported by Island, a security vendor; not observed by Lighthouse. Package names are not copied into this proposal.
 - Why: unlike the earlier cases, these packages are reported to have sat on the registry for weeks before anyone reported them, so the fetches before the report, against the fetches after it, describe how long a quiet malicious package is fetched and whether a public report changes that. A fetch is not an infection. It's a description, with no cause claimed.
 - Cost: small: ClickPy's public SQL, as LH040 and LH053 used it; no package file is ever downloaded or opened.
-- Next step: done as LH066; Watch takes the daily status reads and the count after 16 December, then Research writes the record.
+- Next step: done as LH066, whose record was written and reviewed on 18 December 2026 ([record](studies/LH066/LH066.md)); the meaning of its after-removal rows went to P-0079.
 
 ### P-0063 Does W3Techs's 1 December column lift every recent PHP release? The 19 November releases at their second monthly point beside the emergency release
 
@@ -413,6 +413,14 @@ Earlier: re-ranked by the sweep of 1 December 2026: its gate started P-0057 (as 
 Earlier: re-ranked by the sweep of 27 November 2026: its gate started P-0053 (as LH062) and put P-0050, P-0051, P-0052, P-0054 and P-0055 in the backlog, ranked after P-0045 in that order (the first two are nearest to a brief, P-0052 has no route yet, P-0055 is the furthest from the charter's question); P-0012 is demoted below P-0032, its pre-enforcement window let go. Nothing has gone twelve weeks untouched, so nothing moved to parked; the oldest untouched ones, from 26 to 29 September, reach twelve weeks from 19 December.
 
 Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision relevance, evidence access, tractability, cost), from the order of 18 November. The gate of 20 November started P-0041 (a repair, as an LH038 amendment) and P-0044 (as LH057), sent P-0043 to Waiting for the keeper, and put P-0042 in the backlog as high, ranked after P-0033: nginx2root's clocks keep their dates, and it adds a description beside LH036 and LH054 rather than a contrast. P-0012 stays above P-0032; GitHub's enforcement is on 2 December, and the gate of 7 November found nothing lost by waiting, since workflow files keep their history in git. Earlier (18 November): P-0040 started as LH056; P-0033 gained a prospective case in L-0140, and its status table (L-0160) is now prior knowledge for its brief. Nothing has gone twelve weeks untouched, so nothing moved to parked; the oldest untouched ones, from 26 to 29 September, reach twelve weeks from 19 December.
+
+### P-0079 What does a ClickPy download row mean for a PyPI project that has been removed? A documentation check that touches no study's outcome
+
+- Kind: repair of method (fetch-count cases on PyPI). Priority: normal. Status: backlog, added 18 December 2026 by the Research run 2026-12-18T151000Z-anthropic-research, for the next sweep to gate.
+- Source: [notes/R-0315-lh066-reader.md](notes/R-0315-lh066-reader.md) (Next step); [LH066 record](studies/LH066/LH066.md), measure 4: ClickPy holds rows on 13 or 14 of 14 days in December for four packages Island's table lists as removed, and the brief left the meaning of such rows unestablished. LH040 and LH056 rest on the same kind of row after removal or quarantine.
+- Why: whether a row records a delivered file, or any request to a file path, decides how every "fetches after removal" figure reads, in three studies at once.
+- Cost: small. Read PyPI's and ClickPy's own public documentation (and the BigQuery dataset's) on what the download log records, one-off reads under the robots rule; no new collection, no package file.
+- Next step: the gate decides; it can run before any other PyPI fetch-count study is fixed.
 
 ### P-0062 Harbour dispatching to any model, so a study can put the same frozen prompt to several providers' models from one run
 
