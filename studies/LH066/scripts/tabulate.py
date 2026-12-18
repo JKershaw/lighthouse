@@ -19,8 +19,9 @@ Rules, from the brief:
   one row, a day in the window with no row is "none recorded" and counts 0, labelled; the count of such days
   is reported.
 - Measure 3: before = first day with a row to day -1; from = day 0 to 2026-12-16; each total, days, mean
-  per day; means over days -7..-1 and 0..+6. Where day -7..-1 reaches before the first row, the mean is
-  over the days from the first row only, and the number of days is given.
+  per day; means over days -7..-1 and 0..+6, always seven days, a day with no row counting 0 (the brief's
+  Missing evidence rule; record 0.2, after review R-0314, which found 0.1 had clipped these windows at the
+  first row).
 - Measure 4: fetches on days after the lower bound of removal (a description of what the logs hold).
 - Measure 5: sum over the eight by day, on days every package's count is known.
 """
@@ -135,8 +136,9 @@ def main():
               [(str(a), b) for a, b in top]))
 
     # Measure 3: before and after
-    def block(lab, a, b):
-        a = max(a, min(series[lab]))
+    def block(lab, a, b, clip=True):
+        if clip:
+            a = max(a, min(series[lab]))
         if b < a:
             return 0, 0, None
         v = [series[lab].get(x, 0) for x in days(a, b)]
@@ -151,8 +153,8 @@ def main():
             first = min(series[lab])
             bt, bn, bm = block(lab, first, z0 - D)
             at, an, am = block(lab, z0, END)
-            w1 = block(lab, z0 - 7 * D, z0 - D)
-            w2 = block(lab, z0, z0 + 6 * D)
+            w1 = block(lab, z0 - 7 * D, z0 - D, clip=False)
+            w2 = block(lab, z0, z0 + 6 * D, clip=False)
             row = {"clock": clock, "label": lab, "day0": z0, "first_row": first,
                    "before_total": bt, "before_days": bn, "before_mean": bm,
                    "from_total": at, "from_days": an, "from_mean": am,
@@ -162,6 +164,17 @@ def main():
             p("  %s %s (day 0 %s): before %d over %d days (mean %s); from %d over %d days (mean %s); "
               "-7..-1 %d over %d days (mean %s); 0..+6 %d over %d days (mean %s)" % (
                   clock, lab, z0, bt, bn, bm, at, an, am, w1[0], w1[1], w1[2], w2[0], w2[1], w2[2]))
+    p("  'before' without the first-row day (added at 0.2 after review R-0314, post hoc):")
+    for lab in LABELS:
+        first = min(series[lab])
+        if first < day0[lab] - D:
+            t, n, m = block(lab, first + D, day0[lab] - D)
+            p("    %s: %d over %d days (mean %s)" % (lab, t, n, m))
+    p("  from a week after the first row to %s (added at 0.2 after review R-0314):" % END)
+    for lab in LABELS:
+        v = [series[lab].get(x, 0) for x in days(min(series[lab]) + 7 * D, END)]
+        p("    %s: %d days, median %s, mean %.1f, days at 5 or fewer %d" % (
+            lab, len(v), statistics.median(v), sum(v) / len(v), sum(1 for x in v if x <= 5)))
     with open(os.path.join(OUT, "m3_before_after.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

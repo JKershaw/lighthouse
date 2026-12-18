@@ -1,0 +1,125 @@
+== Measure 1: status reads
+reads: 11
+read times (package GETs): first 2026-12-04T14:11:41Z, last 2026-12-15T14:11:49Z
+pypi.org GETs in all: 88 (ceiling 8 per read: True)
+S1 at each read (bytes, sha256 prefix, status): [(299283, '522a6f82c9eb', 200), (299323, '06ecd9774e7b', 200), (299680, '73989b997292', 200), (299680, 'c9ed754f3b2a', 200), (299692, '17e1292d715a', 200), (299692, '5537b3368a03', 200), (299727, '17cb66f235c9', 200), (300080, 'ea5252528599', 200)]
+names verified (both methods, eight, hashes match) at every read: True
+  P1: {'served': 1, 'missing (wall: client challenge)': 10}; last served 2026-12-04T14:11:41Z; first not served none
+  P2: {'missing (wall: client challenge)': 11}; last served none; first not served none
+  P3: {'missing (wall: client challenge)': 11}; last served none; first not served none
+  P4: {'missing (wall: client challenge)': 11}; last served none; first not served none
+  P5: {'missing (wall: client challenge)': 11}; last served none; first not served none
+  P6: {'missing (wall: client challenge)': 11}; last served none; first not served none
+  P7: {'missing (wall: client challenge)': 11}; last served none; first not served none
+  P8: {'missing (wall: client challenge)': 11}; last served none; first not served none
+package-reads 88: served 1, missing 87, not served 0, other 0
+missing reads' distinct (status, bytes, sha256 prefix): [(200, 3038, '32ed6315')]; equals self-test challenge page: True
+removal upper bound for any package: none
+
+== Island further read: utc 2026-12-18T15:11:52Z, status 200, bytes 300162, sha256 8baf31783e6d, script sha fcb645a17068
+  verified 8/True/True; Island status by label {'P1': 'Live, reported', 'P2': 'Live, reported', 'P3': 'Live, reported', 'P4': 'Live, reported', 'P5': 'Removed', 'P6': 'Removed', 'P7': 'Removed', 'P8': 'Removed 16 Oct'}
+  states 1 December report False; sentences kept 0; dateModified Dec 02, 2026
+  island_status.py sha256 now fcb645a17068
+
+== Count log: steps [('S1', 200), ('osv', 200), ('osv', 200), ('osv', 200), ('osv', 200), ('osv', 200), ('osv', 200), ('osv', 200), ('osv', 200), ('Q1', 200), ('Q2', 200)]
+  OSV posts 8, ClickPy queries 2, ClickPy last day 2026-12-17
+  S1 at count: bytes 300162, sha256 8baf31783e6d, verified True
+== Day 0 by the brief's rule (earlier of Island's post 2026-12-02 and OSV's earliest published, UTC date)
+  P1: OSV status 200, records 1, earliest 2026-12-04T20:30:38Z, prefix MAL -> day 0 2026-12-02 (Island)
+  P2: OSV status 200, records 1, earliest 2026-12-04T20:36:06Z, prefix MAL -> day 0 2026-12-02 (Island)
+  P3: OSV status 200, records 1, earliest 2026-12-04T21:16:02Z, prefix MAL -> day 0 2026-12-02 (Island)
+  P4: OSV status 200, records 1, earliest 2026-12-04T21:13:14Z, prefix MAL -> day 0 2026-12-02 (Island)
+  P5: OSV status 200, records 1, earliest 2026-10-20T13:23:10Z, prefix MAL -> day 0 2026-10-20 (OSV)
+  P6: OSV status 200, records 1, earliest 2026-10-20T13:16:36Z, prefix MAL -> day 0 2026-10-20 (OSV)
+  P7: OSV status 200, records 1, earliest 2026-10-10T11:07:02Z, prefix MAL -> day 0 2026-10-10 (OSV)
+  P8: OSV status 200, records 1, earliest 2026-10-10T11:11:35Z, prefix MAL -> day 0 2026-10-10 (OSV)
+
+== Measure 2: rows 343, duplicate (label, date) 0, zero-count rows 0
+  P1: first 2026-11-10, last 2026-12-16, rows 37, none-recorded from first row 0 of 37, total 1315, top3 [('2026-12-01', 349), ('2026-11-10', 323), ('2026-12-04', 130)], first-row count 323
+      after the first week (first row +7 to 16 Dec, 30 days): median 8.5, mean 29.4, days <=5: 8, days >=20: 7
+      first-row day's rank among days: 2; 4 Dec in top 3: True
+  P2: first 2026-10-27, last 2026-12-16, rows 50, none-recorded from first row 1 of 51, total 887, top3 [('2026-10-27', 334), ('2026-12-04', 89), ('2026-10-28', 43)], first-row count 334
+      after the first week (first row +7 to 16 Dec, 44 days): median 6.0, mean 10.7, days <=5: 20, days >=20: 5
+      first-row day's rank among days: 1; 4 Dec in top 3: True
+  P3: first 2026-10-21, last 2026-12-16, rows 52, none-recorded from first row 5 of 57, total 706, top3 [('2026-10-21', 288), ('2026-12-04', 53), ('2026-10-22', 39)], first-row count 288
+      after the first week (first row +7 to 16 Dec, 50 days): median 4.0, mean 6.3, days <=5: 29, days >=20: 3
+      first-row day's rank among days: 1; 4 Dec in top 3: True
+  P4: first 2026-10-21, last 2026-12-16, rows 57, none-recorded from first row 0 of 57, total 2252, top3 [('2026-10-21', 641), ('2026-12-04', 223), ('2026-11-30', 195)], first-row count 641
+      after the first week (first row +7 to 16 Dec, 50 days): median 15.0, mean 26.6, days <=5: 1, days >=20: 14
+      first-row day's rank among days: 1; 4 Dec in top 3: True
+  P5: first 2026-10-20, last 2026-12-16, rows 31, none-recorded from first row 27 of 58, total 310, top3 [('2026-10-20', 235), ('2026-11-28', 13), ('2026-12-04', 10)], first-row count 235
+      after the first week (first row +7 to 16 Dec, 51 days): median 0, mean 1.3, days <=5: 48, days >=20: 0
+      first-row day's rank among days: 1; 4 Dec in top 3: True
+  P6: first 2026-10-20, last 2026-12-16, rows 31, none-recorded from first row 27 of 58, total 307, top3 [('2026-10-20', 225), ('2026-11-28', 16), ('2026-12-04', 9)], first-row count 225
+      after the first week (first row +7 to 16 Dec, 51 days): median 0, mean 1.3, days <=5: 48, days >=20: 0
+      first-row day's rank among days: 1; 4 Dec in top 3: True
+  P7: first 2026-10-08, last 2026-12-16, rows 39, none-recorded from first row 31 of 70, total 659, top3 [('2026-10-08', 301), ('2026-10-10', 95), ('2026-10-13', 73)], first-row count 301
+      after the first week (first row +7 to 16 Dec, 63 days): median 1, mean 0.9, days <=5: 62, days >=20: 0
+      first-row day's rank among days: 1; 4 Dec in top 3: False
+  P8: first 2026-09-25, last 2026-12-16, rows 46, none-recorded from first row 37 of 83, total 1062, top3 [('2026-10-08', 301), ('2026-09-25', 270), ('2026-10-10', 123)], first-row count 270
+      after the first week (first row +7 to 16 Dec, 76 days): median 1.0, mean 9.4, days <=5: 64, days >=20: 8
+      first-row day's rank among days: 2; 4 Dec in top 3: False
+  first-row counts range 225 to 641
+  packages with 4 Dec among their three largest days: 6
+
+== Measure 3 (before = first row to day -1; from = day 0 to 16 Dec; windows -7..-1 and 0..+6)
+  day0 P1 (2026-12-02): before (949, 22, 43.14); from (366, 15, 24.4); -7..-1 (421, 7, 60.14) [brief's zero rule: (421, 7, 60.14)]; 0..+6 (328, 7, 46.86)
+      before without the first-row day: (626, 21, 29.81); still above 'from' mean: True
+  day0 P2 (2026-12-02): before (693, 36, 19.25); from (194, 15, 12.93); -7..-1 (76, 7, 10.86) [brief's zero rule: (76, 7, 10.86)]; 0..+6 (170, 7, 24.29)
+      before without the first-row day: (359, 35, 10.26); still above 'from' mean: False
+  day0 P3 (2026-12-02): before (601, 42, 14.31); from (105, 15, 7.0); -7..-1 (32, 7, 4.57) [brief's zero rule: (32, 7, 4.57)]; 0..+6 (97, 7, 13.86)
+      before without the first-row day: (313, 41, 7.63); still above 'from' mean: True
+  day0 P4 (2026-12-02): before (1696, 42, 40.38); from (556, 15, 37.07); -7..-1 (268, 7, 38.29) [brief's zero rule: (268, 7, 38.29)]; 0..+6 (401, 7, 57.29)
+      before without the first-row day: (1055, 41, 25.73); still above 'from' mean: False
+  day0 P5 (2026-10-20): before (0, 0, None); from (310, 58, 5.34); -7..-1 (0, 0, None) [brief's zero rule: (0, 7, 0.0)]; 0..+6 (242, 7, 34.57)
+  day0 P6 (2026-10-20): before (0, 0, None); from (307, 58, 5.29); -7..-1 (0, 0, None) [brief's zero rule: (0, 7, 0.0)]; 0..+6 (240, 7, 34.29)
+  day0 P7 (2026-10-10): before (323, 2, 161.5); from (336, 68, 4.94); -7..-1 (323, 2, 161.5) [brief's zero rule: (323, 7, 46.14)]; 0..+6 (277, 7, 39.57)
+      before without the first-row day: (22, 1, 22.0); still above 'from' mean: True
+  day0 P8 (2026-10-10): before (738, 15, 49.2); from (324, 68, 4.76); -7..-1 (382, 7, 54.57) [brief's zero rule: (382, 7, 54.57)]; 0..+6 (270, 7, 38.57)
+      before without the first-row day: (468, 14, 33.43); still above 'from' mean: True
+  day0' P1 (2026-12-01): before (600, 21, 28.57); from (715, 16, 44.69); -7..-1 (90, 7, 12.86) [brief's zero rule: (90, 7, 12.86)]; 0..+6 (668, 7, 95.43)
+  day0' P2 (2026-12-01): before (665, 35, 19.0); from (222, 16, 13.88); -7..-1 (54, 7, 7.71) [brief's zero rule: (54, 7, 7.71)]; 0..+6 (192, 7, 27.43)
+  day0' P3 (2026-12-01): before (595, 41, 14.51); from (111, 16, 6.94); -7..-1 (30, 7, 4.29) [brief's zero rule: (30, 7, 4.29)]; 0..+6 (103, 7, 14.71)
+  day0' P4 (2026-12-01): before (1680, 41, 40.98); from (572, 16, 35.75); -7..-1 (281, 7, 40.14) [brief's zero rule: (281, 7, 40.14)]; 0..+6 (410, 7, 58.57)
+  day0' P5 (2026-12-01): before (271, 42, 6.45); from (39, 16, 2.44); -7..-1 (13, 7, 1.86) [brief's zero rule: (13, 7, 1.86)]; 0..+6 (24, 7, 3.43)
+  day0' P6 (2026-12-01): before (276, 42, 6.57); from (31, 16, 1.94); -7..-1 (17, 7, 2.43) [brief's zero rule: (17, 7, 2.43)]; 0..+6 (17, 7, 2.43)
+  day0' P7 (2026-12-01): before (628, 54, 11.63); from (31, 16, 1.94); -7..-1 (4, 7, 0.57) [brief's zero rule: (4, 7, 0.57)]; 0..+6 (8, 7, 1.14)
+  day0' P8 (2026-12-01): before (1027, 67, 15.33); from (35, 16, 2.19); -7..-1 (5, 7, 0.71) [brief's zero rule: (5, 7, 0.71)]; 0..+6 (13, 7, 1.86)
+  P1: days from first row to day 0: 22
+  P2: days from first row to day 0: 36
+  P3: days from first row to day 0: 42
+  P4: days from first row to day 0: 42
+  P5: days from first row to day 0: 0
+  P6: days from first row to day 0: 0
+  P7: days from first row to day 0: 2
+  P8: days from first row to day 0: 15
+
+== Measure 4
+  P1: 2026-12-04+1 to 16 Dec: 110 fetches over 12 days, 12 with a row
+  P2: 2026-12-02+1 to 16 Dec: 181 fetches over 14 days, 14 with a row
+  P3: 2026-12-02+1 to 16 Dec: 98 fetches over 14 days, 11 with a row
+  P4: 2026-12-02+1 to 16 Dec: 534 fetches over 14 days, 14 with a row
+  P5: 2026-12-02+1 to 16 Dec: 37 fetches over 14 days, 13 with a row
+  P6: 2026-12-02+1 to 16 Dec: 31 fetches over 14 days, 13 with a row
+  P7: 2026-12-02+1 to 16 Dec: 30 fetches over 14 days, 13 with a row
+  P8: 2026-12-02+1 to 16 Dec: 34 fetches over 14 days, 14 with a row
+  P8 17 Oct to 16 Dec: 54 fetches over 61 days, 24 with a row
+
+== Measure 5
+  days 107, total 7498, positive days 82
+  top 6 [('2026-10-21', 938), ('2026-10-08', 602), ('2026-12-04', 525), ('2026-10-20', 460), ('2026-12-01', 399), ('2026-10-27', 371)]
+  2026-11-24 to 2026-11-30: 494 over 7 days, mean 70.6
+  2026-12-01 to 2026-12-07: 1435 over 7 days, mean 205.0
+  2026-12-08 to 2026-12-16: 321 over 9 days, mean 35.7
+
+== Committed analysis/m2_daily.csv equals reproduced series: True
+== Committed analysis/m5_sum_by_day.csv equals reproduced sums: True
+
+== Style: dash code points and American spellings (record and investigation line)
+  LH066.md: dash code points none; American spellings found none
+  investigation line: dash code points none; American spellings found none
+
+== Name safety: hash scan (no token printed)
+  FLAG schedule/due.csv: name-hash matches 0, OSV-id-shaped strings 3, non-benign pypi.org/project paths 0
+  FLAG studies/LH066/scripts/__pycache__/collect.cpython-313.pyc: name-hash matches 0, OSV-id-shaped strings 0, non-benign pypi.org/project paths 1
+  files scanned 36; files flagged 2

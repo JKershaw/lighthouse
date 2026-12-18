@@ -41,9 +41,9 @@ Measure 3: before and from day 0, and around day 0' (2026-12-01); totals, days, 
   day0 P2 (day 0 2026-12-02): before 693 over 36 days (mean 19.25); from 194 over 15 days (mean 12.93); -7..-1 76 over 7 days (mean 10.86); 0..+6 170 over 7 days (mean 24.29)
   day0 P3 (day 0 2026-12-02): before 601 over 42 days (mean 14.31); from 105 over 15 days (mean 7.0); -7..-1 32 over 7 days (mean 4.57); 0..+6 97 over 7 days (mean 13.86)
   day0 P4 (day 0 2026-12-02): before 1696 over 42 days (mean 40.38); from 556 over 15 days (mean 37.07); -7..-1 268 over 7 days (mean 38.29); 0..+6 401 over 7 days (mean 57.29)
-  day0 P5 (day 0 2026-10-20): before 0 over 0 days (mean None); from 310 over 58 days (mean 5.34); -7..-1 0 over 0 days (mean None); 0..+6 242 over 7 days (mean 34.57)
-  day0 P6 (day 0 2026-10-20): before 0 over 0 days (mean None); from 307 over 58 days (mean 5.29); -7..-1 0 over 0 days (mean None); 0..+6 240 over 7 days (mean 34.29)
-  day0 P7 (day 0 2026-10-10): before 323 over 2 days (mean 161.5); from 336 over 68 days (mean 4.94); -7..-1 323 over 2 days (mean 161.5); 0..+6 277 over 7 days (mean 39.57)
+  day0 P5 (day 0 2026-10-20): before 0 over 0 days (mean None); from 310 over 58 days (mean 5.34); -7..-1 0 over 7 days (mean 0.0); 0..+6 242 over 7 days (mean 34.57)
+  day0 P6 (day 0 2026-10-20): before 0 over 0 days (mean None); from 307 over 58 days (mean 5.29); -7..-1 0 over 7 days (mean 0.0); 0..+6 240 over 7 days (mean 34.29)
+  day0 P7 (day 0 2026-10-10): before 323 over 2 days (mean 161.5); from 336 over 68 days (mean 4.94); -7..-1 323 over 7 days (mean 46.14); 0..+6 277 over 7 days (mean 39.57)
   day0 P8 (day 0 2026-10-10): before 738 over 15 days (mean 49.2); from 324 over 68 days (mean 4.76); -7..-1 382 over 7 days (mean 54.57); 0..+6 270 over 7 days (mean 38.57)
   day0prime P1 (day 0 2026-12-01): before 600 over 21 days (mean 28.57); from 715 over 16 days (mean 44.69); -7..-1 90 over 7 days (mean 12.86); 0..+6 668 over 7 days (mean 95.43)
   day0prime P2 (day 0 2026-12-01): before 665 over 35 days (mean 19.0); from 222 over 16 days (mean 13.88); -7..-1 54 over 7 days (mean 7.71); 0..+6 192 over 7 days (mean 27.43)
@@ -53,6 +53,22 @@ Measure 3: before and from day 0, and around day 0' (2026-12-01); totals, days, 
   day0prime P6 (day 0 2026-12-01): before 276 over 42 days (mean 6.57); from 31 over 16 days (mean 1.94); -7..-1 17 over 7 days (mean 2.43); 0..+6 17 over 7 days (mean 2.43)
   day0prime P7 (day 0 2026-12-01): before 628 over 54 days (mean 11.63); from 31 over 16 days (mean 1.94); -7..-1 4 over 7 days (mean 0.57); 0..+6 8 over 7 days (mean 1.14)
   day0prime P8 (day 0 2026-12-01): before 1027 over 67 days (mean 15.33); from 35 over 16 days (mean 2.19); -7..-1 5 over 7 days (mean 0.71); 0..+6 13 over 7 days (mean 1.86)
+  'before' without the first-row day (added at 0.2 after review R-0314, post hoc):
+    P1: 626 over 21 days (mean 29.81)
+    P2: 359 over 35 days (mean 10.26)
+    P3: 313 over 41 days (mean 7.63)
+    P4: 1055 over 41 days (mean 25.73)
+    P7: 22 over 1 days (mean 22.0)
+    P8: 468 over 14 days (mean 33.43)
+  from a week after the first row to 2026-12-16 (added at 0.2 after review R-0314):
+    P1: 30 days, median 8.5, mean 29.4, days at 5 or fewer 8
+    P2: 44 days, median 6.0, mean 10.7, days at 5 or fewer 20
+    P3: 50 days, median 4.0, mean 6.3, days at 5 or fewer 29
+    P4: 50 days, median 15.0, mean 26.6, days at 5 or fewer 1
+    P5: 51 days, median 0, mean 1.3, days at 5 or fewer 48
+    P6: 51 days, median 0, mean 1.3, days at 5 or fewer 48
+    P7: 63 days, median 1, mean 0.9, days at 5 or fewer 62
+    P8: 76 days, median 1.0, mean 9.4, days at 5 or fewer 64
 
 Removal: no read classed any package not served, so no interval has an upper bound.
 Measure 4: fetches ClickPy records on days after the lower bound (days after the bound's UTC date, to 2026-12-16)
