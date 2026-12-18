@@ -1,0 +1,72 @@
+LH066 tabulate.py output (no network request)
+
+Measure 1: status reads: 11 reads, 2026-12-04T141140Z to 2026-12-15T141148Z
+  P1: {'missing (wall: client challenge)': 10, 'served': 1}; last served read 2026-12-04T14:11:41Z; first not-served read none
+  P2: {'missing (wall: client challenge)': 11}; last served read none; first not-served read none
+  P3: {'missing (wall: client challenge)': 11}; last served read none; first not-served read none
+  P4: {'missing (wall: client challenge)': 11}; last served read none; first not-served read none
+  P5: {'missing (wall: client challenge)': 11}; last served read none; first not-served read none
+  P6: {'missing (wall: client challenge)': 11}; last served read none; first not-served read none
+  P7: {'missing (wall: client challenge)': 11}; last served read none; first not-served read none
+  P8: {'missing (wall: client challenge)': 11}; last served read none; first not-served read none
+  missing reads' (bytes, sha256) distinct values: [(3038, '32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea')]
+  names verified at every read: True
+
+Island's table status (Island's claim; read 2026-12-18T15:11:52Z, page sha256 8baf31783e6d3ad724f4d99506ab0b759f7afdd813281124c0f907452ad1fb23, dateModified Dec 02, 2026): {'P1': 'Live, reported', 'P2': 'Live, reported', 'P3': 'Live, reported', 'P4': 'Live, reported', 'P5': 'Removed', 'P6': 'Removed', 'P7': 'Removed', 'P8': 'Removed 16 Oct'}
+  sentence stating the 1 December report found by the script's search: False
+
+First public notice (day 0) per package: earlier of Island's post (2026-12-02) and OSV's earliest published
+  P1: OSV records 1, earliest 2026-12-04T20:30:38Z (MAL); day 0 = 2026-12-02 (Island's post)
+  P2: OSV records 1, earliest 2026-12-04T20:36:06Z (MAL); day 0 = 2026-12-02 (Island's post)
+  P3: OSV records 1, earliest 2026-12-04T21:16:02Z (MAL); day 0 = 2026-12-02 (Island's post)
+  P4: OSV records 1, earliest 2026-12-04T21:13:14Z (MAL); day 0 = 2026-12-02 (Island's post)
+  P5: OSV records 1, earliest 2026-10-20T13:23:10Z (MAL); day 0 = 2026-10-20 (OSV)
+  P6: OSV records 1, earliest 2026-10-20T13:16:36Z (MAL); day 0 = 2026-10-20 (OSV)
+  P7: OSV records 1, earliest 2026-10-10T11:07:02Z (MAL); day 0 = 2026-10-10 (OSV)
+  P8: OSV records 1, earliest 2026-10-10T11:11:35Z (MAL); day 0 = 2026-10-10 (OSV)
+  ClickPy last day held (Q1): 2026-12-17; window 2026-09-01 to 2026-12-16
+
+Measure 2: daily series (blank in m2_daily.csv = none recorded, counted 0 in sums)
+  P1: first row 2026-11-10, last row 2026-12-16, days with a row 37, days from first row to 2026-12-16 with none recorded 0, total 1315, median of days from first row (0 for none) 9, top days [('2026-12-01', 349), ('2026-11-10', 323), ('2026-12-04', 130)]
+  P2: first row 2026-10-27, last row 2026-12-16, days with a row 50, days from first row to 2026-12-16 with none recorded 1, total 887, median of days from first row (0 for none) 6, top days [('2026-10-27', 334), ('2026-12-04', 89), ('2026-10-28', 43)]
+  P3: first row 2026-10-21, last row 2026-12-16, days with a row 52, days from first row to 2026-12-16 with none recorded 5, total 706, median of days from first row (0 for none) 4, top days [('2026-10-21', 288), ('2026-12-04', 53), ('2026-10-22', 39)]
+  P4: first row 2026-10-21, last row 2026-12-16, days with a row 57, days from first row to 2026-12-16 with none recorded 0, total 2252, median of days from first row (0 for none) 16, top days [('2026-10-21', 641), ('2026-12-04', 223), ('2026-11-30', 195)]
+  P5: first row 2026-10-20, last row 2026-12-16, days with a row 31, days from first row to 2026-12-16 with none recorded 27, total 310, median of days from first row (0 for none) 1.0, top days [('2026-10-20', 235), ('2026-11-28', 13), ('2026-12-04', 10)]
+  P6: first row 2026-10-20, last row 2026-12-16, days with a row 31, days from first row to 2026-12-16 with none recorded 27, total 307, median of days from first row (0 for none) 1.0, top days [('2026-10-20', 225), ('2026-11-28', 16), ('2026-12-04', 9)]
+  P7: first row 2026-10-08, last row 2026-12-16, days with a row 39, days from first row to 2026-12-16 with none recorded 31, total 659, median of days from first row (0 for none) 1.0, top days [('2026-10-08', 301), ('2026-10-10', 95), ('2026-10-13', 73)]
+  P8: first row 2026-09-25, last row 2026-12-16, days with a row 46, days from first row to 2026-12-16 with none recorded 37, total 1062, median of days from first row (0 for none) 1, top days [('2026-10-08', 301), ('2026-09-25', 270), ('2026-10-10', 123)]
+
+Measure 3: before and from day 0, and around day 0' (2026-12-01); totals, days, mean per day
+  day0 P1 (day 0 2026-12-02): before 949 over 22 days (mean 43.14); from 366 over 15 days (mean 24.4); -7..-1 421 over 7 days (mean 60.14); 0..+6 328 over 7 days (mean 46.86)
+  day0 P2 (day 0 2026-12-02): before 693 over 36 days (mean 19.25); from 194 over 15 days (mean 12.93); -7..-1 76 over 7 days (mean 10.86); 0..+6 170 over 7 days (mean 24.29)
+  day0 P3 (day 0 2026-12-02): before 601 over 42 days (mean 14.31); from 105 over 15 days (mean 7.0); -7..-1 32 over 7 days (mean 4.57); 0..+6 97 over 7 days (mean 13.86)
+  day0 P4 (day 0 2026-12-02): before 1696 over 42 days (mean 40.38); from 556 over 15 days (mean 37.07); -7..-1 268 over 7 days (mean 38.29); 0..+6 401 over 7 days (mean 57.29)
+  day0 P5 (day 0 2026-10-20): before 0 over 0 days (mean None); from 310 over 58 days (mean 5.34); -7..-1 0 over 0 days (mean None); 0..+6 242 over 7 days (mean 34.57)
+  day0 P6 (day 0 2026-10-20): before 0 over 0 days (mean None); from 307 over 58 days (mean 5.29); -7..-1 0 over 0 days (mean None); 0..+6 240 over 7 days (mean 34.29)
+  day0 P7 (day 0 2026-10-10): before 323 over 2 days (mean 161.5); from 336 over 68 days (mean 4.94); -7..-1 323 over 2 days (mean 161.5); 0..+6 277 over 7 days (mean 39.57)
+  day0 P8 (day 0 2026-10-10): before 738 over 15 days (mean 49.2); from 324 over 68 days (mean 4.76); -7..-1 382 over 7 days (mean 54.57); 0..+6 270 over 7 days (mean 38.57)
+  day0prime P1 (day 0 2026-12-01): before 600 over 21 days (mean 28.57); from 715 over 16 days (mean 44.69); -7..-1 90 over 7 days (mean 12.86); 0..+6 668 over 7 days (mean 95.43)
+  day0prime P2 (day 0 2026-12-01): before 665 over 35 days (mean 19.0); from 222 over 16 days (mean 13.88); -7..-1 54 over 7 days (mean 7.71); 0..+6 192 over 7 days (mean 27.43)
+  day0prime P3 (day 0 2026-12-01): before 595 over 41 days (mean 14.51); from 111 over 16 days (mean 6.94); -7..-1 30 over 7 days (mean 4.29); 0..+6 103 over 7 days (mean 14.71)
+  day0prime P4 (day 0 2026-12-01): before 1680 over 41 days (mean 40.98); from 572 over 16 days (mean 35.75); -7..-1 281 over 7 days (mean 40.14); 0..+6 410 over 7 days (mean 58.57)
+  day0prime P5 (day 0 2026-12-01): before 271 over 42 days (mean 6.45); from 39 over 16 days (mean 2.44); -7..-1 13 over 7 days (mean 1.86); 0..+6 24 over 7 days (mean 3.43)
+  day0prime P6 (day 0 2026-12-01): before 276 over 42 days (mean 6.57); from 31 over 16 days (mean 1.94); -7..-1 17 over 7 days (mean 2.43); 0..+6 17 over 7 days (mean 2.43)
+  day0prime P7 (day 0 2026-12-01): before 628 over 54 days (mean 11.63); from 31 over 16 days (mean 1.94); -7..-1 4 over 7 days (mean 0.57); 0..+6 8 over 7 days (mean 1.14)
+  day0prime P8 (day 0 2026-12-01): before 1027 over 67 days (mean 15.33); from 35 over 16 days (mean 2.19); -7..-1 5 over 7 days (mean 0.71); 0..+6 13 over 7 days (mean 1.86)
+
+Removal: no read classed any package not served, so no interval has an upper bound.
+Measure 4: fetches ClickPy records on days after the lower bound (days after the bound's UTC date, to 2026-12-16)
+  P1: after the last read classed served (2026-12-04T14:11:41Z); 2026-12-05 to 2026-12-16: 110 fetches over 12 days (12 with a row)
+  P2: after Island's post, Island's table says 'Live, reported' (Island's claim); 2026-12-03 to 2026-12-16: 181 fetches over 14 days (14 with a row)
+  P3: after Island's post, Island's table says 'Live, reported' (Island's claim); 2026-12-03 to 2026-12-16: 98 fetches over 14 days (11 with a row)
+  P4: after Island's post, Island's table says 'Live, reported' (Island's claim); 2026-12-03 to 2026-12-16: 534 fetches over 14 days (14 with a row)
+  P5: Island's table says 'Removed' (Island's claim: removed before or by its post); described for days after 2026-12-02; 2026-12-03 to 2026-12-16: 37 fetches over 14 days (13 with a row)
+  P6: Island's table says 'Removed' (Island's claim: removed before or by its post); described for days after 2026-12-02; 2026-12-03 to 2026-12-16: 31 fetches over 14 days (13 with a row)
+  P7: Island's table says 'Removed' (Island's claim: removed before or by its post); described for days after 2026-12-02; 2026-12-03 to 2026-12-16: 30 fetches over 14 days (13 with a row)
+  P8: Island's table says 'Removed 16 Oct' (Island's claim: removed before or by its post); described for days after 2026-12-02; 2026-12-03 to 2026-12-16: 34 fetches over 14 days (14 with a row)
+  P8 after Island's 'Removed 16 Oct' (2026-10-17 to 2026-12-16): 54 fetches over 61 days (24 with a row)
+
+Measure 5: sum over the eight, 2026-09-01 to 2026-12-16: 7498 fetches; days with a positive sum 82 of 107; top days [('2026-10-21', 938), ('2026-10-08', 602), ('2026-12-04', 525), ('2026-10-20', 460), ('2026-12-01', 399), ('2026-10-27', 371), ('2026-11-10', 368), ('2026-09-25', 270)]
+  2026-12-01 to 2026-12-07: 1435 over 7 days (mean 205.00)
+  2026-12-08 to 2026-12-16: 321 over 9 days (mean 35.67)
+  2026-11-24 to 2026-11-30: 494 over 7 days (mean 70.57)
