@@ -330,7 +330,7 @@ export function buildSchedule(root, now = new Date()) {
     beyond: rows.filter((r) => r.latest && r.earliest > last && r.state === "calendar_wait"),
     recent: rows.filter((r) => ["done", "missed"].includes(r.state)).sort((a, b) => (b.updated || "").localeCompare(a.updated || "")).slice(0, 12),
     range: { first, last },
-    lastRun: runs[0] || null,
+    lastRun: runs[0] ? { ...runs[0], stop: /[.?!]$/.test((runs[0].did || "").trim()) ? "" : "." } : null,
     latestRun: latestRun(runs[0], rows, root),
     proposals: proposalsNow(root),
     lookedInto: lookedInto(rows, root),

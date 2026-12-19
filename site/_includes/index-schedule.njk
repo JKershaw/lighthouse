@@ -13,7 +13,7 @@ layout: base.njk
 
   {% if s.coverage.length %}<h2>Coverage warnings</h2><ul class="sched-list">{% for item in s.coverage %}<li>{{ item.message | escape }}</li>{% endfor %}</ul>{% endif %}
 
-  {% if s.lastRun %}<p class="sched-note">Last run: {{ s.lastRun.started }}, {{ s.lastRun.by | escape }}: {{ s.lastRun.did | escape }}.</p>{% endif %}
+  {% if s.lastRun %}<p class="sched-note">Last run: {{ s.lastRun.started }}, {{ s.lastRun.by | escape }}: {{ s.lastRun.did | escape }}{{ s.lastRun.stop }}</p>{% endif %}
 
   <ul class="sched-counts">{% for c in s.counts %}<li><span class="chip chip-{{ c.state }}">{{ c.label }}</span> {{ c.n }}</li>{% endfor %}</ul>
 
