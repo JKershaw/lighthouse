@@ -1,0 +1,158 @@
+LH044 compare_reads: 2026-12-20T1412Z against 2026-12-13T1412Z
+classifier: 0.5 then 0.5
+provider at later read: anthropic
+
+== Measure 1 and 2: tally by stratum (later read; earlier in brackets) ==
+named: services 101 (101), probe_answered 64 (59), wall_at_robots 4 (7), state_read 68 (66), walled 13 (10), open 49 (49), open_unconfirmed_or_js 1 (2), robots_disallowed 29 (30), unknown 4 (5)
+   unknown:robots_unreachable 2 (2), unknown:unreachable 0 (1), unknown:unread_proxy 2 (2)
+   unknown share 4/101 = 0.040 (inconclusive above 0.2)
+drawn: services 60 (60), probe_answered 28 (27), wall_at_robots 1 (2), state_read 29 (29), walled 2 (3), open 15 (13), open_unconfirmed_or_js 1 (1), robots_disallowed 16 (16), unknown 15 (15)
+   unknown:robots_unreachable 15 (15)
+   unknown share 15/60 = 0.250 (inconclusive above 0.2)
+panel unknown share 19/161 = 0.118
+open_unconfirmed or js_notice among read: 2/97
+
+By class of service, walled/read (later; earlier in brackets):
+  drawn mirror-drawn: 0/10 (0/10)
+  drawn repository: 2/19 (3/19)
+  named archive: 4/15 (4/15)
+  named docs: 3/12 (2/12)
+  named forge: 4/8 (2/7)
+  named mirror: 0/9 (0/9)
+  named opendata: 1/10 (1/9)
+  named registry: 1/14 (1/14)
+
+By stratum and route of the later read (class counts):
+  drawn|direct-http: walled 1 of 18 read; {'challenge': 1, 'gone': 2, 'open': 10, 'redirect_other': 5, 'robots_disallowed': 10, 'robots_unreachable': 9}
+  drawn|egress-proxy: walled 1 of 11 read; {'gone': 3, 'open': 5, 'open_unconfirmed': 1, 'redirect_other': 1, 'robots_disallowed': 6, 'robots_unreachable': 6, 'wall_at_robots': 1}
+  named|direct: walled 0 of 1 read; {'open': 1, 'robots_disallowed': 2}
+  named|direct-http: walled 0 of 1 read; {'open': 1}
+  named|egress-proxy: walled 13 of 66 read; {'challenge': 4, 'gone': 2, 'open': 47, 'open_unconfirmed': 1, 'rate_limited': 3, 'redirect_other': 3, 'refused': 2, 'robots_disallowed': 27, 'robots_unreachable': 2, 'unread_proxy': 2, 'wall_at_robots': 4}
+
+== Walls at the later read ==
+  A09 named babel.hathitrust.org refused status=403 was=wall_at_robots | 403
+  A13 named api.crossref.org rate_limited status=429 was=open | 429
+  A15 named www.europeana.eu wall_at_robots status= was=wall_at_robots | challenge:cloudflare
+  A16 named www.biorxiv.org challenge status=403 was=wall_at_robots | cloudflare
+  D02 named wikimedia.org rate_limited status=429 was=open | 429
+  D03 named www.wikidata.org rate_limited status=429 was=open | 429
+  D13 named wiki.debian.org challenge status=302 was=challenge | redirect:/.internal/challenge.html?original=%2fDebianTesting&referer=
+  F05 named gitlab.com challenge status=429 was=open | cloudflare
+  F06 named codeberg.org wall_at_robots status= was=robots_disallowed | rate_limited:429
+  F11 named salsa.debian.org challenge status=302 was=challenge | redirect:/.internal/challenge.html?original=%2fdebian%2fdevscripts&referer=
+  F13 named invent.kde.org refused status=403 was=refused | 403
+  O07 named data.humdata.org wall_at_robots status= was=wall_at_robots | challenge:aws-waf
+  P04 drawn balimedicaljournal.org challenge status=202 was=wall_at_robots | captcha-refresh
+  P34 drawn skripsi.sttjaffray.ac.id wall_at_robots status= was=wall_at_robots | challenge:cloudflare
+  R02 named www.npmjs.com wall_at_robots status= was=wall_at_robots | challenge:cloudflare
+
+== Measure 3: changes (both bracketing reads known) ==
+closings: 4
+  A13 named api.crossref.org: open -> rate_limited
+  D02 named wikimedia.org: open -> rate_limited
+  D03 named www.wikidata.org: open -> rate_limited
+  F05 named gitlab.com: open -> challenge
+openings: 3
+  A08 named catalog.hathitrust.org: wall_at_robots -> open
+  D10 named api.stackexchange.com: wall_at_robots -> open
+  P40 drawn www.msjonline.org: refused -> open
+walled now, not walled at earlier read (any earlier class): 5
+  A13 named api.crossref.org: open -> rate_limited
+  D02 named wikimedia.org: open -> rate_limited
+  D03 named www.wikidata.org: open -> rate_limited
+  F05 named gitlab.com: open -> challenge
+  F06 named codeberg.org: robots_disallowed -> wall_at_robots
+walled at earlier read, not walled now (any later class): 3
+  A08 named catalog.hathitrust.org: wall_at_robots -> open | marker
+  D10 named api.stackexchange.com: wall_at_robots -> open | marker
+  P40 drawn www.msjonline.org: refused -> open | marker
+
+All class changes: 17
+  open -> rate_limited: 3  [A13 D02 D03]
+  robots_unreachable -> open: 2  [O06 P10]
+  wall_at_robots -> challenge: 2  [A16 P04]
+  wall_at_robots -> open: 2  [A08 D10]
+  js_notice -> open: 1  [R10]
+  open -> challenge: 1  [F05]
+  redirect_other -> robots_disallowed: 1  [P16]
+  refused -> open: 1  [P40]
+  robots_disallowed -> robots_unreachable: 1  [P07]
+  robots_disallowed -> wall_at_robots: 1  [F06]
+  unreachable -> robots_unreachable: 1  [M04]
+  wall_at_robots -> refused: 1  [A09]
+
+== Measure 4: robots.txt declarations ==
+  parsed: 102 (103)
+  probe_disallowed_lighthouse_or_star: 35 (36)
+  probe_disallowed_obeyed: 45 (46)
+  star_allows_root_but_ai_token_disallowed: 13 (14)
+  star_root_disallowed: 16 (17)
+  parsed at both reads: 99; only earlier: F06 P07 P09 P36; only later: O06 P10 P16
+  change O05 data.gov.au: star_root_allowed False->True; GPTBot False->True; ChatGPT-User False->True; OAI-SearchBot False->True; ClaudeBot False->True; Claude-User False->True; Claude-SearchBot False->True; anthropic-ai False->True; CCBot False->True; Google-Extended False->True; PerplexityBot False->True; Perplexity-User False->True; Bytespider False->True; Amazonbot False->True; Applebot-Extended False->True; meta-externalagent False->True; cohere-ai False->True; Diffbot False->True
+  services parsed at both reads with any measure-4 change: 1
+  later read, among files allowing * at /, files disallowing each token at /: {'GPTBot': 11, 'ClaudeBot': 11, 'Amazonbot': 11, 'Google-Extended': 9, 'Bytespider': 9, 'meta-externalagent': 9, 'CCBot': 9, 'anthropic-ai': 8, 'cohere-ai': 8, 'Applebot-Extended': 7, 'Diffbot': 7, 'OAI-SearchBot': 6, 'PerplexityBot': 6, 'ChatGPT-User': 5, 'Claude-SearchBot': 4, 'Claude-User': 3, 'Perplexity-User': 3}
+  later read, probe withheld under the obeyed rule (amendment 5): 45
+    A04 named export.arxiv.org | *
+    A05 named archive.softwareheritage.org | *
+    A06 named zenodo.org | *
+    A10 named www.loc.gov | *
+    A12 named eutils.ncbi.nlm.nih.gov | *
+    A18 named api.archives-ouvertes.fr | *
+    A22 named core.ac.uk | *
+    D09 named stackoverflow.com | *
+    D11 named runescape.wiki | ClaudeBot
+    D15 named wiki.gentoo.org | ClaudeBot
+    F01 named git.kernel.org | ClaudeBot
+    F02 named lore.kernel.org | ClaudeBot
+    F07 named git.sr.ht | ClaudeBot
+    F10 named gitlab.freedesktop.org | ClaudeBot
+    F12 named src.fedoraproject.org | ClaudeBot
+    F14 named git.savannah.gnu.org | *
+    F16 named gitea.com | ClaudeBot
+    F17 named hg.mozilla.org | *
+    F19 named sourceware.org | *
+    M09 named dl.fedoraproject.org | ClaudeBot
+    O03 named data.europa.eu | *
+    O09 named api.openstreetmap.org | *
+    O10 named nominatim.openstreetmap.org | *
+    P05 drawn barrel.repo.nii.ac.jp | *
+    P14 drawn irl.umsl.edu | *
+    P16 drawn journal.um.ac.id | ClaudeBot
+    P18 drawn jurnal.itg.ac.id | ClaudeBot
+    P22 drawn nipr.repo.nii.ac.jp | *
+    P29 drawn revistaaen.es | *
+    Q01 drawn debian.anexia.at | *
+    Q02 drawn debian.lagis.at | *
+    Q04 drawn debian.mirror.lrz.de | *
+    Q06 drawn ftp.br.debian.org | *
+    Q07 drawn ftp.eq.uc.pt | ClaudeBot
+    Q08 drawn ftp.lanet.kr | *
+    Q11 drawn linuxsoft.cern.ch | ClaudeBot
+    Q13 drawn mirror.braindrainlan.nu | *
+    Q15 drawn mirror.ipb.de | *
+    Q18 drawn mirror.tzulo.com | *
+    R01 named pypi.org | *
+    R06 named repo1.maven.org | ClaudeBot
+    R07 named central.sonatype.com | ClaudeBot
+    R11 named fastapi.metacpan.org | *
+    R13 named hackage.haskell.org | ClaudeBot
+    R17 named proxy.golang.org | *
+
+== Measure 4, entry 18: __usage_ai-training ==
+  2026-12-13T1412Z: 103 files parsed, 1 with a group naming the token, 1 mentioning it anywhere
+    R13 named hackage.haskell.org root_allowed=False rules=Disallow: /
+  2026-12-20T1412Z: 102 files parsed, 2 with a group naming the token, 2 mentioning it anywhere
+    R13 named hackage.haskell.org root_allowed=False rules=Disallow: /
+    Q07 drawn ftp.eq.uc.pt root_allowed=False rules=Disallow: /
+
+== Measure 8: our own load (later read) ==
+  requests 277 (readlog rows 277), bytes retained 2671428, max to one host 4 (readlog: 4), routes {'egress-proxy': 209, 'direct': 4, 'direct-http': 64}
+  kinds: {'robots': 161, 'probe': 94, 'robots-redirect-1': 20, 'robots-redirect-2': 1, 'robots-redirect-3': 1}
+  earlier read: requests 273, bytes 2579766, max 4
+
+== Egress (inconclusive rule, within route) ==
+  earlier: {'egress-proxy': ['160.79.0.0/16'], 'direct-http': ['34.63.0.0/16']} {'egress-proxy': ['160.79.106.144', '160.79.106.145', '160.79.106.146', '160.79.106.149', '160.79.106.152', '160.79.106.153'], 'direct-http': ['34.63.123.249']}
+  later:   {'egress-proxy': ['160.79.0.0/16'], 'direct-http': ['136.113.0.0/16']} {'egress-proxy': ['160.79.106.145', '160.79.106.147', '160.79.106.148', '160.79.106.151', '160.79.106.153', '160.79.106.157'], 'direct-http': ['136.113.220.114']}
+  amendment 9 (registrant organisation of each echoed address, from kept RDAP records):
+    direct-http: earlier ['GOOGL-2 (Google LLC)']; later ['GOOGL-2 (Google LLC)'] -> unchanged
+    egress-proxy: earlier ['AP-2440 (Anthropic, PBC)']; later ['AP-2440 (Anthropic, PBC)'] -> unchanged

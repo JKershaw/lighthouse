@@ -1,0 +1,105 @@
+{
+ "label": "2026-12-20T1412Z",
+ "classifier": "0.5",
+ "requests": 277,
+ "bytes_retained": 2671428,
+ "by_stratum": {
+  "named": {
+   "robots_disallowed": 29,
+   "unread_proxy": 2,
+   "challenge": 4,
+   "wall_at_robots": 4,
+   "open": 49,
+   "refused": 2,
+   "robots_unreachable": 2,
+   "open_unconfirmed": 1,
+   "rate_limited": 3,
+   "redirect_other": 3,
+   "gone": 2
+  },
+  "drawn": {
+   "robots_unreachable": 15,
+   "gone": 5,
+   "challenge": 1,
+   "robots_disallowed": 16,
+   "redirect_other": 6,
+   "open": 15,
+   "open_unconfirmed": 1,
+   "wall_at_robots": 1
+  }
+ },
+ "robots_parsed_html": [
+  "O13"
+ ],
+ "robots_4xx_rules": [
+  "D09"
+ ],
+ "robots_rules": "amendment 5 (scripts/robots_rules.py)",
+ "provider": "anthropic",
+ "max_requests_to_one_host": 4,
+ "routes": {
+  "egress-proxy": 209,
+  "direct": 4,
+  "direct-http": 64
+ },
+ "by_stratum_route": {
+  "named|egress-proxy": {
+   "robots_disallowed": 27,
+   "unread_proxy": 2,
+   "challenge": 4,
+   "wall_at_robots": 4,
+   "open": 47,
+   "refused": 2,
+   "robots_unreachable": 2,
+   "open_unconfirmed": 1,
+   "rate_limited": 3,
+   "redirect_other": 3,
+   "gone": 2
+  },
+  "named|direct": {
+   "robots_disallowed": 2,
+   "open": 1
+  },
+  "named|direct-http": {
+   "open": 1
+  },
+  "drawn|direct-http": {
+   "robots_unreachable": 9,
+   "challenge": 1,
+   "redirect_other": 5,
+   "robots_disallowed": 10,
+   "gone": 2,
+   "open": 10
+  },
+  "drawn|egress-proxy": {
+   "gone": 3,
+   "robots_disallowed": 6,
+   "open": 5,
+   "redirect_other": 1,
+   "robots_unreachable": 6,
+   "open_unconfirmed": 1,
+   "wall_at_robots": 1
+  }
+ },
+ "egress_ip_echoed": {
+  "egress-proxy": [
+   "160.79.106.145",
+   "160.79.106.147",
+   "160.79.106.148",
+   "160.79.106.151",
+   "160.79.106.153",
+   "160.79.106.157"
+  ],
+  "direct-http": [
+   "136.113.220.114"
+  ]
+ },
+ "echoed_blocks_16": {
+  "egress-proxy": [
+   "160.79.0.0/16"
+  ],
+  "direct-http": [
+   "136.113.0.0/16"
+  ]
+ }
+}
