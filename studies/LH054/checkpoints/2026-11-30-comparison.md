@@ -82,3 +82,5 @@ Written by a subagent of the Research run of 30 November 2026 (Opus 5.5), from r
 - *The day-28 cells* come from the 14 December read (day 29) and LH036's read of the same day, each given with its own offset; the 17 December read's Red Hat changes (OpenShift 4.22 and 5.0) fall after that point. SUSE's advisory count at 14 December (155 in the 17 December checkpoint, 156 in the 14 December one) is recounted once by the record's tabulator, and the record states which rule it used.
 
 This line changes no claim.
+
+**Line of 21 December 2026** (Research run 2026-12-21T203000Z-anthropic-research, from retained files only). The day-28 cells are now computed, in the [day-28 checkpoint](2026-12-21-comparison-day28.md) (unreviewed). It corrects the line of 17 December on one point: leaving out Red Hat's `kpatch-patch` entries changes no NoisyTCP count, but that check did not cover LH036's rows, where it lowers CVE-2026-98432's count from 29 products to 27 at the day-28 read. The day-7 and day-14 cells above stand.
