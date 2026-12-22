@@ -57,3 +57,13 @@ No count, date, rank or reading of those studies changes. The record drafts the 
 Assessment: proceed, as the gate said. The record says whether documents describe a removed file as still served, but never how to find or fetch one, and names no address pattern. Nobody is contacted. No claim about PyPI's security or present harm.
 
 Ceiling: about $15 at list rates, reviews included. Reads end at the tenth or on 8 January 2027, whichever is first; the record is due the same day, and the study ends with LH070-apply by 22 January 2027. No interim checkpoint: collection takes under two weeks. It is inconclusive for a question if the configuration can't be read, or doesn't show the logging condition. Later changes are dated amendments.
+
+## Amendment 1, 22 December 2026, 15:16 UTC (post hoc: written after reads 1 to 5)
+
+The reads answered more than was asked. PyPI's own post of 31 August 2026 says its download log also counted requests for metadata files until 24 August 2026, and that counts across that date "will not line up". Several earlier studies counted rows from before it. This amendment adds, without a new read:
+
+- **The record reports the change of 24 August 2026** beside Q1, as the operator's statement and the configuration's history, and lists the studies and pieces whose counted days fall before it.
+- **An offline check on counts already kept** ([scripts/check_retained.py](scripts/check_retained.py)): whether the step shows in the ClickPy daily totals LH011 kept, and whether LH056's comparison bounds rest on its two comparison releases from before the date. Descriptions only, two comparisons, both chosen after the post was read. "It counts nothing" in the opening is no longer strictly true: it makes no new count, and re-sums old ones.
+- **Drafted notices** for the affected released pieces and records, reviewed with this record and made by row LH070-apply. How far the change moves any share is not measured here; that needs its own brief (proposals.md, P-0081).
+
+The three questions, their classes and the ten-read limit do not change.

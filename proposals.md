@@ -432,6 +432,16 @@ Earlier: re-ranked by the sweep of 27 November 2026: its gate started P-0053 (as
 
 Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision relevance, evidence access, tractability, cost), from the order of 18 November. The gate of 20 November started P-0041 (a repair, as an LH038 amendment) and P-0044 (as LH057), sent P-0043 to Waiting for the keeper, and put P-0042 in the backlog as high, ranked after P-0033: nginx2root's clocks keep their dates, and it adds a description beside LH036 and LH054 rather than a contrast. P-0012 stays above P-0032; GitHub's enforcement is on 2 December, and the gate of 7 November found nothing lost by waiting, since workflow files keep their history in git. Earlier (18 November): P-0040 started as LH056; P-0033 gained a prospective case in L-0140, and its status table (L-0160) is now prior knowledge for its brief. Nothing has gone twelve weeks untouched, so nothing moved to parked; the oldest untouched ones, from 26 to 29 September, reach twelve weeks from 19 December.
 
+### P-0081 How far did metadata requests move our two-day figures? A re-measurement across PyPI's change of 24 August 2026
+
+- Kind: repair (of a measurement in released pieces). Priority: high. Status: new, for the next sweep's gate; added 22 December 2026 by the Research run 2026-12-22T151000Z-anthropic-research from [LH070](studies/LH070/LH070.md). Investigation: [where software updates go](investigations/software-updates.md).
+- Source: PyPI's post of 31 August 2026 ("Metadata requests no longer tracked in PyPI download counts", read 22 December 2026 in pypi/warehouse at 009f42d): until 24 August the log counted requests for metadata files as downloads. LH011 and LH014 count nearly all their days before it; so do LH005 and LH012's test on earlier releases.
+- Why: "half of the downloads within two days" for 26 of 37 libraries is the investigation's central figure, and it was measured on a mix of two kinds of request. The change could raise it, lower it or leave it; nobody knows.
+- Two routes: offline first, from counts LH011 kept by version and day, each project's share of the same versions on days either side of 24 August (cheap, confounded by a week's movement and new releases); then, under a brief, ClickPy's `pypi.pypi`, which keeps file names, to split the rows of a fixed sample of LH011's release days into package files and the rest.
+- Known already: every one of 50 projects' totals fell from 18-20 to 25-27 August, the median to 0.66; no share has been looked at.
+- Cost: the offline part under $5; the second a few bounded ClickPy queries. Safety: proceed, counts only.
+- Next step: the gate; brief before any share is read.
+
 ### P-0080 Counts of exposed AI attack frameworks: what does each public counter count, and can any of them show growth?
 
 - Kind: deepening ([what AI activity costs the shared internet](investigations/ai-cost-and-spread.md), activity on the open internet; beside LH055, which rests, and LH042). Priority: normal. Status: backlog, sixth (gate of 22 December 2026); drawn up by the horizon sweep of 22 December 2026.
