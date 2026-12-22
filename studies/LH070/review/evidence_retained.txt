@@ -1,0 +1,71 @@
+1. Tuesday to Thursday over the same days a week earlier, all pairs held (the pair ending 25-27 August is the record's)
+  2026-07-07: projects 50, below 1 21, median 1.003, min 0.933, max 1.158
+  2026-07-14: projects 50, below 1 12, median 1.020, min 0.929, max 1.176
+  2026-07-21: projects 50, below 1 20, median 1.002, min 0.831, max 1.120
+  2026-07-28: projects 50, below 1 7, median 1.048, min 0.801, max 1.182
+  2026-08-04: projects 50, below 1 13, median 1.045, min 0.934, max 1.219
+  2026-08-11: projects 50, below 1 29, median 0.998, min 0.909, max 1.182
+  2026-08-18: projects 50, below 1 41, median 0.987, min 0.824, max 1.079
+  2026-08-25: projects 50, below 1 50, median 0.656, min 0.113, max 0.800
+  2026-09-01: projects 50, below 1 2, median 1.062, min 0.883, max 1.133
+  2026-09-08: projects 50, below 1 10, median 1.025, min 0.965, max 1.058
+  2026-09-15: projects 50, below 1 40, median 0.987, min 0.926, max 1.110
+  2026-09-22: projects 50, below 1 0, median 1.040, min 1.007, max 1.126
+  lowest and highest on 25-27 August: [(0.113, 'litellm'), (0.412, 'grpcio-status')] [(0.768, 's3transfer'), (0.8, 'boto3')]
+
+2. urllib3: PyPI's published table (post of 31 August) against ClickPy as kept on 28 September
+  18 Aug: PyPI 77477790, ClickPy 72005976, ClickPy less PyPI -5471814 (-7.06%); others 39.0%; parts sum True
+  19 Aug: PyPI 74742551, ClickPy 71145184, ClickPy less PyPI -3597367 (-4.81%); others 38.7%; parts sum True
+  20 Aug: PyPI 73495894, ClickPy 69795130, ClickPy less PyPI -3700764 (-5.04%); others 38.8%; parts sum True
+  21 Aug: PyPI 69652309, ClickPy 69652309, ClickPy less PyPI 0 (0.00%); others 39.0%; parts sum True
+  22 Aug: PyPI 49665300, ClickPy 49665300, ClickPy less PyPI 0 (0.00%); others 39.4%; parts sum True
+  23 Aug: PyPI 50965479, ClickPy 50960280, ClickPy less PyPI -5199 (-0.01%); others 40.5%; parts sum True
+  24 Aug: PyPI 64241532, ClickPy 64228711, ClickPy less PyPI -12821 (-0.02%); others 31.5%; parts sum True
+  25 Aug: PyPI 46619401, ClickPy 46619401, ClickPy less PyPI 0 (0.00%); others 0.0%; parts sum True
+
+3. pypistats 'with mirrors' as LH011 kept it, against ClickPy, 17-31 August
+  filelock 17:-0.3% 18:-1.5% 19:-1.5% 20:-1.6% 21:+0.0% 22:+0.0% 23:-0.0% 24:-0.0% 25:+0.0% 26:+0.0% 27:+0.0% 28:+0.1% 29:+0.0% 30:+0.0% 31:+0.0%
+    25-27 over 18-20 August: pypistats 0.659, ClickPy 0.669
+  fsspec 17:-0.2% 18:-1.6% 19:-2.0% 20:-1.3% 21:+0.0% 22:+0.0% 23:-0.0% 24:-0.0% 25:+0.0% 26:+0.0% 27:+0.0% 28:+0.1% 29:+0.0% 30:+0.0% 31:+0.0%
+    25-27 over 18-20 August: pypistats 0.651, ClickPy 0.662
+  grpcio-status 17:-0.2% 18:-1.5% 19:-1.5% 20:-1.4% 21:+0.0% 22:+0.0% 23:-0.0% 24:-0.0% 25:+0.0% 26:+0.0% 27:+0.0% 28:+0.0% 29:+0.0% 30:+0.0% 31:+0.0%
+    25-27 over 18-20 August: pypistats 0.406, ClickPy 0.412
+  pygments 17:-0.3% 18:-1.5% 19:-1.6% 20:-1.5% 21:+0.0% 22:+0.0% 23:-0.0% 24:-0.0% 25:+0.0% 26:+0.0% 27:+0.0% 28:+0.1% 29:+0.0% 30:+0.0% 31:+0.0%
+    25-27 over 18-20 August: pypistats 0.652, ClickPy 0.662
+  pytest 17:-0.3% 18:-1.5% 19:-1.7% 20:-1.6% 21:+0.0% 22:+0.0% 23:-0.0% 24:-0.0% 25:+0.0% 26:+0.0% 27:+0.0% 28:+0.1% 29:+0.0% 30:+0.0% 31:+0.0%
+    25-27 over 18-20 August: pypistats 0.694, ClickPy 0.705
+
+4. How the pace studies' releases sit against 24 August 2026
+  LH011: releases 424; days 0 to 2 all before 24 August 400; days 1 and 2 both after it 22; day 2 before it and day 30 after it 81
+  LH014: releases 491; days 0 to 2 all before 24 August 461; days 1 and 2 both after it 26; day 2 before it and day 30 after it 77
+
+5. LH056 comparison releases with and without the two of 14 and 21 August
+  all fetches, 13: 13 releases, 0.090 / 0.295 / 0.459
+    1.26.1 (StepSecurity): 1.642, 5.56 times median, above, rank 1 of 14
+    1.26.1 (Aikido): 1.524, 5.16 times median, above, rank 1 of 14
+    1.26.2 (StepSecurity): 3.803, 12.88 times median, above, rank 1 of 14
+    1.26.2 (Aikido): 2.708, 9.17 times median, above, rank 1 of 14
+    case (StepSecurity): 2.090, 7.08 times median, above, rank 1 of 14
+    case (Aikido): 1.825, 6.18 times median, above, rank 1 of 14
+  all fetches, 11: 11 releases, 0.123 / 0.297 / 0.459
+    1.26.1 (StepSecurity): 1.642, 5.54 times median, above, rank 1 of 12
+    1.26.1 (Aikido): 1.524, 5.14 times median, above, rank 1 of 12
+    1.26.2 (StepSecurity): 3.803, 12.82 times median, above, rank 1 of 12
+    1.26.2 (Aikido): 2.708, 9.13 times median, above, rank 1 of 12
+    case (StepSecurity): 2.090, 7.05 times median, above, rank 1 of 12
+    case (Aikido): 1.825, 6.16 times median, above, rank 1 of 12
+  installer fetches only, 13: 13 releases, 0.061 / 0.162 / 0.266
+    1.26.1 (StepSecurity): 0.308, 1.90 times median, above, rank 1 of 14
+    1.26.1 (Aikido): 0.286, 1.77 times median, above, rank 1 of 14
+    1.26.2 (StepSecurity): 0.224, 1.39 times median, within, rank 6 of 14
+    1.26.2 (Aikido): 0.160, 0.99 times median, within, rank 8 of 14
+    case (StepSecurity): 0.290, 1.79 times median, above, rank 1 of 14
+    case (Aikido): 0.254, 1.57 times median, within, rank 3 of 14
+  installer fetches only, 11: 11 releases, 0.075 / 0.178 / 0.266
+    1.26.1 (StepSecurity): 0.308, 1.73 times median, above, rank 1 of 12
+    1.26.1 (Aikido): 0.286, 1.60 times median, above, rank 1 of 12
+    1.26.2 (StepSecurity): 0.224, 1.26 times median, within, rank 6 of 12
+    1.26.2 (Aikido): 0.160, 0.90 times median, within, rank 8 of 12
+    case (StepSecurity): 0.290, 1.63 times median, above, rank 1 of 12
+    case (Aikido): 0.254, 1.42 times median, within, rank 3 of 12
+  fetches without one of the four installers, day 0: {'1.14.0': 358, '1.15.0': 221, '1.16.0': 450, '1.17.0': 310, '1.18.0': 390, '1.19.0': 291, '1.20.0': 281, '1.21.0': 282, '1.22.0': 251, '1.23.0': 268, '1.24.0': 221, '1.25.0': 291, '1.26.0': 264}

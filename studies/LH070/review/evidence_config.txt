@@ -1,0 +1,72 @@
+r1/infra True 2026-12-21T09:36:32-06:00
+r2/lh True 2026-12-09T08:38:56-06:00
+r3/wh True 2026-12-18T16:13:14+00:00
+r4/cp True 2026-11-12T10:24:22+01:00
+  r1/infra terraform/file-hosting/vcl/files.vcl True
+  r1/infra terraform/file-hosting/fastly-service.tf True
+  r1/infra terraform/config.tf True
+  r1/infra terraform/main.tf True
+  r2/lh main.py True
+  r2/lh linehaul/events/parser.py True
+  r2/lh README.md True
+  r2/lh cloudbuild.yaml True
+  r3/wh docs/blog/posts/2026-08-31-download-counts.md True
+  r3/wh warehouse/utils/project.py True
+  r3/wh warehouse/packaging/interfaces.py True
+  r3/wh warehouse/packaging/services.py True
+  r3/wh warehouse/packaging/utils.py True
+  r3/wh docs/user/using-pypi/pypi-basics.md True
+  r3/wh docs/user/about/security-and-internals.md True
+  r3/wh docs/blog/posts/2024-12-30-quarantine.md True
+  r3/wh warehouse/forklift/legacy.py True
+  r3/wh warehouse/manage/views/__init__.py True
+  r4/cp scripts/load.sh True
+  r4/cp scripts/day-fix.sh True
+
+The condition on the download line, at each commit that touched the file, oldest first
+  a09c961 2025-12-05T10:37:46-05:00 
+     ['!req.http.Fastly-FF', '[path test]', '(req.request == "GET" || req.request == "OPTIONS")', 'http_status_matches(resp.status, "200,206")']
+     status on the line: False; OPTIONS preflight answered at the edge, other OPTIONS refused at the edge, conditional headers removed: [False, False, True]
+  d50bed2 2026-04-15T09:03:00-05:00 
+     ['!req.http.Fastly-FF', '[path test]', '(req.request == "GET" || req.request == "OPTIONS")', 'http_status_matches(resp.status, "200,206")']
+     status on the line: False; OPTIONS preflight answered at the edge, other OPTIONS refused at the edge, conditional headers removed: [True, False, True]
+  666d547 2026-04-15T09:14:04-05:00 same
+  8a0bed0 2026-08-18T10:43:27-05:00 same
+  98ade1b 2026-08-19T16:59:08-05:00 
+     ['!req.http.Fastly-FF', '[path test]', '(req.request == "GET" || req.request == "OPTIONS")', 'http_status_matches(resp.status, "200,206")']
+     status on the line: False; OPTIONS preflight answered at the edge, other OPTIONS refused at the edge, conditional headers removed: [True, True, True]
+  6b72241 2026-08-21T10:36:57-05:00 same
+  260c044 2026-08-24T11:04:39-04:00 
+     ['!req.http.Fastly-FF', '[path test]', '[name ends .whl, .tar.gz or .zip]', '(req.request == "GET" || req.request == "OPTIONS")', 'http_status_matches(resp.status, "200,206")']
+     status on the line: False; OPTIONS preflight answered at the edge, other OPTIONS refused at the edge, conditional headers removed: [True, True, True]
+  468a14e 2026-08-24T11:43:37-04:00 same
+  f793c41 2026-08-28T11:09:42-04:00 same
+  a226efd 2026-09-09T11:16:25-04:00 same
+  35dbb38 2026-10-09T12:32:23-04:00 
+     ['!req.http.Fastly-FF', '[path test]', '[name ends .whl, .tar.gz or .zip]', '(req.request == "GET" || req.request == "OPTIONS")', 'http_status_matches(resp.status, "200,206")']
+     status on the line: True; OPTIONS preflight answered at the edge, other OPTIONS refused at the edge, conditional headers removed: [True, True, True]
+
+Other writers to the same log bucket (terraform/warehouse/main.tf)
+  message type: simple ; statuses: 200,304
+
+Storage configuration (terraform/file-hosting/main.tf): any rule that expires or deletes files: False
+
+Methods of the storage classes in warehouse/packaging/services.py (only the documentation stores can remove)
+   GenericLocalBlobStorage ['__init__', 'create_service', 'get', 'get_metadata', 'get_size', 'store']
+   LocalFileStorage ['create_service']
+   LocalArchiveFileStorage ['create_service']
+   LocalSimpleStorage ['create_service']
+   LocalDocsStorage ['__init__', 'create_service', 'remove_by_prefix']
+   GenericBlobStorage ['__init__', '_get_path']
+   GenericB2BlobStorage ['get', 'get_metadata', 'get_size', 'store']
+   B2FileStorage ['create_service']
+   GenericS3BlobStorage ['get', 'get_metadata', 'get_size', 'store']
+   S3FileStorage ['create_service']
+   S3ArchiveFileStorage ['create_service']
+   S3DocsStorage ['__init__', 'create_service', 'remove_by_prefix']
+   GenericGCSBlobStorage ['get', 'get_metadata', 'get_size', 'store']
+   GCSFileStorage ['create_service']
+   GCSSimpleStorage ['create_service']
+
+ClickPy: import filter on python_minor and system, in README.md: True ; in load.sh or day-fix.sh: False
+load.sh's SELECT keeps the file name: False
