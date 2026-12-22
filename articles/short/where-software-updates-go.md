@@ -3,6 +3,7 @@ summary: When a library releases a new version, how fast does the software built
 status: released
 investigation: software-updates
 revised:
+- 2026-12-22: Version 1.2 corrects what a download count includes: until 24 August 2026 PyPI's log also counted requests for metadata files, so the download counts are too high and the shares mix two kinds of request, by an amount not measured. No figure is recounted.
 - 2026-12-15: Version 1.1 corrects how the two ways of counting thirty libraries are described, as the full account did on 3 December: by our own rule both leaned towards the fixes that said so, and neither could tell the lean from chance; it had said only the added-up count leaned. No figure changes.
 
 # Where does a software update go once it is released?
@@ -10,6 +11,8 @@ revised:
 When a widely used library puts out a new version, how quickly does the software built on it take it up? On 3 April 2026, the day after a new version of the Python library mcp went up, it was 48 of every hundred downloads of the library, more than three million of them.
 
 *27 September 2026 · Lighthouse*
+
+> **Correction, 22 December 2026.** We called every line in PyPI's log a download of a library. Until 24 August 2026 it wasn't: PyPI says its log also counted requests for the small metadata files that installers read to weigh up a version ([its post of 31 August](https://blog.pypi.org/posts/2026-08-31-download-counts/)). That affects every figure here for `mcp`'s downloads, the figures for how many libraries' new versions pass half within two days, and the test on releases from November 2025 to March 2026. Their counts are too high, and we haven't measured how far the shares move, or which way, so the two-day pace isn't established for downloads alone. The weeks from 21 September to 11 October, the pins and the published images aren't affected ([what we checked](../../studies/LH070/LH070.md)).
 
 > **Correction, 15 December 2026.** This brief set two ways of counting thirty libraries against each other: added up, it said, pinned software leaned towards fixes whose own notes say they mend a flaw, while counted one library at a time we could not tell. They point the same way. By our own rule both leaned towards the fixes that said so, the added-up count by more, and neither could tell its lean from chance. The full account was corrected on 3 December 2026, and this brief now says the same; no figure changes.
 
@@ -35,6 +38,6 @@ The most important limit is what public records can see: a project's history sho
 
 - **Methods and full record.** The records linked from [the full account](../where-software-updates-go.md); the download figures are from [the reading of the download log](../../studies/LH005/LH005.md) and the pins from [the reading of four libraries](../../studies/LH008/LH008.md).
 - **Sources.** Listed, with the dates they were read, in each record.
-- **Corrections.** Version 1.1, 15 December 2026, corrects the passage on the two ways of counting, as the notice under the byline says; no figure changes, and version 1.0 is in the repository's history. See also [what has been released, and when](../../releases.md).
+- **Corrections.** Version 1.2, 22 December 2026, corrects what a download count includes: until 24 August 2026 PyPI's log also counted requests for metadata files, so the download counts are too high and the shares mix two kinds of request, by an amount not measured. No figure is recounted. Version 1.1, 15 December 2026, corrects the passage on the two ways of counting, as the notice under the byline says; no figure changes, and version 1.0 is in the repository's history. See also [what has been released, and when](../../releases.md).
 
 Lighthouse is an observatory for the computational world: a standing watch, kept largely by AI agents, on how information moves through software and AI and what that activity leaves behind.

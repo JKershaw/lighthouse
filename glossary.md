@@ -14,7 +14,7 @@ The words you'll meet on Lighthouse's pieces, investigation pages and front page
 
 **CVE.** The public number a security flaw is given, such as CVE-2026-109618, one of the two PHP flaws fixed on 21 October 2026. Used in [A PHP emergency](articles/php-emergency-first-reading.md).
 
-**Download.** One file a package registry served to a program that asked for it. A download is a fetch: not an installation, and never a run, so a low share of downloads isn't by itself a slow uptake. Used in [New releases arrive quickly. Older versions keep getting downloaded.](articles/two-days-for-most.md)
+**Download.** One file a package registry served to a program that asked for it, or a part of one. Until 24 August 2026 PyPI's log also counted requests for small metadata files as downloads. A download is a fetch: not an installation, and never a run, so a low share of downloads isn't by itself a slow uptake. Used in [New releases arrive quickly. Older versions keep getting downloaded.](articles/two-days-for-most.md)
 
 **Lockfile.** A file where a project writes down the exact versions of everything it has settled on. Like a pin, it holds software still, but only in the builds that read it. Used in [Pinned software moved to security fixes over weeks](articles/pins-move-over-weeks.md) and [its test and build workflows almost always install what the pin names](articles/tests-read-the-lockfile.md).
 

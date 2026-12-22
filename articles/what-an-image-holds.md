@@ -1,5 +1,6 @@
 published: 2026-09-26
 revised:
+- 2026-12-22: Version 1.2 adds a later-evidence notice: until 24 August 2026 PyPI's log also counted requests for metadata files, not only packages. No figure changes.
 - 2026-12-04: Version 1.1 says the sixteen days rest on one image that looks hand-built, gives the automated build's day and a half, contrasts the image with the lockfile rather than the project's choice, and adds that the download log can't say which kind of installation carried the downloads.
 summary: Published container images record what an installer actually put in place. One project's images, built from an open range rather than its lockfile, held a new release before the lockfile named it: sixteen days before in an image that looks hand-built, a day and a half before in its automated build of 22 April. How software is built decides which version it installs.
 status: released
@@ -12,6 +13,8 @@ At 03:33 UTC on 8 April 2026, a new copy of a program called agentcrew was built
 We have been following this one release outward. [The projects' histories](where-a-software-update-went.md) showed what each project chose. [The download log](what-a-download-shows.md) showed the new version at half of all the library's downloads within two days, and stopped at the download. This time we read the installations themselves, one at a time, in the packaged environments some projects publish. They show that what a project pins and what its software installs can differ, and that what decides the installed version is how the software is built.
 
 *26 September 2026 · Lighthouse*
+
+> **Later evidence, 22 December 2026.** The shares of Python downloads given here come from days before 24 August 2026, when PyPI's log also counted requests for the small metadata files that installers read to weigh up a version ([its post of 31 August](https://blog.pypi.org/posts/2026-08-31-download-counts/)). They are shares of both kinds of request together, and we haven't measured how far that moves them ([what we checked](../studies/LH070/LH070.md)).
 
 > **Correction, 4 December 2026.** Two things here said more than the images showed. First, the sixteen days rest on the image of 8 April, which looks as if it was built on someone's own machine and published under an existing name; we can't say how it was built. The first image we read from the project's automated build to hold the new version was made on 22 April, a day and a half before the lockfile changed. Its automated builds in between, the first on 12 April, weren't read, so how early they moved isn't known. Second, the title said the images weren't always what the project had chosen. agentcrew's build file asked for "1.24.0 or later", and its images installed a version in that range. The gap was between the lockfile, which our earlier readings used, where a project kept one, as the record of what it had taken up, and the image. The title, summary and the passages on the gap now say so.
 

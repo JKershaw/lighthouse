@@ -3,6 +3,7 @@ summary: In a sample of published images of software built on one Python library
 status: released
 investigation: software-updates
 revised:
+- 2026-12-22: Version 1.2 adds a later-evidence notice: until 24 August 2026 PyPI's log also counted requests for metadata files, not only packages. No figure changes.
 - 2026-12-03: Version 1.1 corrects the piece's main claim after a reader-and-inference review: two of the six moves after the advisory were in projects whose images install from an open range, so for pinned projects it was four of nine; the advisory comparison was made after the moves were seen; and the title and closing now carry the library and the later four-library reading.
 
 # In one library, software built from open ranges took a new release within days; pinned software waited, and its largest group of pin moves came after a security advisory a month later
@@ -12,6 +13,8 @@ At 09:05 UTC on 16 July 2026, a new copy of a program called serena was built an
 We have been following releases of this library outward. [The projects' histories](where-a-software-update-went.md) showed what each project chose, [the download log](what-a-download-shows.md) showed a new version at half of all downloads within two days, and [the published images](what-an-image-holds.md) of six projects showed what their installers actually put in place. This time we took a later release, 1.28.0 of 16 June, and read the published images of a sample of the software built on it, fixed by a rule before we read any image. The images show two paces. Those whose installer settles an open range of versions took the new release within days, keeping pace with the download log. Those built from a lockfile or an exact pin took it only when the pin moved. For most of them that was a month or more later, if it had happened at all by mid-August, and the largest group, four of the nine pinned projects whose first move we found, moved in the 28 hours after the advisory rather than after the release.
 
 *26 September 2026 · Lighthouse*
+
+> **Later evidence, 22 December 2026.** The shares of Python downloads given here come from days before 24 August 2026, when PyPI's log also counted requests for the small metadata files that installers read to weigh up a version ([its post of 31 August](https://blog.pypi.org/posts/2026-08-31-download-counts/)). They are shares of both kinds of request together, and we haven't measured how far that moves them ([what we checked](../studies/LH070/LH070.md)).
 
 > **Correction, 3 December 2026.** This piece credited pinned software with a burst of six moves after the advisory. Two of the six were projects whose images install from an open range and had held the new release for 8.8 and 27.8 days already; of the nine projects built from a pin or lockfile whose first move we found, four moved in those 28 hours, three in the four weeks after the release and two later. One of those three, mcp-mesh, set its pin after its images had already taken the release through a range; counted with the range-built projects, it is four of eight, against two. We also set the advisory beside the moves only after seeing them, so the reading that it moved them is post hoc. The title, summary and closing now say so.
 

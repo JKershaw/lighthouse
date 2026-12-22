@@ -3,6 +3,7 @@ summary: Images built from open ranges took a new release of one library within 
 status: released
 investigation: software-updates
 revised:
+- 2026-12-22: Version 1.2 adds a later-evidence notice: until 24 August 2026 PyPI's log also counted requests for metadata files, not only packages. No figure changes.
 - 2026-12-03: Version 1.1, with the piece: for pinned projects the moves after the advisory were four of nine, not six of thirteen; the comparison was made after the moves were seen; the closing now gives the later four-library reading.
 
 # In one library, software built from open ranges took a new release within days; pinned software waited, and its largest group of pin moves came after a security advisory a month later
@@ -10,6 +11,8 @@ revised:
 On 16 July 2026, a month after a new version of mcp, a library that AI agents use, was released, a security advisory was published for it, and within 28 hours four of the nine pinned projects built on it whose first move to the new version we found had made it.
 
 *26 September 2026 · Lighthouse*
+
+> **Later evidence, 22 December 2026.** The shares of Python downloads given here come from days before 24 August 2026, when PyPI's log also counted requests for the small metadata files that installers read to weigh up a version ([its post of 31 August](https://blog.pypi.org/posts/2026-08-31-download-counts/)). They are shares of both kinds of request together, and we haven't measured how far that moves them ([what we checked](../../studies/LH070/LH070.md)).
 
 > **Correction, 3 December 2026.** This piece credited pinned software with six moves after the advisory; two of the six were projects whose images install from an open range and already held the new release, so for pinned projects it was four of nine. The advisory comparison was made after seeing the moves.
 
