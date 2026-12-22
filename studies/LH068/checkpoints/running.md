@@ -1,0 +1,5 @@
+# LH068: running note of the fortnightly checkpoints
+
+One dated line for each checkpoint at which no wave had triggered and nothing read could change the answer ([brief](../brief.md), Interim checkpoints).
+
+- **22 December 2026** (15:11 UTC; Research run 2026-12-22T151000Z-anthropic-research). Read: the 14 polls retained from 9 to 22 December, one for every scheduled day, with [tabulate.py](../scripts/tabulate.py) offline; no source was read. Observation: the latest export (22 December, 14:10 UTC) held 485 npm `MAL-` records published since 8 December 15:00 UTC, and none at any poll matched the fixed terms, so no registry entry has been read. Derived: no wave has triggered. Nothing changed: (a) and (b) stay untested, which says nothing about worms whose records don't name one or that OSV hasn't recorded. Stop gate re-tested and not met: no triggered wave, the poll of 31 March 2027 not taken, and collection below its $60 ceiling (every priced component of the Watch runs since 9 December, other studies' work included, sums to $35.50; two components have no price).
