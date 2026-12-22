@@ -440,7 +440,7 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Main measurement (as the reader review R-0323 advises): under a brief, ClickPy's `pypi.pypi`, which has a file-name column, to split rows into package files and the rest on LH011's own release days. One bounded query first, to check that the column is filled for April to August and shows metadata names; PyPI's published urllib3 split of 18 to 24 August checks the method.
 - Sample what can change: by that review's untested bounds, 11 of the 26 libraries that passed half stay above it whatever the metadata requests were for and 15 could fall either side; of the eleven that didn't pass, only litellm could move. Read those sixteen, a few settled ones as a check, and the four security fixes LH033 and LH034 compare with. Fix what counts as the finding standing before any share is read.
 - Weaker or beside it: the same versions' shares either side of 24 August, from counts LH011 kept, can show that shares move but not whether 26 of 37 stands; the two-day measure on releases since 25 August would say whether the pace holds now.
-- Known already: every one of 50 projects' totals fell from 18-20 to 25-27 August, the median to 0.66; no share has been looked at.
+- Known already: every one of 50 projects' totals fell from 18-20 to 25-27 August, the median to 0.66. Two libraries' downloads split by version age have since been seen on both sides of the change, boto3's and botocore's, neither among the sixteen ([replay points, 22 December](studies/LH016/review/replay-points-2026-12-22/replay-points.md), point 2); the brief must disclose it. No library's two-day share has been recomputed.
 - Cost: a few bounded ClickPy queries; the offline comparison, if run, under $5. Safety: proceed, counts only.
 - Next step: the gate; brief before any share is read.
 
@@ -1262,7 +1262,7 @@ From [2026-12-04T1211Z](notes/horizon/2026-12-04T1211Z.md) (all reported by the 
 
 ### P-0011 A reader-and-inference review of the pieces released before 29 September
 
-- Kind: repair. Priority: normal. Status: done, 5 December 2026: all ten early pieces the keeper asked to have reviewed went through a reader review, a resolution and a recheck ([list](notes/early-piece-reviews/README.md)). Issue #23 stays open for the replay points it lists, which nobody is recorded as having checked. Investigation: software updates.
+- Kind: repair. Priority: normal. Status: done, 5 December 2026: all ten early pieces the keeper asked to have reviewed went through a reader review, a resolution and a recheck ([list](notes/early-piece-reviews/README.md)). The replay points issue #23 lists were checked on 22 December 2026 ([note](studies/LH016/review/replay-points-2026-12-22/replay-points.md)): no released wording changes. Investigation: software updates.
 - Source: issue #23 (29 September).
 - Why: the early pieces never had the review that later changed what claims meant.
 - Cost: one review per piece, about $1 to $3 each.

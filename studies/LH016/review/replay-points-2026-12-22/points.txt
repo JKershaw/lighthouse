@@ -1,0 +1,30 @@
+1. LH011: 26 of 37 projects, with related projects counted once
+   brief's unit: 26 of 37 = 70.3%
+   replay X2: four AWS libraries as one: 34 units; reaching, a mixed unit counted no / yes: 26 / 26 = 76.5% / 76.5%
+      aiobotocore (no), boto3 (no), botocore (no), s3transfer (no)
+   the same, and protobuf with grpcio-status: 33 units; reaching, a mixed unit counted no / yes: 26 / 26 = 78.8% / 78.8%
+      grpcio-status (no), protobuf (no)
+      aiobotocore (no), boto3 (no), botocore (no), s3transfer (no)
+   linked if the latest version declares exact pin: 36 units; reaching, a mixed unit counted no / yes: 25 / 25 = 69.4% / 69.4%
+      pydantic (yes), pydantic-core (yes)
+   linked if the latest version declares any upper limit: 21 units; reaching, a mixed unit counted no / yes: 15 / 16 = 71.4% / 76.2%
+      grpcio-status (no), protobuf (no)
+      aiobotocore (no), aiohttp (yes), boto3 (no), botocore (no), charset-normalizer (yes), click (yes), idna (yes), litellm (no), pydantic (yes), pydantic-core (yes), python-dotenv (yes), requests (yes), s3transfer (no), typing-extensions (yes), urllib3 (yes)
+      anyio (yes), starlette (yes)
+   linked if the latest version declares any requirement: 10 units; reaching, a mixed unit counted no / yes: 5 / 7 = 50.0% / 70.0%
+      grpcio-status (no), protobuf (no)
+      packaging (yes), pygments (yes), pytest (no)
+      aiobotocore (no), aiohttp (yes), annotated-types (yes), anyio (yes), boto3 (no), botocore (no), certifi (yes), cffi (yes), charset-normalizer (yes), click (yes), cryptography (yes), idna (yes), litellm (no), pydantic (yes), pydantic-core (yes), pyjwt (yes), python-dotenv (yes), requests (yes), s3transfer (no), starlette (yes), typing-extensions (yes), typing-inspection (yes), urllib3 (yes), uvicorn (yes)
+      numpy (no), pandas (no)
+
+2. LH011: boto3's older downloads against botocore's, either side of PyPI's logging change of 24 August 2026
+   older = uploaded more than 30 days before the day of download, or outside the study's window
+   27 July to 23 August: 28 days; older 96.4 against 31.5 million a day, ratio 3.06; newer 15.6 against 12.1, ratio 1.29
+   24 August (day of the change, left out of both): 1 days; older 97.2 against 27.9 million a day, ratio 3.48; newer 14.6 against 11.5, ratio 1.27
+   25 August to 27 September: 34 days; older 73.6 against 19.7 million a day, ratio 3.73; newer 8.0 against 7.7, ratio 1.04
+
+3. LH012: what awscli's older versions, missed by the dependents rule, could hold
+   botocore: older downloads 140,285,210; awscli versions read as holding it back 5,065,978 (3.6%); with every unread older awscli version added 7.0%; class already in the record: accounts for most
+   s3transfer: older downloads 95,895,870; awscli versions read as holding it back 5,065,978 (5.3%); with every unread older awscli version added 10.2%; class already in the record: accounts for most
+   dependents identified by the rule (data/pairs.csv): 297; for the rest of the 500 only the latest version and those newest in the week were read,
+   so whether another project's older versions were missed in the same way can't be told from the retained files
