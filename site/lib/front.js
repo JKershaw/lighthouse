@@ -145,13 +145,15 @@ export function thisWeek(source = '', now = new Date(), leadCount = 3) {
   const long = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   // `date | kind | sentence`, or `date | kind | front | sentence` for an item
-  // the editor picks for the front page.
+  // the editor picks for the front page. A third part `decision` (alone or
+  // before or after `front`) marks a decision about Lighthouse's own work,
+  // which a card's Latest line shows only when it has nothing else.
   const items = (headerField(header.fields, 'items')?.items || []).map((item) => {
-    const m = item.match(/^([^|]*)\|([^|]*)\|(?:\s*(front)\s*\|)?([\s\S]*)$/i) || [];
+    const m = item.match(/^([^|]*)\|([^|]*)\|((?:\s*(?:front|decision)\s*\|)*)([\s\S]*)$/i) || [];
     const [when, kind, sentence] = [m[1], m[2], m[4]].map((x) => (x || '').trim());
     const date = day(when);
     const label = ITEM_LABELS[kind.toLowerCase()];
-    return date && label && sentence ? { iso: when, day: short.format(date), kind: kind.toLowerCase(), label, sentence, front: Boolean(m[3]) } : null;
+    return date && label && sentence ? { iso: when, day: short.format(date), kind: kind.toLowerCase(), label, sentence, front: /front/i.test(m[3]), decision: /decision/i.test(m[3]) } : null;
   }).filter(Boolean);
   // Items from outside the week are left out, whatever the file still holds.
   const current = items.filter((item) => item.iso >= fromIso && item.iso <= toIso);
@@ -254,6 +256,14 @@ export function firstSentence(md = '') {
     else if (depth === 0 && (c === '.' || c === '?') && (i === md.length - 1 || /\s[A-Z\[]/.test(md.slice(i + 1, i + 3)))) return md.slice(0, i + 1);
   }
   return md;
+}
+
+// An investigation card's Latest item (the gate, 22 December 2026): the newest
+// finding, correction or outside event, else the newest decision, labelled.
+export function latestFor(inv, items = []) {
+  const own = items.filter((x) => x.home?.url === inv.url || x.sentence.includes(`](${inv.path})`));
+  const item = own.find((x) => !x.decision) || own[0];
+  return item ? { iso: item.iso, day: item.day, label: item.label, decision: Boolean(item.decision), sentence: firstSentence(item.sentence) } : null;
 }
 
 // What a front-page card shows above its headline: what kind of piece it is

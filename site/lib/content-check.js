@@ -23,7 +23,7 @@ function sentenceProblems(where, md) {
 }
 
 // site/this-week.md: `today: YYYY-MM-DD | sentence` and items
-// `YYYY-MM-DD | reported|lighthouse | [front |] sentence`; at most three front
+// `YYYY-MM-DD | reported|lighthouse | [front |] [decision |] sentence`; at most three front
 // marks among the items inside the week that ends on `now`.
 export function checkThisWeek(source, now = new Date()) {
   const header = parseHeader(body(source));
@@ -40,9 +40,9 @@ export function checkThisWeek(source, now = new Date()) {
   let fronts = 0;
   for (const [i, item] of (headerField(header.fields, 'items')?.items || []).entries()) {
     const where = `site/this-week.md item ${i + 1}`;
-    const m = item.match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(reported|lighthouse)\s*\|(?:\s*(front)\s*\|)?([\s\S]+)$/i);
-    if (!m) { out.push(`${where}: not "YYYY-MM-DD | reported or lighthouse | [front |] sentence"`); continue; }
-    if (m[3] && m[1] >= from && m[1] <= to) fronts += 1;
+    const m = item.match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(reported|lighthouse)\s*\|((?:\s*(?:front|decision)\s*\|)*)([\s\S]+)$/i);
+    if (!m) { out.push(`${where}: not "YYYY-MM-DD | reported or lighthouse | [front |] [decision |] sentence"`); continue; }
+    if (/front/i.test(m[3]) && m[1] >= from && m[1] <= to) fronts += 1;
     out.push(...sentenceProblems(where, m[4]));
   }
   if (fronts > 3) out.push(`site/this-week.md: ${fronts} items in this week are marked front; only the first three count`);

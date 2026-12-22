@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { frontInfo, homeContent, withoutTitle, thisWeek, linkWeekItems, firstSentence, cardKicker, todayLine } from '../lib/front.js';
+import { frontInfo, homeContent, withoutTitle, thisWeek, linkWeekItems, firstSentence, cardKicker, todayLine, latestFor } from '../lib/front.js';
 const finding = {path:'articles/finding.md',url:'/articles/finding/',title:'A finding',section:'articles',status:'released',released:true,published:'1 October 2026',summary:'A complete summary with a limit.'};
 const draft = {...finding,path:'articles/draft.md',draft:true,released:false,status:'draft'};
 const essay = {...finding,path:'essays/reading.md',section:'essays',essay:true};
@@ -128,4 +128,14 @@ test('front cards: a first sentence that ignores stops inside links, and a short
   assert.deepEqual(cardKicker({essay:true,displayState:'Revised',revised:'8 November 2026',published:'8 November 2026',revisionHistory:[{iso:'2026-11-08'}]}),{kind:'Essay',essay:true,state:'Revised',date:'8 Nov',revised:true,iso:'2026-11-08'});
   assert.equal(cardKicker({displayState:'Released',published:'30 October 2026',publishedIso:'2026-10-30'}).date,'30 Oct');
   assert.equal(cardKicker(null),null);
+});
+
+test('a card\'s Latest line prefers findings and events, and falls back to a labelled decision',()=>{
+  const now=new Date('2026-12-22T18:00:00Z'), inv={path:'investigations/a.md',url:'/a/'};
+  const decision='- 2026-12-22 | lighthouse | decision | We rest [it](investigations/a.md).', finding='- 2026-12-20 | lighthouse | front | We corrected [it](investigations/a.md).';
+  const items=(...l)=>thisWeek(['title: This week','items:',...l].join('\n'),now).items;
+  assert.equal(latestFor(inv,items(decision,finding)).sentence,'We corrected [it](investigations/a.md).');
+  assert.deepEqual([latestFor(inv,items(decision)).decision,latestFor(inv,items(finding)).decision],[true,false]);
+  assert.equal(items('- 2026-12-22 | lighthouse | front | decision | Both.')[0].front,true);
+  assert.equal(latestFor(inv,[]),null);
 });

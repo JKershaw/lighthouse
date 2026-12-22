@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { parseHeader, headerField } from "./header.js";
-import { frontInfo, thisWeek, linkWeekItems, todayLine, learnedInfo, leadFigure, firstSentence, cardKicker } from "./front.js";
+import { frontInfo, thisWeek, linkWeekItems, todayLine, learnedInfo, leadFigure, latestFor, cardKicker } from "./front.js";
 import { buildStories } from "./stories.js";
 import { datedNotices } from "./updates.js";
 import { feedCatalog } from "./feed.js";
@@ -759,8 +759,7 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
     front.lead.headline = repo.learned?.cards.find((c) => c.path === front.lead.path)?.headline || front.lead.listTitle || front.lead.title;
   }
   for (const inv of front.investigations) {
-    const item = repo.thisWeek?.items.find((x) => x.home?.url === inv.url || x.sentence.includes(`](${inv.path})`));
-    inv.latest = item ? { iso: item.iso, day: item.day, label: item.label, sentence: firstSentence(item.sentence) } : null;
+    inv.latest = latestFor(inv, repo.thisWeek?.items);
   }
   // The front page's Explore list: the rest of Lighthouse, each with a count
   // where the build can count it exactly, so the breadth shows and stays true.

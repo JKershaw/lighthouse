@@ -21,7 +21,7 @@ summaries:
 - articles/where-software-updates-go.md | Follow ordinary software through public records, and see where the trail stops.
 - articles/tests-read-the-lockfile.md | What pinned projects' build instructions read, and why an instruction is not a run.
 - articles/recipes-follow-the-pin.md | Whether container recipes read the pinned file, with undecided cases kept visible.
-- articles/rarer-further-down.md | A wider sample tests the two-day download pattern below Python's top fifty.
+- articles/rarer-further-down.md | How soon new versions make up half of a library's downloads, below Python's top fifty. Corrected on 22 December 2026: PyPI's log also counted requests for small metadata files, so the download counts are too high, and how many libraries pass half could change.
 - articles/old-versions-new-pythons.md | Which explanations for older downloads the log can test, and which it cannot.
 - articles/two-days-for-most.md | Early download shares, older versions and the limits of reading uptake from fetches.
 - articles/the-lead-was-a-few-libraries.md | By our rule, both ways of counting lean towards fixes whose notes said so, and neither can tell the lean from chance; the question remains unsettled.
