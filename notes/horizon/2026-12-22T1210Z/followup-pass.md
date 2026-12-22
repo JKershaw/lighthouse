@@ -1,0 +1,19 @@
+# Follow-up pass, sweep of 22 December 2026
+
+Run by the driving session after all seven scouts had handed back, having read their reports together.
+
+**Questions, fixed before any open:** (a) do the three newly found exposure counts of agentic attack frameworks (Shadowserver, Unit 42, Microsoft) state their unit and method well enough to be set side by side? (b) does Amazon's post of 19 December rest its "fund itself" sentence on anything beyond the case it reported on 13 November?
+
+**Stop:** four opens. Four used. Each gated in strict mode immediately before its fetch (all allowed, `python3 -I scripts/robots_gate.py`), read as page text (not a summariser), about 12:19 UTC, HTTP 200, no redirect. No body kept in the repository; no host, dashboard or scanner visited.
+
+| URL | Page date | Reported |
+| --- | --- | --- |
+| https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/ | 25 November 2026 (scout 4) | Daily scans, "recently begun", for publicly exposed instances of 15 named frameworks. "around 4200" on 23 November, "just under 3,700 the day before", a "3,850 peak on the 17th"; elsewhere "the week's peak of over 4,300". ARTEX "around 70%" on most days. One framework tripled to over 600 in a day and "drove" the peak. "Not all frameworks are malicious in nature". From 9 to 23 November, more than 80 addresses fingerprinted as running a framework sent more than 10,000 events to its honeypots, "a handful" accounting for most. |
+| https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/ | 21 December 2026 (scout 1) | Its own scans averaged "4,000 AOF detections per day" over 1 to 16 October and "approximately 8,300" over 1 to 16 December, "a 113% increase in detectable AOF platforms". It tracks 38 platforms. The post as read does not say whether the fingerprint set was the same in both periods, or whether a detection is a host. |
+| https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/ | 21 December 2026 (URL) | "12,551 publicly accessible hosts potentially associated with ARTEX and its variants across 71 countries" between 1 October and 21 December, "not the number of attacks, affected organizations, or the geographic origin of threat actors". A cumulative count over 82 days; no method in the text read. |
+| https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/ | 19 December 2026 (feed) | "Amazon Threat Intelligence watched one operation fund itself, using AI keys obtained without authorization to pay for the inference that powered its search for more keys." One operation; nothing new offered for it in the text read. Separately: "Two of the largest recent campaigns, PaperCut and NemesIIS, began with CVEs, and agents turned the patch window into hours." No method given for that sentence. |
+
+**Result.**
+- (a) **Partly.** The units differ: exposed instances of 15 frameworks on one day, average daily detections of an unstated framework set, and hosts seen at any time over 82 days for ARTEX and variants. LH055 already holds several single-date counts of its own: Check Point's (more than 1,800 exposed ARTEX instances in its key points, and 2,557 systems hosting or having hosted panels with 1,608 live in its text), Censys's (1,465 hosts), GitGuardian's (1,428 services) and others through relays, and records that they come from different methods. They cannot be added or ranked. Only Unit 42 compares two periods, and it does not say whether its detection set grew between them. Drawn up as P-0080.
+- (b) **No.** The sentence restates the November account. LH055 stays at rest.
+- **Found on the way:** Amazon says agents were used in the NemesIIS campaign, with no method. ESET's account of the worm in that campaign, as scout 2 read it, mentions no AI.
