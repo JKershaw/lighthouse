@@ -3,9 +3,12 @@ summary: A month after the PHP and Node.js fixes of 21 October 2026, both counts
 status: released
 investigation: software-updates
 revised:
+- 2026-12-23: Version 2.1 says that about three in ten of the requests nodejs.org counts are for header files, not copies of Node.js. No figure changes.
 - 2026-11-25: Version 2.0 brings the first reading of 30 October, at day 7, to day 30; the first edition is in git at commit 16a713b.
 
 # A month after two fixes
+
+> **Correction, 23 December 2026.** We gave Node.js's shares without saying that about three in ten of the requests nodejs.org counts are for header files, which by the project's description tools fetch to build add-ons, not copies of Node.js. How far that moves a line's share isn't known. No figure changes.
 
 Does a security fix keep spreading after its first week? PHP and Node.js both released one on 21 October 2026, and we followed two public counts to 20 November.
 
