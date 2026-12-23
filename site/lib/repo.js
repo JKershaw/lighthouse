@@ -639,7 +639,9 @@ export function scanRepo(root, { siteFile = path.join(root, "site", "site.json")
       // whose plan ("nothing has been read yet") goes stale once reads begin.
       const qm = !writeup && lead ? (bodies.get(lead.path) || "").match(/^##\s+(?:The )?[Qq]uestion\b[^\n]*\n+([\s\S]*?)(?:\n\s*\n|$)/m) : null;
       const question = qm && !qm[1].trim().startsWith("|") && !qm[1].trim().endsWith(":") ? plainText(qm[1].trim()) : "";
-      return { id, dir: d, url: `/${d}/`, source: sourceUrl(d, true, revision), writeup, lead, others, checkpoints, time, changed: formatDate(time), inShort: lead ? lead.inShort : "", inShortFrom: lead ? lead.inShortFrom : "", question };
+      return { id, dir: d, url: `/${d}/`, source: sourceUrl(d, true, revision), writeup, lead, others, checkpoints, time, changed: formatDate(time), inShort: lead ? lead.inShort : "", inShortFrom: lead ? lead.inShortFrom : "", question,
+        // The record's dated notices: its In short can be out of date without them.
+        notices: writeup ? datedNotices(bodies.get(writeup.path)).map((n) => ({ iso: n.iso, kind: n.kind, markdown: n.markdown })) : [] };
     })
     .filter((s) => s.lead)
     .sort((a, b) => b.id.localeCompare(a.id, "en", { numeric: true }));

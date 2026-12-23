@@ -45,3 +45,9 @@ test('every released piece and essay in the repository has the whole model', () 
   }
   assert.deepEqual(missing, [], 'add a label in site/sections.md (labels: path | label), or the missing field');
 });
+
+test('a study page carries its record\'s dated notices, so its In short is not read without them',()=>{
+  const studies=scanRepo(root).studies, notices=(id)=>studies.find((s)=>s.id===id).notices.map((n)=>`${n.iso} ${n.kind}`);
+  assert.ok(notices('LH066').includes('2026-12-22 later-evidence'));
+  assert.ok(notices('LH005').includes('2026-12-22 correction'));
+});
