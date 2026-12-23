@@ -14,15 +14,16 @@ address rows (layer 3): [('I10', 'RIPE Atlas'), ('I11', 'CAIDA Ark IPv4 Routed /
   I19 HTTP Archive -> ['I15']  [vantage: a private WebPageTest instance in "Google Cloud regions" in the US; URLs from the Chrome UX Report; desktop Ch]
   I20 W3Techs -> ['I15', 'I14']  [vantage: a sample of "the relevant web", ranked by CrUX and a customised Tranco list; crawler location not stated]
   I23 PyPI Stats (pypistats.org) -> ['I22']  [vantage: the Python Software Foundation's public BigQuery dataset]
+  I24 ClickPy -> ['I22']  [vantage: PyPI's public BigQuery table (row I22), by its repository's README: "This requires us to export the BigQuery d]
+  I31 CVE List (cvelistV5) -> ['I30']  [vantage: records published by CVE Program partners; CISA's container adds "Known Exploitable Vulnerabilities (KEV)" cat]
+  I29 Open Source Insights (deps.dev) -> ['I32']  [vantage: package registries and repository hosts for Cargo, Go, Maven, npm, NuGet, PyPI and RubyGems; its documentation]
   I33 GitHub Advisory Database -> ['I47']  [vantage: reviewed advisories from GitHub, NVD, npm, FriendsOfPHP, Go Vulncheck, the Python Packaging Advisory DB, the R]
   I32 OSV.dev -> ['I33']  [vantage: upstream databases including "GitHub Security Advisories, PyPA, RustSec, and many more"]
   I41 CAIDA AS Facilities -> ['I01', 'I08']  [note: Undetermined in version 0.1 (the request form was read, not the public directory). Draws on PeeringDB (I01) an]
   I48 RIPEstat Data API -> ['I06', 'I10']  [note: Unreadable in version 0.1 (the documentation URL tried returned 404). Draws on RIPE RIS (I06) and RIPE Atlas (]
   I47 National Vulnerability Database (NVD) -> ['I31']  [note: Unreadable in version 0.1 (nvd.nist.gov returned only its title). Read through NIST's own page about it. Draws]
-rows drawing on another included instrument: 11 of 48
-  not counted, check: I24 ClickPy vantage = not named on the page beyond PyPI
+rows drawing on another included instrument: 14 of 48
   not counted, check: I11 Ark vs I08 (I08 serial-2 adds Ark traceroutes): I08 already counted
-  not counted, check: I29 deps.dev vulns source: package registries and repository hosts for Cargo, Go, Maven, npm, NuGet, PyPI and RubyGems
 cannot_see starts 'not stated': 16
   I01 PeeringDB: not stated on the page read
   I05 RouteViews: not stated on the page read

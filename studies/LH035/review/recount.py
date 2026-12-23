@@ -32,6 +32,9 @@ DEPS = {
     "I19": (["I15"], "vantage"),                 # URLs from CrUX
     "I20": (["I15", "I14"], "vantage"),          # CrUX and customised Tranco list
     "I23": (["I22"], "vantage"),                 # PSF public BigQuery dataset
+    "I24": (["I22"], "vantage"),                 # PyPI's BigQuery table, by its README (added 23 December 2026, record 0.4)
+    "I31": (["I30"], "vantage"),                 # CISA's container adds KEV data (R-0326, record 0.4)
+    "I29": (["I32"], "vantage"),                 # indexes OSV's advisories (R-0326, record 0.4)
     "I33": (["I47"], "vantage"),                 # unreviewed from the NVD feed
     "I32": (["I33"], "vantage"),                 # GitHub Security Advisories
     "I41": (["I01", "I08"], "note"),
@@ -44,9 +47,7 @@ for k, (deps, field) in DEPS.items():
     print(f"  {k} {r['name']} -> {deps}  [{field}: {r[field][:110]}]")
 print("rows drawing on another included instrument:", len(DEPS), "of", len(rows))
 # Rows that plausibly draw on another included instrument but are not counted.
-print("  not counted, check: I24 ClickPy vantage =", next(x for x in rows if x["id"] == "I24")["vantage"])
 print("  not counted, check: I11 Ark vs I08 (I08 serial-2 adds Ark traceroutes): I08 already counted")
-print("  not counted, check: I29 deps.dev vulns source:", next(x for x in rows if x["id"] == "I29")["vantage"])
 
 # Rows whose pages state no limit of their own: cannot_see begins with "not stated"
 # or says only "No coverage limit stated" / "no general statement".

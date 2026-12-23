@@ -413,7 +413,8 @@
       "urls_read": [
         "https://www.shadowserver.org/what-we-do/network-reporting/",
         "https://www.shadowserver.org/what-we-do/",
-        "https://dashboard.shadowserver.org/ (503 twice)"
+        "https://dashboard.shadowserver.org/ (503 twice)",
+        "https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/"
       ],
       "layers": [
         6,
@@ -422,7 +423,7 @@
       ],
       "primary": 6,
       "origin": "c (search L5b result 13 not opened; named in the summary of search L9b)",
-      "counts": "remediation reports per exposure type: hosts with an accessible service, sinkholed connections, honeypot events; units vary by report",
+      "counts": "remediation reports per exposure type: hosts with an accessible service, sinkholed connections, honeypot events; units vary by report; and, by a post of 25 November 2026 read on 23 December (scans \"recently begun\"), \"publicly exposed instances of 15 autonomous artificial intelligence (AI) Attack Frameworks\", daily, and attacking addresses labelled by framework",
       "vantage": "\"daily Internet-wide scans, sinkholes, honeypot sensors, sandboxes, blocklists and many other sources\"",
       "cadence": "most reports \"Updated every 24 hours\"",
       "history": "not stated",
@@ -433,7 +434,7 @@
       "blind_spot": "A reader who is not a network owner sees only what the dashboard aggregates; the reports go to those who can fix things.",
       "literature": "",
       "date_read": "2026-11-02",
-      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/)"
+      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/); pages of 23 December 2026 read raw (data/reads-2026-12-23/)"
     },
     {
       "id": "I18",
@@ -514,7 +515,8 @@
       "name": "Common Crawl",
       "urls_read": [
         "https://commoncrawl.org/faq",
-        "https://commoncrawl.org/overview"
+        "https://commoncrawl.org/overview",
+        "https://commoncrawl.org/blog/december-2026-crawl-archive-now-available"
       ],
       "layers": [
         7
@@ -528,11 +530,11 @@
       "access": "free, \"at no cost for the purpose of research and analysis\"; terms of use; the index API is rate-limited",
       "page_date": "not stated",
       "window": "2008 to the read date",
-      "cannot_see": "\"we do not generally archive any entire website but a randomly selected subset of it\"; \"Currently, JavaScript is not executed and Cookies are not used\"; \"Common Crawl's dataset is a sample of the web\"",
+      "cannot_see": "\"we do not generally archive any entire website but a randomly selected subset of it\"; \"Currently, JavaScript is not executed and Cookies are not used\"; \"Common Crawl's dataset is a sample of the web\"; \"Some archived content is truncated due to fetch size limits\", at 1 MiB before the March 2025 crawl and 5 MiB from it (read 23 December 2026)",
       "blind_spot": "Pages that need scripts, logins or permission, and sites that refuse its crawler.",
       "literature": "Sommese et al. 2023 (L07, preprint): Common Crawl covered 31% of names in 19 ccTLD zones in 2023, 7% that CT logs did not.",
       "date_read": "2026-11-02",
-      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/)"
+      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/); pages of 23 December 2026 read raw (data/reads-2026-12-23/)"
     },
     {
       "id": "I22",
@@ -562,7 +564,8 @@
       "id": "I23",
       "name": "PyPI Stats (pypistats.org)",
       "urls_read": [
-        "https://pypistats.org/about"
+        "https://pypistats.org/about",
+        "https://pypistats.org/faqs"
       ],
       "layers": [
         8
@@ -576,17 +579,19 @@
       "access": "JSON API; open source; licence not stated",
       "page_date": "not stated",
       "window": "rolling 180 days",
-      "cannot_see": "\"All aggregate download stats ignore known PyPI mirrors\", \"unless noted otherwise\"",
+      "cannot_see": "\"All aggregate download stats ignore known PyPI mirrors\", \"unless noted otherwise\"; \"Downloads from CI/CD tools are included in all metrics. There is currently no easy way to attribute downloads to build/deployment tools\", and mirrors \"don't report subsequent downloads back to PyPI\" (FAQ, read 23 December 2026)",
       "blind_spot": "As the PyPI table it summarises, over a shorter memory.",
       "literature": "",
       "date_read": "2026-11-02",
-      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/)"
+      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/); pages of 23 December 2026 read raw (data/reads-2026-12-23/)"
     },
     {
       "id": "I24",
       "name": "ClickPy",
       "urls_read": [
-        "https://clickpy.clickhouse.com/"
+        "https://clickpy.clickhouse.com/",
+        "https://raw.githubusercontent.com/ClickHouse/clickpy/main/README.md",
+        "https://clickhouse.com/blog/clickpy-one-trillion-rows"
       ],
       "layers": [
         8
@@ -594,7 +599,7 @@
       "primary": 8,
       "origin": "a (LH011 to LH014)",
       "counts": "Python package downloads; the page showed \"over 3.65 trillion downloads\" across \"1,088,497\" packages on 2 November 2026 (2 November extract), and \"over 3.68 trillion downloads\" across 1,092,462 packages on 6 November (raw)",
-      "vantage": "not named on the page beyond PyPI",
+      "vantage": "PyPI's public BigQuery table (row I22), by its repository's README: \"This requires us to export the BigQuery data to a GCS bucket and import it into ClickHouse\" (read 23 December 2026; the site's front page doesn't name it)",
       "cadence": "\"updated daily\"",
       "history": "not stated",
       "access": "\"Free analytics service\"; figures link to queries on sql.clickhouse.com; account not stated",
@@ -604,7 +609,7 @@
       "blind_spot": "As the PyPI table; it is another view of the same logs, not an independent instrument.",
       "literature": "",
       "date_read": "2026-11-02",
-      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/)"
+      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/); pages of 23 December 2026 read raw (data/reads-2026-12-23/)"
     },
     {
       "id": "I25",
@@ -706,7 +711,8 @@
       "id": "I29",
       "name": "Open Source Insights (deps.dev)",
       "urls_read": [
-        "https://docs.deps.dev/faq/"
+        "https://docs.deps.dev/faq/",
+        "https://docs.deps.dev/"
       ],
       "layers": [
         8,
@@ -715,7 +721,7 @@
       "primary": 8,
       "origin": "a and b (LH003 row; re-read)",
       "counts": "dependency graphs per package and version, \"decorated with versioning and licensing information, known vulnerabilities, and other important signals\"",
-      "vantage": "package registries and repository hosts for Cargo, Go, Maven, npm, NuGet, PyPI and RubyGems",
+      "vantage": "package registries and repository hosts for Cargo, Go, Maven, npm, NuGet, PyPI and RubyGems; its documentation says it also indexes \"the security advisories from OSV\" (row I32; https://docs.deps.dev/, read raw 23 December 2026, notes/R-0326-lh035-evidence.md)",
       "cadence": "feeds plus a background scan; common packages \"usually fresh, up to date to within an hour or so\"",
       "history": "not stated",
       "access": "web pages, API and BigQuery; data licence not stated",
@@ -725,7 +731,7 @@
       "blind_spot": "What is resolved on paper, not what any machine runs.",
       "literature": "",
       "date_read": "2026-11-02",
-      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/)"
+      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/); https://docs.deps.dev/ read raw 23 December 2026 by the evidence review (notes/R-0326-lh035-evidence.md)"
     },
     {
       "id": "I30",
@@ -765,14 +771,14 @@
       "primary": 9,
       "origin": "a and b (LH003's CVE.org row; LH030 reads vulnerability records)",
       "counts": "\"a catalog of all CVE Records identified by, or reported to, the CVE Program\"",
-      "vantage": "records published by CVE Program partners",
+      "vantage": "records published by CVE Program partners; CISA's container adds \"Known Exploitable Vulnerabilities (KEV)\" catalog data (row I30) to CVE records, by the README read raw on 6 November 2026",
       "cadence": "\"updated regularly (about every 7 minutes)\"; daily baseline and hourly delta files",
       "history": "\"the full history of the deltaLog file is viewable in the Git history\"; deltaLog keeps \"a rolling 30 days\" (temporarily 15 during a date normalisation from 16 to 28 February 2026)",
       "access": "\"You may search, download, and use the content hosted in this repository, per the CVE Program Terms of Use\"",
       "page_date": "most recent dated note 17 February 2026",
       "window": "the CVE Program's history",
       "cannot_see": "\"Publication and update date discrepancies exist for CVE Records published by the MITRE CNA-LR.\"",
-      "blind_spot": "Flaws never assigned a number, and anything about exploitation.",
+      "blind_spot": "Flaws never assigned a number, and exploitation beyond what CISA's catalogue data, added to its records, lists.",
       "literature": "",
       "date_read": "2026-11-02",
       "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/)"
