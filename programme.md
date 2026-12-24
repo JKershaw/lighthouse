@@ -96,6 +96,10 @@ Each answer says what its record's current Answer and In short say, at the same 
 
 ## Next
 
+### Checkpoint, 24 December 2026: the armed-robots pilot closes (LH050)
+
+The pilot's collection ended on its planned date and [the investigation](investigations/physical-authority.md) rests, as the keeper decided on 15 December. [LH050's record](studies/LH050/LH050.md), version 1.0, is unreviewed: its evidence review is done, its reader review stopped partway and the recheck waits. Three options were compared in [the closing checkpoint](studies/LH050/checkpoints/2026-12-24-closing.md). Continuing the weekly reads would add little, since none of the pages is a record of a fielded armed robot. Repairing the method, with one rule-bound route to such a record, is what a renewal would start from, and is the keeper's to call. The next outward question comes from the ranked backlog in proposals.md.
+
 ### Checkpoint, 22 December 2026: what PyPI's download log counts (LH070)
 
 [LH070's record](studies/LH070/LH070.md), version 0.3, was released with no article after an evidence review, a reader-and-inference review and a recheck (notes/R-0322 to R-0324). It answered whether a logged fetch of a removed package means a file was served (most likely yes), and found that PyPI's log counted metadata requests as downloads until 24 August 2026, which most of our Python shares were measured before. Three options were compared. Continuing the question, by looking for how often removed files are fetched, would add cases without firming anything. Another outward question can wait, since none in proposals.md expires soon. Repairing the measurement is recommended: P-0081 would split the rows by file name on the release days that decide whether 26 of 37 libraries stands, because the investigation's central figure now rests on a mix nobody has separated. It goes to the next sweep's gate.
