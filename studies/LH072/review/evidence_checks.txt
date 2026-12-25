@@ -1,0 +1,69 @@
+0. Kept files: libraries 28 releases 191 library-days 352 duplicate cells 0 rows without a name 0
+   rows against LH011 kept totals, lowest and highest: (-0.009816405223401548, 'click', '2026-04-24') (0.0013127967427299936, 'litellm', '2026-07-06')
+
+1. N on package files 23 of 37 ; all rows reproduce published side: True
+   changed side: ['aiohttp', 'pydantic', 'rpds-py'] ; carried over: ['aiobotocore', 'boto3', 'botocore', 'certifi', 'fsspec', 'grpcio-status', 'packaging', 'protobuf', 'typing-extensions']
+   interval, published: 0.541 to 0.838
+   interval, package files: 0.459 to 0.784
+   releases reaching half among those read: all rows 119 , package files 119 of 191
+   lost releases: {'aiohttp': (4, 2, 4), 'cryptography': (6, 5, 7), 'litellm': (0, 15, 46), 'pydantic': (5, 2, 6), 'requests': (3, 2, 3), 'rpds-py': (2, 0, 2), 'starlette': (9, 6, 11), 'uvicorn': (14, 11, 16)}
+
+2. The four fixes, package files (all rows); PHP from LH033
+   day 1: cryptography 51.0 (54.7), pyjwt 51.3 (57.6), starlette 50.7 (53.8), urllib3 52.9 (60.8) | PHP 22.1 to 36.1: PHP below all
+   day 2: cryptography 49.8 (53.8), pyjwt 59.2 (63.7), starlette 48.4 (52.7), urllib3 53.2 (60.1) | PHP 41.2 to 70.5: overlap
+   day 7: cryptography 51.8 (55.6), pyjwt 51.4 (57.7), starlette 56.5 (59.5), urllib3 52.2 (58.4) | PHP 52.4 to 78.8: overlap
+   day 14: cryptography 54.7 (58.0), pyjwt 54.8 (59.9), starlette 56.0 (59.1), urllib3 57.5 (64.1) | PHP 70.4 to 89.7: PHP above all
+   day 30: cryptography 56.8 (60.1), pyjwt 68.7 (72.3), starlette 55.1 (57.3), urllib3 59.5 (66.4) | PHP 75.0 to 92.2: PHP above all
+
+3. Shifts, package share less all-rows share, days 1 and 2
+   release-days on or after 24 August: 15
+   all: n 367, down 278, up 89, median -5.6, -9.6 to +49.6
+   without litellm: n 276, down 275, up 1, median -6.2, -9.6 to +0.1
+   litellm: n 91, down 3, up 88, median +25.7, -7.1 to +49.6
+   releases whose day-1 share rose: Counter({'litellm': 45}) of 184
+   not package files, library medians without litellm: [0.311, 0.446] median 0.41 litellm 0.888
+   highest library-day without litellm: (0.484, 'starlette', '2026-05-23')
+   metadata fraction higher for new-or-later in 27 of 28 ; medians of library medians without litellm: new 0.477 older 0.298 ; litellm 0.533 0.921
+
+4. Libraries passing if the line moved; read libraries on package files, the nine on published shares
+   {44: 26, 45: 25, 46: 25, 47: 25, 48: 25, 49: 25, 50: 23, 51: 21, 52: 17, 53: 17, 54: 16, 55: 16, 56: 14}
+
+5. The nine unread: fraction not package files needed (a) to turn the majority, (b) for any one release to turn
+   aiobotocore: no, (a) 0.963, (b) 0.952, own fall in late August 0.325, largest share 0.024, releases 6
+   boto3: no, (a) 0.846, (b) 0.680, own fall in late August 0.200, largest share 0.160, releases 103
+   botocore: no, (a) 0.520, (b) 0.396, own fall in late August 0.317, largest share 0.302, releases 103
+   certifi: yes, (a) 0.558, (b) 0.531, own fall in late August 0.383, largest share 0.796, releases 4
+   fsspec: no, (a) 0.574, (b) 0.497, own fall in late August 0.338, largest share 0.251, releases 3
+   grpcio-status: no, (a) 0.801, (b) 0.680, own fall in late August 0.588, largest share 0.160, releases 6
+   packaging: yes, (a) 0.551, (b) 0.522, own fall in late August 0.368, largest share 0.833, releases 3
+   protobuf: no, (a) 0.522, (b) 0.357, own fall in late August 0.341, largest share 0.321, releases 4
+   typing-extensions: yes, (a) 0.591, (b) 0.591, own fall in late August 0.349, largest share 0.795, releases 1
+
+6. Stages 1 and 2
+   stage 1: 10 library-days, empty names 0 , urllib3 metadata on every day True
+   18 Aug: rows -7.062%, not-package fraction +0.033 points, package rows less PyPI's -3362255
+   19 Aug: rows -4.813%, not-package fraction +0.034 points, package rows less PyPI's -2228625
+   20 Aug: rows -5.035%, not-package fraction +0.067 points, package rows less PyPI's -2312976
+   21 Aug: rows +0.000%, not-package fraction +0.000 points, package rows less PyPI's 0
+   22 Aug: rows +0.000%, not-package fraction +0.000 points, package rows less PyPI's 0
+   23 Aug: rows -0.010%, not-package fraction -0.000 points, package rows less PyPI's -3075
+   24 Aug: rows -0.020%, not-package fraction -0.000 points, package rows less PyPI's -8773
+   25 Aug: rows +0.000%, not-package fraction +0.000 points, package rows less PyPI's 0
+
+7. Query log: 58 queries, rows read 10941947904 , status Counter({'200': 58}) , 2026-12-25T15:15:01Z to 2026-12-25T15:19:07Z
+   order: S1 , S2 , aiohttp, click, cryptography, filelock, litellm, platformdirs, pydantic, pydantic-core, pyjwt, python-dotenv, requests, rpds-py, starlette, typing-inspection, urllib3, uvicorn, anyio, cffi, numpy, s3transfer, tqdm, pygments, idna, pathspec, pandas, pytest, charset-normalizer, annotated-types
+   first charset-normalizer query: 2026-12-25T15:18:59Z
+
+8. This review's six ClickPy queries, 291291136 rows read; differences from the kept counts
+   2026-12-25T15:22:34Z aiohttp 3.14.0 on 2026-06-02 (query read 47874048): share 0.4991; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:34Z aiohttp 3.14.2 on 2026-07-21 (query read 47874048): share 0.4345; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:37Z pydantic 2.13.1 on 2026-04-16 (query read 73908224): share 0.4323; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:37Z pydantic 2.13.1 on 2026-04-17 (query read 73908224): share 0.4412; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:39Z rpds-py 2026.5.1 on 2026-05-29 (query read 44998656): share 0.4918; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:39Z rpds-py 2026.6.3 on 2026-07-01 (query read 44998656): share 0.4940; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:41Z litellm 1.87.0 on 2026-06-03 (query read 43819008): share 0.3636; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:41Z litellm 1.90.1 on 2026-07-01 (query read 43819008): share 0.5106; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:43Z starlette 1.0.1 on 2026-05-22 (query read 42442752): share 0.4620; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:43Z starlette 1.2.1 on 2026-06-02 (query read 42442752): share 0.4481; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:45Z pyjwt 2.13.0 on 2026-05-22 (query read 38248448): share 0.5126; all rows +0, package rows +0, at or newer +0
+   2026-12-25T15:22:45Z pyjwt 2.13.0 on 2026-06-20 (query read 38248448): share 0.6866; all rows +0, package rows +0, at or newer +0
