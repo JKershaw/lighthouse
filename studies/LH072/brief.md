@@ -86,3 +86,7 @@ Ceiling: 200 queries and 20 billion rows read, by ClickHouse's own count, one qu
 Queries end when stage 4 does, or on 15 January 2027. The record is due by 22 January and the study closes by 5 February, with its corrections made. No interim checkpoint: collection takes under two weeks. It is inconclusive if stage 1 or 2 fails, or if unknown libraries leave the reading unsettled.
 
 The record drafts what changes in each text that carries the notice of 22 December about the two-day figures or the PHP comparison; those changes are made after its reviews and recheck, as those texts' own dated notices. Later changes to this protocol are dated amendments.
+
+## Amendment 1, 25 December 2026, 15:18 UTC (post hoc: written after stages 1 to 4 were read)
+
+The rule for reading more was fixed to be applied once, and named six libraries. Applied again to those six, it names two more, charset-normalizer and annotated-types, because one of the six had a larger fraction of metadata requests than any before it. This amendment reads those two (about 0.6 billion rows) and applies the rule until it names none but boto3. By then N was 23 and the reading "stands in kind, not in number" ([output before this amendment](data/output_before_amendment1.txt)); both the earlier and the later N are reported. Reading more can only replace a carried-over outcome with a measured one. Nothing else in the protocol changes.

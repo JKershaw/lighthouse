@@ -5,6 +5,7 @@
   ... collect.py urllib3    stage 2: PyPI's published split of 18 to 25 August 2026 (refused unless stage 1 passed)
   ... collect.py shares     stage 3: the twenty libraries (refused unless stage 2 passed)
   ... collect.py widen      stage 4: settled libraries the brief's rule adds (refused unless stage 3 is complete)
+  ... collect.py amend1     amendment 1: that rule again, until it names nothing new
 
 Stages 1 and 2 never select a version. Every query is logged in data/read_log.csv with its text and the rows
 ClickHouse says it read. A failed query is retried once; a file already kept is never read again. Needs the
@@ -160,6 +161,18 @@ def shares():
     gates(shares=True)
 
 
+def amend1():
+    """Amendment 1: the rule applied again until it names nothing unread but boto3."""
+    import analyse
+    while True:
+        add = [p for p in analyse.widening() if p != 'boto3' and p not in analyse.load()]
+        print('named again:', add)
+        if not add:
+            break
+        read_libraries(add)
+        gates(amendment1=gates().get('amendment1', []) + add)
+
+
 def widen():
     if not gates().get('shares'):
         raise SystemExit('stage 3 is not complete')
@@ -172,4 +185,4 @@ def widen():
 
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True)
-    {'names': names, 'urllib3': urllib3, 'shares': shares, 'widen': widen}[sys.argv[1]]()
+    {'names': names, 'urllib3': urllib3, 'shares': shares, 'widen': widen, 'amend1': amend1}[sys.argv[1]]()

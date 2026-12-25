@@ -1,0 +1,48 @@
+read 26 libraries; carried over as published 11
+most releases past half within two days: 23 of 37; unknown []; published 26; changed side: ['aiohttp', 'pydantic', 'rpds-py']
+reading: stands in kind, not in number
+95 per cent interval, libraries resampled: 45.9 to 78.4 per cent
+check, all rows read today give the published side for every library read: True
+library-days unknown: []
+library-days whose rows differ by over 1 per cent from those kept in September: []
+
+library: releases passing, published then package files; median day-1 share, all rows then package files; median fraction not package files before 24 August, and the assumed one
+  idna: 8 then 8 of 8; 0.734 then 0.671; 0.416, 0.405
+  urllib3: 1 then 1 of 1; 0.608 then 0.529; 0.397, 0.360
+  requests: 3 then 2 of 3; 0.548 then 0.490; 0.410, 0.371
+  cryptography: 6 then 5 of 7; 0.547 then 0.510; 0.390, 0.320
+  cffi: 2 then 2 of 2; 0.690 then 0.610; 0.382, 0.344
+  pygments: 1 then 1 of 1; 0.701 then 0.619; 0.395, 0.338
+  pydantic: 5 then 2 of 6; 0.507 then 0.456; 0.413, 0.360
+  numpy: 0 then 0 of 5; 0.295 then 0.246; 0.402, 0.361
+  click: 6 then 6 of 6; 0.638 then 0.560; 0.426, 0.341
+  anyio: 3 then 3 of 3; 0.688 then 0.601; 0.413, 0.365
+  pytest: 0 then 0 of 3; 0.293 then 0.271; 0.423, 0.295
+  pydantic-core: 5 then 5 of 7; 0.565 then 0.506; 0.410, 0.341
+  typing-inspection: 2 then 2 of 2; 0.670 then 0.580; 0.402, 0.355
+  s3transfer: 0 then 0 of 7; 0.340 then 0.277; 0.311, 0.232
+  python-dotenv: 1 then 1 of 1; 0.579 then 0.514; 0.420, 0.385
+  platformdirs: 9 then 9 of 9; 0.603 then 0.528; 0.395, 0.310
+  pandas: 0 then 0 of 3; 0.277 then 0.215; 0.388, 0.330
+  pathspec: 2 then 2 of 2; 0.731 then 0.665; 0.435, 0.372
+  filelock: 21 then 21 of 21; 0.609 then 0.536; 0.417, 0.331
+  pyjwt: 1 then 1 of 1; 0.576 then 0.513; 0.385, 0.326
+  starlette: 9 then 6 of 11; 0.533 then 0.494; 0.448, 0.358
+  uvicorn: 14 then 11 of 16; 0.568 then 0.503; 0.422, 0.386
+  litellm: 0 then 15 of 46; 0.095 then 0.359; 0.888, 0.887
+  aiohttp: 4 then 2 of 4; 0.552 then 0.477; 0.401, 0.308
+  tqdm: 8 then 8 of 8; 0.704 then 0.637; 0.423, 0.379
+  rpds-py: 2 then 0 of 2; 0.583 then 0.493; 0.412, 0.344
+
+package-file share less all-rows share, release-days before 24 August: n 355, up 89, median -0.055, range -0.096 to +0.496
+
+the four security fixes, package files (all rows), beside PHP's branches
+  day 1: urllib3 0.529 (0.608); cryptography 0.510 (0.547); pyjwt 0.513 (0.576); starlette 0.507 (0.538)
+    fixes 0.507 to 0.529, PHP 0.221 to 0.361: every branch below every fix
+  day 2: urllib3 0.532 (0.601); cryptography 0.498 (0.538); pyjwt 0.592 (0.637); starlette 0.484 (0.527)
+  day 7: urllib3 0.522 (0.584); cryptography 0.518 (0.556); pyjwt 0.514 (0.577); starlette 0.565 (0.595)
+    fixes 0.514 to 0.565, PHP 0.524 to 0.788: ranges overlap
+  day 14: urllib3 0.575 (0.641); cryptography 0.547 (0.580); pyjwt 0.548 (0.599); starlette 0.560 (0.591)
+    fixes 0.547 to 0.575, PHP 0.704 to 0.897: every branch above every fix
+  day 30: urllib3 0.595 (0.664); cryptography 0.568 (0.601); pyjwt 0.687 (0.723); starlette 0.551 (0.573)
+    fixes 0.551 to 0.687, PHP 0.750 to 0.922: every branch above every fix
