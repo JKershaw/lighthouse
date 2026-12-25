@@ -1,0 +1,25 @@
+1. Libraries passing if every share fell by the same number of points
+  - 0.0 {'top': '26/37', 'A': '25/52', 'B': '9/35'}
+  - 3.0 {'top': '25/37', 'A': '22/52', 'B': '7/35'}
+  - 6.0 {'top': '23/37', 'A': '21/52', 'B': '6/35'}
+  - 6.2 {'top': '22/37', 'A': '21/52', 'B': '6/35'}
+  - 8.0 {'top': '18/37', 'A': '20/52', 'B': '6/35'}
+  - 9.6 {'top': '17/37', 'A': '19/52', 'B': '6/35'}
+  -12.0 {'top': '15/37', 'A': '16/52', 'B': '6/35'}
+   LH072 measured for the top group: 23/37
+2. Reach needed: lower-band libraries not passing, by shortfall of the median best share from half
+   A 27 not passing; shortfall over 10 points: 24 ; over 26 (litellm's move): 12
+   B 26 not passing; shortfall over 10 points: 22 ; over 26 (litellm's move): 17
+3. Releases uploaded from 24 August on, so days 1 and 2 both fall after the change (package files only by PyPI's change)
+   top libraries 9 releases 22 mostly reached half 4 median library best share 48.0
+      same libraries, releases before 22 August: 9 libraries, mostly reached half 5
+   A libraries 18 releases 23 mostly reached half 2 median library best share 29.2
+      same libraries, releases before 22 August: 16 libraries, mostly reached half 5
+   B libraries 3 releases 3 mostly reached half 1 median library best share 24.0
+      same libraries, releases before 22 August: 3 libraries, mostly reached half 2
+4. Rows on LH014's days 1 and 2 (distinct project-days), the size of L-0351's read
+   A 762 project-days 3,708,945,924 rows
+   B 506 project-days 112,682,460 rows
+5. Top fifty: libraries whose typical (median) new version held half on day 1 alone, and most of whose releases did
+   all requests : 26 by median; 26 by most releases; of 37
+   package files, 28 reread and the rest carried over : 21 by median; 21 by most releases; of 37
