@@ -21,9 +21,9 @@ summaries:
 - articles/where-software-updates-go.md | Follow ordinary software through public records, and see where the trail stops.
 - articles/tests-read-the-lockfile.md | What pinned projects' build instructions read, and why an instruction is not a run.
 - articles/recipes-follow-the-pin.md | Whether container recipes read the pinned file, with undecided cases kept visible.
-- articles/rarer-further-down.md | How soon new versions make up half of a library's downloads, below Python's top fifty. Corrected on 22 December 2026: PyPI's log also counted requests for small metadata files, so the download counts are too high, and how many libraries pass half could change.
+- articles/rarer-further-down.md | How soon new versions make up half of a library's downloads, below Python's top fifty. Corrected on 25 December 2026: counting package files alone, 23 of the 37 leading libraries pass half within two days, not 26, and the libraries further down haven't been recounted, so whether fewer pass there isn't established.
 - articles/old-versions-new-pythons.md | Which explanations for older downloads the log can test, and which it cannot.
-- articles/two-days-for-most.md | Early download shares, older versions and the limits of reading uptake from fetches.
+- articles/two-days-for-most.md | How soon new versions of the most downloaded Python libraries make up half the downloads. Corrected on 25 December 2026: counting package files alone, it's within two days for 23 of 37 libraries, not 26.
 - articles/the-lead-was-a-few-libraries.md | By our rule, both ways of counting lean towards fixes whose notes said so, and neither can tell the lean from chance; the question remains unsettled.
 - articles/fixes-that-said-so.md | An earlier apparent lead, carried by a few libraries and unsettled by a wider reading.
 - articles/pins-move-over-weeks.md | A four-library reading of pin moves after security releases and advisories.
@@ -92,6 +92,9 @@ summaries:
 - studies/LH069 | Hosts' own accounts of lab-run AI agents
 - studies/LH043 | Evaluation agents on the open internet
 - studies/LH042 | Published counts of exposed AI services
+- studies/LH070 | What a row in PyPI's download log records
+- studies/LH071 | Universities' holiday shutdown notices
+- studies/LH072 | The two-day pace, counting package files alone
 - studies/LH035 | Who watches each layer of the internet
 labels:
 - articles/armed-robots-who-decides.md | Armed robots

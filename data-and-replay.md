@@ -4,6 +4,8 @@ What each study keeps of what it read, where to find it, and how to rerun the st
 
 **On disk, 14 November 2026:** 49 studies have a data folder, holding 5,150 files and about 330 MB. 19 of them have a replay script (12 `replay.sh`, 7 `replay.py`); 18 more name another offline command that rebuilds or checks their figures; 12 keep their data with no offline rerun.
 
+The list and these counts stop at 14 November 2026. One later study, LH072, has been added to the list but not to the counts. For any other later study, its own page links its brief or, once written, its record, which is the place to look for what was kept and how to replay it.
+
 ## Before you run anything
 
 - Run every command from the top of a copy of the repository (`git clone https://github.com/JKershaw/lighthouse`).
@@ -36,6 +38,7 @@ What each study keeps of what it read, where to find it, and how to rerun the st
 
 ## Studies with another offline command
 
+- **[LH072](studies/LH072/)**, the two-day pace of new Python releases, counting package files alone (added 25 December 2026). [Data](studies/LH072/data/), 620 KB: counts by file type, version and day, with the log of queries. `python3 studies/LH072/scripts/analyse.py` prints the result for each of the 28 libraries read again; it ran on 25 December 2026, changed no file and printed the kept output exactly. It needs the `packaging` library.
 - **[LH002](studies/LH002/)**, a small software neighbourhood's public records. [Data](studies/LH002/data/), 152 KB: the tables. `python3 studies/LH002/scripts/summarise.py studies/LH002` prints the headline figures from them; ran cleanly.
 - **[LH008](studies/LH008/)**, what moves a pin on four libraries. [Data](studies/LH008/data/), 1.1 MB. `python3 studies/LH008/scripts/analyse.py` rebuilds the tables with no network access, but its shared code imports the `requests` library, so that must be installed; it stopped for that reason here.
 - **[LH009](studies/LH009/)**, fixes that said so. [Data](studies/LH009/data/), 852 KB. `python3 studies/LH009/scripts/analyse.py`, with the same `requests` caveat as LH008.

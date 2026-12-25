@@ -44,7 +44,7 @@
       <li><a href="/feed.xml">Feed</a></li>
     </ul>
   </nav>
-  <p class="status-key">{% for k in ["reviewed", "provisional", "live"] %}<span class="status status-{{ k }}">{{ statuses[k].label }}</span> {{ statuses[k].title | lower }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <p class="status-key">{% for k in ["reviewed", "provisional", "live"] %}<span class="status status-{{ k }}">{{ statuses[k].label }}</span> {{ statuses[k].title.charAt(0) | lower }}{{ statuses[k].title.slice(1) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
   <p class="licence">Writing and derived data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="{{ repo.repoUrl }}/blob/main/LICENSE">MIT</a>; material collected from others stays under its owners' terms (<a href="/about/#using-and-citing">using and citing</a>).</p>
   <p>Built from <a href="{{ repo.repoUrl }}">the repository</a> on <time datetime="{{ repo.buildIso }}">{{ repo.buildDate }}</time>{% if repo.commit %}, at commit <a href="{{ repo.commitUrl }}">{{ repo.commit }}</a>{% endif %}.</p>
 </footer>
