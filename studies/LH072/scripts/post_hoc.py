@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LH072: five descriptions chosen after the shares were read (25 December 2026). They test nothing. No network.
+"""LH072: six descriptions chosen after the shares were read (25 December 2026). They test nothing. No network.
 
     python3 studies/LH072/scripts/post_hoc.py > studies/LH072/data/post_hoc.txt"""
 import statistics as st
@@ -12,11 +12,11 @@ out = analyse.outcomes(rows)
 ms = {r['project']: r for r in plan.margins()}
 pre = [r for r in rows if r['date'] < '2026-08-24' and r['day'] in (1, 2)]
 
-print('1. The eleven unread libraries: could they turn?')
+print('1. The libraries carried over unread: could they turn?')
 hi = max((r['not_package'], r['project'], r['date']) for r in pre if r['project'] != 'litellm')
 print(f'  highest fraction not package files on any library-day read, litellm aside: {hi}')
 print('  ', {p: round(r['flip'], 3) for p, r in ms.items() if p not in out})
-print('  the rule applied again after the six were added (the brief applies it once):', end=' ')
+print('  the rule applied again to everything read (named and still unread):', end=' ')
 print([p for p in analyse.widening() if p not in out])
 
 print('\n2. How close to half? Libraries passing if the line were elsewhere, package files; unread ones by their published shares')
@@ -66,3 +66,16 @@ for p, x in by.items():
     up += n > o
     print(f'  {p}: new {n:.3f}, older {o:.3f}')
 print(f'  higher for the new version in {up} of {len(by)} libraries')
+
+print('\n6. Which way did the shares and the releases move? Release-days before 24 August')
+for lab, x in (('litellm', [r for r in pre if r['project'] == 'litellm']), ('the rest', [r for r in pre if r['project'] != 'litellm'])):
+    d = [r['package_share'] - r['all_share'] for r in x]
+    print(f'  {lab}: {len(d)} release-days, higher on package files {sum(v > 0 for v in d)}, median {st.median(d):+.3f}, range {min(d):+.3f} to {max(d):+.3f}')
+rel = defaultdict(list)
+for r in rows:
+    if r['day'] in (1, 2):
+        rel[r['project'], r['version']].append(r)
+was = {k: any(r['all_share'] >= .5 for r in v) for k, v in rel.items()}
+now = {k: any(r['package_share'] >= .5 for r in v) for k, v in rel.items()}
+print('  releases no longer reaching half:', dict(Counter(k[0] for k in rel if was[k] and not now[k])))
+print('  releases newly reaching half:', dict(Counter(k[0] for k in rel if now[k] and not was[k])))
