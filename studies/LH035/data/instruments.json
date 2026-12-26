@@ -403,7 +403,7 @@
       "window": "not stated",
       "cannot_see": "not stated on the page read",
       "blind_spot": "Names that never receive a publicly trusted certificate.",
-      "literature": "Sommese et al. 2023 (L07, preprint): CT logs from 2017 covered 52% of the names in 19 ccTLD zones in 2023; \"Scraping CT logs does not provide an explicit and reliable indicator of the publication time of a certificate\". Gustafsson et al. 2017 (L11): for almost all domains seen on a campus network to December 2015 at least one log held a valid DV certificate, when logging was still voluntary for most CAs.",
+      "literature": "Sommese et al. 2023 (L07, preprint): CT logs from 2017 covered 52% of the names in 19 ccTLD zones in 2023; \"Scraping CT logs does not provide an explicit and reliable indicator of the publication time of a certificate\". Gustafsson et al. 2017 (L11): for almost all domains seen on a campus network to December 2015 at least one log held a valid DV certificate, when logging was still voluntary for most CAs. VanderSloot et al. 2016 (L04): twelve logs lacked 9.5% of about 17 million certificates seen, in the logs or elsewhere, around the start of September 2016, when logging was mostly voluntary.",
       "date_read": "2026-11-02",
       "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/)"
     },
@@ -671,7 +671,7 @@
       "primary": 8,
       "origin": "a (LH033)",
       "counts": "packages (477,476), versions (6,015,953) and installs since 2012-04-13 (210,166,452,300), as displayed on 2 November 2026 (extract), and 479,199, 6,040,573 and 211,475,236,112 on 6 November (raw); daily and monthly install charts",
-      "vantage": "not stated",
+      "vantage": "not stated on the page; Packagist's post of 12 November 2026 says it \"currently hosts metadata only\", each version's metadata giving a download URL, and that it plans to provide the files itself (https://blog.packagist.com/artifact-integrity-for-packagist-and-composer/, read raw 26 December 2026)",
       "cadence": "daily and monthly points; \"The last data point is for the current day (UTC) and shows partial data\"",
       "history": "installs \"since 2012-04-13\"",
       "access": "shown on the page; API and feeds linked; terms not stated",
@@ -681,7 +681,7 @@
       "blind_spot": "What an \"install\" is, which the page does not define; PHP software fetched outside Composer.",
       "literature": "",
       "date_read": "2026-11-02",
-      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/)"
+      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/); Packagist's post read raw 26 December 2026 (data/reads-2026-12-26/)"
     },
     {
       "id": "I28",
@@ -720,18 +720,18 @@
       ],
       "primary": 8,
       "origin": "a and b (LH003 row; re-read)",
-      "counts": "dependency graphs per package and version, \"decorated with versioning and licensing information, known vulnerabilities, and other important signals\"",
+      "counts": "dependency graphs per package and version, \"decorated with versioning and licensing information, known vulnerabilities, and other important signals\"; by its post of 4 December 2026, no new graphs or dependents \"for newly published versions across npm, Cargo, Maven and PyPI\" from 14 December 2026, while direct requirements continue \"for all versions of all packages\" (https://blog.deps.dev/, read raw 26 December 2026)",
       "vantage": "package registries and repository hosts for Cargo, Go, Maven, npm, NuGet, PyPI and RubyGems; its documentation says it also indexes \"the security advisories from OSV\" (row I32; https://docs.deps.dev/, read raw 23 December 2026, notes/R-0326-lh035-evidence.md)",
       "cadence": "feeds plus a background scan; common packages \"usually fresh, up to date to within an hour or so\"",
-      "history": "not stated",
+      "history": "not stated on the pages of November; by the same post, existing graphs stay on the API until 20 May 2027 and in the BigQuery dataset \"indefinitely\"",
       "access": "web pages, API and BigQuery; data licence not stated",
       "page_date": "not stated (footer 2021)",
       "window": "current",
       "cannot_see": "\"Quiescent or obsolete packages can be presented with staler data\"; \"there is no data for C or C++\"; differences from \"input from the build system not available to us\"",
-      "blind_spot": "What is resolved on paper, not what any machine runs.",
+      "blind_spot": "What is resolved on paper, not what any machine runs. From 14 December 2026, if it did as it announced on 4 December, also what versions published from then on bring in through other packages on those four registries.",
       "literature": "",
       "date_read": "2026-11-02",
-      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/); https://docs.deps.dev/ read raw 23 December 2026 by the evidence review (notes/R-0326-lh035-evidence.md)"
+      "how_read": "WebFetch extract, 2 November 2026; raw re-read 6 November 2026 (data/reads-2026-11-06/); https://docs.deps.dev/ read raw 23 December 2026 by the evidence review (notes/R-0326-lh035-evidence.md); https://blog.deps.dev/ and both documentation pages read raw 26 December 2026 (data/reads-2026-12-26/)"
     },
     {
       "id": "I30",
@@ -745,18 +745,18 @@
       ],
       "primary": 9,
       "origin": "a (LH031)",
-      "counts": "vulnerabilities by CVE ID with \"reliable evidence that the vulnerability has been actively exploited in the wild\"; the catalogue page showed \"Showing 1 to 20 of 1766 results\" on 2 November 2026",
+      "counts": "vulnerabilities by CVE ID with \"reliable evidence that the vulnerability has been actively exploited in the wild\"; the catalogue page showed \"Showing 1 to 20 of 1766 results\" on 2 November 2026 (extract) and 1867 on 26 December (raw); \"active exploitation\" there \"also includes attempted exploitation\", honeypots included",
       "vantage": "CISA's own judgement against three criteria (CVE ID, reliable evidence of exploitation, a clear remediation); nominations by form",
       "cadence": "not stated (latest \"Date Added\" shown: 2026-10-30)",
       "history": "not stated",
       "access": "entries listed on the catalogue page with no sign-in shown; \"The KEV catalog is also available in these formats\": CSV and JSON, with a JSON Schema; a \"License\" link whose text was not read",
       "page_date": "refers to BOD 26-04 (10 June 2026)",
       "window": "not stated (entries dated by \"Date Added\")",
-      "cannot_see": "exploitability is not a criterion; scanning and proof-of-concept code are not exploitation; listing requires \"a clear remediation action\"",
-      "blind_spot": "Exploited flaws with no fix yet, and exploitation nobody reported with evidence.",
-      "literature": "Parla 2024 (L10): KEV \"is also a subset of all exploited CVEs\"; a fix must exist before listing.",
+      "cannot_see": "exploitability is not a criterion; scanning and proof-of-concept code are not exploitation; listing requires \"a clear remediation action\", which can be an update, removing the product or a mitigation",
+      "blind_spot": "Exploited flaws with no clear remedy yet, and exploitation nobody reported with evidence.",
+      "literature": "Parla 2024 (L10): KEV \"is also a subset of all exploited CVEs\"; the paper says a fix must exist before listing, where CISA's page also accepts a mitigation or removal.",
       "date_read": "2026-11-02",
-      "how_read": "WebFetch extract, 2 November 2026; raw re-read refused on 6 November 2026 (HTTP 403 to the research client, twice), so this row still rests on the extract"
+      "how_read": "WebFetch extract, 2 November 2026; raw re-read refused on 6 November 2026 (HTTP 403 to the research client, twice); both pages read raw 26 December 2026 (data/reads-2026-12-26/)"
     },
     {
       "id": "I31",

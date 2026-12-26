@@ -31,7 +31,7 @@ summaries:
 - articles/what-a-download-shows.md | One release's download trail stops before installation or a run.
 - articles/what-an-image-holds.md | Published images show what was installed, which can differ from the versions a project's lockfile names.
 - articles/what-moves-a-pin.md | A burst after one library's advisories that did not recur across four others.
-- articles/who-watches-the-internet.md | Forty-eight public instruments placed on ten layers of the internet, each with where it stops. Corrected on 23 December 2026: at least 14 of them draw on another in the list, not 11. Corrected again on 24 December: we had said none saw the whole of its layer; what we can say is that none was shown to.
+- articles/who-watches-the-internet.md | Forty-eight public instruments placed on ten layers of the internet, each with where it stops. Corrected on 23 December 2026: at least 14 of them draw on another in the list, not 11. Corrected again on 24 December: we had said none saw the whole of its layer; what we can say is that none was shown to. Later evidence was added on 26 December: what the certificate logs lacked in 2016, and one instrument that said it would do less.
 - articles/what-we-can-see.md | Seventeen partial sources whose counts cannot be added into a total of AI activity.
 - articles/where-a-software-update-went.md | Nine projects' public records show moves, without explaining why or establishing a run.
 - notes/php-watch-log.md | Unreviewed dated readings from fixed sources; changes await review before becoming findings.
