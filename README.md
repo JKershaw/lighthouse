@@ -1,6 +1,6 @@
 lead: articles/two-days-for-most.md
 lead until: 2027-01-01
-deck: We recounted how soon new versions of the most downloaded Python libraries make up half the downloads. Counting package files alone, it is within two days for 23 of 37 libraries, not 26. The chart shows the first count, which also took in small metadata files.
+deck: We recounted how soon new versions of the most downloaded Python libraries make up half the downloads. Counting package files alone, it is within two days for most new versions of 23 of 37 libraries. Our first count, 26, which our chart still shows, also took in small metadata files.
 
 
 # Lighthouse
