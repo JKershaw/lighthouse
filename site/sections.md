@@ -94,6 +94,7 @@ summaries:
 - studies/LH042 | Published counts of exposed AI services
 - studies/LH070 | What a row in PyPI's download log records
 - studies/LH071 | Universities' holiday shutdown notices
+- studies/LH073 | What it costs to run an AI agent, and who pays
 - studies/LH072 | The two-day pace, counting package files alone
 - studies/LH035 | Who watches each layer of the internet
 labels:

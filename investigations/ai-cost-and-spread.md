@@ -23,6 +23,7 @@ studies:
 - studies/LH068/brief.md
 - studies/LH069/brief.md
 - studies/LH071/brief.md
+- studies/LH073/brief.md
 pieces:
 - articles/gh-archive-missing-pushes.md
 - articles/rules-for-robots.md
@@ -115,6 +116,8 @@ No report read so far describes AI activity sustaining or spreading itself outsi
 9. **Hosts' own accounts of lab-run agents, from 15 December 2026, agreed by the keeper in a narrower form.** [The brief](../studies/LH069/brief.md) fixes a dated ledger of 2026 episodes in which a service anyone can use published its own account of being reached by AI agents that someone was running in a test or research task (Epoch AI, urlscan and the Wikimedia Foundation, with RubyGems and Hugging Face and any host a fixed search finds), keeping only what each host says, with its attribution as the host's. It holds only hosts that chose to publish, so it can't say how often this happens, and it names nothing an account kept anonymous. Discovery by 23 December, reads by 8 January 2027, record 0.1 by 29 January.
 
 10. **Holiday withdrawals, from 25 December 2026.** [The brief](../studies/LH071/brief.md) fixes 34 universities on two lists others drew up, in the UK and Germany, and counts how many say they are closing or limiting online services over the winter break as a precaution, what reasons they give and how many name AI. It reads their notices once by 4 January and again two weeks later, to see how many are still up. It's a small measure of a cost defenders choose, and says nothing about whether attacks came. The first read was made on 26 December, and its unreviewed totals won't be interpreted until the second, due from 12 to 18 January 2027.
+
+11. **Who pays to keep an agent running, from 26 December 2026.** [The brief](../studies/LH073/brief.md) fixes twelve searches and a cap on pages, then asks what published accounts say an AI agent cost, earned from outside or took, and whether any gives both sides for the same agent and period. Reports of stolen AI access being used are read and counted apart. The accounts we'd already seen stay outside the counts. We expect most to give one side only, which would say something about what gets published and nothing about whether an agent can pay its way. Nothing has been read for it yet; its one collection run is due by 6 January 2027 and its record by 13 January.
 
 Each becomes a study with its own brief. The first four were all started on 8 November 2026 ([how](../notes/ai-cost-and-spread-page-history.md)). Lab evaluations are read as context for what to look for, not measured.
 
