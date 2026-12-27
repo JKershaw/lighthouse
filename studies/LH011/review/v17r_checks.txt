@@ -1,0 +1,17 @@
+1. all, day 1 to day 30, all logged requests: 418 releases, 37 libraries, rose in 378, median +4.1 points; median of library medians +3.7
+   both days before the change: 319 releases, 34 libraries, rose in 300, median +4.8 points; median of library medians +4.1
+   day 1 before, day 30 on or after: 82 releases, 21 libraries, rose in 61, median +2.0 points; median of library medians +0.5
+   both on or after (package files only): 17 releases, 8 libraries, rose in 17, median +3.6 points; median of library medians +3.5
+2. package files, median of library medians by day (LH072 release_shares.csv), all rows then package files
+   day 1 28 libraries 58.1 51.3
+   day 2 28 libraries 58.8 51.8
+   day 7 4 libraries 58.1 52.0
+   day 14 4 libraries 59.5 55.4
+   day 30 4 libraries 63.2 58.2
+3. the four fixes, package files, day 1 and day 30 (LH072 table)
+   cryptography: 51.0 to 56.8, +5.8, day 1 is 0.90 of day 30
+   pyjwt: 51.3 to 68.7, +17.4, day 1 is 0.75 of day 30
+   starlette: 50.7 to 55.1, +4.4, day 1 is 0.92 of day 30
+   urllib3: 52.9 to 59.5, +6.6, day 1 is 0.89 of day 30
+4. libraries whose typical release is at half on day 1, package files, nine carried over
+   all requests 26 ; package files 21 of 37 ; read again 28

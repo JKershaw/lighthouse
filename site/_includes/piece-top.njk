@@ -15,8 +15,8 @@
 {%- if ctx and ctx.fullNotices and ctx.fullNotices.length %}<aside class="notice notice-full" aria-label="Notices on the full piece">
   <p>The full piece carries {% for n in ctx.fullNotices %}<a href="{{ n.url }}">a {{ n.label }} notice of <time datetime="{{ n.iso }}">{{ n.date }}</time></a>{% if not loop.last %}{% if loop.revindex == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}.</p>
 </aside>{%- endif %}
-{%- if doc.revisions and doc.revisions.length %}<aside class="notice notice-revised" aria-label="Revised">
-  {%- for r in doc.revisions %}<p><strong>Revised{%- if r.date %}, <time datetime="{{ r.iso }}">{{ r.date }}</time>{%- endif %}.</strong> {{ r.text | mdInline(page) | safe }}</p>
-  {%- endfor %}
+{#- The newest header revision; the rest are in the revision history at the end of the page (revision-history.njk). #}
+{%- if doc.revisions and doc.revisions.length %}{% set r = doc.revisions[0] %}<aside class="notice notice-revised" aria-label="Revised">
+  <p><strong>Revised{%- if r.date %}, <time datetime="{{ r.iso }}">{{ r.date }}</time>{%- endif %}.</strong> {{ r.text | mdInline(page) | safe }}{% if doc.revisions.length > 1 and doc.revisionHistory.length %} <a href="#revision-history">Earlier revisions</a> are listed at the end.{% endif %}</p>
 </aside>{%- endif %}
 <!--/lh:top-->

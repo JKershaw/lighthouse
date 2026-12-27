@@ -3,8 +3,8 @@ summary: Does software that pins a library move sooner to a security fix whose o
 status: released
 investigation: software-updates
 revised:
-- 2026-09-27: Version 1.1, after a reanalysis of the kept evidence, said the question is not settled where version 1.0 had leaned against the notes; version 2.0 rewrites the piece for clarity without changing that meaning.
 - 2026-12-03: Version 2.1 corrects the title, the summary and the passages that set the two ways of counting against each other: by our rule both lean towards the fixes that said so, and neither can tell its lean from chance. It also says that a count like this can show whether the timing fits, not whether anyone read the notes. No figure changes.
+- 2026-09-27: Version 1.1, after a reanalysis of the kept evidence, said the question is not settled where version 1.0 had leaned against the notes; version 2.0 rewrites the piece for clarity without changing that meaning.
 
 # Does pinned software move sooner to a security fix that says so? Across thirty libraries, by our rule, both ways of counting lean that way; neither can tell it from chance
 
