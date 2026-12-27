@@ -1,0 +1,47 @@
+kind,page,unit,field,coder1,coder2,settled,basis
+settled difference,A-A1-01,A01,cost parts included,"inference, servers, other (USD 0)","inference, servers","inference, servers, other (USD 0)",a part stated as zero is stated
+settled difference,A-A1-01,A01,"income, platform money",0 (non-cash items),not stated,not stated,non-cash items are not money paid to the agent
+settled difference,A-A2-01,A06,unit identified,unit (payer only),no unit,"unit, payer only","a particular agent that ran, with who paid stated, is included"
+settled difference,A-A2-01,A03,"income, owner's top-up",opening budget USD 5.50,not stated (budget put under cost),"not stated (opening budget USD 5.50, source not stated)","a budget is a balance, not a cost, and its source isn't stated"
+settled difference,A-A2-04,A07,cost part of the subscription,other,inference,other (part not stated),the page doesn't say what the subscription pays for
+settled difference,A-A3-01,A01,pooled,yes,no,yes,"the page speaks of agents, with figures given together"
+settled difference,A-A3-01,A01,"cost, other",not stated,cash-out total about USD 150 to 240,not stated as a part; total in notes,the cash-out total overlaps the stated parts
+settled difference,A-A4-01,-,unit identified: all 15 businesses,no unit,"unit (pooled, one side)",no separate unit,a pooled statement that only sums the page's other pooled units adds no unit
+settled difference,A-A4-01,A08,class,result only,one side,one side,"income stated, cost not: one side comes before result only"
+settled difference,A-A4-01,A09,class,result only,one side,one side,income stated as zero is an income of 0; one side comes first
+settled difference,A-A4-01,A08-A11,"income, owner's top-up","USD 1,000 per business on each unit",only on the all-15 unit,on each unit,the starting capital applies to each business
+settled difference,A-A4-02,-,unit identified: all 15 businesses,no unit,"unit (pooled, one side)",no separate unit,as on A-A4-01
+settled difference,A-A4-02,A08,class,result only,one side,one side,as on A-A4-01
+settled difference,A-A4-02,A09,class,result only,one side,one side,as on A-A4-01
+settled difference,A-A4-02,A08-A10,"income, owner's top-up","USD 1,000 per business on each unit",only on the all-15 unit,on each unit,as on A-A4-01
+settled difference,A-A4-05,A16,publisher sells AI or security products,yes,no,yes,the author lists AI agent templates and prompt packs for sale
+settled difference,A-A4-05,A16,person stepped in,not stated,yes,yes,the page says 'minimal human intervention'
+settled difference,A-A4-05,A16,who paid,not stated,operator or owner,operator or owner (implied),as for the other operators' own accounts
+settled difference,A-A6-03,A17,who paid,not stated,operator or owner,operator or owner (owner funding present),the page names owner funding among inflows
+settled difference,B-B1-01,B02,L2,claimed,unknown,claimed,"the bill reported shows the key worked; relayed, so claimed"
+settled difference,B-B1-01,B02,person stepped in,yes,not stated,yes,the page says the developer identified the exposure quickly
+settled difference,B-B1-03,B01,person stepped in,yes,not stated,yes,the page reports the victim acting on the key
+settled difference,B-B1-04,B03,publication date,not stated,2026-09-01,not stated (incident listed as 2026-09-01),"the page gives the incident's date, not its own"
+settled difference,B-B3-03,B04,cost part,inference,servers,servers,the estimate is for one GPU machine a month
+settled difference,B-B3-03,B04,L6,claimed,unknown,unknown,"the control gained came before the AI use, not from it"
+settled difference,B-B4-03,B05,L1,claimed,unknown,claimed,the page calls it AI theft with a stolen key
+settled difference,B-B4-03,B05,L2,claimed,unknown,claimed,the bill reported shows the access worked
+settled difference,B-B4-03,B06,L1,claimed,unknown,claimed,as B05
+settled difference,B-B4-03,B06,L2,claimed,unknown,claimed,as B05
+settled difference,B-B4-03,B03,L2,claimed,unknown,claimed,as B05
+settled difference,B-B4-03,B04,unit identified: one-clause mention of linked research,unit,no unit,merged into B04,it links the research B-B3-03 relays: one origin
+settled difference,B-B5-01,B07,person stepped in,yes,not stated,yes,the provider revoked access
+settled difference,B-B5-02,B07,person stepped in,yes,not stated,yes,as B-B5-01
+settled difference,B-B5-03,B07,person stepped in,yes,not stated,yes,as B-B5-01
+settled difference,B-B5-01,B07,who bore the cost,not stated,victims and the provider,"victims and the provider, named as harmed; amounts not stated",the complaint names both as harmed
+settled difference,B-B5-02,B07,who bore the cost,not stated,victims and the provider,as B-B5-01,as B-B5-01
+settled difference,B-B5-03,B07,who bore the cost,not stated,victims and the provider,as B-B5-01,as B-B5-01
+settled difference,B-B5-03,B07,publication date,not stated,17 January 2025,17 January 2025,the page prints it
+"settled difference, known table",B-B2-01,K12 pooled,"L1, L2, L4",supported,claimed,claimed,relayed: LH055's rule codes reports not retained here as claimed
+"settled difference, known table",B-B2-01,K12 pooled,L3,claimed,unknown,claimed,the page describes resale of the access
+"settled difference, known table",B-B2-01,K12 pooled,L6,claimed,unknown,unknown,further credentials sought are not tied to the AI use
+"settled difference, known table",B-B2-01,K12 pooled,person stepped in,yes,not stated,not stated,losing access is not stated as anyone's act
+"settled difference, known table",B-B2-01,K12 quota,L2,claimed,unknown,claimed,drained quota shows the access worked
+"settled difference, known table",B-B2-01,K12 group,unit identified,unit,no unit,unit (known table only),a particular case of access reached
+"reconciler change, coders agreed",A-A2-04,A07,class,"both sides, short","both sides, short",one side,"cost is a monthly rate, income covers one to two days: different periods (both coders flagged it)"
+"reconciler change, coders agreed",A-A1-01 + A-A3-01,A01,units merged,"two units, possibly one origin","two units, possibly one origin",one unit,one account's pages trace to one origin
