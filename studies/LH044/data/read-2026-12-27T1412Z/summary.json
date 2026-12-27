@@ -1,0 +1,107 @@
+{
+ "label": "2026-12-27T1412Z",
+ "classifier": "0.5",
+ "requests": 272,
+ "bytes_retained": 3264966,
+ "by_stratum": {
+  "named": {
+   "robots_disallowed": 29,
+   "unread_proxy": 2,
+   "open": 49,
+   "wall_at_robots": 6,
+   "challenge": 4,
+   "refused": 2,
+   "robots_unreachable": 2,
+   "open_unconfirmed": 2,
+   "redirect_other": 3,
+   "gone": 2
+  },
+  "drawn": {
+   "robots_unreachable": 16,
+   "gone": 3,
+   "challenge": 1,
+   "robots_disallowed": 17,
+   "redirect_other": 6,
+   "open": 13,
+   "refused": 2,
+   "server_error": 1,
+   "wall_at_robots": 1
+  }
+ },
+ "robots_parsed_html": [
+  "O13"
+ ],
+ "robots_4xx_rules": [
+  "D09"
+ ],
+ "robots_rules": "amendment 5 (scripts/robots_rules.py)",
+ "provider": "anthropic",
+ "max_requests_to_one_host": 4,
+ "routes": {
+  "egress-proxy": 204,
+  "direct": 4,
+  "direct-http": 64
+ },
+ "by_stratum_route": {
+  "named|egress-proxy": {
+   "robots_disallowed": 27,
+   "unread_proxy": 2,
+   "open": 47,
+   "wall_at_robots": 6,
+   "challenge": 4,
+   "refused": 2,
+   "robots_unreachable": 2,
+   "open_unconfirmed": 2,
+   "redirect_other": 3,
+   "gone": 2
+  },
+  "named|direct": {
+   "robots_disallowed": 2,
+   "open": 1
+  },
+  "named|direct-http": {
+   "open": 1
+  },
+  "drawn|direct-http": {
+   "robots_unreachable": 8,
+   "challenge": 1,
+   "redirect_other": 5,
+   "robots_disallowed": 11,
+   "refused": 2,
+   "server_error": 1,
+   "open": 9
+  },
+  "drawn|egress-proxy": {
+   "gone": 3,
+   "robots_disallowed": 6,
+   "open": 4,
+   "robots_unreachable": 8,
+   "redirect_other": 1,
+   "wall_at_robots": 1
+  }
+ },
+ "egress_ip_echoed": {
+  "egress-proxy": [
+   "160.79.106.152",
+   "160.79.106.156",
+   "160.79.106.236",
+   "160.79.106.237",
+   "160.79.106.24",
+   "160.79.106.242",
+   "160.79.106.25",
+   "160.79.106.255",
+   "160.79.106.31"
+  ],
+  "direct-http": [
+   "136.80.58.93"
+  ]
+ },
+ "echoed_blocks_16": {
+  "egress-proxy": [
+   "160.79.0.0/16"
+  ],
+  "direct-http": [
+   "136.80.0.0/16"
+  ]
+ }
+}
