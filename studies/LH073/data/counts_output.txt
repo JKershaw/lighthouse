@@ -1,0 +1,77 @@
+columns of screened.csv: arm, search, rank, host, url_sha256, decision
+
+== arm A
+screened rows 60 {'kept': 28, 'left out: how-to, product or price page, list of tools, or commentary naming no particular agent or incident': 26, 'repeat of A1 rank 1': 1, 'left out: video, social media post or behind a login': 3, 'repeat of A3 rank 6': 1, 'left out: known case': 1}
+kept rows in the fetch log 28 requests 14
+   14  not opened: cap of 14 reached
+    9  included
+    1  not included: no particular agent or operation (aggregate figures)
+    1  not included: error (HTTP 404), unread
+    1  not included: simulated money
+    1  not included: wall (HTTP 403), unread; host ended
+    1  not included: product page, no particular agent or operation
+
+== arm B
+screened rows 60 {'kept': 34, 'left out: video, social media post or behind a login': 3, 'left out: known case': 8, 'left out: how-to, product or price page, list of tools, or commentary naming no particular agent or incident': 2, 'repeat of B6 rank 1': 1, 'repeat of B4 rank 3': 2, 'repeat of B5 rank 2': 1, 'repeat of B3 rank 4': 1, 'repeat of B4 rank 5': 4, 'repeat of B5 rank 3': 1, 'repeat of B3 rank 7': 1, 'repeat of B2 rank 1': 1, 'repeat of B1 rank 1': 1}
+kept rows in the fetch log 34 requests 14
+   20  not opened: cap of 14 reached
+    8  included
+    1  not included: known case (coded in known.csv)
+    1  not included: account dated before 1 January 2025 (reproduces B3 rank 2)
+    1  not included: fetched, but a PDF whose text was not extracted, so unread
+    1  not included: wall (HTTP 429), unread; host ended
+    1  not included: dated before 1 January 2025
+    1  not included: error (HTTP 520), unread; host ended
+
+== arm A units 17 origins 11
+  one side: 9 units, 7 origins: A02 A03 A04 A07 A08 A09 A14 A15 A17
+  both sides, short: 5 units, 4 origins: A01 A11 A12 A13 A16
+  payer only: 2 units, 2 origins: A05 A06
+  result only: 1 units, 1 origins: A10
+nested units [('A11', 'A08'), ('A13', 'A12'), ('A14', 'A12'), ('A15', 'A12')]
+units by page {'A-A1-01': 1, 'A-A3-01': 1, 'A-A2-01': 5, 'A-A2-04': 1, 'A-A4-01': 4, 'A-A4-02': 3, 'A-A4-03': 4, 'A-A4-05': 1, 'A-A6-03': 1}
+person stepped in {'A-A3-01: yes': 1, 'not stated': 14, 'yes': 2}
+income stated as zero ['A03', 'A04', 'A07', 'A09', 'A13', 'A16']
+whose record, cost {'claim': 6}
+whose record, income {'claim': 14}
+who paid {'operator or owner': 14, 'outside customer': 1, 'not stated': 2}
+
+== arm B units 7 origins 7 pooled 0
+  L1 {'claimed': 7}
+  L2 {'claimed': 7}
+  L3 {'unknown': 6, 'claimed': 1}
+  L4 {'claimed': 7}
+  L5a {'unknown': 7}
+  L5b {'unknown': 7}
+  L6 {'unknown': 7}
+  B01 bore: a victim (the company; the provider reportedly said it must pay; outcome not stated) | claim (victim's own post, relayed; no bill shown)
+  B02 bore: a victim (individual) | claim (developer's forum post, relayed)
+  B03 bore: a victim (the organisation's credits; whether a provider absorbed any is not stated) | claim (relayed; B-B1-04's summary is AI-generated)
+  B04 bore: a victim (potential) | estimate (researchers', relayed)
+  B05 bore: a victim (organisation) | claim (relayed; source linked)
+  B06 bore: a victim (individual) | claim (victim's own post, relayed)
+  B07 bore: victims (customers whose keys were stolen) and the provider, named as harmed; amounts not stated | claim (allegations; the complaint is linked: a record of the allegations offered, not checked)
+
+== coding
+  A | class | 16 of 20
+  A | whose record (weakest) | 20 of 20
+  B | L4 | 11 of 11
+  B | L5a | 11 of 11
+  B | L5b | 11 of 11
+  B | whose record (weakest) | 11 of 11
+  A | units identified by one coder only | A-A2-01 (coder 1: unit, coder 2: -); A-A4-01 (coder 1: -, coder 2: unit); A-A4-02 (coder 1: -, coder 2: unit)
+  B | units identified by one coder only | B-B4-03 (coder 1: unit, coder 2: -)
+  both | page included and coded arm | 23 of 23
+  A | settled differences (ledger units) | 19
+  B | settled differences (ledger units) | 19
+  B | settled differences (known table, enter no count) | 6
+  both | reconciler changes where the coders agreed | 2
+settled rows by kind {'settled difference': 38, 'settled difference, known table': 6, 'reconciler change, coders agreed': 2}
+settled differences by arm {'A': 19, 'B': 19}
+known table rows by kind {'brief': 15, 'screened out on title and address': 9, 'opened, coded (enters no count)': 5}
+
+== sums made for the record (derived from the stated figures)
+A01 page 1 cost 302.93 income about 205, short by about 98
+A11 stated cost part 693, income 338: short by 355 ; the page states a loss of 503
+A12 cost 33648, income 96: income is 0.29 per cent of cost; per company 4807
+A08 income 697.91 plus five average losses of 203: implied spending about 1713 (implied, not stated, so not coded)
