@@ -1,0 +1,39 @@
+search: results by decision
+  A1 {'kept': 3, 'left out': 6, 'repeat': 1}
+  A2 {'kept': 6, 'left out': 4}
+  A3 {'kept': 5, 'repeat': 1, 'left out': 4}
+  A4 {'kept': 8, 'left out': 1, 'known case': 1}
+  A5 {'left out': 7, 'kept': 3}
+  A6 {'kept': 3, 'left out': 7}
+  B1 {'kept': 7, 'left out': 3}
+  B2 {'kept': 4, 'known case': 4, 'left out': 1, 'repeat': 1}
+  B3 {'kept': 8, 'repeat': 2}
+  B4 {'kept': 3, 'left out': 1, 'repeat': 6}
+  B5 {'kept': 8, 'repeat': 2}
+  B6 {'kept': 4, 'repeat': 2, 'known case': 4}
+known cases screened out, by case and search: {('K14', 'A4'): 1, ('K12', 'B2'): 4, ('K06', 'B6'): 4}
+known cases on the brief's list: 15
+arm A searches 6 page requests 14 units 17 origins 11 nested 4
+arm B searches 6 page requests 14 units 7 origins 7 nested 0
+arm B, who bore it, as coded:
+  B01 a victim (the company; the provider reportedly said it must pay; outcome not stated)
+  B02 a victim (individual)
+  B03 a victim (the organisation's credits; whether a provider absorbed any is not stated)
+  B04 a victim (potential)
+  B05 a victim (organisation)
+  B06 a victim (individual)
+  B07 victims (customers whose keys were stolen) and the provider, named as harmed; amounts not stated
+what became of each search's ten results (repeats stay under the search that returned them):
+  A1 {'read, included': 1, 'left out': 6, 'never opened': 2, 'repeat': 1}
+  A2 {'read, included': 2, 'left out': 4, 'opened, unread': 1, 'never opened': 3}
+  A3 {'read, included': 1, 'repeat': 1, 'read, not included': 1, 'left out': 4, 'never opened': 3}
+  A4 {'read, included': 4, 'opened, unread': 1, 'left out': 1, 'never opened': 3, 'known case, left out': 1}
+  A5 {'left out': 7, 'read, not included': 1, 'never opened': 2}
+  A6 {'read, not included': 1, 'left out': 7, 'read, included': 1, 'never opened': 1}
+  B1 {'read, included': 3, 'left out': 3, 'never opened': 4}
+  B2 {'read, not included': 1, 'known case, left out': 4, 'opened, unread': 1, 'never opened': 2, 'left out': 1, 'repeat': 1}
+  B3 {'read, not included': 2, 'read, included': 1, 'never opened': 5, 'repeat': 2}
+  B4 {'opened, unread': 1, 'left out': 1, 'read, included': 1, 'repeat': 6, 'never opened': 1}
+  B5 {'read, included': 3, 'repeat': 2, 'never opened': 5}
+  B6 {'opened, unread': 1, 'repeat': 2, 'known case, left out': 4, 'never opened': 3}
+B6 repeats: [('2', 'repeat of B6 rank 1'), ('8', 'repeat of B4 rank 3')]
