@@ -1,0 +1,35 @@
+arm A results 60 {'kept': 28, 'left out': 30, 'repeat': 2}
+  requests 14 text read 12 unread ['404', '403'] included 9 never opened 14
+arm B results 60 {'kept': 34, 'left out': 13, 'repeat': 13}
+  requests 14 text read 11 unread ['200', '429', '520'] included 8 never opened 20
+known cases left out on title 9 | known table {'brief': 15, 'screened out on title and address': 9, 'opened, coded (enters no count)': 5}
+arm A units 17 origins 11
+  both sides, short 5 ['A01', 'A11', 'A12', 'A13', 'A16']
+  one side 9 ['A02', 'A03', 'A04', 'A07', 'A08', 'A09', 'A14', 'A15', 'A17']
+  payer only 2 ['A05', 'A06']
+  result only 1 ['A10']
+both sides: origins 4 nested [('A11', 'A08'), ('A13', 'A12')] cost marks {'claim'} income marks {'claim'}
+who paid {'operator or owner': 14, 'outside customer': 1, 'not stated': 2}
+person stepped in {'yes': 3, 'not stated': 14}
+units resting on one newsletter page ['A02', 'A03', 'A04', 'A05', 'A06']
+units labelled as run by a Claude model ['A08', 'A11', 'A12', 'A13', 'A14', 'A15']
+arm B units 7 origins 7
+  L1 {'claimed': 7}
+  L2 {'claimed': 7}
+  L3 {'unknown': 6, 'claimed': 1}
+  L4 {'claimed': 7}
+  L5a {'unknown': 7}
+  L5b {'unknown': 7}
+  L6 {'unknown': 7}
+arm B publishers marked as sellers ['KPMG US', 'Okta (threat intelligence blog)']
+settled {'settled difference': 38, 'settled difference, known table': 6, 'reconciler change, coders agreed': 2} {'A': 19, 'B': 19}
+
+IMPLIED (derived by the reviewer from stated figures; post hoc)
+A01 first post: cost 302.93 less income about 205 = 97.93
+A11: 693 - 338 = 355 ; stated loss 503; difference 148
+A10 income: all fifteen 825.91 less A08 697.91 less A09 0 = 128.0
+A08: income 697.91 + 5 x average loss 203 = implied spending about 1713
+A09: income 0.00 + 5 x average loss 89 = implied spending about 445
+A10: income 128.00 + 5 x average loss 256 = implied spending about 1408
+if implied sums were allowed: both sides, short = 8 ; with A07 at both coders' class, 9 ; covered 0
+A12: 48 + 48 = 96 ; 33648 / 7 = 4806.9
