@@ -62,7 +62,8 @@ export function investigationNow(inv, repo, schedule) {
   const reads = readsOf(rows, repo, ids);
   const latestRead = reads[0] || null;
   const next = open.filter((r) => r.kind === 'observe')
-    .sort((a, b) => (a.earliest || '').localeCompare(b.earliest || '') || a.id.localeCompare(b.id))[0] || null;
+    // A read that can go ahead comes before one held by a block or a wait.
+    .sort((a, b) => Number(WAITING.includes(a.state)) - Number(WAITING.includes(b.state)) || (a.earliest || '').localeCompare(b.earliest || '') || a.id.localeCompare(b.id))[0] || null;
   const nextWaits = next && WAITING.includes(next.state);
   // Absolute, so the label stays true however long after the build it is read:
   // a read to come gives its not-before date, one already due says since when.
