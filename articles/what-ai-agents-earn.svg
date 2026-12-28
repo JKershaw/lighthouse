@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 482" width="480" height="482" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Stated cost, and how much of it was earned</title>
+<desc id="chart-desc">Five horizontal bars, one for each published case. Each full bar is that case&#x27;s own stated cost and the filled part is what it earned from outside: One person&#x27;s agents, 30 days, about $205 of $303; One small business, 77 hours, $338 of $693, one cost only; Seven companies together, 12 days, $96 of $33,648; The biggest spender of those seven, $0 of $6,714; One person&#x27;s agent, 30 days, €0 of about $5, AI model only. No bar is full. The bars are not on one money scale.</desc>
+<style>
+svg { --bg:#fbfaf7; --ink:#1f1f1f; --muted:#5d5850; --track:#e3ddd1; --teal:#1f6576; color-scheme:light dark; }
+@media (prefers-color-scheme: dark) { svg { --bg:#15191b; --ink:#e6e2d9; --muted:#aaa498; --track:#2f3538; --teal:#8ec4d4; } }
+text { font-family:"Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-variant-numeric:tabular-nums lining-nums; fill:var(--ink); }
+.head { font-size:18px; font-weight:600; }
+.sub { font-size:14px; fill:var(--muted); }
+.nm { font-size:15px; font-weight:600; }
+.val { font-size:14px; }
+</style>
+<rect width="480" height="482" fill="var(--bg)"/>
+<text class="head" x="16" y="28">Stated cost, and how much of it was earned</text>
+<text class="sub" x="16" y="49">Full bar: what each case says it spent. Filled: what it earned.</text>
+<text class="sub" x="16" y="67">Every figure is the operator's own claim.</text>
+<text class="nm" x="16" y="104">One person&#x27;s agents, 30 days</text>
+<rect x="16" y="112" width="448" height="12" rx="2" fill="var(--track)"/>
+<rect x="16" y="112" width="303.2" height="12" rx="2" fill="var(--teal)"/>
+<text class="val" x="16" y="141">about $205 of $303 *</text>
+<text class="nm" x="16" y="172">One small business, 77 hours</text>
+<rect x="16" y="180" width="448" height="12" rx="2" fill="var(--track)"/>
+<rect x="16" y="180" width="218.5" height="12" rx="2" fill="var(--teal)"/>
+<text class="val" x="16" y="209">$338 of $693, one cost only</text>
+<text class="nm" x="16" y="240">Seven companies together, 12 days</text>
+<rect x="16" y="248" width="448" height="12" rx="2" fill="var(--track)"/>
+<rect x="16" y="248" width="1.5" height="12" rx="0" fill="var(--teal)"/>
+<text class="val" x="16" y="277">$96 of $33,648</text>
+<text class="nm" x="16" y="308">The biggest spender of those seven</text>
+<rect x="16" y="316" width="448" height="12" rx="2" fill="var(--track)"/>
+<text class="val" x="16" y="345">$0 of $6,714</text>
+<text class="nm" x="16" y="376">One person&#x27;s agent, 30 days</text>
+<rect x="16" y="384" width="448" height="12" rx="2" fill="var(--track)"/>
+<text class="val" x="16" y="413">€0 of about $5, AI model only</text>
+<text class="sub" x="16" y="454">* Mostly crypto tokens, valued by the operator. Their other post,</text>
+<text class="sub" x="16" y="471">on about three months: $0 in cash, about $50 at most in tokens.</text>
+</svg>

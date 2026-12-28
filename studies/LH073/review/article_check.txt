@@ -1,0 +1,19 @@
+cases 17 | origins 11
+both sides 5 ['A01', 'A11', 'A12', 'A13', 'A16'] | classes {'both sides, short': 5} | origins 4
+
+share of stated cost earned (first post only for A01)
+  A01 income 205 cost 302.93 share 67.7% short by 97.93 | bar 303.2 of 448 | who paid: operator or owner (implied, not stated outright)
+  A11 income 338 cost 693.00 share 48.8% short by 355.00 | bar 218.5 of 448 | who paid: operator or owner
+  A12 income 96 cost 33648.00 share 0.3% short by 33552.00 | bar 1.3 of 448 | who paid: operator or owner
+  A13 income 0 cost 6714.00 share 0.0% short by 6714.00 | bar 0.0 of 448 | who paid: operator or owner
+  A16 income 0 cost 5.00 share 0.0% short by 5.00 | bar 0.0 of 448 | who paid: operator or owner (implied, not stated outright)
+  bars drawn, wide to narrow: [303.2, 218.5, 1.5] (A12 is drawn at the 1.5 minimum)
+  any share at or over 100%: False
+  A11 stated loss 503 in ledger: True | cost less income 355
+  A12 help requests: ['104 times']
+
+who paid, all cases
+  operator or owner 14 | outside customer only ['A02'] | not stated ['A03', 'A04']
+  operator only by implication ['A01', 'A16'] | with other money ['A14', 'A15', 'A17']
+
+searches 6 | results 60 | kept 28 | requested 14 | answered 200 12 | never opened 14 (50% of kept)

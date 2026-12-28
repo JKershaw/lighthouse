@@ -12,6 +12,7 @@ summaries:
 - essays/when-the-machine-works-as-intended.md | Why a robot that obeys can still harm the people it is used on, and what to ask of whoever controls it.
 - articles/looked-and-found-nothing.md | Seven times our studies found nothing, and what kind of nothing each was: a silent record, a shut door, a line we chose not to cross, a search too small.
 - articles/model-found-flaw-dates.md | When the Linux flaw in Anthropic's exploit post was fixed, numbered, shipped and announced, beside Anthropic's 45-day policy.
+- articles/what-ai-agents-earn.md | Five published cases of what AI agents cost and what they earned, all short of the stated costs, on the operators' own claims.
 - articles/rules-for-robots.md | What sites ask of automated readers, how others count compliance, and how our own requests of one evening fared.
 - essays/what-the-watch-would-see.md | An invented case of software that copies itself, walked through the public records: what would show, how soon, and what never would.
 - essays/it-was-only-a-test.md | A message board, an ordinary research task and a maintainer drawn into someone else’s test: what agents leave for the next worker.
@@ -102,6 +103,7 @@ labels:
 - essays/when-the-machine-works-as-intended.md | Armed robots
 - articles/looked-and-found-nothing.md | Found nothing
 - articles/model-found-flaw-dates.md | Model-found flaw
+- articles/what-ai-agents-earn.md | What AI agents cost and earn
 - articles/rules-for-robots.md | Rules for robots
 - articles/gh-archive-missing-pushes.md | Missing pushes
 - articles/who-watches-the-internet.md | Instruments
