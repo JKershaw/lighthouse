@@ -102,6 +102,10 @@ Each answer says what its record's current Answer and In short say, at the same 
 
 ## Next
 
+### Checkpoint, 29 December 2026: Project Zero's shorter deadlines (LH074)
+
+[LH074's brief](studies/LH074/brief.md) is fixed, from P-0037: does a larger share of Project Zero's reports get fixed within 60 days once its deadline falls from 90 days to 60 on 2 February 2027? It was the only one of the three briefs waiting whose question has a dated change ahead. The dates come from Project Zero's own Reporting Transparency pages, so its bug tracker isn't needed. A review of the field published in November, and one 2010 abstract, were read for the design; neither isolates a deadline's length, and two searches found no independent study that does. Next in order are the briefs for P-0085 and P-0061.
+
 ### Checkpoint, 28 December 2026: the model-found kernel flaw (LH036)
 
 [LH036's interim record](studies/LH036/LH036.md), version 0.5, reports CISA's first assessment of CVE-2026-98432, exploitation "none", beside an exploit-prediction score that stays near 85 per cent. Three options were compared. Continuing means the reads already fixed, to 11 January: cheap, and able to show a listing, a changed assessment or a late fix, but not to explain the score. Repairing the measurement means two small reads the reader review recommends, CISA's own guide to what its "none" means and the model version in EPSS's December daily files. Another outward question waits on nothing here: P-0037 needs its brief before 2 February 2027. The choice is to finish the fixed reads and weigh the two small ones before version 1.0, because the new finding rests on CERT/CC's definition, not CISA's. No literature was searched for this choice; two SSVC pages were read on 28 December (CERT/CC's and CISA's, both listed in the record).
