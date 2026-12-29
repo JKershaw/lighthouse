@@ -102,6 +102,10 @@ Each answer says what its record's current Answer and In short say, at the same 
 
 ## Next
 
+### Checkpoint, 29 December 2026: the step down Python's rankings (LH075)
+
+[LH075's brief](studies/LH075/brief.md) is fixed, from P-0085: among libraries that released between 13 October and 25 November 2026, do fewer of those ranked 501 to 5,000 pass half of their downloads within two days than of those ranked 51 to 500, now that the log holds package files alone? Of the two briefs left waiting, this one bears on a released article whose main reading isn't established. One search found no study of downloads by version and rank; no result was opened. Next in order is P-0061's brief.
+
 ### Checkpoint, 29 December 2026: Project Zero's shorter deadlines (LH074)
 
 [LH074's brief](studies/LH074/brief.md) is fixed, from P-0037: does a larger share of Project Zero's reports get fixed within 60 days once its deadline falls from 90 days to 60 on 2 February 2027? It was the only one of the three briefs waiting whose question has a dated change ahead. The dates come from Project Zero's own Reporting Transparency pages, so its bug tracker isn't needed. A review of the field published in November, and one 2010 abstract, were read for the design; neither isolates a deadline's length, and two searches found no independent study that does. Next in order are the briefs for P-0085 and P-0061.
