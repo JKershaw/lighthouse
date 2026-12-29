@@ -36,13 +36,22 @@ def need(stage):
 
 
 def split(label, items, sql, out):
-    """Ask for a batch; a result that reaches the row limit is set aside and the batch halved."""
-    rows = c.ask(label, sql(items) + f' LIMIT {CAP}', f'{out}.csv')
-    if len(rows) < CAP:
-        return rows
-    os.replace(os.path.join(c.DATA, f'{out}.csv'), os.path.join(c.DATA, f'{out}.capped'))
+    """Ask for a batch; a result that reaches the row limit is set aside and the batch halved, or, for one library,
+    read in pages (amendment 1). The queries are ordered, so pages don't overlap."""
+    capped = os.path.join(c.DATA, f'{out}.capped')
+    if not os.path.exists(capped):
+        rows = c.ask(label, sql(items) + f' LIMIT {CAP}', f'{out}.csv')
+        if len(rows) < CAP:
+            return rows
+        os.replace(os.path.join(c.DATA, f'{out}.csv'), capped)
     if len(items) == 1:
-        raise SystemExit(f'{label}: one library passes the row limit')
+        rows = []
+        for n in range(10):
+            page = c.ask(f'{label} page {n + 1}', sql(items) + f' LIMIT {CAP} OFFSET {n * CAP}', f'{out}_p{n + 1}.csv')
+            rows += page
+            if len(page) < CAP:
+                return rows
+        raise SystemExit(f'{label}: more than ten pages')
     h = len(items) // 2
     return split(label + 'a', items[:h], sql, out + 'a') + split(label + 'b', items[h:], sql, out + 'b')
 
