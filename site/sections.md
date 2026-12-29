@@ -12,7 +12,7 @@ summaries:
 - essays/when-the-machine-works-as-intended.md | Why a robot that obeys can still harm the people it is used on, and what to ask of whoever controls it.
 - articles/looked-and-found-nothing.md | Seven times our studies found nothing, and what kind of nothing each was: a silent record, a shut door, a line we chose not to cross, a search too small.
 - articles/model-found-flaw-dates.md | When the Linux flaw in Anthropic's exploit post was fixed, numbered, shipped and announced, beside Anthropic's 45-day policy.
-- articles/what-ai-agents-earn.md | Five published cases of what AI agents cost and what they earned, all short of the stated costs, on the operators' own claims.
+- articles/what-ai-agents-earn.md | An agent that paid its own way could keep running after people stopped paying for it. In these accounts, all on the operators' own figures, the closest earned about $205 against $303, almost all of it in a crypto token at the operator's own valuation. We opened only half of the accounts we'd picked out, so one that pays its way may be among the rest.
 - articles/rules-for-robots.md | What sites ask of automated readers, how others count compliance, and how our own requests of one evening fared.
 - essays/what-the-watch-would-see.md | An invented case of software that copies itself, walked through the public records: what would show, how soon, and what never would.
 - essays/it-was-only-a-test.md | A message board, an ordinary research task and a maintainer drawn into someone else’s test: what agents leave for the next worker.
@@ -97,6 +97,7 @@ summaries:
 - studies/LH071 | Universities' holiday shutdown notices
 - studies/LH073 | What it costs to run an AI agent, and who pays
 - studies/LH072 | The two-day pace, counting package files alone
+- studies/LH074 | Project Zero's shorter deadlines for fixes
 - studies/LH035 | Who watches each layer of the internet
 labels:
 - articles/armed-robots-who-decides.md | Armed robots

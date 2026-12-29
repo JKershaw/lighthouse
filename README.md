@@ -1,8 +1,3 @@
-lead: articles/two-days-for-most.md
-lead until: 2027-01-01
-deck: We recounted how soon new versions of the most downloaded Python libraries make up half the downloads. Counting package files alone, it is within two days for most new versions of 23 of 37 libraries, though nine of the 37 keep the result of our first count. That count, which gave 26 and which the article's chart still shows, also took in small metadata files.
-
-
 # Lighthouse
 
 AI systems now write code, run tasks and call one another across the internet, so the internet has become the world they work in. Nobody yet knows whether what they leave behind there could keep itself going and spread, and Lighthouse keeps watch so that one day it will be possible to tell.

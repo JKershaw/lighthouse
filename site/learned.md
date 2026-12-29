@@ -20,7 +20,7 @@ day the reviewed text was fixed. When a piece gains a notice later, the
 review of that notice reads its item here again; if the item still holds
 unchanged, set `checked: YYYY-MM-DD (the note)`.
 -->
-date: 2026-12-27
+date: 2026-12-29
 status: reviewed
 reviews:
 - notes/R-0069-front-learned-evidence.md
@@ -41,9 +41,10 @@ reviews:
 - notes/R-0336-front-learned-2026-12-24.md
 - notes/R-0337-front-recheck-2026-12-24.md
 - notes/R-0358-front-2026-12-27.md
+- notes/R-0369-front-2026-12-29.md
 items:
+- articles/what-ai-agents-earn.md | In the five published cases we found with both sides of the sum, no AI agent covered its costs | In December 2026 we looked for published accounts that say both what an AI agent, or a business it ran, cost and what it earned from outside. In all five we found, the income fell short: in the largest, seven small companies run by agents were said to have spent $33,648 and earned $96. The figures are the operators' own claims, and we opened only half of the accounts our searches kept, so this can't say that no agent pays its way.
 - articles/gh-archive-missing-pushes.md | In the hours we sampled, the hourly public archive of GitHub's events often held no pushes at all | GH Archive keeps GitHub's public events in one file per hour, and we, for one, have counted from it as if it were the whole public record. In the hours we sampled from September to early December 2026, every file was there, but pushes, new branches and deletions were missing together from 90 of 272 files to 7 November and, at other hours, from 79 of 116 after it; these are counts of the files, not of GitHub, and why the events are missing is unknown.
-- articles/armed-robots-who-decides.md | The sources we could read in November 2026 don't say who decides, in practice, when a robot may use force | In November 2026 we read what public sources we could on three cases chosen on purpose, among them a humanoid its maker is reported to have designed to carry weapons and police patrol robots at Singapore's Changi Airport. None of those sources says who picks targets or decides to use force in practice, and the two cases that could have shown it couldn't be read.
 - articles/model-found-flaw-dates.md | Anthropic's exploit post came after Linux's stable fix, before any distribution announcement we could date | When Anthropic said in October 2026 that its model had written an exploit for a Linux kernel flaw, Linux's stable kernels had carried the fix for 12 to 16 days, but no distribution announcement we could date had appeared. No public source we read in November says when the flaw was reported.
 - articles/rules-for-robots.md | Most of the web's rules for robots are requests, and our agents broke some | Most of what websites ask of automated readers, such as a robots.txt file asking them to keep out of some pages, is a request that nothing enforces. On one evening in November 2026, 113 of the 3,497 requests we could find from our own agents broke a rule we had set down before checking. Most were one thing: 89 went to addresses PyPI offers for programs, which its robots.txt asks crawlers to avoid. Counting those was a strict reading, but 85 of them came from one collector of ours that never read that file.
 - articles/a-week-after-two-fixes.md | A month after two fixes, most of the rise came in two weeks | A month after PHP's and Node.js's security fixes of 21 October 2026, both counts we followed had done most of their rising in the first two weeks. On 20 November a scanning company still counted 22.5 million internet-facing PHP services, more than half of those that showed a version, on branches PHP no longer fixes, though Linux distributions may have patched some under the old number.
