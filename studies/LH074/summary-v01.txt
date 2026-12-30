@@ -1,0 +1,55 @@
+page date 2026-12-22 | group: reports dated 2025-06-01 to 2026-09-08 | 112 reports, 110 usable
+states: {'fixed': 107, 'unusable': 2, 'expired': 3}
+by year page: {'current': 74, '2025': 38}
+fixed by day 60: 47 of 110 (42.7%) | by day 90: 89 of 110 (80.9%) | median day: 62
+not fixed by day 90: 21 | fixed later: 18 | never shown fixed: 3
+later fixes, days: [92, 92, 94, 95, 95, 95, 95, 95, 98, 101, 103, 103, 140, 148, 195, 199, 199, 201]
+not fixed by day 90, by vendor: {'Google': 10, 'Samsung Mobile': 1, 'Samsung Semiconductor': 1, 'Imagination': 1, 'Meta': 1, 'Microsoft': 7}
+shown unfixed, by vendor and page: {('Google', 'current'): 2, ('Google', '2025'): 1}
+
+Unusable rows: what they could change
+  both in the group unfixed by day 60 / 90: 47 of 112 (42.0%) / 89 of 112 (79.5%)
+  both fixed by day 60 / 90: 49 of 112 (43.8%) / 91 of 112 (81.2%)
+
+POST HOC 1: where the days fall
+  fixed by day  57: 39 of 110 (35.5%)
+  fixed by day  58: 40 of 110 (36.4%)
+  fixed by day  59: 41 of 110 (37.3%)
+  fixed by day  60: 47 of 110 (42.7%)
+  fixed by day  61: 48 of 110 (43.6%)
+  fixed by day  62: 60 of 110 (54.5%)
+  fixed by day  63: 62 of 110 (56.4%)
+  fixed by day  90: 89 of 110 (80.9%)
+  fixed by day  95: 97 of 110 (88.2%)
+  fixed by day 104: 101 of 110 (91.8%)
+  fixed on day 60, 61 or 62: 19 {('Apple', '2026-10-26'): 18, ('Adobe', '2025-11-17'): 1}
+
+POST HOC 2: reports are not separate events
+  batches (product and report date): 70 | largest: 14
+  distinct vendor and fix dates: 48 for 107 fixes | largest: [(('Apple', '2026-10-26'), 20), (('Microsoft', '2025-10-28'), 6), (('Samsung Mobile', '2026-10-06'), 5)]
+  by day 60, pooled share 0.427, 95% interval resampling batches 0.297 to 0.579
+  by day 90, pooled share 0.809, 95% interval resampling batches 0.696 to 0.899
+  by day 60, vendors weighted equally (14 vendors): 0.410; vendors with 5 or more reports (7): 0.535
+  by day 90, vendors weighted equally (14 vendors): 0.785; vendors with 5 or more reports (7): 0.819
+
+POST HOC 3: beside Project Zero's own figures for 2019 to 2021 (fixed bugs only, as it counted)
+  here, of fixed: by day 90 89 of 107 (83.2%); day 91 to 104 12 of 107 (11.2%); after day 104 6 of 107 (5.6%); mean 63.7 days
+  Project Zero: by day 90 294 of 346; in the grace period 34; later 18; mean 61
+
+Vendors (reports, batches, by day 60, by day 90)
+  Apple                   24   5  11  24
+  Samsung Mobile          18  15   7  17
+  Google                  16  13   3   6
+  Adobe                   16  13  10  16
+  Microsoft               12   7   1   5
+  Oracle                   5   1   5   5
+  Linux                    5   5   5   5
+  Imagination              4   2   0   3
+  FreeType                 4   3   4   4
+  Samsung Semiconductor    2   2   0   1
+  StrukturAG               1   1   1   1
+  Meta                     1   1   0   0
+  libjxl                   1   1   0   1
+  Dolby                    1   1   0   1
+
+Reports by month in the group: {'2025-06': 5, '2025-07': 3, '2025-08': 5, '2025-09': 8, '2025-10': 2, '2025-11': 8, '2025-12': 7, '2026-01': 7, '2026-02': 5, '2026-03': 5, '2026-04': 7, '2026-05': 7, '2026-06': 5, '2026-07': 7, '2026-08': 30, '2026-09': 1}

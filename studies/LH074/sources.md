@@ -19,6 +19,8 @@
 
 **Searches, 29 December 2026, standard mode:** one for research on disclosure windows and patch times, one for studies of Project Zero's deadline. Leads known only from the search tool's summary, not opened: Arora, Telang and Hao (Management Science, 2008); and a Dark Reading article on the new deadlines (https://darkreading.com/vulnerabilities-threats/google-project-zero-bug-disclosure-deadlines).
 
+**Read again for record 0.1:** S6, 2026-12-30T15:11:47Z, one-off read, HTTP 200, 56,930 bytes, SHA-256 5fd767716c359b3cf1105e0fd6e1e503b3fb7d3528735c8d7b6e75667932b64e, for its table of deadline adherence; not kept. The hash differs from 29 December's at the same length; the cause wasn't looked for.
+
 ## Instrument tests
 
 - `analyse.py --selftest`: passed, on synthetic pages: faster, slower, no clear change, too few vendors, duplicates, missing dates, "Won't Fix", an unfinished group, unusable rows, rows gone, fixes entered late, vendors already at 100 per cent, and a changed layout.
