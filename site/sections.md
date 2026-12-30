@@ -98,6 +98,8 @@ summaries:
 - studies/LH073 | What it costs to run an AI agent, and who pays
 - studies/LH072 | The two-day pace, counting package files alone
 - studies/LH074 | Project Zero's shorter deadlines for fixes
+- studies/LH075 | The two-day pace further down the rankings
+- studies/LH076 | European authorities' counts of breach notices
 - studies/LH035 | Who watches each layer of the internet
 labels:
 - articles/armed-robots-who-decides.md | Armed robots
