@@ -1,0 +1,5 @@
+# LH074 checkpoint log
+
+One dated line per read, as studies/LH074/brief.md sets out ("Fortnightly checkpoint"). Counts come from `python3 -I studies/LH074/scripts/analyse.py --read <n>`; no unfinished share is calculated here.
+
+- **30 December 2026, read 1** (Watch run 2026-12-30T141000Z-anthropic-watch; GETs at 14:12:07 and 14:12:08 UTC). Two GETs, both 200 and kept through save_body (current page 76,530 bytes, 2025 page 25,888 bytes; hashes in fetchlog.jsonl). The current page links no other year's page. Page's "Most recent update" date: 22 December 2026. Rows held: 239 references, 4 rows unusable, 1 duplicate reference; 2 closed rows carry text in place of a date ("Unknown", "N/A"). Deadline shown: 90 days on all 109 rows that show one. Rows gone or revised since the last read: none can be counted, since this is the first read. Layout changes: none to compare against yet; the parser read both pages. Groups: "90 + 30, first" (112 reports) has come of age, as the brief planned for read 1; "90 + 30, all" holds 157 reports and is not yet of age; "Full 90" and "Full 60" windows are still open. Its shares are left for LH074-record-v01 (Research).
