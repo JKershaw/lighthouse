@@ -90,7 +90,7 @@ def parse(text, page="current"):
                         "vendor": r["Reported to"], "product": r["Product"], "reported": rep, "fixed": fixed,
                         "state": state, "kind": kind, "closed_text": "" if fixed else text_fixed,
                         "due": day(r[head[4]]) if kind == "open" else None,
-                        "protected": day(r.get("First Known User Device Protected", ""))})
+                        "protected": day(re.sub(r"\s*\([^)]*\)$", "", r.get("First Known User Device Protected", "")))})  # amendment 1
     if "closed" not in kinds or len(kinds) != len(set(kinds)):
         raise ValueError("unexpected set of tables: %r" % kinds)
     return out
@@ -202,7 +202,11 @@ def primary(reads):
         res["reading"] = "inconclusive: more than one report in ten unusable or gone"
     ends = {g: in_group(last.values(), g) for g in data}
     google = {g: [r for r in rs if not r["vendor"].lower().startswith("google")] for g, rs in data.items()}
-    return {"primary": res, "unusable_or_gone": bad,
+    nearby = {}  # amendment 1: description only; the reading above is the only primary one
+    for limit in (55, 65):
+        near = {g: equal_follow_up(reads, g, limit)[0] for g in data}
+        nearby[str(limit)] = compare(near["full90"], near["full60"], limit=limit)
+    return {"primary": res, "unusable_or_gone": bad, "description_at_other_days": nearby,
             "further": {"not_a_fix_kept_as_unfixed": compare(data["full90"], data["full60"], keep=True),
                         "without_google": compare(google["full90"], google["full60"]),
                         "as_the_last_read_shows": compare(ends["full90"], ends["full60"])}}
@@ -322,6 +326,10 @@ def selftest():
     r = report([(dates[-1], rows)])
     assert dup == 1 and r["unusable"] == 1 and r["closed_text_without_a_date"] == {"WontFix": 1}
     assert r["groups"]["old_all"]["fixed_by_90"] == (0, 1) and r["groups"]["old_all"]["median_days"] is None
+    noted = parse(page_html([("closed", "N1", "A", "p", "2025-07-01", "2025-07-02", "", "2025-07-05 (a phone)")]))
+    assert noted[0]["protected"] == date(2025, 7, 5) and noted[0]["fixed"] == date(2025, 7, 2)
+    near = run(synth(30))["description_at_other_days"]
+    assert near["55"]["reading"] == "faster" and near["65"]["reading"] == "faster"
     early = report([(date(2026, 12, 22), rows)])["groups"]
     assert "fixed_by_60" not in early["full90"] and "fixed_by_90" in early["old_first"]
     good = page_html(synth(0))

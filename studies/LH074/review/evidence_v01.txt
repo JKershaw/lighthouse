@@ -1,0 +1,87 @@
+PAGES
+  current hash matches log: True | update date printed: December 22, 2026 | rows per table: [109, 88, 2]
+  2025 hash matches log: True | update date printed:  2026-03-17 | rows per table: [1, 39, 1]
+
+IRREGULAR ROWS, whole pages
+  one reference on 2 rows: [('2025', 'closed', 'Microsoft', '2025-08-014'), ('2025', 'closed', 'Microsoft', '2025-08-014')]
+  closed, no date: current Google 2026-JUN-24 'Unknown' | fix time: 'Unknown' | in group: True
+  no reference or no readable report date: 2025 open | ref given: False | vendor: '' | report date text: '' | fix time: ''
+  fix time disagrees: 2025 Google 2025-12-03 2026-03-03 dates 90 page '98' | in group: True
+  no reference or no readable report date: 2025 closed | ref given: True | vendor: 'Microsoft' | report date text: '2025-08-014' | fix time: '75'
+  no reference or no readable report date: 2025 closed | ref given: True | vendor: 'Microsoft' | report date text: '2025-08-014' | fix time: '75'
+  closed, no date: 2025 Google 2025-06-25 'N/A' | fix time: 'N/A' | in group: True
+  report dates outside their page's year: Counter({('current', 2026): 199, ('2025', 2025): 38})
+
+GROUP: reports dated 2025-06-01 to 2026-09-08
+  in group 112 | usable 110 | fixed 107 | kinds {'closed': 107, 'past deadline': 3} | pages {'current': 74, '2025': 38}
+  earliest and latest report: 2025-06-18 2026-09-03
+  day 60: 47/110 = 42.73% | day 90: 89/110 = 80.91%
+  55th and 56th of 110: 62 62 | late fixes: [92, 92, 94, 95, 95, 95, 95, 95, 98, 101, 103, 103, 140, 148, 195, 199, 199, 201] | unfixed: {'Google': 3}
+  not fixed by day 90, by vendor: {'Google': 10, 'Samsung Mobile': 1, 'Samsung Semiconductor': 1, 'Imagination': 1, 'Meta': 1, 'Microsoft': 7}
+  Microsoft's late days: [92, 95, 95, 95, 95, 103, 103]
+   Apple                  reports  24 batches   5 by60  11 by90  24
+   Samsung Mobile         reports  18 batches  15 by60   7 by90  17
+   Google                 reports  16 batches  13 by60   3 by90   6
+   Adobe                  reports  16 batches  13 by60  10 by90  16
+   Microsoft              reports  12 batches   7 by60   1 by90   5
+   Oracle                 reports   5 batches   1 by60   5 by90   5
+   Linux                  reports   5 batches   5 by60   5 by90   5
+   Imagination            reports   4 batches   2 by60   0 by90   3
+   FreeType               reports   4 batches   3 by60   4 by90   4
+   Samsung Semiconductor  reports   2 batches   2 by60   0 by90   1
+   StrukturAG             reports   1 batches   1 by60   1 by90   1
+   Meta                   reports   1 batches   1 by60   0 by90   0
+   libjxl                 reports   1 batches   1 by60   0 by90   1
+   Dolby                  reports   1 batches   1 by60   0 by90   1
+  batches 70 largest 14 | batches mixing vendors: 0
+
+AGE RULE, by each page's own update date
+  current: youngest 110 days; younger than 74 days: 0; than 104 days: 0
+  2025: youngest 96 days; younger than 74 days: 0; than 104 days: 4
+  2025-page reports younger than 104 days then: 4 | fixed: 4 | fixed by day 90: 1 | their fix days: [49, 95, 95, 95]
+  unfixed rows' ages at their page's date: [(104, '2025'), (277, 'current'), (280, 'current')]
+  shares without those reports: 46/106 = 43.40% | 88/106 = 83.02%
+
+LIMITS
+   neither unusable row in time 47/112 = 41.96% | 89/112 = 79.46%
+   both in time 49/112 = 43.75% | 91/112 = 81.25%
+   with the misprinted Microsoft report (75 days): 47/111 = 42.34% | 90/111 = 81.08%
+   by the page's own fix time: 47/110 = 42.73% | 88/110 = 80.00%
+   reports by month: {'2025-06': 5, '2025-07': 3, '2025-08': 5, '2025-09': 8, '2025-10': 2, '2025-11': 8, '2025-12': 7, '2026-01': 7, '2026-02': 5, '2026-03': 5, '2026-04': 7, '2026-05': 7, '2026-06': 5, '2026-07': 7, '2026-08': 30, '2026-09': 1}
+   whole pages, later months: {'2026-09': 10, '2026-10': 23, '2026-11': 32, '2026-12': 60}
+
+FIRST DEVICE PROTECTED
+  dated: 26 of 107 | days from fix: {0: 26}
+  other text in the column: {'Unknown': 80, '2025-10-28 (Samsung S24 Ultra)': 1}
+  dated, by vendor: {'Oracle': 5, 'Microsoft': 12, 'Apple': 1, 'Google': 6, 'Meta': 1, 'Dolby': 1}
+
+POST HOC READINGS
+  by day 57 39/110 = 35.45%
+  by day 58 40/110 = 36.36%
+  by day 59 41/110 = 37.27%
+  by day 60 47/110 = 42.73%
+  by day 61 48/110 = 43.64%
+  by day 62 60/110 = 54.55%
+  by day 63 62/110 = 56.36%
+  on day 60 to 62: {('Apple', '2026-10-26', 60): 6, ('Apple', '2026-10-26', 62): 12, ('Adobe', '2025-11-17', 61): 1}
+  Apple, 26 October 2026: 20 fixes; days {60: 6, 62: 12, 53: 1, 59: 1}
+  that date two days earlier: 59/110 = 53.64%
+  vendor and fix date pairs: 48 | vendor weighted: ['41.0', '78.5']
+  batch resampling, own seed 1, day 60: 0.292 to 0.578
+  batch resampling, own seed 1, day 90: 0.696 to 0.899
+  batch resampling, own seed 2, day 60: 0.292 to 0.575
+  batch resampling, own seed 2, day 90: 0.694 to 0.898
+  of fixed: by 90 89/107 = 83.18% | 91 to 104 12 | 91 to 120 12 | later than 104 6 | mean 63.66
+  Project Zero's 294/346: 84.97%
+
+FOLLOW-UP CHECKS
+  device date with a note: 2025 Samsung Mobile reported 2025-09-01 fixed 2025-10-07 column: '2025-10-28 (Samsung S24 Ultra)' | days from fix: 21
+  late fixes, Google [95, 98, 140, 195, 199, 199, 201]
+  late fixes, Meta [148]
+  late fixes, Samsung Mobile [92]
+  late fixes, Samsung Semiconductor [94]
+  late fixes, Imagination [101]
+  Apple's 26 October fixes come from 4 batches
+  the repeated reference's rows are identical: True
+  vendor weighted, vendors with 5 or more: ['53.5', '81.9']
+  reports by month, whole pages, from August 2026: {'2026-08': 30, '2026-09': 11, '2026-10': 23, '2026-11': 32, '2026-12': 60} | latest report: 2026-12-18

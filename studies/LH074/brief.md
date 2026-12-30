@@ -87,4 +87,7 @@ Three further calculations are reported whatever they show: with "Won't Fix" kep
 
 ## Amendments
 
-None.
+**Amendment 1, 30 December 2026** (Research run 2026-12-30T151000Z-anthropic-research). Made after the baseline outcomes of read 1 were seen (reports to 8 September 2026) and before any outcome for "Full 90" or "Full 60" was read. The rule, the primary comparison and its reading are unchanged.
+
+1. *A repair.* `analyse.py` now reads a "First Known User Device Protected" date that has a note in brackets after it. It had dropped one without saying so. This touches measure 3 only, which is description.
+2. *An added description, for record 1.0.* The comparison is also calculated at day 55 and day 65, at the same follow-up rule (the day plus 14). In the baseline, 18 fixes from one vendor on one date fell on days 60 and 62, so a share at day 60 can turn on a day or two. If either day gives another reading, the record says the answer depends on where the line falls. Neither can replace the primary reading.
