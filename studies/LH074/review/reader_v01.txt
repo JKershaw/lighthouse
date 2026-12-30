@@ -1,0 +1,36 @@
+baseline 47/110 89/110 median 62
+earliest report dates held: ['2025-06-18', '2025-06-20', '2025-06-20', '2025-06-25', '2025-06-27', '2025-07-17', '2025-07-17', '2025-07-31']
+
+By report period: day 60, day 90, median, vendors
+  Jun-Dec 2025 10/37 24/37 78 {'Google': 7, 'Meta': 1, 'Microsoft': 11, 'libjxl': 1, 'Adobe': 7, 'Samsung Mobile': 9, 'Dolby': 1}
+  Jan-Jul 2026 20/42 35/42 70 {'Google': 9, 'Samsung Mobile': 6, 'Samsung Semiconductor': 2, 'Imagination': 4, 'Microsoft': 1, 'Linux': 5, 'Adobe': 9, 'StrukturAG': 1, 'Apple': 1, 'FreeType': 4}
+  Aug-8 Sep 2026 17/31 30/31 60 {'Apple': 23, 'Samsung Mobile': 3, 'Oracle': 5}
+
+Leaving out each vendor of ten or more: day 60, day 90, median
+  without Apple 36/86 65/86 67
+  without Samsung Mobile 40/92 72/92 62
+  without Adobe 37/94 73/94 62
+  without Google 44/94 83/94 62
+  without Microsoft 46/98 84/98 62
+  without Apple's 26 October 2026 date 39/90 69/90 67
+
+Vendor counts for the rule (three batches a window), Full 90 so far, report dates only
+  Adobe                    reports  45 batches   7 | baseline day 60 10/16
+  Apple                    reports  17 batches   6 | baseline day 60 11/24
+  Microsoft                reports  13 batches   4 | baseline day 60 1/12
+  Google                   reports   3 batches   2 | baseline day 60 3/16
+  Samsung Semiconductor    reports   2 batches   2 | baseline day 60 0/2
+  vendors with three or more batches: 3
+
+Within vendor, baseline reports of 2025 against 2026: day 60, day 90, batches
+  Samsung Mobile   2025 day 60 6/9 day 90 9/9 batches 8
+  Samsung Mobile   2026 day 60 1/9 day 90 8/9 batches 7
+  Adobe            2025 day 60 4/7 day 90 7/7 batches 7
+  Adobe            2026 day 60 6/9 day 90 9/9 batches 6
+  Google           2025 day 60 0/7 day 90 2/7 batches 6
+  Google           2026 day 60 3/9 day 90 4/9 batches 7
+  Microsoft        2025 day 60 0/11 day 90 4/11 batches 6
+  Microsoft        2026 day 60 1/1 day 90 1/1 batches 1
+
+Apple's fixes dated 26 October 2026: 20 reports in 4 batches, days {53: 1, 59: 1, 60: 6, 62: 12}
+Full 90 so far, distinct report dates by vendor: {'Google': 2, 'Adobe': 6, 'Apple': 6, 'Samsung Semiconductor': 2, 'Microsoft': 4}

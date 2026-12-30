@@ -128,14 +128,15 @@ def median_days(rows):
     return m if m is not None and m < 10**6 else None
 
 
-def batches(rows):
+def batches(rows, weekly=False):
+    """By product and report date or, weekly (amendment 2), by calendar week of the report, Monday first."""
     b = collections.defaultdict(list)
     for r in rows:
-        b[(r["product"], r["reported"])].append(r)
+        b[r["reported"].isocalendar()[:2] if weekly else (r["product"], r["reported"])].append(r)
     return list(b.values())
 
 
-def compare(a, b, limit=60, keep=False, reps=10000, seed=74):
+def compare(a, b, limit=60, keep=False, reps=10000, seed=74, weekly=False):
     """Mean over shared vendors of (share of b fixed by the limit) - (share of a)."""
     def by_vendor(rows):
         v = collections.defaultdict(list)
@@ -143,14 +144,14 @@ def compare(a, b, limit=60, keep=False, reps=10000, seed=74):
             v[r["vendor"]].append(r)
         return v
     va, vb = by_vendor(a), by_vendor(b)
-    vendors = sorted(v for v in va if v in vb and min(len(batches(va[v])), len(batches(vb[v]))) >= 3)
+    vendors = sorted(v for v in va if v in vb and min(len(batches(va[v], weekly)), len(batches(vb[v], weekly))) >= 3)
     if len(vendors) < 3:
         return {"vendors": vendors, "reading": "inconclusive: fewer than three shared vendors"}
     s = lambda rows: (lambda f, n: f / n)(*share(rows, limit, True))
     diff = {v: s(vb[v]) - s(va[v]) for v in vendors}
     est = sum(diff.values()) / len(diff)
     rng, boot = random.Random(seed), []
-    ba, bb = {v: batches(va[v]) for v in vendors}, {v: batches(vb[v]) for v in vendors}
+    ba, bb = {v: batches(va[v], weekly) for v in vendors}, {v: batches(vb[v], weekly) for v in vendors}
     draw = lambda bs: [r for x in rng.choices(bs, k=len(bs)) for r in x]
     for _ in range(reps):
         boot.append(sum(s(draw(bb[v])) - s(draw(ba[v])) for v in vendors) / len(vendors))
@@ -204,9 +205,13 @@ def primary(reads):
     google = {g: [r for r in rs if not r["vendor"].lower().startswith("google")] for g, rs in data.items()}
     nearby = {}  # amendment 1: description only; the reading above is the only primary one
     for limit in (55, 65):
+        if reads[-1][0] < GROUPS["full60"][1] + timedelta(days=limit + LAG):
+            nearby[str(limit)] = "group not yet of age"
+            continue
         near = {g: equal_follow_up(reads, g, limit)[0] for g in data}
         nearby[str(limit)] = compare(near["full90"], near["full60"], limit=limit)
     return {"primary": res, "unusable_or_gone": bad, "description_at_other_days": nearby,
+            "description_by_week": compare(data["full90"], data["full60"], weekly=True),
             "further": {"not_a_fix_kept_as_unfixed": compare(data["full90"], data["full60"], keep=True),
                         "without_google": compare(google["full90"], google["full60"]),
                         "as_the_last_read_shows": compare(ends["full90"], ends["full60"])}}
@@ -330,6 +335,11 @@ def selftest():
     assert noted[0]["protected"] == date(2025, 7, 5) and noted[0]["fixed"] == date(2025, 7, 2)
     near = run(synth(30))["description_at_other_days"]
     assert near["55"]["reading"] == "faster" and near["65"]["reading"] == "faster"
+    assert run(synth(30))["description_by_week"]["reading"] == "faster"
+    two = [dict(vendor="A", product=p, reported=date(2026, 8, d)) for p, d in (("p", 25), ("q", 27), ("p", 31))]
+    assert (len(batches(two)), len(batches(two, True))) == (3, 2)
+    young = [shown(synth(30), d) for d in dates if d <= date(2027, 6, 22)] + [shown(synth(30), date(2027, 7, 7))]
+    assert report(young)["description_at_other_days"]["65"] == "group not yet of age"
     early = report([(date(2026, 12, 22), rows)])["groups"]
     assert "fixed_by_60" not in early["full90"] and "fixed_by_90" in early["old_first"]
     good = page_html(synth(0))

@@ -102,6 +102,10 @@ Each answer says what its record's current Answer and In short say, at the same 
 
 ## Next
 
+### Checkpoint, 30 December 2026: fixes before Project Zero's change (LH074)
+
+[LH074's record](studies/LH074/LH074.md), version 0.1, describes the time before the deadline changes: 47 of 110 usable reports fixed within 60 days and 89 within 90. It's background, not the group the comparison will use. Three options were compared. Continuing costs little and can't be hurried, since the reads follow the calendar to July. Repairing the measure was worth doing at once: 20 of Apple's fixes share one date, 12 of them on day 62, so two amendments add the comparison at days 55 and 65 and with reports grouped by week, as description, before any compared outcome is read. Another outward question was ready: P-0061, now [LH076](studies/LH076/brief.md), which asks how many European authorities publish monthly counts of breach notices before asking what those counts show. No further literature was searched for LH074.
+
 ### Checkpoint, 29 December 2026: the step down Python's rankings (LH075)
 
 [LH075's brief](studies/LH075/brief.md) is fixed, from P-0085: among libraries that released between 13 October and 25 November 2026, do fewer of those ranked 501 to 5,000 pass half of their downloads within two days than of those ranked 51 to 500, now that the log holds package files alone? Of the two briefs left waiting, this one bears on a released article whose main reading isn't established. One search found no study of downloads by version and rank; no result was opened. The study then stopped at its own check on release dates, 94.8 per cent where 95 was needed, before any share was read. The misses are mostly releases the comparison table lacks, and the next horizon gate decides whether the check may be changed. Next in order is P-0061's brief.
