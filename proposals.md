@@ -130,7 +130,8 @@ Rewritten by the sweep of 29 December 2026 ([sweep file](notes/horizon/2026-12-2
 - Why: breach notifications are a channel where organisations, not vendors, say what attacked them; a regulator's count of notifications that name an AI agent would be a non-vendor series for the activity strand, beside LH055's vendor accounts. What the notifying organisation says is its claim, unverified by the authority.
 - Cost: a desk ledger: the AEPD's own pages, and the published statements and annual reports of a fixed list of data-protection and cyber authorities (for example the ICO, CNIL, the Dutch AP, the EDPB) for any statement or count naming AI agents as the means, at most 15 documents, one gated one-off read each.
 - Research safety (for the gate): proceed; no attempt to identify the notifying organisation or anyone the AEPD leaves unnamed (the line on re-identification); no claim in Lighthouse's voice that an attack happened.
-- Next step: the census of 31 authorities (row LH076-census, for Watch, by 22 January 2027).
+- Outcome, 31 December 2026: the census found one monthly series, Spain's, where four were needed, so LH076 stopped before comparing anything ([record](studies/LH076/LH076.md)). A better search is P-0086.
+- Next step: the record's reviews.
 - Note, 22 December 2026 (horizon sweep; [scout 7](notes/horizon/2026-12-22T1210Z/scout-7-wildcard.md), rows 16 to 18): JPCERT/CC (15 October) and the vendor GMO (19 October) rest an AI attribution on files found on attackers' servers; Macnica (7 October) says no log or trace establishes AI use. A brief should code where the evidence came from (the attacker's side, the victim's telemetry, or not stated).
 - Revised, 29 December 2026 ([scout 6](notes/horizon/2026-12-29T1210Z/scout-6-policy.md), [follow-up pass](notes/horizon/2026-12-29T1210Z/followup-pass.md)): a second regulator, and counts. The Dutch authority says it was notified in November of a "clearly AI-driven" attack using AI agents (17 December). Between 15 and 18 December the Dutch, Swedish, Spanish and (by a secondary account) Austrian authorities reported steep rises in breach notifications and linked them, with differing strength, to AI. None read says how it can tell. Spain warned in October that counts alone don't show breaches rose in proportion, since one supplier's breach can be reported by many clients. Sweden says separate incidents are rising too, with no count.
 - Proposed scope, 29 December 2026, taking in P-0077: **what do public authorities' own monthly counts of breaches and incidents show since January 2025, and what does each say its AI attribution rests on?** A fixed list of authorities chosen for publishing a dated series, not for a reported rise, with those that report none kept in. For each: the unit, the cause fields, whether many clients of one supplier are separated, any change in reporting rules, and the AI wording with its stated basis. Description only: a rise in notices can't show AI caused it. The figures in scout 6's log and Estonia's two months are prior knowledge. About $12 with reviews; pages persist, so not urgent. Safety: proceed; public totals only, and no attempt to identify an organisation an authority leaves unnamed.
@@ -850,6 +851,17 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Cost: small.
 - Next step: a cohort and a window chosen before reading.
 - LH046 (8 November 2026, record 0.1, unreviewed) measured the whole feed hour by hour: from September many hours hold no pushes, and in January to August the non-push types thinned. A cohort study would have to choose hours where the relevant types are present; LH046's data/files.csv says which sampled hours those are.
+
+### P-0086 Which European data-protection authorities publish monthly counts of breach notices, read from their own sites rather than through a search tool?
+
+- Kind: repair (of [LH076](studies/LH076/LH076.md)'s census, for the shared-internet cost investigation). Priority: normal, for the gate to settle. Status: backlog, not yet gated; drawn up 31 December 2026 by the Research run 2026-12-31T151000Z-anthropic-research.
+- Source: LH076's stop. Its searches found one monthly series of 31 (Spain), but 19 per cent of the results of its site-limited searches were on the site asked for, nine authorities had no result on their listed domain, and six couldn't be read.
+- Why: whether breach notices rose in autumn 2026, and what authorities' links to AI rest on, can only be compared where monthly counts exist. The first count of those couldn't tell "doesn't publish" from "the search didn't return it".
+- Design: the same 31, each entered at its own home page or site map, following links to statistics, reports and news under a fixed limit of requests. The class rules of LH076 stand, with a second coder from the start and the spending stop enforced by splitting the frame into batches. A pilot on five authorities first, with a stop if site maps don't lead to statistics pages. Not blind: the writer knows LH076's codes.
+- Limits: Denmark's figures and France's dataset were closed to our readers by robots rules or a failed robots.txt on 31 December; if they still are, that is the finding for those two, and nothing works around it.
+- Cost: about $10 with reviews for the census alone; the comparison would be a second brief. Nothing expires.
+- Research safety (for the gate): proceed; public totals and authorities' own words only.
+- Next step: the gate.
 
 ## Leads from sweeps
 
