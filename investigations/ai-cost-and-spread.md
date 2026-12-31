@@ -25,6 +25,7 @@ studies:
 - studies/LH071/brief.md
 - studies/LH073/LH073.md
 - studies/LH073/brief.md
+- studies/LH076/LH076.md
 - studies/LH076/brief.md
 pieces:
 - articles/gh-archive-missing-pushes.md
@@ -125,7 +126,7 @@ No report read so far describes AI activity sustaining or spreading itself outsi
 
 11. **Who pays to keep an agent running, from 26 December 2026.** [The brief](../studies/LH073/brief.md) fixes twelve searches and a cap on pages, then asks what published accounts say an AI agent cost, earned from outside or took, and whether any gives both sides for the same agent and period. Reports of stolen AI access being used are read and counted apart. The accounts we'd already seen stay outside the counts. Collected in one run on 27 December. Its [record](../studies/LH073/LH073.md), version 0.3, is told in [an article](../articles/what-ai-agents-earn.md): five cases, from four sources, give both a cost and an outside income, and all five fall short; seven reported cases of stolen AI access name a victim as billed, exposed to the cost or harmed, and none says who finally paid. None says whether the stolen use fed further attacks, though three reports we already knew of, kept outside the count, do speak to that. These counts say what gets published, not whether an agent can pay its way. The study rests.
 
-12. **Authorities' breach counts and their link to AI, from 30 December 2026.** [The brief](../studies/LH076/brief.md) starts from the 31 members of the European Data Protection Board and asks how many publish monthly counts of the breach notices they receive. If at least four are found, it compares autumn 2026 with autumn 2025 for each and records what each says its link to AI rests on; if not, it stops there. A rise in notices can't show that AI caused it. Nothing has been measured yet; the first part is due by 22 January 2027.
+12. **Authorities' breach counts and their link to AI, 30 to 31 December 2026; stopped.** Several European data-protection authorities said in December that reports of data breaches were rising steeply, and linked the rise to AI. We looked for monthly counts that would let anyone check a rise, and found them at one of 31 authorities, Spain's ([record](../studies/LH076/LH076.md), version 0.1, reviewed). By our own rules the search should have stopped before it reached Spain, which we already knew of. There may well be more: most search results came from other sites, perhaps because of how we asked. Few pages were opened, six authorities couldn't be read, and the planned second check wasn't made. Four were needed to go on, so no months were compared, and nothing here says whether reports rose or whether AI had a part. A better search, and a reading of what the authorities say their link to AI rests on, are proposed, not started.
 
 Each becomes a study with its own brief. The first four were all started on 8 November 2026 ([how](../notes/ai-cost-and-spread-page-history.md)). Lab evaluations are read as context for what to look for, not measured.
 
