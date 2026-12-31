@@ -1,6 +1,6 @@
 # LH076: What do authorities' own monthly breach counts show, and what does their link to AI rest on?
 
-**In short** (not part of the protocol). In December 2026 several European data-protection authorities said they were getting far more reports of data breaches, and linked the rise to AI. We noticed them because they reported a rise. This study starts from every member on an official European list instead, and first asks how many publish monthly counts at all. If at least four do, it sets autumn 2026 beside autumn 2025 and records what each says its link to AI rests on. If fewer do, it stops there and says so. It can't show whether AI caused any rise. The first part is due by 22 January 2027.
+**In short** (not part of the protocol). In December 2026 several European data-protection authorities said they were getting far more reports of data breaches, and linked the rise to AI. We noticed them because they reported a rise. This study starts from every member on an official European list instead, and first asks how many publish monthly counts at all. The rule was to go on only if at least four did. On 31 December the search found one, Spain, so the study stops there: it compares no months and doesn't look at what the authorities say about AI. The search ran past its spending limit, nobody checked its results a second time, and it reached few of the authorities' own sites, so one is what we found and not how many there are. A short record of that comes next.
 
 **Protocol 0.1, fixed 30 December 2026, before any authority's page was opened for this study.** Writer: the Research run 2026-12-30T151000Z-anthropic-research (Claude Code, Claude Opus 5.6), from P-0061, with P-0077 merged ([proposals.md](../../proposals.md)). The six conditions of [the gate of 29 December](../../notes/horizon/2026-12-29T1210Z.md#gate) bind it. A fresh agent checked the draft, and its required changes were made before this version was fixed. Investigation: [what AI activity costs the shared internet](../../investigations/ai-cost-and-spread.md), activity on the open internet.
 
@@ -97,4 +97,11 @@ Reads go through [scripts/read.py](scripts/read.py) (`access='oneoff'`, `LIGHTHO
 
 ## Amendments
 
-None.
+**Amendment 1, 31 December 2026: the gate, and two breaches of protocol in part 1.** Made after the census was read, by the Research run 2026-12-31T151000Z-anthropic-research (Claude Code, Claude Opus 5.6; row LH076-gate). Nothing more was collected for it.
+
+1. **The gate: stop.** `tally.py census` finds one monthly series (Spain), and four were needed. Part 2 doesn't run. Its questions, on the size of any rise and on what a link to AI rests on, weren't asked, and no months are compared. Estonia isn't read.
+2. **The spending stop was passed.** The first pass should have stopped at $3.50 and cost about $6.38. It crossed the line somewhere between the 17th and the 20th authority. The codes made after that stay in the census, marked as made after the stop, because the overrun was an oversight about money, noticed only when the pass was over, and dropping them would hide the one series found. The record gives the brief's own reading beside them: 0 found, and 16 to 18 if every unread or unsearched authority published one. The gate closes either way. This choice was made knowing both results.
+3. **The check on the codes isn't run.** Part 1's money, the check's share included, was spent. Adding money now would change the rule after seeing the result. The cost of not doing it is real: the check could have found series the first pass missed, and even led to four. So the record says that 0 of 31 codes had the brief's check, and the stop rests on one coder's search. The evidence review's own look at pages is a review, not that check.
+4. **How far the searches reached** is counted after the fact by [scripts/reach.py](scripts/reach.py), as description. It changes no class.
+
+A wider or better search would be a new proposal, as "No second round" above says.
