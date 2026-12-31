@@ -852,16 +852,17 @@ Earlier: ranked by the sweep of 20 November 2026 (scientific value, decision rel
 - Next step: a cohort and a window chosen before reading.
 - LH046 (8 November 2026, record 0.1, unreviewed) measured the whole feed hour by hour: from September many hours hold no pushes, and in January to August the non-push types thinned. A cohort study would have to choose hours where the relevant types are present; LH046's data/files.csv says which sampled hours those are.
 
-### P-0086 Which European data-protection authorities publish monthly counts of breach notices, read from their own sites rather than through a search tool?
+### P-0086 Can we find which European data-protection authorities publish monthly counts of breach notices, and what do those that link a rise to AI say it rests on?
 
-- Kind: repair (of [LH076](studies/LH076/LH076.md)'s census, for the shared-internet cost investigation). Priority: normal, for the gate to settle. Status: backlog, not yet gated; drawn up 31 December 2026 by the Research run 2026-12-31T151000Z-anthropic-research.
-- Source: LH076's stop. Its searches found one monthly series of 31 (Spain), but 19 per cent of the results of its site-limited searches were on the site asked for, nine authorities had no result on their listed domain (two of them came up at another address of their own), and six couldn't be read.
-- Why: whether breach notices rose in autumn 2026, and what authorities' links to AI rest on, can only be compared where monthly counts exist. The first count of those couldn't tell "doesn't publish" from "the search didn't return it".
-- Design: the same 31, each entered at its own home page or site map, following links to statistics, reports and news under a fixed limit of requests. The class rules of LH076 stand, with a rule added for pages that are found but judged from their title or date not worth opening (LH076's classes didn't cover Ireland and Slovakia), a second coder from the start and the spending stop enforced by splitting the frame into batches. A pilot on five authorities first, with a stop if site maps don't lead to statistics pages. Not blind: the writer knows LH076's codes.
-- Limits: Denmark's figures and France's dataset were closed to our readers by robots rules or a failed robots.txt on 31 December; if they still are, that is the finding for those two, and nothing works around it. France's file also leaves out the latest three months.
-- Cost: about $10 with reviews for the census alone; the comparison would be a second brief. Nothing expires.
+- Kind: repair (of [LH076](studies/LH076/LH076.md)'s census, for the shared-internet cost investigation). Priority: normal, for the gate to settle. Status: backlog, not yet gated; drawn up 31 December 2026 by the Research run 2026-12-31T151000Z-anthropic-research, and revised the same day after the [reader review](notes/R-0375-lh076-v01-reader.md).
+- Source: LH076's stop. It found one monthly series of 31 (Spain). Of the results of searches that asked for one domain with `site:` in the query, 19 per cent were on it, and the search tool's own domain setting isn't recorded as used. Few pages were opened, and six authorities couldn't be read.
+- Two parts, which don't need each other. The gate may take either.
+  - **(a) What the link to AI rests on.** Read the December 2026 statements of the authorities already known to have made one, and code the wording and the basis given, by LH076's unused rules for part 2. Chosen because they made the claim, so it says nothing about authorities in general. It can say what basis is given, not whether AI caused a rise. About $4 with reviews. This is the part closest to the charter's question.
+  - **(b) A pilot of two ways to search,** on the same five authorities: a search with the tool's domain setting on, and a walk from the authority's home page. Spain is one, as a known positive, and Norway another, because secondary reports cite monthly figures in a December release. Stop if neither way finds Spain's series. A full census needs a second gate.
+- For (b): LH076's class rules stand, with a rule added for pages found but judged not worth opening, a second coder from the start, all allowed pages used or a reason logged, and the spending stop enforced by working in batches. Not blind: the writer knows LH076's codes.
+- Limits: Denmark's figures and France's dataset were closed to our readers by robots rules or a failed robots.txt on 31 December; if they still are, that is the finding for those two, and nothing works around it. France's file also leaves out the latest three months. Even a full set of counts can't tell more breaches from more reporting, or from one supplier's many clients.
 - Research safety (for the gate): proceed; public totals and authorities' own words only.
-- Next step: the gate.
+- Next step: the gate. Nothing expires.
 
 ## Leads from sweeps
 
