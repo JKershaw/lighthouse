@@ -44,6 +44,10 @@ Row LH076-census, Watch run 2026-12-31T141000Z-anthropic-watch, under protocol 0
    - Germany's first request failed with a connection error, but another page on its host loaded, so it is not coded unreadable.
    - The EDPS page was requested without the ":443" in its search-result address.
 
+## Correction, 31 December 2026, after the evidence review
+
+Spain holds 23 months, not 22. Its index does list September 2025, at an address spelt "informes-brechas" where the others have "informe-brechas", and the two reports opened print a total for all 23 months between them ([R-0374](../../../notes/R-0374-lh076-v01-evidence.md)). `census.csv` is corrected. The class, the tally and the gate don't change.
+
 ## What was not checked
 
 - Every code. No second agent has opened the pages behind them.
