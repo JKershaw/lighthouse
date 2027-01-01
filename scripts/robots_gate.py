@@ -20,6 +20,10 @@ RFC 9309 handling of the robots.txt fetch: up to 512 KiB, complete lines only; r
 (urllib follows them; RFC 9309 asks for at least five); HTTP 4xx means no rules (allowed); 5xx,
 a network failure or a body cut at the limit means the URL is not fetched in this run (treated as
 disallowed, and recorded so the reading is "not fetched", never a negative).
+
+stop_at_walls=True (--stop-at-walls) is for horizon sweeps only (gate of 1 January 2027, P-0023): a
+robots.txt that answers 401, 403 or 429 is treated as a wall and the URL isn't fetched. It is off by
+default, and studies' collectors don't use it; changing their rule is the keeper's to decide.
 """
 import hashlib
 import os
@@ -32,13 +36,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import robots_rules  # noqa: E402
 
 LIMIT = 512 * 1024
+WALLS = (401, 403, 429)
 
 
 class RobotsGate:
-    def __init__(self, user_agent, provider="env", timeout=30, access="recurring"):
+    def __init__(self, user_agent, provider="env", timeout=30, access="recurring", stop_at_walls=False):
         if access not in robots_rules.ACCESS:
             raise ValueError("access must be one of %s" % (robots_rules.ACCESS,))
         self.access = access
+        self.stop_at_walls = stop_at_walls
         self.ua = user_agent
         self.provider = robots_rules.provider_from_env() if provider == "env" else provider
         self.timeout = timeout
@@ -75,6 +81,9 @@ class RobotsGate:
         if st == "error" or (isinstance(st, int) and st >= 500):
             info["reason"] = "robots.txt unreachable; not fetched in this run"
             return False, info
+        if self.stop_at_walls and st in WALLS:
+            info["reason"] = "robots.txt answered %d: a wall; not fetched (--stop-at-walls)" % st
+            return False, info
         if isinstance(st, int) and 400 <= st < 500:
             info["reason"] = "robots.txt answered %d: no rules" % st
             info.update(keep_body=True, keep_reason="robots.txt answered %d: no rules" % st)
@@ -99,21 +108,23 @@ class RobotsGate:
         st = rec.get("status")
         if st == "error" or (isinstance(st, int) and st >= 500) or rec.get("truncated"):
             return False, "robots.txt unreadable in this run; not kept"
+        if self.stop_at_walls and st in WALLS:
+            return False, "robots.txt answered %d: a wall; not kept" % st
         if isinstance(st, int) and 400 <= st < 500:
             return True, "robots.txt answered %d: no rules" % st
         return robots_rules.may_keep(rec["body"], url)
 
 
 if __name__ == "__main__":
-    # python3 -I scripts/robots_gate.py [--oneoff] <url> [<url> ...]: may each URL be fetched now, and may its
+    # python3 -I scripts/robots_gate.py [--oneoff] [--stop-at-walls] <url> [<url> ...]: may each URL be fetched now, and may its
     # body be kept? (reads each host's robots.txt once)
     import json
     args = sys.argv[1:]
     access = "oneoff" if "--oneoff" in args else "recurring"
     gate = RobotsGate("Mozilla/5.0 (compatible; Lighthouse-research/1.0; +https://lighthouse.harbour.cat)",
-                      access=access)
+                      access=access, stop_at_walls="--stop-at-walls" in args)
     worst = 0
-    for u in [a for a in args if a != "--oneoff"]:
+    for u in [a for a in args if a not in ("--oneoff", "--stop-at-walls")]:
         ok, info = gate.check(u)
         print(json.dumps({"url": u, "allowed": ok, **info}))
         worst = worst or (0 if ok else 2)

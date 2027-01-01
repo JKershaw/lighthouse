@@ -36,7 +36,7 @@ Each scout has standing sources and a brief for its own searching. A sweep may a
 
 ## Source access
 
-Use scripts/robots_gate.py in default (recurring, strict) mode immediately before every fetch, including links and search results discovered mid-task. Log its answer beside each opened page. The driving session gates every URL logged as opened before integrating scout logs. Report refusals as "refused under the strict rule"; a study's targeted one-off read uses `--oneoff` under its separate rules.
+Use scripts/robots_gate.py in default (recurring, strict) mode with `--stop-at-walls` immediately before every fetch, including links and search results discovered mid-task. Log its answer beside each opened page. The driving session gates every URL logged as opened before integrating scout logs. Report refusals as "refused under the strict rule"; a study's targeted one-off read uses `--oneoff` under its separate rules.
 
 For NANOG, targeted reads of lists.nanog.org are permitted only under the strict gate, with no source body retained in the repository. Do not read mailman.nanog.org.
 
