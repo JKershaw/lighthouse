@@ -1,0 +1,56 @@
+releases {'top 50': 116, '51-500': 876, '501-5,000': 1254} | any day 1 or 2 missing: 0
+gap days: []
+library-days with no rows: 0
+primary: top 50 9/23; 51-500 26/208; 501-5,000 40/344 | 39.1 (21.7 to 60.9), 12.5 (8.2 to 17.3), 11.6 (8.4 to 15.1) | 51-500 less 501-5,000 0.9 (-4.8 to 6.6) no step of 10+ | top 50 less 51-500 26.6 (7.3 to 47.9) | top 50 less 501-5,000 27.5 (7.8 to 48.4)
+check 1: top 50 9/23; 51-500 20/172; 501-5,000 38/336 | 51-500 less 501-5,000 0.3 (-5.3 to 6.2) no step of 10+
+check 2: top 50 9/23; 51-500 24/203; 501-5,000 34/330 | 51-500 less 501-5,000 1.5 (-4.0 to 7.0) no step of 10+
+check 3: top 50 9/23; 51-500 23/208; 501-5,000 39/344 | 51-500 less 501-5,000 -0.3 (-5.7 to 5.2) no step of 10+
+check 4a: top 50 11/23; 51-500 38/208; 501-5,000 50/344 | 51-500 less 501-5,000 3.7 (-2.5 to 10.2) not settled
+check 4b: top 50 4/23; 51-500 14/208; 501-5,000 33/344 | 51-500 less 501-5,000 -2.9 (-7.5 to 1.8) no step of 10+
+check 5: top 50 7/15; 51-500 23/174; 501-5,000 28/263 | 46.7 (20.0 to 73.3), 13.2 (8.6 to 18.4), 10.6 (7.2 to 14.4) | 51-500 less 501-5,000 2.6 (-3.7 to 8.9) no step of 10+ | top 50 less 51-500 33.4 (7.4 to 59.0) | top 50 less 501-5,000 36.0 (10.5 to 61.9)
+not confirmed (post hoc): top 50 2/8; 51-500 3/34; 501-5,000 12/81 | 51-500 less 501-5,000 -6.0 (-17.6 to 6.5) no step of 10+
+second 1, eve share {'top 50': (0.5716, 18), '51-500': (0.4473, 177), '501-5,000': (0.4141, 303)} A less B 0.0332 (-0.0337 to 0.0925)
+second 2, day 2 over eve {'top 50': (0.7608, 9), '51-500': (0.6399, 75), '501-5,000': (0.5226, 122)} A less B 0.1173 (0.0122 to 0.2752)
+top 50: 116 releases, 12 reached half; median day-1 share 42.2; one release 12 of 23; most releases by one library 28; LH011 22, LH014 0
+51-500: 876 releases, 77 reached half; median day-1 share 27.8; one release 89 of 208; most releases by one library 78; LH011 1, LH014 36
+501-5,000: 1254 releases, 190 reached half; median day-1 share 17.2; one release 146 of 344; most releases by one library 78; LH011 0, LH014 8
+
+FAULT SEARCH, all post hoc
+shares over the days after release, libraries (median of medians); same releases at each day are those with that day read
+  top 50 d0 14.5 d1 41.1 d2 37.4 d3 37.5 d5 38.0 d7 42.5 d10 41.1 d14 45.2 (20 libraries)
+  51-500 d0 10.2 d1 28.1 d2 28.6 d3 28.4 d5 28.8 d7 28.4 d10 33.1 d14 32.4 (191 libraries)
+  501-5,000 d0 5.5 d1 17.4 d2 16.8 d3 18.2 d5 19.8 d7 21.3 d10 24.9 d14 24.8 (318 libraries)
+the published 26/37, 25/52 and 9/35 again: [(26, 37), (25, 52), (9, 35)]
+  top 50, 18 libraries releasing in both: passed 11 then, 6 now; median day-1 share 54.9 then, 41.0 now; median change -10.4 points, lower in 17
+  51-500, 31 libraries releasing in both: passed 14 then, 5 now; median day-1 share 47.3 then, 32.2 now; median change -9.5 points, lower in 25
+  501-5,000, 5 libraries releasing in both: passed 1 then, 1 now; median day-1 share 34.6 then, 25.1 now; median change -8.7 points, lower in 3
+shortfall: eve share, and eve less day-2 share, median library, points
+  published top 50: eve 61.8 (26), shortfall 3.7, ratio where eve at least half 0.91 (17)
+  published 51-500: eve 50.5 (33), shortfall 5.2, ratio where eve at least half 0.88 (17)
+  published 501-5,000: eve 31.2 (21), shortfall 3.0, ratio where eve at least half 0.82 (9)
+  LH075 top 50: eve 57.2 (18), shortfall 12.5, ratio where eve at least half 0.76 (9)
+  LH075 51-500: eve 44.7 (177), shortfall 11.2, ratio where eve at least half 0.64 (75)
+  LH075 501-5,000: eve 41.4 (303), shortfall 14.1, ratio where eve at least half 0.52 (122)
+published releases whose days 1 and 2 are both after 24 August, when the log already held package files alone
+  top 50: 22 releases, 5 reached half; 4 of 9 libraries; of the 9 with earlier releases, 5 passed on those and 4 on these; in 9 with earlier ones, median day-1 share 50.9 before, 48.0 after, median change -1.6
+  51-500: 23 releases, 2 reached half; 2 of 18 libraries; of the 16 with earlier releases, 5 passed on those and 1 on these; in 16 with earlier ones, median day-1 share 30.2 before, 21.6 after, median change -5.0
+  501-5,000: 3 releases, 1 reached half; 1 of 3 libraries; of the 3 with earlier releases, 2 passed on those and 1 on these; in 3 with earlier ones, median day-1 share 82.6 before, 19.4 after, median change -36.6
+share of the newest version or later, Tuesday 18 August against Tuesday 25 August, published counts, libraries with no release 4 to 25 August
+  top 50: 7 libraries, median 60.7 then 56.3, median change -3.9, lower in 6
+  51-500: 7 libraries, median 44.4 then 36.5, median change -1.9, lower in 4
+  501-5,000: 3 libraries, median 32.1 then 23.7, median change 3.6, lower in 1
+volume: requests a day over the 50 days read, against the September ranking over 30, by library
+  top 50: median 1.30, 5th and 95th centile 1.04 and 1.44
+  51-500: median 1.21, 5th and 95th centile 1.00 and 1.63
+  501-5,000: median 1.21, 5th and 95th centile 0.66 and 1.88
+largest single-day fall of the pooled total from the day a week before: 0.89
+pre-releases: releasing libraries with a pre-release first logged 1 September to 30 November, and the pass rate without them
+  without them: top 50 9/21; 51-500 22/176; 501-5,000 39/293 | 51-500 less 501-5,000 -0.8 (-7.0 to 5.7) no step of 10+
+releases overtaken by a later one on day 1 or 2 count the later one too; first release only of each library:
+  first release only: top 50 9/23; 51-500 28/208; 501-5,000 45/344 | 51-500 less 501-5,000 0.4 (-5.4 to 6.2) no step of 10+
+  libraries with one release: top 50 8/12; 51-500 12/89; 501-5,000 19/146 | 51-500 less 501-5,000 0.5 (-8.3 to 9.7) no step of 10+
+  libraries with two or more: top 50 1/11; 51-500 14/119; 501-5,000 21/198 | 51-500 less 501-5,000 1.2 (-5.9 to 8.6) no step of 10+
+late dates: if every unconfirmed release, or every release, in 501-5,000 were dated one day late, its true days 1 and 2 would be the days read as 0 and 1
+  unconfirmed libraries only: top 50 9/23; 51-500 26/208; 501-5,000 37/344 | 51-500 less 501-5,000 1.7 (-3.7 to 7.3) no step of 10+
+  every library: top 50 9/23; 51-500 26/208; 501-5,000 33/344 | 51-500 less 501-5,000 2.9 (-2.5 to 8.5) no step of 10+
+median library day-1 share, 51-500 less 501-5,000: 10.6 points (7.2 to 13.9)
