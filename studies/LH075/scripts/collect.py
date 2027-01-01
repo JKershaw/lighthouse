@@ -7,7 +7,8 @@
   ... collect.py check      4: those days against pypi.projects (stops the study if they disagree)
   ... collect.py counts     5: requests by day and version, for libraries with a qualifying release
 
-Each stage is refused until the one before has passed. Needs `packaging`, so it is run without -I."""
+Each stage is refused until the one before has passed, except that stage 4 failed and stage 5 needs amendment 2's
+`dates_accepted` in gates.json instead (`check` stays false). Needs `packaging`, so it is run without -I."""
 import json, os, sys
 from collections import defaultdict
 import common as c
@@ -139,7 +140,7 @@ def check():
 
 
 def counts():
-    need('check')
+    need('dates_accepted')        # amendment 2, point 7; stage 4 itself stays recorded as failed
     fd = first_days()
     for b, ps in f.bands().items():
         todo = []

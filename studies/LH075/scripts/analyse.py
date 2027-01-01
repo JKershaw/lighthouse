@@ -47,6 +47,28 @@ def gap(a, b, stat, rng):
     return stat(a) - stat(b), pct(draws, .025), pct(draws, .975)
 
 
+def confirmed(rows):
+    """Amendment 2, point 4: libraries whose every release counted in the primary has the same day in data/check/."""
+    table = {}
+    for x in sorted(glob.glob(os.path.join(c.DATA, 'check', '*.csv'))):
+        for r in csv.DictReader(open(x, newline='')):
+            if f.ver(r['version']):
+                k = (r['project'], f.ver(r['version']))
+                table[k] = min(table.get(k, r['first_day']), r['first_day'])
+    ok = {}
+    for r in rows:
+        if not r['apart']:
+            ok[r['project']] = ok.get(r['project'], True) and table.get((c.norm(r['project']), f.ver(r['version']))) == r['day0']
+    return {p for p, x in ok.items() if x}
+
+
+def combined(a, b):
+    """Amendment 2, point 5: the primary's reading stands only if check 5 gives the same one."""
+    if 'inconclusive' in (a, b):
+        return 'inconclusive'
+    return a if a == b else "not settled: it depends on release dates we couldn't confirm"
+
+
 def baseline():
     for study, band in (('LH011', None), ('LH014', 'A'), ('LH014', 'B')):
         d = os.path.join(c.ROOT, 'studies', study, 'data')
@@ -106,6 +128,7 @@ def study():
         return {b: {p: most(x) for p, x in v.items()} for b, v in by.items()}
 
     def report(title, o, main=False):
+        reading = 'inconclusive'
         rng = random.Random(SEED)
         known = {b: [float(x) for x in o[b].values() if x is not None] for b in 'TAB'}
         print(f'\n{title}')
@@ -127,15 +150,26 @@ def study():
                 few = min(len(known['A']), len(known['B'])) < 60 or any(
                     sum(v is None for v in o[b].values()) > .1 * len(o[b]) for b in 'AB')
                 r = 'a step' if lo > 0 else 'the reverse' if hi < 0 else 'no step of 10 points or more' if hi < .10 else 'not settled'
-                print('  READING:', 'inconclusive' if few else r)
+                reading = 'inconclusive' if few else r
+                print('  READING:', reading)
+        return reading
 
-    report('PRIMARY: libraries whose releases mostly reached half on day 1 or day 2', outcome(), True)
+    first = report('PRIMARY: libraries whose releases mostly reached half on day 1 or day 2', outcome(), True)
     report("CHECK 1: without LH014's 160 libraries", outcome(lambda r: c.norm(r['project']) not in old))
     report('CHECK 2: without five build tools and libraries first logged after 12 April 2026',
            outcome(lambda r: c.norm(r['project']) not in NAMED_TOOLS and r['began'] <= '2026-04-12'))
     report('CHECK 3: day 2 alone', outcome(cols=('day2',)))
     report('CHECK 4a: the line at 45 per cent', outcome(line=.45))
     report('CHECK 4b: the line at 55 per cent', outcome(line=.55))
+    sure = confirmed(rows)
+    fifth = report('CHECK 5 (amendment 2): libraries whose every counted release date is confirmed by pypi.projects',
+                   outcome(lambda r: r['project'] in sure), True)
+    for b in 'TAB':
+        mine = {r['project'] for r in rows if r['band'] == b and not r['apart']}
+        g = gates()['check_figures'][b]
+        print(f'  {NAMES[b]}: {len(mine & sure)} of {len(mine)} releasing libraries confirmed; in the libraries stage 4 covered, '
+              f'the table lacks {g["log_releases"] - g["also_in_log"]} of the log\'s {g["log_releases"]} releases')
+    print('\nANSWER, primary and check 5 together (amendment 2, point 5):', combined(first, fifth))
 
     rng = random.Random(SEED)
     eve, ratio = {b: defaultdict(list) for b in 'TAB'}, {b: defaultdict(list) for b in 'TAB'}
