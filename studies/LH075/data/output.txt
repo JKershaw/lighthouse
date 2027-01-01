@@ -1,0 +1,80 @@
+days read as gaps: none
+
+PRIMARY: libraries whose releases mostly reached half on day 1 or day 2
+  top 50: 9 of 23 = 39.1% (21.7% to 60.9%); unknown 0; libraries read 50
+  51 to 500: 26 of 208 = 12.5% (8.2% to 17.3%); unknown 0; libraries read 449
+  501 to 5,000: 40 of 344 = 11.6% (8.4% to 15.1%); unknown 0; libraries read 900
+  51 to 500 less 501 to 5,000: 0.9 points (-4.7 to 6.5)
+  READING: no step of 10 points or more
+  top 50 less 51 to 500: 26.6 points (6.4 to 47.4)
+  top 50 less 501 to 5,000: 27.5 points (7.8 to 47.8)
+
+CHECK 1: without LH014's 160 libraries
+  top 50: 9 of 23; unknown 0
+  51 to 500: 20 of 172; unknown 0
+  501 to 5,000: 38 of 336; unknown 0
+  51 to 500 less 501 to 5,000: 0.3 points (-5.5 to 6.2)
+  READING: no step of 10 points or more
+
+CHECK 2: without five build tools and libraries first logged after 12 April 2026
+  top 50: 9 of 23; unknown 0
+  51 to 500: 24 of 203; unknown 0
+  501 to 5,000: 34 of 330; unknown 0
+  51 to 500 less 501 to 5,000: 1.5 points (-4.0 to 7.1)
+  READING: no step of 10 points or more
+
+CHECK 3: day 2 alone
+  top 50: 9 of 23; unknown 0
+  51 to 500: 23 of 208; unknown 0
+  501 to 5,000: 39 of 344; unknown 0
+  51 to 500 less 501 to 5,000: -0.3 points (-5.7 to 5.4)
+  READING: no step of 10 points or more
+
+CHECK 4a: the line at 45 per cent
+  top 50: 11 of 23; unknown 0
+  51 to 500: 38 of 208; unknown 0
+  501 to 5,000: 50 of 344; unknown 0
+  51 to 500 less 501 to 5,000: 3.7 points (-2.6 to 10.4)
+  READING: not settled
+
+CHECK 4b: the line at 55 per cent
+  top 50: 4 of 23; unknown 0
+  51 to 500: 14 of 208; unknown 0
+  501 to 5,000: 33 of 344; unknown 0
+  51 to 500 less 501 to 5,000: -2.9 points (-7.4 to 1.8)
+  READING: no step of 10 points or more
+
+CHECK 5 (amendment 2): libraries whose every counted release date is confirmed by pypi.projects
+  top 50: 7 of 15 = 46.7% (20.0% to 73.3%); unknown 0; libraries read 50
+  51 to 500: 23 of 174 = 13.2% (8.6% to 18.4%); unknown 0; libraries read 449
+  501 to 5,000: 28 of 263 = 10.6% (7.2% to 14.4%); unknown 0; libraries read 900
+  51 to 500 less 501 to 5,000: 2.6 points (-3.5 to 8.9)
+  READING: no step of 10 points or more
+  top 50 less 51 to 500: 33.4 points (8.3 to 59.5)
+  top 50 less 501 to 5,000: 36.0 points (10.1 to 62.3)
+  top 50: 15 of 23 releasing libraries confirmed; in the libraries stage 4 covered, the table lacks 0 of the log's 25 releases
+  51 to 500: 174 of 208 releasing libraries confirmed; in the libraries stage 4 covered, the table lacks 16 of the log's 711 releases
+  501 to 5,000: 263 of 344 releasing libraries confirmed; in the libraries stage 4 covered, the table lacks 44 of the log's 887 releases
+
+ANSWER, primary and check 5 together (amendment 2, point 5): no step of 10 points or more
+
+SECOND 1: median library, share held on the eve by the version replaced
+  top 50: 57.16 (18 libraries)
+  51 to 500: 44.73 (177 libraries)
+  501 to 5,000: 41.41 (303 libraries)
+  51 to 500 less 501 to 5,000: 3.32 (-3.37 to 8.91)
+
+SECOND 2: median library, day-2 share as a fraction of that, where it was at least half
+  top 50: 0.76 (9 libraries)
+  51 to 500: 0.64 (75 libraries)
+  501 to 5,000: 0.52 (122 libraries)
+  51 to 500 less 501 to 5,000: 0.12 (0.01 to 0.28)
+
+Description
+  top 50: 116 releases, 12 reached half, 0 unknown; median library day-1 share 42.2%; one release only: 12 of 23
+  51 to 500: 876 releases, 77 reached half, 0 unknown; median library day-1 share 27.8%; one release only: 89 of 208
+  501 to 5,000: 1254 releases, 190 reached half, 0 unknown; median library day-1 share 17.2%; one release only: 146 of 344
+  overlap, top 50: of 23 releasing libraries, 22 are LH011's and 0 LH014's
+  overlap, 51 to 500: of 208 releasing libraries, 1 are LH011's and 36 LH014's
+  overlap, 501 to 5,000: of 344 releasing libraries, 0 are LH011's and 8 LH014's
+  apart: boto3 releases whose days touch 17 November: 3, reached half: 0; libraries left out by name: 1
