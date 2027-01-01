@@ -4,7 +4,7 @@ What each study keeps of what it read, where to find it, and how to rerun the st
 
 **On disk, 14 November 2026:** 49 studies have a data folder, holding 5,150 files and about 330 MB. 19 of them have a replay script (12 `replay.sh`, 7 `replay.py`); 18 more name another offline command that rebuilds or checks their figures; 12 keep their data with no offline rerun.
 
-The list and these counts stop at 14 November 2026. One later study, LH072, has been added to the list but not to the counts. For any other later study, its own page links its brief or, once written, its record, which is the place to look for what was kept and how to replay it.
+The list and these counts stop at 14 November 2026. Four later studies, LH072 to LH075, have been added to the list but not to the counts. For any other later study, its own page links its brief or, once written, its record, which is the place to look for what was kept and how to replay it.
 
 ## Before you run anything
 
@@ -38,6 +38,9 @@ The list and these counts stop at 14 November 2026. One later study, LH072, has 
 
 ## Studies with another offline command
 
+- **[LH075](studies/LH075/)**, whether fewer new Python versions catch on quickly further down the rankings, on autumn 2026 releases (added 1 January 2027). [Data](studies/LH075/data/), 13 MB: counts by version and day, release dates and the ranking. `python3 studies/LH075/scripts/analyse.py` prints the study's counts, shares and main intervals; it ran on 1 January 2027, changed no file and printed the kept output exactly. It needs the `packaging` library.
+- **[LH074](studies/LH074/)**, how fast flaws reported by Google's Project Zero were fixed (added 1 January 2027). [Data](studies/LH074/data/), 64 KB: two of Project Zero's tables and its policy pages as read. `python3 -I studies/LH074/scripts/analyse.py --read 1` and `python3 -I studies/LH074/scripts/describe_v01.py`; both ran on 1 January 2027, changed no file and printed the kept output exactly.
+- **[LH073](studies/LH073/)**, what published accounts say AI agents cost and earned (added 1 January 2027). [Data](studies/LH073/data/), 100 KB: the ledgers, searches and coding. `python3 -I studies/LH073/scripts/counts.py` recomputes the counts and sums; it ran on 1 January 2027, changed no file and printed the kept output exactly. The pages themselves weren't kept, so the coding can't be replayed.
 - **[LH072](studies/LH072/)**, the two-day pace of new Python releases, counting package files alone (added 25 December 2026). [Data](studies/LH072/data/), 620 KB: counts by file type, version and day, with the log of queries. `python3 studies/LH072/scripts/analyse.py` prints the result for each of the 28 libraries read again; it ran on 25 December 2026, changed no file and printed the kept output exactly. It needs the `packaging` library.
 - **[LH002](studies/LH002/)**, a small software neighbourhood's public records. [Data](studies/LH002/data/), 152 KB: the tables. `python3 studies/LH002/scripts/summarise.py studies/LH002` prints the headline figures from them; ran cleanly.
 - **[LH008](studies/LH008/)**, what moves a pin on four libraries. [Data](studies/LH008/data/), 1.1 MB. `python3 studies/LH008/scripts/analyse.py` rebuilds the tables with no network access, but its shared code imports the `requests` library, so that must be installed; it stopped for that reason here.
