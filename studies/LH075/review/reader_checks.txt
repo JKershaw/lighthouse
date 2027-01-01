@@ -1,0 +1,37 @@
+own day-1 share against the kept one, largest difference: 0.0
+
+1. Eve share, all pairs of groups (the brief tested only the two lower ones)
+  eve: top 50 0.572 (n=18); 51-500 0.447 (n=177); 501-5,000 0.414 (n=303) | 51-500 less 501-5,000 0.033 (-0.033 to 0.095) | top 50 less 51-500 0.124 (-0.023 to 0.320) | top 50 less 501-5,000 0.158 (0.013 to 0.339)
+
+2. Does the eve share still decide which releases reach half? (the article: 2 of 91 below half, 68 of 81 at or above)
+  top 50, eve below half: 0 of 12 releases, 9 libraries
+  top 50, eve half or more: 9 of 10 releases, 9 libraries
+  51-500, eve below half: 3 of 146 releases, 114 libraries
+  51-500, eve half or more: 37 of 92 releases, 75 libraries
+  501-5,000, eve below half: 5 of 239 releases, 192 libraries
+  501-5,000, eve half or more: 47 of 141 releases, 122 libraries
+
+3. Slower, or less in the end? Share as a fraction of the eve share, eve at least half, same releases followed 28 days
+  day 1: top 50 0.740 (n=4); 51-500 0.704 (n=46); 501-5,000 0.596 (n=65) | 51-500 less 501-5,000 0.108 (-0.041 to 0.283)
+  day 2: top 50 0.760 (n=4); 51-500 0.680 (n=46); 501-5,000 0.639 (n=65) | 51-500 less 501-5,000 0.041 (-0.075 to 0.240)
+  day 7: top 50 0.781 (n=4); 51-500 0.761 (n=46); 501-5,000 0.622 (n=65) | 51-500 less 501-5,000 0.139 (-0.018 to 0.318)
+  day 14: top 50 0.792 (n=4); 51-500 0.810 (n=46); 501-5,000 0.770 (n=65) | 51-500 less 501-5,000 0.040 (-0.057 to 0.258)
+  day 21: top 50 0.815 (n=4); 51-500 0.862 (n=46); 501-5,000 0.766 (n=65) | 51-500 less 501-5,000 0.097 (-0.046 to 0.242)
+  day 28: top 50 0.846 (n=4); 51-500 0.878 (n=46); 501-5,000 0.743 (n=65) | 51-500 less 501-5,000 0.135 (-0.016 to 0.268)
+  day-2 share as a fraction of the day-28 share, all releases followed 28 days (speed towards its own later level):
+  day 2 / day 28: top 50 0.812 (n=17); 51-500 0.764 (n=151); 501-5,000 0.686 (n=236) | 51-500 less 501-5,000 0.078 (0.010 to 0.156)
+
+4. Is the fraction lower because eve >= half picks high days? Chosen on one day, divided by another
+  as the brief, these releases: top 50 0.776 (n=8); 51-500 0.622 (n=63); 501-5,000 0.449 (n=104) | 51-500 less 501-5,000 0.173 (0.030 to 0.301)
+  chosen on day -7, over the eve: top 50 0.776 (n=8); 51-500 0.622 (n=59); 501-5,000 0.409 (n=98) | 51-500 less 501-5,000 0.213 (0.059 to 0.308)
+  chosen on the eve, over day -5 (day 2's weekday): top 50 0.791 (n=8); 51-500 0.647 (n=63); 501-5,000 0.453 (n=104) | 51-500 less 501-5,000 0.194 (0.013 to 0.351)
+
+5. Releases of any eve share
+  day 2 / eve: top 50 0.788 (n=18); 51-500 0.708 (n=177); 501-5,000 0.569 (n=302) | 51-500 less 501-5,000 0.139 (0.058 to 0.216)
+  eve less day 2: top 50 0.125 (n=18); 51-500 0.112 (n=177); 501-5,000 0.141 (n=303) | 51-500 less 501-5,000 -0.029 (-0.059 to 0.007)
+
+6. Is the lower autumn pass rate only the log? Top-50 libraries with package-file shares kept by LH072 and releases here
+  13 libraries; passed on package files April to August 8, October to November 4
+  median of library day-1 shares: all requests then 0.565, package files then 0.506, package files now 0.414
+  now less then, both on package files: median -0.049, lower in 10
+  package files less all requests, then: median -0.062
